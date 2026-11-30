@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f3a5f">
+<title>Crossword</title>
+<style>
+/* Puzzle-book page, same family as Sudoku: cream paper, navy ink, gold accents. */
+:root{--bg:#eef2f6;--paper:#fffdf7;--ink:#1f2933;--mute:#5f6b76;--line:#c9d2db;--thick:#1f3a5f;--accent:#1f3a5f;--gold:#a8741a;
+--entry:#1f2933;--rev:#2f5fa3;--bad:#c0392b;--word:#dbe6f2;--sel:#f2d48a;--btn:#fff;--btnink:#1f3a5f;--key:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121820;--paper:#1a232e;--ink:#e8edf2;--mute:#9aa7b3;--line:#3a4a59;--thick:#8db4ea;--accent:#8db4ea;--gold:#d9a94a;
+--entry:#e8edf2;--rev:#8db4ea;--bad:#ff8a7a;--word:#2a3d52;--sel:#6b5420;--btn:#223142;--btnink:#e8edf2;--key:#223142}}
+:root[data-theme=dark]{--bg:#121820;--paper:#1a232e;--ink:#e8edf2;--mute:#9aa7b3;--line:#3a4a59;--thick:#8db4ea;--accent:#8db4ea;--gold:#d9a94a;
+--entry:#e8edf2;--rev:#8db4ea;--bad:#ff8a7a;--word:#2a3d52;--sel:#6b5420;--btn:#223142;--btnink:#e8edf2;--key:#223142}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
+padding:max(14px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+main{max-width:620px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top a{color:var(--accent);text-decoration:none;font-size:.9rem}
+h1{font:bold 1.7rem/1.1 Georgia,"Times New Roman",serif;color:var(--accent);margin:0;flex:1;text-align:center}
+.top .sp{width:3.2em}
+.setup{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+select,.btn{font:600 .9rem system-ui,sans-serif;border:1px solid var(--line);background:var(--btn);color:var(--btnink);border-radius:999px;padding:7px 12px;min-height:38px;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.stats{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem;margin:0 2px 6px;font-variant-numeric:tabular-nums}
+.gridwrap{display:flex;justify-content:center}
+.grid{display:grid;gap:0;user-select:none;touch-action:manipulation;width:100%}
+.c{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.c.l{background:var(--paper);outline:1px solid var(--thick);outline-offset:-.5px;cursor:pointer;color:var(--entry);font-weight:700;font-size:var(--fs,22px);text-transform:uppercase}
+.c.l.w{background:var(--word)}
+.c.l.s{background:var(--sel)}
+.c.l.rev{color:var(--rev)}
+.c.l.bad{color:var(--bad)}
+.c.l.bad::after{content:"";position:absolute;inset:18%;background:linear-gradient(to top right,transparent 46%,var(--bad) 47% 53%,transparent 54%);opacity:.7}
+.c .n{position:absolute;top:1px;left:2px;font-size:var(--ns,9px);font-weight:600;color:var(--mute);line-height:1}
+.cluebar{display:flex;align-items:stretch;gap:6px;margin:12px 0 8px;background:var(--word);border-radius:12px;min-height:56px}
+.cluebar button{border:0;background:none;color:var(--accent);font-size:1.4rem;padding:0 12px;cursor:pointer}
+.cluebar p{flex:1;margin:0;align-self:center;padding:8px 0;font-size:1rem}
+.cluebar b{color:var(--accent);margin-right:6px}
+.kb{display:flex;flex-direction:column;gap:6px;margin:0 -8px 12px}
+.kb div{display:flex;gap:5px;justify-content:center}
+.kb button{flex:1;max-width:40px;min-height:46px;border:1px solid var(--line);border-radius:8px;background:var(--key);color:var(--ink);font:600 1.05rem system-ui,sans-serif;cursor:pointer;padding:0}
+.kb button.wide{max-width:64px;flex:1.6;font-size:1rem}
+@media (hover:hover) and (pointer:fine){.kb{display:none}}
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 16px}
+.clues{display:grid;gap:18px}
+@media (min-width:560px){.clues{grid-template-columns:1fr 1fr}}
+.clues h2{font:600 .8rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin:0 0 6px}
+.clues ol{list-style:none;margin:0;padding:0}
+.clues li{display:flex;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer}
+.clues li b{min-width:1.6em;text-align:right;color:var(--accent)}
+.clues li.cur{background:var(--sel)}
+.clues li.alt{background:var(--word)}
+.clues li.done span{color:var(--mute);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mute) 60%,transparent)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.kb button:active,.btn:active{transform:scale(.96)}
+.win{position:fixed;inset:0;background:rgba(10,20,30,.55);display:none;place-items:center;padding:16px;z-index:5}
+.win.on{display:grid}
+.win div{background:var(--paper);border-radius:16px;padding:26px 22px;text-align:center;max-width:340px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.win h2{font:bold 1.6rem Georgia,serif;color:var(--accent);margin:0 0 6px}
+.win p{color:var(--mute);margin:0 0 18px}
+footer{margin-top:26px;text-align:center;font-size:.7rem;color:var(--mute);opacity:.6}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="/">&larr; Apps</a><h1>Crossword</h1><span class="sp"></span></div>
+
+  <div class="setup">
+    <select id="theme" aria-label="Theme">
+      <option value="mixed">Mixed</option><option value="bible">Bible</option><option value="geo">Geography</option>
+      <option value="animals">Animals</option><option value="food">Food</option><option value="shop">Workshop</option>
+    </select>
+    <select id="size" aria-label="Size">
+      <option value="8">Small</option><option value="12" selected>Medium</option><option value="16">Large</option>
+    </select>
+    <button class="btn primary" id="new">New puzzle</button>
+  </div>
+
+  <div class="stats"><span id="info"></span><span id="time">0:00</span></div>
+  <div class="gridwrap"><div class="grid" id="grid" role="grid" aria-label="Crossword grid"></div></div>
+
+  <div class="cluebar">
+    <button id="prev" aria-label="Previous clue">&lsaquo;</button>
+    <p id="clue" aria-live="polite"></p>
+    <button id="next" aria-label="Next clue">&rsaquo;</button>
+  </div>
+
+  <div class="kb" id="kb"></div>
+
+  <div class="actions">
+    <button class="btn" id="check">Check</button>
+    <button class="btn" id="revL">Reveal letter</button>
+    <button class="btn" id="revW">Reveal word</button>
+  </div>
+
+  <div class="clues">
+    <section><h2>Across</h2><ol id="across"></ol></section>
+    <section><h2>Down</h2><ol id="down"></ol></section>
+  </div>
+
+  <div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="winH">
+    <div><h2 id="winH">Well done!</h2><p id="winP"></p><button class="btn primary" id="again">New puzzle</button></div>
+  </div>
+
+  <footer>&copy; 2026 Dwayne Harris &middot; Created by Dwayne Harris</footer>
+</main>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const KEY = "crossword-save-v1";
+
+/* ---------- word bank: WORD|clue ---------- */
+const BANK = {
+bible:`MOSES|Led the Israelites out of Egypt
+NOAH|Built the ark
+DAVID|Shepherd boy who defeated Goliath
+GOLIATH|Giant from Gath
+ABRAHAM|Father of many nations
+SARAH|Abraham's wife, mother of Isaac
+ISAAC|Son of Abraham and Sarah
+JACOB|Son of Isaac, renamed Israel
+JOSEPH|Given a coat of many colors
+DANIEL|Spent a night in the lions' den
+JONAH|Swallowed by a great fish
+RUTH|"Whither thou goest, I will go"
+ESTHER|Jewish queen of Persia
+SAMSON|Strong man whose hair was cut
+PETER|Disciple who walked on water toward Jesus
+PAUL|Apostle once called Saul
+EDEN|Garden of the first man and woman
+ADAM|The first man
+EVE|The first woman
+ARK|Noah's boat
+MANNA|Bread from heaven in the wilderness
+EXODUS|Second book of the Bible
+GENESIS|First book of the Bible
+PSALMS|Book of songs, many by David
+PROVERBS|Book of wise sayings
+JERICHO|City whose walls came tumbling down
+BETHLEHEM|Town where Jesus was born
+NAZARETH|Jesus' hometown
+JORDAN|River where Jesus was baptized
+SINAI|Mountain where Moses received the law
+EGYPT|Land of the pharaohs
+PHARAOH|King of Egypt
+ELIJAH|Prophet taken up in a whirlwind
+MARY|Mother of Jesus
+LAZARUS|Raised after four days in the tomb
+PARABLE|Story Jesus told to teach a lesson
+APOSTLE|One of the Twelve sent out by Jesus
+GOSPEL|"Good news"
+SHEPHERD|"The Lord is my ___"
+SOLOMON|King known for his wisdom
+GIDEON|Judge who laid out a fleece
+DEBORAH|Prophetess and judge of Israel
+ZACCHAEUS|Tax collector who climbed a tree
+AMEN|Word that ends a prayer
+FAITH|"The substance of things hoped for"
+GRACE|Unmerited favor
+CROSS|Where Jesus was crucified
+MANGER|Baby Jesus' first bed
+LAMB|"Behold the ___ of God"
+JUDAH|Tribe of King David`,
+geo:`PARIS|Capital of France
+ROME|Capital of Italy
+TOKYO|Capital of Japan
+CAIRO|Capital of Egypt
+LONDON|Capital of the United Kingdom
+MADRID|Capital of Spain
+OTTAWA|Capital of Canada
+BERLIN|Capital of Germany
+LIMA|Capital of Peru
+NILE|Longest river in Africa
+AMAZON|Great river of South America
+ALPS|Mountains of Switzerland
+ANDES|Mountain range of South America
+SAHARA|Huge desert in North Africa
+EVEREST|World's tallest mountain
+ASIA|Largest continent
+AFRICA|Continent with Kenya and Egypt
+EUROPE|Continent with France and Germany
+PACIFIC|Largest ocean
+ATLANTIC|Ocean between America and Europe
+ARCTIC|Ocean at the North Pole
+CANADA|Country north of the United States
+MEXICO|Country south of the United States
+BRAZIL|Largest country in South America
+CHINA|Country with the Great Wall
+INDIA|Country of the Taj Mahal
+ITALY|Boot-shaped country
+TEXAS|The Lone Star State
+ALASKA|Largest U.S. state
+HAWAII|U.S. state made of islands
+OHIO|The Buckeye State
+IDAHO|State famous for potatoes
+DENVER|Capital of Colorado
+AUSTIN|Capital of Texas
+BOSTON|Capital of Massachusetts
+ISLAND|Land surrounded by water
+EQUATOR|Imaginary line around Earth's middle
+GLOBE|Round map of the world
+DELTA|Land formed at a river's mouth
+CANYON|Deep valley carved by a river
+VOLCANO|Mountain that can erupt
+OASIS|Watering hole in the desert
+PENINSULA|Land almost surrounded by water`,
+animals:`ELEPHANT|Largest land animal
+GIRAFFE|Tallest animal
+LION|King of the jungle
+TIGER|Striped big cat
+ZEBRA|Striped African grazer
+EAGLE|Bird on the U.S. seal
+OWL|Night bird that hoots
+PENGUIN|Bird that swims but can't fly
+DOLPHIN|Clever sea mammal
+WHALE|Largest animal on Earth
+SHARK|Fish with rows of teeth
+OTTER|Floats on its back in the water
+BEAVER|Builds dams
+RABBIT|Long-eared hopper
+TURTLE|Reptile with a shell
+FROG|Croaking amphibian
+HORSE|Animal you ride in a saddle
+SHEEP|Gives us wool
+GOAT|Bearded farm animal
+COW|Gives us milk
+PIG|Farm animal that oinks
+DUCK|Bird that quacks
+MOOSE|Large deer with broad antlers
+BEAR|Hibernates through the winter
+WOLF|Howls at the moon
+FOX|Sly red animal
+CAMEL|Desert animal with a hump
+KANGAROO|Australian hopper with a pouch
+KOALA|Australian eucalyptus eater
+PANDA|Black-and-white bamboo eater
+MONKEY|Swings from tree to tree
+SQUIRREL|Bushy-tailed nut gatherer
+SPIDER|Eight-legged web spinner
+BEE|Makes honey
+ANT|Tiny insect that lives in a colony
+SNAKE|Legless reptile
+PARROT|Bird that can mimic speech
+HAWK|Bird of prey
+DEER|Doe or buck
+CHEETAH|Fastest land animal`,
+food:`APPLE|Keeps the doctor away
+BANANA|Yellow fruit you peel
+ORANGE|Citrus fruit and a color
+GRAPE|Grows in bunches on a vine
+LEMON|Sour yellow citrus
+PEACH|Fuzzy Georgia fruit
+CHERRY|Small red fruit with a pit
+BREAD|Baked loaf
+BUTTER|Spread made from cream
+CHEESE|Cheddar or Swiss
+PIZZA|Pie with sauce and cheese
+TACO|Folded tortilla with filling
+BACON|Sizzling breakfast strips
+EGGS|Scrambled or fried
+PANCAKE|Flat breakfast cake with syrup
+WAFFLE|Breakfast with little squares
+CARROT|Orange root vegetable
+POTATO|Mashed, baked, or fried
+TOMATO|Red fruit used in ketchup
+ONION|Vegetable that can make you cry
+CORN|Comes on the cob
+BEANS|Pinto, kidney, or green
+RICE|Grain served with stir-fry
+PASTA|Spaghetti or macaroni
+SOUP|Served in a bowl with a spoon
+HONEY|Sweet stuff made by bees
+COOKIE|Chocolate chip treat
+PIE|Apple or pumpkin dessert
+CAKE|Birthday dessert
+SALAD|Bowl of greens
+PEPPER|Salt's partner
+SUGAR|Sweetener
+COFFEE|Morning brew
+BISCUIT|Southern bread served with gravy
+GRAVY|Sauce made from meat drippings
+OATMEAL|Hot breakfast cereal
+PICKLE|Cucumber in brine
+SANDWICH|Lunch between two slices of bread
+BROCCOLI|Green vegetable like little trees
+MUSHROOM|Fungus on a pizza`,
+shop:`HAMMER|Drives nails
+SAW|Cuts wood
+DRILL|Makes holes
+WRENCH|Turns nuts and bolts
+PLIERS|Gripping tool
+CHISEL|Sharp tool for carving wood
+LEVEL|Shows if a shelf is straight
+CLAMP|Holds work while the glue dries
+SANDER|Power tool that smooths wood
+LATHE|Spins work for turning
+VISE|Bench tool that grips work
+NAIL|Driven by a hammer
+SCREW|Threaded fastener with a slotted head
+BOLT|Fastener used with a nut
+WASHER|Flat ring under a nut
+PLYWOOD|Sheet of glued wood layers
+LUMBER|Boards and beams
+ROUTER|Cuts grooves and shapes edges
+TORCH|Tool with a hot flame
+WELDER|Joins metal with heat
+ANVIL|Blacksmith's iron block
+FILE|Rough tool that smooths metal
+RASP|Coarse file for wood
+GLUE|Sticks things together
+SQUARE|Checks for a 90-degree angle
+TAPE|___ measure
+PENCIL|Carpenter's marking tool
+GOGGLES|Eye protection
+GLOVES|Hand protection
+STEEL|Strong iron alloy
+ALUMINUM|Light metal that won't rust
+SOLDER|Melted to join wires
+GRINDER|Spinning wheel that sharpens or cuts
+WORKBENCH|Sturdy table for projects
+SAWDUST|Left on the floor after cutting
+STUD|Vertical framing board in a wall
+RULER|Straightedge for measuring
+AXE|Splits firewood
+SHOVEL|Digging tool`
+};
+const THEMES = {mixed:"Mixed", bible:"Bible", geo:"Geography", animals:"Animals", food:"Food", shop:"Workshop"};
+const parse = t => t.trim().split("\n").map(l => { const [w,c] = l.split("|"); return {w:w.trim(), c:c.trim()}; });
+const WORDS = {}; for (const k in BANK) WORDS[k] = parse(BANK[k]);
+WORDS.mixed = Object.values(WORDS).flat();
+
+/* ---------- generator ---------- */
+function shuffle(a){ for (let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function layout(pool, target, maxDim){
+  const cells = new Map();           // "r,c" -> {ch, a, d}
+  const K = (r,c) => r+","+c;
+  const placed = [];
+  let minR=0,maxR=0,minC=0,maxC=0;
+  const put = (e, r, c, dir) => {
+    const [dr,dc] = dir==="a"?[0,1]:[1,0];
+    for (let k=0;k<e.w.length;k++){
+      const rr=r+dr*k, cc=c+dc*k, key=K(rr,cc);
+      const cell = cells.get(key) || {ch:e.w[k], a:false, d:false};
+      cell[dir]=true; cells.set(key, cell);
+      minR=Math.min(minR,rr); maxR=Math.max(maxR,rr); minC=Math.min(minC,cc); maxC=Math.max(maxC,cc);
+    }
+    placed.push({w:e.w, clue:e.c, r, c, dir});
+  };
+  const score = (w, r, c, dir) => {
+    const [dr,dc] = dir==="a"?[0,1]:[1,0], L=w.length;
+    if (cells.has(K(r-dr,c-dc)) || cells.has(K(r+dr*L,c+dc*L))) return -1;
+    if (Math.max(maxR, r+dr*(L-1)) - Math.min(minR, r) + 1 > maxDim) return -1;
+    if (Math.max(maxC, c+dc*(L-1)) - Math.min(minC, c) + 1 > maxDim) return -1;
+    let inter = 0;
+    for (let k=0;k<L;k++){
+      const rr=r+dr*k, cc=c+dc*k, cell=cells.get(K(rr,cc));
+      if (cell) { if (cell.ch!==w[k] || cell[dir]) return -1; inter++; }
+      else if (cells.has(K(rr+dc,cc+dr)) || cells.has(K(rr-dc,cc-dr))) return -1;
+    }
+    return inter;
+  };
+  const words = shuffle(pool.slice());
+  const first = words.splice(words.findIndex(e => e.w.length>=6 && e.w.length<=maxDim), 1)[0] || words.shift();
+  put(first, 0, 0, "a");
+  for (let pass=0; pass<2 && placed.length<target; pass++){
+    for (let i=0; i<words.length && placed.length<target; i++){
+      const e = words[i]; if (!e || e.w.length>maxDim) continue;
+      let best=[], bestS=0;
+      for (const [key,cell] of cells) {
+        const [r,c] = key.split(",").map(Number);
+        for (let k=0;k<e.w.length;k++) if (e.w[k]===cell.ch) {
+          for (const dir of ["a","d"]) {
+            if (cell[dir]) continue;
+            const sr = dir==="a"? r : r-k, sc = dir==="a"? c-k : c;
+            const s = score(e.w, sr, sc, dir);
+            if (s>bestS){bestS=s;best=[[sr,sc,dir]];} else if (s>0 && s===bestS) best.push([sr,sc,dir]);
+          }
+        }
+      }
+      if (best.length){ const [r,c,dir]=best[(Math.random()*best.length)|0]; put(e,r,c,dir); words[i]=null; }
+    }
+  }
+  let inter=0; for (const cell of cells.values()) if (cell.a&&cell.d) inter++;
+  return {placed, inter, rows:maxR-minR+1, cols:maxC-minC+1, minR, minC};
+}
+
+function generate(theme, target){
+  // De-duplicate words that appear in more than one theme.
+  const seen=new Set(), pool=WORDS[theme].filter(e => !seen.has(e.w) && seen.add(e.w));
+  const maxDim = target>12 ? 15 : 13;
+  let best=null;
+  for (let t=0; t<60; t++){
+    const L = layout(pool, target, maxDim);
+    const rank = L.placed.length*100 + L.inter*3 - (L.rows*L.cols)/20;
+    if (!best || rank>best.rank) best = {...L, rank};
+  }
+  const {placed, rows, cols, minR, minC} = best;
+  placed.forEach(p => { p.r-=minR; p.c-=minC; });
+  // Number the starting squares in reading order.
+  const starts = [...new Set(placed.map(p => p.r*cols+p.c))].sort((a,b)=>a-b);
+  placed.forEach(p => p.num = starts.indexOf(p.r*cols+p.c)+1);
+  placed.sort((a,b)=> a.num-b.num);
+  const sol = new Array(rows*cols).fill("");
+  placed.forEach(p => { for (let k=0;k<p.w.length;k++) sol[(p.r+(p.dir==="d"?k:0))*cols + p.c+(p.dir==="a"?k:0)] = p.w[k]; });
+  return {theme, rows, cols, words:placed, sol};
+}
+
+/* ---------- state ---------- */
+let P=null;   // {theme, rows, cols, words, sol, fill[], rev[], bad[], time, done}
+let cur=-1, dir="a", timerId=null;
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(P)); }catch(e){} }
+function load(){ try{ const d=JSON.parse(localStorage.getItem(KEY)); if(d&&d.sol){ P=d; return true; } }catch(e){} return false; }
+
+function newPuzzle(){
+  const g = generate($("theme").value, +$("size").value);
+  P = {...g, fill:g.sol.map(()=>""), rev:g.sol.map(()=>false), bad:g.sol.map(()=>false), time:0, done:false};
+  $("win").classList.remove("on");
+  build(); selectWord(P.words[0]); save(); startTimer();
+}
+
+/* ---------- helpers ---------- */
+const cellsOf = w => Array.from({length:w.w.length}, (_,k)=> (w.r+(w.dir==="d"?k:0))*P.cols + w.c+(w.dir==="a"?k:0));
+const wordAt = (i, d) => P.words.find(w => w.dir===d && cellsOf(w).includes(i));
+const curWord = () => wordAt(cur, dir) || wordAt(cur, dir==="a"?"d":"a");
+function selectWord(w, firstEmpty=true){
+  if (!w) return; dir=w.dir;
+  const cs = cellsOf(w);
+  cur = (firstEmpty && cs.find(i => !P.fill[i])) ?? cs[0];
+  render();
+}
+
+/* ---------- build & render ---------- */
+const gridEl=$("grid");
+let cellEls=[];
+function build(){
+  $("theme").value=P.theme;
+  gridEl.style.gridTemplateColumns=`repeat(${P.cols},1fr)`;
+  const maxW = Math.min(gridEl.parentElement.clientWidth, 560);
+  const sz = Math.min(44, Math.floor(maxW/P.cols));
+  gridEl.style.width = (sz*P.cols)+"px";
+  gridEl.style.setProperty("--fs", Math.round(sz*.58)+"px");
+  gridEl.style.setProperty("--ns", Math.max(7, Math.round(sz*.27))+"px");
+  const nums={}; P.words.forEach(w => nums[w.r*P.cols+w.c]=w.num);
+  gridEl.innerHTML="";
+  cellEls = P.sol.map((ch,i)=>{
+    const d=document.createElement("div");
+    d.className = "c" + (ch?" l":"");
+    if (ch){ d.dataset.i=i; d.setAttribute("role","gridcell"); d.innerHTML = (nums[i]?`<span class="n">${nums[i]}</span>`:"")+`<span class="t"></span>`; }
+    gridEl.appendChild(d); return d;
+  });
+  const li = w => `<li data-n="${w.num}" data-d="${w.dir}"><b>${w.num}</b><span>${w.clue}</span></li>`;
+  $("across").innerHTML = P.words.filter(w=>w.dir==="a").map(li).join("");
+  $("down").innerHTML   = P.words.filter(w=>w.dir==="d").map(li).join("");
+  $("info").textContent = `${THEMES[P.theme]} · ${P.words.length} words`;
+}
+function render(){
+  const w = curWord(), wc = w ? cellsOf(w) : [];
+  cellEls.forEach((el,i)=>{
+    if (!P.sol[i]) return;
+    el.className = "c l" + (i===cur?" s": wc.includes(i)?" w":"") + (P.rev[i]?" rev":"") + (P.bad[i]?" bad":"");
+    el.querySelector(".t").textContent = P.fill[i];
+  });
+  const other = cur>=0 ? wordAt(cur, w&&w.dir==="a"?"d":"a") : null;
+  document.querySelectorAll(".clues li").forEach(li=>{
+    const ww = P.words.find(x=>x.num==li.dataset.n && x.dir===li.dataset.d);
+    li.classList.toggle("cur", ww===w); li.classList.toggle("alt", ww===other);
+    li.classList.toggle("done", cellsOf(ww).every(i=>P.fill[i]));
+  });
+  $("clue").innerHTML = w ? `<b>${w.num} ${w.dir==="a"?"Across":"Down"}</b>${w.clue}` : "";
+  $("time").textContent = fmt(P.time);
+}
+/* ---------- input ---------- */
+function type(ch){
+  if (P.done || cur<0) return;
+  const w=curWord(); const cs=cellsOf(w); const k=cs.indexOf(cur);
+  if (!P.rev[cur]) { P.fill[cur]=ch; P.bad[cur]=false; }
+  // Step to the next square; at the end of the word, go back to a gap or on to the next clue.
+  if (k<cs.length-1) cur=cs[k+1];
+  else {
+    const gap = cs.find(i=>!P.fill[i]);
+    if (gap!==undefined) cur=gap;
+    else selectWord(P.words[(P.words.indexOf(w)+1)%P.words.length]);
+  }
+  afterMove();
+}
+function back(){
+  if (P.done || cur<0) return;
+  const cs=cellsOf(curWord()), k=cs.indexOf(cur);
+  if (P.fill[cur] && !P.rev[cur]) { P.fill[cur]=""; P.bad[cur]=false; }
+  else if (k>0) { cur=cs[k-1]; if (!P.rev[cur]) { P.fill[cur]=""; P.bad[cur]=false; } }
+  afterMove();
+}
+function step(n){ const i=P.words.indexOf(curWord()); selectWord(P.words[(i+n+P.words.length)%P.words.length]); }
+function move(dr,dc){
+  let r=(cur/P.cols)|0, c=cur%P.cols;
+  const want = dc? "a":"d";
+  if (dir!==want && wordAt(cur,want)) { dir=want; render(); return; }
+  for(;;){ r+=dr; c+=dc; if (r<0||c<0||r>=P.rows||c>=P.cols) return; const i=r*P.cols+c; if (P.sol[i]) { cur=i; if(!wordAt(cur,dir)) dir=want; render(); return; } }
+}
+function afterMove(){
+  if (!P.done && P.sol.every((ch,i)=>!ch || P.fill[i]===ch)) {
+    P.done=true; stopTimer();
+    const helped = P.rev.filter(Boolean).length;
+    $("winP").textContent = `You finished ${P.words.length} words in ${fmt(P.time)}${helped?` with ${helped} revealed letter${helped===1?"":"s"}`:""}.`;
+    setTimeout(()=>{ $("win").classList.add("on"); $("again").focus(); }, 300);
+  }
+  render(); save();
+}
+
+gridEl.addEventListener("pointerdown", e=>{
+  const el=e.target.closest(".c.l"); if(!el) return;
+  const i=+el.dataset.i;
+  if (i===cur) { const o=dir==="a"?"d":"a"; if (wordAt(i,o)) dir=o; }
+  else { cur=i; if (!wordAt(i,dir)) dir = dir==="a"?"d":"a"; }
+  render();
+});
+document.querySelector(".clues").addEventListener("click", e=>{
+  const li=e.target.closest("li"); if(!li) return;
+  selectWord(P.words.find(w=>w.num==li.dataset.n && w.dir===li.dataset.d));
+  gridEl.scrollIntoView({block:"nearest",behavior:"smooth"});
+});
+$("prev").onclick=()=>step(-1); $("next").onclick=()=>step(1);
+$("clue").onclick=()=>{ const o=wordAt(cur, dir==="a"?"d":"a"); if(o){ dir=o.dir; render(); } };
+
+// On-screen keyboard for phones and tablets
+const ROWS=["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"];
+$("kb").innerHTML = ROWS.map((r,n)=>`<div>${n===2?'<button class="wide" data-k="dir" aria-label="Switch direction">&#8645;</button>':""}${[...r].map(ch=>`<button data-k="${ch}">${ch}</button>`).join("")}${n===2?'<button class="wide" data-k="back" aria-label="Backspace">&#9003;</button>':""}</div>`).join("");
+$("kb").addEventListener("click", e=>{
+  const b=e.target.closest("button"); if(!b) return; const k=b.dataset.k;
+  if (k==="back") back();
+  else if (k==="dir") { const o=wordAt(cur, dir==="a"?"d":"a"); if(o){ dir=o.dir; render(); } }
+  else type(k);
+});
+
+document.addEventListener("keydown", e=>{
+  if (e.ctrlKey||e.metaKey||e.altKey || e.target.tagName==="SELECT") return;
+  if ($("win").classList.contains("on")) return;
+  const k=e.key;
+  if (/^[a-z]$/i.test(k)) { type(k.toUpperCase()); e.preventDefault(); }
+  else if (k==="Backspace"||k==="Delete") { back(); e.preventDefault(); }
+  else if (k==="Tab"||k==="Enter") { step(e.shiftKey?-1:1); e.preventDefault(); }
+  else if (k===" ") { const o=wordAt(cur, dir==="a"?"d":"a"); if(o){ dir=o.dir; render(); } e.preventDefault(); }
+  else if (k==="ArrowUp"){move(-1,0);e.preventDefault();}
+  else if (k==="ArrowDown"){move(1,0);e.preventDefault();}
+  else if (k==="ArrowLeft"){move(0,-1);e.preventDefault();}
+  else if (k==="ArrowRight"){move(0,1);e.preventDefault();}
+});
+
+/* ---------- help buttons ---------- */
+$("check").onclick=()=>{ if(P.done) return; P.sol.forEach((ch,i)=>{ if(ch && P.fill[i] && P.fill[i]!==ch) P.bad[i]=true; }); render(); save(); };
+$("revL").onclick=()=>{ if(P.done||cur<0) return; P.fill[cur]=P.sol[cur]; P.rev[cur]=true; P.bad[cur]=false; afterMove(); };
+$("revW").onclick=()=>{ if(P.done||cur<0) return; cellsOf(curWord()).forEach(i=>{ if(P.fill[i]!==P.sol[i]){ P.fill[i]=P.sol[i]; P.rev[i]=true; P.bad[i]=false; } }); afterMove(); };
+$("new").onclick=()=>{
+  const started = P && !P.done && P.fill.some(Boolean);
+  if (started && !confirm("Start a new puzzle? Your current one will be lost.")) return;
+  newPuzzle();
+};
+$("again").onclick=newPuzzle;
+
+/* ---------- timer ---------- */
+const fmt = s => `${(s/60)|0}:${String(s%60).padStart(2,"0")}`;
+function startTimer(){ stopTimer(); if (P.done) return; timerId=setInterval(()=>{ if(document.hidden) return; P.time++; $("time").textContent=fmt(P.time); if(P.time%5===0) save(); },1000); }
+function stopTimer(){ clearInterval(timerId); timerId=null; }
+document.addEventListener("visibilitychange", ()=>{ if(P) save(); });
+let rz; addEventListener("resize", ()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(P){ build(); render(); } },150); });
+
+if (load()) { build(); selectWord(P.words[0]); startTimer(); } else newPuzzle();
+})();
+</script>
+</body>
+</html>
