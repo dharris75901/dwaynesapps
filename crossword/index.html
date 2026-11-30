@@ -25,6 +25,12 @@ h1{font:bold 1.7rem/1.1 Georgia,"Times New Roman",serif;color:var(--accent);marg
 .setup{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 select,.btn{font:600 .9rem system-ui,sans-serif;border:1px solid var(--line);background:var(--btn);color:var(--btnink);border-radius:999px;padding:7px 12px;min-height:38px;cursor:pointer}
 .btn.primary{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.subjects{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:6px}
+.subjects button{font:600 .85rem system-ui,sans-serif;border:1px solid var(--line);background:var(--btn);color:var(--btnink);border-radius:999px;padding:6px 11px;min-height:36px;cursor:pointer}
+.subjects button[aria-pressed=true]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.subjects button[aria-pressed=true]::before{content:"\2713  ";white-space:pre}
+.subjects button.all{border-style:dashed}
+.subhint{text-align:center;color:var(--mute);font-size:.82rem;margin:0 0 8px;min-height:1.2em}
 .stats{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem;margin:0 2px 6px;font-variant-numeric:tabular-nums}
 .gridwrap{display:flex;justify-content:center}
 .grid{display:grid;gap:0;user-select:none;touch-action:manipulation;width:100%}
@@ -69,11 +75,9 @@ footer{margin-top:26px;text-align:center;font-size:.7rem;color:var(--mute);opaci
 <main>
   <div class="top"><a href="/">&larr; Apps</a><h1>Crossword</h1><span class="sp"></span></div>
 
+  <div class="subjects" id="subjects" role="group" aria-label="Subjects"></div>
+  <p class="subhint" id="subhint"></p>
   <div class="setup">
-    <select id="theme" aria-label="Theme">
-      <option value="mixed">Mixed</option><option value="bible">Bible</option><option value="geo">Geography</option>
-      <option value="animals">Animals</option><option value="food">Food</option><option value="shop">Workshop</option>
-    </select>
     <select id="size" aria-label="Size">
       <option value="8">Small</option><option value="12" selected>Medium</option><option value="16">Large</option>
     </select>
@@ -328,12 +332,173 @@ SAWDUST|Left on the floor after cutting
 STUD|Vertical framing board in a wall
 RULER|Straightedge for measuring
 AXE|Splits firewood
-SHOVEL|Digging tool`
+SHOVEL|Digging tool`,
+sci:`PLANET|Earth, Mars, or Jupiter
+SATURN|Planet with famous rings
+MARS|The Red Planet
+JUPITER|Largest planet
+VENUS|Hottest planet
+MERCURY|Planet closest to the sun
+NEPTUNE|Blue planet farthest from the sun
+MOON|Earth's natural satellite
+COMET|Icy visitor with a glowing tail
+GALAXY|The Milky Way is one
+ORBIT|Path around a planet or star
+ROCKET|Launches astronauts into space
+ASTRONAUT|Space traveler
+GRAVITY|Force that keeps your feet on the ground
+ATOM|Tiny building block of matter
+MAGNET|Attracts iron
+OXYGEN|Gas we breathe to live
+CARBON|Element found in diamonds and coal
+ENERGY|The ability to do work
+ELECTRON|Negatively charged particle
+TELESCOPE|Used to view distant stars
+MICROSCOPE|Used to view tiny things
+FOSSIL|Ancient remains preserved in rock
+CRATER|Bowl-shaped dent made by an impact
+METEOR|Shooting star
+LIGHT|Travels about 186,000 miles per second
+SOUND|Waves you can hear
+CELL|Smallest unit of life
+GERM|Tiny bug that can make you sick
+LASER|Narrow beam of intense light
+FORCE|A push or a pull
+LENS|Curved glass that bends light
+ECLIPSE|When the moon blocks the sun
+SOLAR|Of the sun`,
+sports:`BASEBALL|America's pastime
+FOOTBALL|Game with touchdowns and field goals
+SOCCER|Game played mostly with the feet
+TENNIS|Game with rackets where zero is "love"
+GOLF|Game with clubs, tees, and holes
+HOCKEY|Played on ice with sticks and a puck
+BOWLING|Knock down ten pins
+BOXING|Sport in a ring with gloves
+RUGBY|British cousin of football
+SKIING|Sliding down snowy slopes
+SURFING|Riding the ocean waves
+TOUCHDOWN|Six points in football
+HOMERUN|Hit that clears the outfield fence
+PITCHER|Throws to the batter
+UMPIRE|Calls balls and strikes
+GOALIE|Guards the net
+COACH|Leads the team from the sideline
+TEAM|Group playing together
+REFEREE|Official with a whistle
+STADIUM|Big arena for games
+TROPHY|Prize cup for the winner
+MEDAL|Gold, silver, or bronze award
+OLYMPICS|Games held every four years
+MARATHON|A 26.2-mile race
+SPRINT|Short, fast race
+DUGOUT|Where the baseball team sits
+INNING|Baseball has nine of them
+HELMET|Protects a player's head
+RACKET|Used to hit a tennis ball
+PUCK|Hockey disk
+BAT|Swung at a baseball
+DUNK|Jam the ball through the hoop`,
+nature:`RAIN|Water falling from clouds
+SNOW|White winter flakes
+CLOUD|Puff in the sky
+THUNDER|Boom after lightning
+LIGHTNING|Flash in a storm
+TORNADO|Twisting funnel cloud
+HURRICANE|Huge tropical storm
+RAINBOW|Colorful arc after rain
+SUNSHINE|Warm, bright daylight
+BREEZE|Gentle wind
+FOG|Low cloud you can't see through
+HAIL|Balls of ice from the sky
+FROST|Icy coating on a cold morning
+FOREST|Lots of trees growing together
+RIVER|Flowing body of water
+LAKE|Body of water surrounded by land
+MEADOW|Grassy field
+WATERFALL|Water dropping over a cliff
+OAK|Tree that grows from an acorn
+PINE|Evergreen with needles and cones
+MAPLE|Tree that gives us syrup
+FLOWER|Blooming part of a plant
+ROSE|Thorny red flower
+DAISY|White flower with a yellow center
+SPRING|Season after winter
+SUMMER|Hottest season
+AUTUMN|Season of falling leaves
+WINTER|Coldest season
+STORM|Wild wind and rain
+DROUGHT|Long time without rain
+ICICLE|Hanging spike of ice`,
+farm:`TRACTOR|Pulls a plow on the farm
+BARN|Farm building for animals and hay
+HAY|Dried grass fed to animals
+PLOW|Turns over the soil
+SEED|Planted to grow a new plant
+HARVEST|Gathering in the ripe crops
+CROP|Plants grown on a farm
+WHEAT|Grain ground into flour
+SOIL|Dirt that plants grow in
+FENCE|Keeps the cows in
+CHICKEN|Lays eggs
+ROOSTER|Crows at dawn
+TURKEY|Thanksgiving bird
+GARDEN|Plot for vegetables or flowers
+HOE|Tool for chopping weeds
+RAKE|Gathers leaves
+SCARECROW|Keeps birds out of the field
+SILO|Tall tower for storing grain
+PASTURE|Field where animals graze
+FARMER|Grows crops and raises animals
+ORCHARD|Field of fruit trees
+PUMPKIN|Orange squash for jack-o'-lanterns
+SQUASH|Zucchini or butternut
+CABBAGE|Leafy head used in coleslaw
+LETTUCE|Leafy green for salads
+SUNFLOWER|Tall yellow bloom with edible seeds
+COMPOST|Rotting scraps that feed the soil
+BALE|Bundle of hay
+STABLE|Home for horses
+SADDLE|Seat on a horse
+MULE|Cross between a horse and a donkey
+WAGON|Four-wheeled cart`,
+history:`LINCOLN|President who issued the Emancipation Proclamation
+WASHINGTON|First U.S. president
+JEFFERSON|Main author of the Declaration of Independence
+FRANKLIN|Ben who flew a kite in a storm
+PILGRIMS|Sailed on the Mayflower
+MAYFLOWER|Ship that reached Plymouth in 1620
+LIBERTY|Statue of ___ in New York Harbor
+CONGRESS|The Senate plus the House
+SENATE|Has two members from each state
+COLONY|One of the original thirteen
+REVERE|Paul of the midnight ride
+ALAMO|"Remember the ___!"
+GETTYSBURG|Site of Lincoln's famous address
+UNION|The North in the Civil War
+FLAG|The Stars and Stripes
+GRANT|Union general who became president
+LEE|Leading Confederate general
+BELL|Liberty ___ in Philadelphia
+AMENDMENT|Change to the Constitution
+PIONEER|Early settler heading west
+GOLDRUSH|1849 stampede to California
+EDISON|Inventor of a practical light bulb
+WRIGHT|Brothers who first flew at Kitty Hawk
+ROOSEVELT|Teddy or Franklin
+TEAPARTY|Boston protest of 1773
+PRESIDENT|Leader of the United States
+VOTE|Cast a ballot
+CAPITOL|Building where Congress meets
+REVOLUTION|War for independence from Britain
+APOLLO|Program that landed men on the moon
+ARMSTRONG|First man to walk on the moon
+LEWIS|Explorer who went west with Clark
+YANKEE|"___ Doodle"`
 };
-const THEMES = {mixed:"Mixed", bible:"Bible", geo:"Geography", animals:"Animals", food:"Food", shop:"Workshop"};
+const THEMES = {bible:"Bible", geo:"Geography", history:"American History", animals:"Animals", nature:"Nature & Weather", sci:"Science & Space", food:"Food", farm:"Farm & Garden", sports:"Sports", shop:"Workshop"};
 const parse = t => t.trim().split("\n").map(l => { const [w,c] = l.split("|"); return {w:w.trim(), c:c.trim()}; });
 const WORDS = {}; for (const k in BANK) WORDS[k] = parse(BANK[k]);
-WORDS.mixed = Object.values(WORDS).flat();
 
 /* ---------- generator ---------- */
 function shuffle(a){ for (let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];} return a; }
@@ -391,9 +556,9 @@ function layout(pool, target, maxDim){
   return {placed, inter, rows:maxR-minR+1, cols:maxC-minC+1, minR, minC};
 }
 
-function generate(theme, target){
-  // De-duplicate words that appear in more than one theme.
-  const seen=new Set(), pool=WORDS[theme].filter(e => !seen.has(e.w) && seen.add(e.w));
+function generate(themes, target){
+  // Combine the chosen subjects, dropping any word that appears in more than one.
+  const seen=new Set(), pool=themes.flatMap(t=>WORDS[t]).filter(e => !seen.has(e.w) && seen.add(e.w));
   const maxDim = target>12 ? 15 : 13;
   let best=null;
   for (let t=0; t<60; t++){
@@ -409,19 +574,45 @@ function generate(theme, target){
   placed.sort((a,b)=> a.num-b.num);
   const sol = new Array(rows*cols).fill("");
   placed.forEach(p => { for (let k=0;k<p.w.length;k++) sol[(p.r+(p.dir==="d"?k:0))*cols + p.c+(p.dir==="a"?k:0)] = p.w[k]; });
-  return {theme, rows, cols, words:placed, sol};
+  return {themes, rows, cols, words:placed, sol};
 }
 
+/* ---------- subject picker ---------- */
+const SUBKEY = "crossword-subjects";
+const ALL = Object.keys(THEMES);
+let chosen = new Set(ALL);
+try { const d=JSON.parse(localStorage.getItem(SUBKEY)); if (Array.isArray(d)) { const ok=d.filter(k=>THEMES[k]); if (ok.length) chosen=new Set(ok); } } catch(e){}
+const subjectLabel = ts => ts.length===ALL.length ? "All subjects" : ts.length===1 ? THEMES[ts[0]] : `${ts.length} subjects`;
+function drawSubjects(){
+  const all = chosen.size===ALL.length;
+  $("subjects").innerHTML = ALL.map(k=>`<button data-k="${k}" aria-pressed="${chosen.has(k)}">${THEMES[k]}</button>`).join("")
+    + `<button class="all" data-k="*">${all?"Clear":"Select all"}</button>`;
+  $("subhint").textContent = all ? "All 10 subjects chosen" : `${chosen.size} of 10 subjects chosen · tap to add or remove`;
+}
+$("subjects").addEventListener("click", e=>{
+  const b=e.target.closest("button"); if(!b) return; const k=b.dataset.k;
+  if (k==="*") {
+    if (chosen.size===ALL.length) { const keep=(P&&P.themes&&P.themes[0])||ALL[0]; chosen=new Set([keep]); }
+    else chosen=new Set(ALL);
+  } else if (chosen.has(k)) {
+    if (chosen.size===1) { $("subhint").textContent="Pick at least one subject"; return; }
+    chosen.delete(k);
+  } else chosen.add(k);
+  try { localStorage.setItem(SUBKEY, JSON.stringify([...chosen])); } catch(e){}
+  drawSubjects();
+});
+drawSubjects();
+
 /* ---------- state ---------- */
-let P=null;   // {theme, rows, cols, words, sol, fill[], rev[], bad[], time, done}
+let P=null;   // {themes, rows, cols, words, sol, fill[], rev[], bad[], time, done}
 let cur=-1, dir="a", timerId=null;
 
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(P)); }catch(e){} }
-function load(){ try{ const d=JSON.parse(localStorage.getItem(KEY)); if(d&&d.sol){ P=d; return true; } }catch(e){} return false; }
+function load(){ try{ const d=JSON.parse(localStorage.getItem(KEY)); if(d&&d.sol){ if(!d.themes) d.themes = THEMES[d.theme] ? [d.theme] : ALL; P=d; return true; } }catch(e){} return false; }
 
 function newPuzzle(){
-  const g = generate($("theme").value, +$("size").value);
-  P = {...g, fill:g.sol.map(()=>""), rev:g.sol.map(()=>false), bad:g.sol.map(()=>false), time:0, done:false};
+  const g = generate([...chosen], +$("size").value);
+  P = {...g, size:$("size").value, fill:g.sol.map(()=>""), rev:g.sol.map(()=>false), bad:g.sol.map(()=>false), time:0, done:false};
   $("win").classList.remove("on");
   build(); selectWord(P.words[0]); save(); startTimer();
 }
@@ -441,7 +632,6 @@ function selectWord(w, firstEmpty=true){
 const gridEl=$("grid");
 let cellEls=[];
 function build(){
-  $("theme").value=P.theme;
   gridEl.style.gridTemplateColumns=`repeat(${P.cols},1fr)`;
   const maxW = Math.min(gridEl.parentElement.clientWidth, 560);
   const sz = Math.min(44, Math.floor(maxW/P.cols));
@@ -459,7 +649,7 @@ function build(){
   const li = w => `<li data-n="${w.num}" data-d="${w.dir}"><b>${w.num}</b><span>${w.clue}</span></li>`;
   $("across").innerHTML = P.words.filter(w=>w.dir==="a").map(li).join("");
   $("down").innerHTML   = P.words.filter(w=>w.dir==="d").map(li).join("");
-  $("info").textContent = `${THEMES[P.theme]} · ${P.words.length} words`;
+  $("info").textContent = `${subjectLabel(P.themes)} · ${P.words.length} words`;
 }
 function render(){
   const w = curWord(), wc = w ? cellsOf(w) : [];
@@ -572,7 +762,7 @@ function stopTimer(){ clearInterval(timerId); timerId=null; }
 document.addEventListener("visibilitychange", ()=>{ if(P) save(); });
 let rz; addEventListener("resize", ()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(P){ build(); render(); } },150); });
 
-if (load()) { build(); selectWord(P.words[0]); startTimer(); } else newPuzzle();
+if (load()) { if (P.size) $("size").value=P.size; build(); selectWord(P.words[0]); startTimer(); } else newPuzzle();
 })();
 </script>
 </body>
