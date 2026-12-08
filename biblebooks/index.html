@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bible Books in a Nutshell</title>
-<meta name="claude:search" content="A one-page summary of each of the 66 books of the Bible: author background, date, audience, what was going on in Israel and the wider world, its message and chapter outline, prophecies of the Messiah, archaeological evidence, why it is in the canon, key themes and a key verse. Pick a book from a bookshelf of colored spines grouped by section, or search by name. Like a Bible handbook or survey of the Old and New Testaments.">
+<meta name="claude:search" content="A one-page summary of each of the 66 books of the Bible: author background, date, audience, what was going on in Israel and the wider world, its message and chapter outline, prophecies of the Messiah, archaeological evidence, plus an introduction to the Bible and how its canon was formed,, why it is in the canon, key themes and a key verse. Pick a book from a bookshelf of colored spines grouped by section, or search by name. Like a Bible handbook or survey of the Old and New Testaments.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -54,9 +54,14 @@ header p{margin:4px 0 0;color:#e9d6b4;font-size:16px}
 .sp:hover,.sp:focus-visible{transform:translateY(-6px)}
 .sp.dim{opacity:.18}
 .note{color:var(--mute);font-size:14px;margin:8px 0 24px}
+.intro{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-left:10px solid var(--gold);border-radius:6px;padding:14px 18px;margin:0 0 22px}
+.intro b{display:block;font-family:"EB Garamond",serif;font-size:24px;color:var(--ink)}.intro span{color:var(--mute);font-size:15px}.intro:hover{border-color:var(--gold)}
+.tl{list-style:none;padding:0;margin:0;max-width:72ch}.tl li{display:grid;grid-template-columns:8.5em 1fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.tl b{color:var(--c)}
+.lead{font-size:18px}
 </style>
 <main>
 <section id="shelf" class="wrap" aria-label="Bookshelf of the 66 books">
+  <a class="intro" href="#introduction"><b>Start here: Introduction to the Bible</b><span>What the Bible is, what the canon is, and how, when and by whom its books were recognized.</span></a>
   <div id="shelves"></div>
   <p class="note">Spine height follows the number of chapters. Authors and dates follow traditional Jewish and Christian views; where scholars widely differ, the page says so.</p>
   <details class="note"><summary>How the books became the Bible</summary><p>The Old Testament matches the Hebrew Scriptures Jesus called the Law, the Prophets and the Psalms (Luke 24:44); Josephus (c. AD 95) describes them as a fixed collection. The 27 New Testament books were recognized by apostolic origin, faithful teaching and use across the churches. Athanasius listed all 27 in AD 367, and the councils of Hippo (393) and Carthage (397) confirmed them.</p></details>
@@ -272,7 +277,18 @@ async function load(k){
  try{const r=await fetch('d/'+k+'.json');if(!r.ok)return;Object.assign(D,await r.json());
   const s=location.hash.slice(1);const i=B.findIndex(b=>slug(b[0])===s);if(i>=0&&B[i][1]===k&&D[s])show(s)}catch(e){}
 }
+let I=null;
+async function intro(){
+ const c='#6e1f24';$('sheet').style.setProperty('--c',c);
+ if(!I){$('sheet').innerHTML='<p>Loading…</p>';try{I=await (await fetch('d/intro.json')).json()}catch(e){$('sheet').innerHTML='<p>Could not load the introduction.</p>';return}}
+ if(location.hash!=='#introduction')return;
+ $('sheet').innerHTML=`<span class="chip">Before Genesis</span><h2>Introduction to the Bible</h2><p class="lead">${esc(I.lead)}</p>`+
+  I.sections.map(x=>`<h3>${esc(x.h)}</h3>${P(x.p)}`).join('')+
+  `<h3>Timeline of the canon</h3><ul class="tl">${I.timeline.map(t=>`<li><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join('')}</ul>`;
+}
 function show(s){
+ if(s==='introduction'){$('prev').style.display='none';$('next').style.display='';$('next').textContent='Genesis →';$('next').dataset.s='genesis';
+  $('shelf').style.display='none';$('page').style.display='block';window.scrollTo(0,0);document.title='Introduction · Bible Books in a Nutshell';intro();return}
  const i=B.findIndex(b=>slug(b[0])===s);
  if(i<0){$('page').style.display='none';$('shelf').style.display='block';return}
  const b=B[i],x=X[i],c=SEC[b[1]];load(b[1]);
