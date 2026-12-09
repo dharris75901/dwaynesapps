@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Bass Fishing Buddy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* Layout: dark lake-contour header card, stacked cards below, fixed bottom tab bar.
+   Palette: deep lake teal for actions, cool marine neutrals, one lime accent reserved for selection and the top pick.
+   Type: Bricolage Grotesque for headings and readouts, Instrument Sans for everything else. */
+:root{--good:#1f7a4d;--mid:#b07400;--bad:#b83a2b;--bg:#edf2f2;--surface:#ffffff;--surface-2:#f3f7f7;--ink:#0c2b33;--muted:#566d74;--line:#dae3e4;--track:#b7c6c9;--brand:#0e5a66;--brand-ink:#ffffff;--accent:#c8e64b;--accent-ink:#17250a;--focus:#0e7f8f;--minor:#8ccbd3;--star:#c98500;--nav-bg:rgba(255,255,255,.94);--shadow:0 1px 2px rgba(12,43,51,.05),0 12px 28px -16px rgba(12,43,51,.2);--hero-a:#0f5360;--hero-b:#08222a;--f-display:"Bricolage Grotesque","Avenir Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--good:#5fd08f;--mid:#f0b94a;--bad:#ff8a7a;--bg:#08161b;--surface:#10252b;--surface-2:#0b1d22;--ink:#e6f0f0;--muted:#97b0b5;--line:#23404a;--track:#35525c;--brand:#8ad3dd;--brand-ink:#05242b;--focus:#7fd0db;--minor:#3e8e99;--star:#f0b94a;--nav-bg:rgba(16,37,43,.94);--shadow:none;--hero-a:#10515d;--hero-b:#0a252c;color-scheme:dark}}
+:root[data-theme="dark"]{--good:#5fd08f;--mid:#f0b94a;--bad:#ff8a7a;--bg:#08161b;--surface:#10252b;--surface-2:#0b1d22;--ink:#e6f0f0;--muted:#97b0b5;--line:#23404a;--track:#35525c;--brand:#8ad3dd;--brand-ink:#05242b;--focus:#7fd0db;--minor:#3e8e99;--star:#f0b94a;--nav-bg:rgba(16,37,43,.94);--shadow:none;--hero-a:#10515d;--hero-b:#0a252c;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+details::details-content{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--f-body);-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-block:16px calc(112px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main>*{min-width:0}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance}
+h1{font-size:1.55rem;line-height:1.05;font-weight:700;letter-spacing:-.015em}
+h2{font-size:1.3rem;line-height:1.2;font-weight:700;letter-spacing:-.012em;margin-top:10px}
+h3{font-size:1.05rem;line-height:1.25;font-weight:700}
+p{margin:0}
+p:empty{display:none}
+a{color:var(--focus);font-weight:600;text-underline-offset:3px}
+.weak{color:var(--muted)}
+.small{font-size:.82rem;line-height:1.4}
+.sect{font:700 1rem/1.3 var(--f-display)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* Header */
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:18px;color:#fff;background:linear-gradient(155deg,var(--hero-a),var(--hero-b));display:grid;gap:18px}
+.contours{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.contours path{fill:none;stroke:#fff;stroke-opacity:.13;stroke-width:1.5}
+.brand{position:relative;display:flex;align-items:center;gap:14px}
+.logo{width:54px;height:54px;flex:none;border-radius:15px;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 6px 16px -6px rgba(0,0,0,.5)}
+.hero h1{color:#fff}
+.sub{margin-top:4px;color:rgba(255,255,255,.8);font-size:.9rem;line-height:1.35}
+.lakebar{position:relative;display:grid;gap:6px}
+.lake-l{font-size:.8rem;font-weight:600;color:rgba(255,255,255,.8)}
+.hero select{background-color:rgba(255,255,255,.14);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");border:1px solid rgba(255,255,255,.28);color:#fff;font:600 1.05rem/1.2 var(--f-body);min-height:52px;border-radius:14px;padding:0 44px 0 16px}
+.hero select option{color:var(--ink);background:var(--surface)}
+.links{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lk{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:600;font-size:.9rem;text-decoration:none}
+.th{padding:0;border:1px solid var(--line);background:#fff;width:44px;height:44px;border-radius:10px;overflow:hidden;flex:none;cursor:pointer;min-height:0}
+.th img{width:100%;height:100%;object-fit:contain;display:block}
+.pk{font:inherit;color:var(--brand);text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;min-height:0;cursor:pointer;text-align:left}
+.per-n{display:flex;align-items:center;gap:10px;min-width:0}
+.per-n>span{min-width:0;overflow-wrap:anywhere}
+.pv{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(5,20,25,.72);padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+.pv-c{background:var(--surface);color:var(--ink);border-radius:20px;padding:14px;max-width:min(100%,520px);display:grid;gap:10px;justify-items:center}
+.pv img{max-width:100%;max-height:62vh;border-radius:12px;display:block;object-fit:contain}
+.pv p{margin:0;font-weight:600;text-align:center}
+a.lnk-btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;text-decoration:none;font-weight:700}
+.bb-h{display:flex;align-items:center;gap:12px}
+.bb-h svg{width:52px;height:52px;flex:none}
+.bb-h h2{margin:0}
+.lakeadmin summary{justify-content:center;min-height:46px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:.9rem;font-weight:600}
+.lakeadmin summary::after{margin-left:2px;border-color:#fff}
+.lakeadmin>.box{margin-top:10px;color:var(--ink)}
+.lk svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Cards */
+.box,.temp{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.box>*+*{margin-top:14px}
+.card-title{font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:6px}
+.read{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:12px}
+.deg{font:700 3rem/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.deg.sm{font-size:2.3rem}
+.deg.xs{font-size:1.4rem;letter-spacing:-.02em}
+.phase{font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink)}
+.phase:empty{display:none}
+.scale{display:flex;justify-content:space-between;margin-top:2px;font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+#tsun{margin-top:10px}
+#wlv{margin-top:14px}
+#wlive{font-size:.82rem;margin-left:8px}
+
+/* Sliders */
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:10px;margin:12px 0;border-radius:5px;background:linear-gradient(90deg,#3b7dd8,#27a6a0,#c4e03a,#f0a030,#e0502e)}
+input[type=range]:focus-visible{outline-offset:8px}
+#ws{background:linear-gradient(90deg,#c5dde0,#4db3ad,#0e5a6a)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--brand);box-shadow:0 2px 6px rgba(0,0,0,.28);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--brand);box-shadow:0 2px 6px rgba(0,0,0,.28);cursor:pointer}
+.dual{position:relative;height:32px;margin:8px 0}
+.dual .trk{position:absolute;left:14px;right:14px;top:11px;height:10px;border-radius:5px;background:var(--line)}
+.dual input[type=range]{position:absolute;left:0;top:0;width:100%;height:32px;margin:0;background:none;pointer-events:none}
+.dual input[type=range]::-webkit-slider-thumb{pointer-events:auto}
+.dual input[type=range]::-moz-range-thumb{pointer-events:auto}
+.dual input[type=range]::-moz-range-track{background:transparent}
+
+/* Choices */
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;margin-bottom:8px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.wd-set{margin-top:14px}
+/* Compact water temperature and wind cards */
+section[aria-label="Water temperature"],section[aria-label="Wind"]{padding:12px 16px 12px}
+section[aria-label="Water temperature"] .card-title,section[aria-label="Wind"] .card-title{margin-bottom:2px}
+section[aria-label="Water temperature"] .read,section[aria-label="Wind"] .read{margin-bottom:0}
+section[aria-label="Water temperature"] .deg{font-size:2rem}
+section[aria-label="Wind"] .deg.sm{font-size:1.7rem}
+section[aria-label="Water temperature"] .phase,section[aria-label="Wind"] .phase{font-size:.75rem;padding:4px 10px}
+section[aria-label="Water temperature"] input[type=range],section[aria-label="Wind"] input[type=range]{margin:8px 0 6px}
+section[aria-label="Wind"] .wd-set{margin-top:8px}
+#wlive:empty{display:none}
+section[aria-label="Wind"] .wd-set{margin-bottom:0}
+section[aria-label="Wind"] .chips{gap:6px}
+section[aria-label="Wind"] .chips button{min-height:36px;padding:0 13px;font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:600 .9rem/1 var(--f-body);padding:0 16px;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;transition:background-color .15s,border-color .15s}
+.chips button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:transparent;box-shadow:inset 0 0 0 1px rgba(23,37,10,.18)}
+#wd button{min-width:50px;padding:0 10px}
+#bf button[aria-pressed=true]::before{content:"\2713\00a0"}
+#ctl{display:grid;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+#ctl:empty{display:none}
+.hint{margin-top:10px}
+
+/* Forms */
+label.f{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-size:.82rem;font-weight:600;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>label{min-width:0}
+input[type=date],input[type=time]{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;min-height:44px;text-align:left}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;min-width:0}
+input:not([type=range]):not([type=checkbox]):not([type=file]),textarea,select{width:100%;min-width:0;min-height:48px;margin:0;padding:12px 14px;font:500 16px/1.25 var(--f-body);color:var(--ink);background-color:var(--surface-2);border:1px solid var(--line);border-radius:12px}
+textarea{min-height:84px;resize:vertical}
+select{-webkit-appearance:none;appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2373888d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
+.save{font:700 .95rem/1 var(--f-body);min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--brand);color:var(--brand-ink);cursor:pointer}
+.save:active{transform:translateY(1px)}
+.del{font:600 .85rem/1 var(--f-body);min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.lure .del{margin-top:8px}
+.per{flex-wrap:wrap}
+.per-l{flex-basis:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.per-l input{flex:1 1 180px;min-width:0}
+.per>span{min-width:0;overflow-wrap:anywhere}
+.per-r{display:flex;align-items:center;gap:12px;flex:none}
+.lure .del+.save,.lure .save+.del{margin-left:8px}
+.lure label.f{margin-top:10px}
+#tcam{display:inline-flex;align-items:center;gap:8px}
+#tcam svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.photo-row:has(#tcam[hidden]){display:none}
+span[role=status]{margin-left:10px;font-size:.85rem;color:var(--muted)}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.95rem;font-weight:600;color:var(--ink);cursor:pointer}
+input.switch{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:48px;height:30px;margin:0;border:0;border-radius:999px;background:var(--track);cursor:pointer;transition:background-color .15s}
+input.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s,background-color .15s}
+input.switch:checked{background:var(--accent)}
+input.switch:checked::after{transform:translateX(18px);background:var(--accent-ink)}
+details>summary{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+details[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+#tcnt{font-weight:600}
+
+/* Lure results and lists */
+#lures,#wlist,#jlist,#clist{display:grid;gap:10px}
+#tlist{display:grid}
+.lure{display:grid;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.lure-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.score{flex:none;font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
+#lures .lure:first-child{border-color:transparent;box-shadow:0 0 0 2px var(--accent),var(--shadow)}
+#lures .lure:first-child .score{background:var(--accent);border-color:transparent;color:var(--accent-ink)}
+.meta{color:var(--muted);font-size:.88rem}
+.depth{display:inline-block;margin-right:8px;padding:2px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:.76rem;white-space:nowrap}
+.why{font-size:.88rem}
+.notes{list-style:none;margin:0;padding:2px 16px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.notes li{padding:12px 0;border-top:1px solid var(--line);font-size:.93rem}
+.notes li:first-child{border-top:0}
+.per{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:.92rem}
+
+/* Solunar */
+.dayrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dayrow button{width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
+.dayrow div{font:700 1.05rem/1.2 var(--f-display);text-align:center}
+#sol>*+*{margin-top:10px}
+#sol b{font:700 1.1rem/1.2 var(--f-display)}
+.stars{color:var(--star);letter-spacing:2px}
+.tl{position:relative;height:34px;overflow:hidden;border-radius:10px;background:var(--surface-2);border:1px solid var(--line)}
+.tl i{position:absolute;top:0;bottom:0}
+.tl .mj{background:var(--accent)}
+.tl .mn{background:var(--minor)}
+.tl .sn{width:2px;background:var(--ink)}
+#sol>.tla{margin-top:6px}
+#sol>.per{margin-top:0}
+.tla{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Export */
+#pg6 .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#pg6 .chips button{display:flex;align-items:center;min-height:52px;padding:0 14px;border-radius:14px;text-align:left;font-size:.88rem;line-height:1.2}
+
+/* Footer note */
+.foot{padding:4px 4px 0;color:var(--muted);font-size:.8rem;line-height:1.45}
+
+/* Navigation */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--nav-bg);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line);padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.navin{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+.navin button{display:grid;justify-items:center;gap:3px;min-width:0;padding:2px 0;border:0;background:none;color:var(--muted);font:600 11px/1.1 var(--f-body);cursor:pointer}
+.ico{display:grid;place-items:center;width:48px;height:30px;border-radius:999px;transition:background-color .15s}
+.ico svg,.sheet svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lab{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.navin button[aria-current=page]{color:var(--ink)}
+.navin button[aria-current=page] .ico{background:var(--accent);color:var(--accent-ink)}
+.sheet{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));display:grid;min-width:200px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -12px rgba(0,0,0,.35)}
+.sheet button{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;border:0;border-radius:12px;background:none;color:var(--ink);font:600 .95rem/1 var(--f-body);text-align:left;cursor:pointer}
+.sheet button[aria-current=page]{background:var(--accent);color:var(--accent-ink)}
+
+
+/* Conditions score page */
+.sc-top{display:flex;align-items:center;gap:16px}
+.sc-num{font:800 3.4rem/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sc-lbl{font:700 1.1rem/1.2 var(--f-display)}
+.sc-bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:12px}
+.sc-bar i{display:block;height:100%;width:0;transition:width .25s}
+.sc-row{padding:12px 0;border-top:1px solid var(--line)}
+.sc-row:first-child{border-top:0;padding-top:2px}
+.sc-rh{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.sc-rh small{font-weight:600;color:var(--muted)}
+.sc-tip{font-size:.88rem;color:var(--muted);margin-top:2px}
+#scx fieldset+fieldset{margin-top:16px}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+main>div[id^="pg"]{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;animation:rise .22s ease-out}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<svg class="contours" aria-hidden="true" viewBox="0 0 400 220" preserveAspectRatio="xMaxYMid slice"><path d="M170 120C170 40 260 8 340 30C410 50 450 40 470 100C490 160 400 205 320 195C240 188 170 190 170 120Z"/><path d="M210 112C210 62 270 40 330 60C385 78 420 70 440 108C455 146 395 178 330 170C265 162 210 160 210 112Z"/><path d="M240 112C240 80 280 66 322 78C362 90 392 86 408 110C420 134 380 152 332 148C286 144 240 144 240 112Z"/><path d="M272 112C272 96 298 88 324 95C350 102 368 100 378 112C386 124 360 132 334 130C302 128 272 126 272 112Z"/></svg>
+<div class="brand">
+<svg class="logo" viewBox="135 120 760 760" role="img" aria-label="Bass Fishing Buddy logo"><defs><radialGradient id="lgbg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#16616d"/><stop offset="1" stop-color="#0a2229"/></radialGradient><linearGradient id="lgfish" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4ee48"/><stop offset="1" stop-color="#9fbd22"/></linearGradient></defs><rect x="0" y="0" width="1024" height="1024" fill="url(#lgbg)"/><path d="M400 392C425 300 540 288 600 340C540 356 470 372 400 392Z" fill="#8fae1c"/><path d="M170 520C250 380 520 340 700 440L860 355C828 440 828 570 860 665L700 585C520 700 250 660 170 520Z" fill="url(#lgfish)"/><path d="M300 575C420 600 560 585 690 520" fill="none" stroke="#6f8a14" stroke-opacity=".55" stroke-width="26" stroke-linecap="round"/><circle cx="272" cy="495" r="26" fill="#fff"/><circle cx="278" cy="497" r="13" fill="#0a2229"/></svg>
+<div><h1>Bass Fishing Buddy</h1><p class="sub">Set today’s conditions, then see what to throw.</p></div>
+</div>
+<div class="lakebar"><label class="lake-l" for="lk">Lake</label><select id="lk"></select></div>
+<div class="links"><a class="lk" id="gearth" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 4 5.6 4 9s-1.2 6.4-4 9c-2.8-2.6-4-5.6-4-9s1.2-6.4 4-9z"/></svg>Google Earth</a><a class="lk" id="gmap" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Maps</a></div>
+<details class="lakeadmin"><summary>Add/Edit Lake</summary>
+<div class="box">
+<p class="sect">Fix the selected lake’s location</p>
+<label class="f">New coordinates or map link<input id="lfix" type="text" maxlength="500" placeholder="32.8123, -95.5678"></label>
+<button type="button" class="save" id="lfb">Update location</button> <button type="button" class="del" id="lfr">Reset</button> <span class="weak" id="lfmsg" role="status"></span>
+<p class="sect">Add a new lake</p>
+<label class="f">Name<input id="ln" type="text" maxlength="60"></label>
+<div class="two"><label class="f">Latitude<input id="lla" type="number" step="any" placeholder="32.82"></label><label class="f">Longitude<input id="llo" type="number" step="any" placeholder="-95.55"></label></div>
+<p class="weak small">Touch and hold the lake in a maps app to see its coordinates. Times are shown in Central time.</p>
+<button type="button" class="save" id="ab">Add lake</button> <span class="weak" id="amsg" role="status"></span>
+</div>
+</details>
+</header>
+
+<div id="pg1">
+</div>
+<div id="pg3" hidden>
+<p class="weak">Your tackle box feeds the Lures page. There, choose to rank All lures, Bass Buddy’s Best Baits or My tackle box. You can copy picks from Bass Buddy’s Best Baits (under More) into your box.</p>
+<label class="f">Shop at<select id="vend"></select></label>
+<p class="weak small affn" hidden></p>
+<details class="box" id="tbx" open><summary>My tackle box <span class="weak" id="tcnt"></span></summary>
+<div class="photo-row"><button type="button" class="del" id="tcam" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.2"/></svg>Identify from photo</button><input type="file" id="tphoto" accept="image/*" hidden><span class="weak" id="tstat" role="status"></span></div>
+<label class="f">Bait name<input id="tn" type="text" maxlength="80" placeholder="Red Eye Shad 1/2 oz"></label>
+<label class="f">Type<select id="tc"></select></label>
+<label class="f">Color<input id="tcol" type="text" maxlength="40" placeholder="chartreuse, green pumpkin"></label>
+<label class="f">Amazon link or product code (optional)<input id="tlink" type="text" maxlength="300" placeholder="Paste the product page address from Amazon"></label>
+<button type="button" class="save" id="tadd">Add to tackle box</button> <span class="weak" id="tmsg" role="status"></span>
+<div id="tlist"></div>
+</details>
+</div>
+<div id="pg1b">
+<h2>Best bets right now</h2>
+<p class="weak small">A higher score means a better match for today’s conditions.</p>
+<p class="weak small" id="affnote" hidden>Shop links may earn a commission.</p>
+<label class="box f"><span>Rank lures from</span><select id="tsrc"><option value="all">All lures</option><option value="best">Bass Buddy’s Best Baits</option><option value="mine">My tackle box</option></select></label>
+<p class="weak small" id="srcnote" role="status"></p>
+<div id="lures" aria-live="polite"></div>
+
+<h2>Colors and line</h2>
+<div class="box" id="gear"></div>
+
+<h2>Notes for these conditions</h2>
+<ul class="notes" id="notes"></ul>
+
+</div>
+<div id="pg5" hidden>
+<h2>Bite window</h2>
+<div class="box">
+<div class="sc-top"><div class="sc-num" id="scn">0</div><div><div class="sc-lbl" id="scl"></div><p class="weak small" id="scw"></p></div></div>
+<div class="sc-bar"><i id="scb"></i></div>
+</div>
+<h2>Today’s conditions</h2>
+<p class="weak">Adjust these to match the weather at the lake you picked right now: water temperature, wind speed and direction, and the hours you plan to fish. Use the live wind button if it shows, or check the lake’s forecast on <a href="https://weather.gov" target="_blank" rel="noopener">weather.gov</a>. The score and lure picks update as you change them.</p>
+<section class="temp" aria-label="Water temperature">
+<p class="card-title">Water temperature</p>
+<div class="read"><div class="deg" id="deg">65°F</div><div class="phase" id="phase"></div></div>
+<input type="range" id="t" min="38" max="92" value="65" aria-label="Water temperature in degrees Fahrenheit">
+<div class="scale"><span>38°</span><span>65°</span><span>92°</span></div>
+</section>
+
+<section class="temp" aria-label="Wind">
+<p class="card-title">Wind speed and direction</p>
+<div class="read"><div class="deg sm" id="wsp">8 mph</div><div class="phase" id="wdr"></div></div>
+<input type="range" id="ws" min="0" max="30" value="8" aria-label="Wind speed in miles per hour">
+<div class="scale"><span>0</span><span>15</span><span>30 mph</span></div>
+<fieldset class="wd-set"><legend>Blowing from</legend><div class="chips" id="wd"></div></fieldset>
+<button type="button" class="del" id="wlv" hidden>Use live wind (AccuWeather)</button><span class="weak" id="wlive" role="status"></span>
+</section>
+
+<section class="temp" aria-label="Time window">
+<p class="card-title" id="tlab">Fishing time</p>
+<div class="read"><div class="deg xs" id="tdl"></div><div class="phase" id="tph"></div></div>
+<div class="dual"><div class="trk" id="trk"></div><input type="range" id="tstart" min="0" max="24" step="0.5" value="6" aria-label="Start time"><input type="range" id="tend" min="0" max="24" step="0.5" value="9" aria-label="End time"></div>
+<div class="scale"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
+<p class="weak small" id="tsun"></p>
+</section>
+
+<div id="ctl"></div>
+<div class="box"><fieldset><legend>What are the bass eating?</legend><div class="chips" id="bf"></div><p class="weak small hint">Pick any you see or know are in the lake. Leave blank if unsure.</p></fieldset></div>
+<h2>Solunar feeding times</h2>
+<div class="box">
+<div class="dayrow"><button type="button" id="pd" aria-label="Previous day">‹</button><div id="dl"></div><button type="button" id="nd" aria-label="Next day">›</button></div>
+<div id="sol" aria-live="polite"></div>
+</div>
+<h2>Conditions score</h2>
+<div class="box" id="scx">
+<p class="weak small">Water temp, wind, sky, clarity, time and moon come from the settings above and the lake you picked. Add these two for a fuller score.</p>
+<fieldset><legend>Barometer</legend><div class="chips" id="scp"></div></fieldset>
+<fieldset><legend>Water level</legend><div class="chips" id="scv"></div></fieldset>
+<p class="weak small hint">Check pressure on <a href="https://weather.gov" target="_blank" rel="noopener">weather.gov</a> and lake levels on <a href="https://www.waterdatafortexas.org/reservoirs/statewide" target="_blank" rel="noopener">Water Data for Texas</a>.</p>
+</div>
+<h2>How each factor scores</h2>
+<div class="box" id="scd"></div>
+<button type="button" class="del" id="scgo">See lure picks for these conditions</button>
+
+</div>
+<div id="pg4" hidden>
+<h2 id="wh">Waypoints</h2>
+<div class="box">
+<label class="f">Spot name<input id="wn" type="text" maxlength="60" placeholder="Brush pile off the north point"></label>
+<label class="f">Type<select id="wty"><option>Brush pile</option><option>Point</option><option>Timber edge</option><option>Grass edge</option><option>Creek channel</option><option>Dock or bridge</option><option>Boat ramp</option><option>Other</option></select></label>
+<div class="two"><label class="f">Latitude<input id="wla" type="number" step="any"></label><label class="f">Longitude<input id="wlo" type="number" step="any"></label></div>
+<button type="button" class="del" id="wgps">Use my location</button>
+<label class="f">Or paste coordinates or a map link<input id="wpaste" type="text" placeholder="32.8123, -95.5678"></label>
+<label class="f">Notes (depth, what worked)<textarea id="wnote" rows="2" maxlength="500"></textarea></label>
+<button type="button" class="save" id="wb">Save waypoint</button> <span class="weak" id="wmsg" role="status"></span>
+</div>
+<div id="wimp"></div>
+<div id="wlist"></div>
+<div class="box"><p class="weak">Send spots to another angler. The share sheet on an iPhone includes AirDrop.</p><button type="button" class="del" id="wshall">Share all my waypoints</button> <button type="button" class="del" id="wimpf">Import a waypoints file</button><input type="file" id="wfile" accept=".json,application/json" hidden> <span class="weak" id="wsmsg" role="status"></span></div>
+
+</div>
+<div id="pg2" hidden>
+<h2>Fishing journal</h2>
+<div class="box">
+<p class="weak" id="jstore"></p>
+<p class="weak">Each trip is saved with the lake, temperature, conditions, and moon phase you have set on the Conditions page.</p>
+<label class="f">Date<input id="jdate" type="date"></label>
+<div class="two"><label class="f">Start time<input id="jstart" type="time"></label><label class="f">End time<input id="jend" type="time"></label></div>
+<label class="f">Waypoint<select id="jwp"></select></label>
+<label class="f">Lure and color<input id="jlure" type="text" maxlength="120" placeholder="Green pumpkin Texas rig"></label>
+<div class="two"><label class="f">Fish caught<input id="jcnt" type="number" min="0" value="0"></label><label class="f">Biggest (lb)<input id="jbig" type="number" min="0" step="0.1"></label></div>
+<label class="f">Notes<textarea id="jnote" rows="3" maxlength="1000"></textarea></label>
+<button type="button" class="save" id="js">Save trip</button> <span class="weak" id="jmsg" role="status"></span>
+</div>
+<div id="jlist"></div>
+
+</div>
+<div id="pg6" hidden>
+<h2>Export your data</h2>
+<div class="box">
+<p>Save a copy of your logs. CSV files open in Excel or Google Sheets.</p>
+<div class="chips"><button type="button" data-x="j">Journal (CSV)</button><button type="button" data-x="w">Waypoints (CSV)</button><button type="button" data-x="g">Waypoints (GPX)</button><button type="button" data-x="v">Contacts (VCF)</button><button type="button" data-x="t">Tackle box (CSV)</button><button type="button" data-x="a">Everything (JSON)</button></div>
+<p class="weak" id="xmsg" role="status"></p>
+<textarea id="xout" rows="6" hidden readonly></textarea>
+</div>
+</div>
+<div id="pg9" hidden>
+<div class="bb-h"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l11 13"/><path d="M14 27C20 14 44 14 53 27 45 41 22 41 14 27z" fill="var(--accent)"/><path d="M13 28L5 35l11-1z" fill="var(--brand)"/><circle cx="23" cy="25" r="2.3" fill="var(--brand)" stroke="none"/><path d="M33 18q4 9-1 18" opacity=".5"/><path d="M30 38v8m0 0q-5 5-9 1m9-1q5 5 9 1"/><path d="M53 27h5m0 0q4 3 1 7m-1-7q-4 2-3 6"/></svg><h2>Bass Buddy’s Best Baits</h2></div>
+<p class="weak">Favorites picked by the app’s author, the same for everyone. Tap Add to copy one into your own tackle box. Tap Add photo to attach a picture; it shows when you tap that bait on the Lures or Tackle page. Photos you add are saved only for you. On the Lures page, choose “Bass Buddy’s Best Baits” to rank lures from this list.</p>
+<p class="weak small affn" hidden></p>
+<p class="weak small" id="bmsg" role="status"></p>
+<input type="file" id="bphoto" accept="image/*" hidden>
+<div class="box" id="bestbox"><p class="card-title">All picks <span class="weak" id="bcnt"></span></p>
+<div id="blist"></div>
+</div>
+</div>
+<div id="pg10" hidden>
+<h2>Bass Academy</h2>
+<div class="box">
+<p>A data-driven bass fishing resource that looks at bait performance, seasonal patterns and techniques using thousands of angler reports from across North America.</p>
+<a class="save lnk-btn" href="https://basscademy.com" target="_blank" rel="noopener noreferrer">Open Bass Academy</a>
+<p class="weak small">Opens basscademy.com in a new tab.</p>
+</div>
+</div>
+<div id="pg11" hidden>
+<h2>Line and Gear</h2>
+<p class="weak">Fishing line and other gear the app’s author uses. Each one opens on Amazon.</p>
+<p class="weak small affn" hidden></p>
+<div class="box"><p class="card-title">All gear <span class="weak" id="gcnt"></span></p>
+<div id="glist"></div>
+</div>
+</div>
+<div id="pg7" hidden>
+<h2 id="ch">Lake Contacts</h2>
+<p class="weak">Guides, shops, marinas, and other numbers for the lake you picked. These are separate from your iPhone contacts. To copy them to your phone, use Contacts (VCF) on the Export page, under More.</p>
+<div class="box">
+<label class="f">Name<input id="cn" type="text" maxlength="80" placeholder="Capt. Jim Smith"></label>
+<label class="f">Type<select id="cty"><option>Guide</option><option>Bait and tackle shop</option><option>Marina</option><option>Boat ramp or park</option><option>Lodging</option><option>Game warden</option><option>Other</option></select></label>
+<label class="f">Phone<input id="cph" type="tel" maxlength="30" placeholder="903-555-0123"></label>
+<label class="f">Location (optional)<input id="cloc" type="text" maxlength="500" placeholder="32.8123, -95.5678"></label>
+<p class="weak small">Paste coordinates, or paste a map link from Share, then Copy, in Apple Maps or Google Maps.</p>
+<label class="f">Notes (hours, prices, website)<textarea id="cnote" rows="2" maxlength="500"></textarea></label>
+<label class="toggle"><span>Show for every lake</span><input type="checkbox" id="call" class="switch"></label>
+<button type="button" class="save" id="cb">Save contact</button> <span class="weak" id="cmsg" role="status"></span>
+</div>
+<div id="clist"></div>
+</div>
+
+<p class="foot">A starting point, not a guarantee. Baitfish location, fishing pressure, and the fish’s mood can override any chart. If something isn’t working, change depth or speed before changing lures.</p>
+<p class="foot" style="text-align:center;font-size:.72rem;opacity:.7">© 2026 Dwayne Harris · Created by Dwayne Harris</p>
+</main>
+<nav class="nav" aria-label="Sections"><div class="navin"><button type="button" id="tb5" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="lab">Conditions</span></button><button type="button" id="tb1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="3.4" r="1.3"/><path d="M12 4.7v10.8a4 4 0 0 1-8 0V14M4 14l2.2-2.2"/></svg></span><span class="lab">Lures</span></button><button type="button" id="tb3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M8.5 8V6.5A1.5 1.5 0 0 1 10 5h4a1.5 1.5 0 0 1 1.5 1.5V8M3 13.5h18M10.5 13.5v2h3v-2"/></svg></span><span class="lab">Tackle</span></button><button type="button" id="tb4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="lab">Waypoints</span></button><button type="button" id="tb2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h10.5A1.5 1.5 0 0 1 18 5v15.5H7.5A1.5 1.5 0 0 1 6 19V3.5z"/><path d="M9.5 8h5M9.5 11.5h5"/></svg></span><span class="lab">Journal</span></button><button type="button" id="tbm" aria-haspopup="true" aria-expanded="false" aria-controls="more"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></span><span class="lab">More</span></button></div></nav>
+<!-- Add to Home Screen helper -->
+<style>
+#a2hs-btn{position:fixed;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:2147483000;background:#2f6fdf;color:#fff;border:none;border-radius:999px;padding:9px 14px;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer}
+#a2hs-overlay{display:none;position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.5);overflow-y:auto;padding:20px 14px calc(20px + env(safe-area-inset-bottom))}
+#a2hs-overlay.open{display:block}
+#a2hs-box{max-width:520px;margin:0 auto;background:#fff;color:#1f2933;border-radius:16px;padding:18px 18px 8px;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:left}
+#a2hs-box h2{font-size:20px;margin:0 0 4px;color:#1f2933}
+#a2hs-box h3{font-size:16px;margin:16px 0 6px;color:#1f2933}
+#a2hs-box p{margin:0 0 8px;color:#5f6b76;font-size:14px}
+#a2hs-box ol,#a2hs-box ul{margin:0 0 8px;padding-left:22px}
+#a2hs-box li{margin-bottom:6px}
+#a2hs-box .a2hs-tip{background:#eef4ff;border-left:4px solid #2f6fdf;border-radius:8px;padding:10px 12px;font-size:14px;margin:8px 0}
+#a2hs-close{display:block;width:100%;margin:14px 0 10px;padding:12px;border:none;border-radius:10px;background:#2f6fdf;color:#fff;font:600 16px -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}
+</style>
+<button id="a2hs-btn" type="button">📲 Add to Home Screen</button>
+<div id="a2hs-overlay" role="dialog" aria-modal="true" aria-label="Add to Home Screen">
+  <div id="a2hs-box">
+    <h2>Put this app on your Home Screen</h2>
+    <p>Takes about 30 seconds. Then it opens with one tap, like a regular app.</p>
+    <h3>Using Safari (recommended)</h3>
+    <ol>
+      <li>Open this page in <b>Safari</b>.</li>
+      <li>Tap the <b>Share</b> button (square with an up arrow). On newer iPhones, tap the <b>•••</b> button by the address bar first, then <b>Share</b>.</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b>. Don't see it? Tap <b>View More</b> or <b>Edit Actions</b>.</li>
+      <li>If you see <b>Open as Web App</b>, leave it on.</li>
+      <li>Tap <b>Add</b> in the top-right corner.</li>
+    </ol>
+    <h3>Using Chrome or Edge</h3>
+    <ol>
+      <li>Tap the <b>Share</b> button next to the address bar.</li>
+      <li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+    </ol>
+    <div class="a2hs-tip">Can't find it? Copy the web address, open it in Safari, and follow the Safari steps.</div>
+    <h3>Good to know</h3>
+    <ul>
+      <li><b>Move it:</b> press and hold the icon, then drag.</li>
+      <li><b>Remove it:</b> press and hold, then tap <b>Remove App</b>. Only the shortcut is removed.</li>
+      <li><b>Updates:</b> nothing to install; you always get the latest version.</li>
+    </ul>
+    <button id="a2hs-close" type="button">Got it</button>
+  </div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('a2hs-btn'),ov=document.getElementById('a2hs-overlay'),cl=document.getElementById('a2hs-close');
+  var standalone=(window.navigator.standalone===true)||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches);
+  if(standalone){btn.style.display='none';return;}
+  btn.addEventListener('click',function(){ov.classList.add('open');});
+  cl.addEventListener('click',function(){ov.classList.remove('open');});
+  ov.addEventListener('click',function(e){if(e.target===ov)ov.classList.remove('open');});
+})();
+</script>
+<!-- /Add to Home Screen helper -->
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="Bait photo" hidden><div class="pv-c"><img id="pvi" alt=""><p id="pvt"></p><button type="button" class="save" id="pvx">Close</button></div></div>
+<div class="sheet" id="more" aria-label="More sections" hidden><button type="button" id="tb11"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4.5v5M16.5 18l-3-4.2"/></svg>Line and Gear</button><button type="button" id="tb10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.5 9 12 14l9.5-5z"/><path d="M6 11.5v4.2c0 1.2 2.7 2.8 6 2.8s6-1.6 6-2.8v-4.2M21.5 9v5"/></svg>Bass Academy</button><button type="button" id="tb9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8L3.5 9.7l5.9-.9z"/></svg>Bass Buddy’s Best Baits</button><button type="button" id="tb7"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.5-5.5 7-5.5s6.4 1.9 7 5.5"/></svg>Lake Contacts</button><button type="button" id="tb6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></svg>Export</button></div>
+
+<script>
+var G=[
+{k:"clar",l:"Water clarity",o:["Clear","Stained","Muddy"],d:1},
+{k:"sky",l:"Sky",o:["Sunny","Overcast"],d:0},
+{k:"wind",l:"Wind",o:["Calm","Breezy","Windy"],d:1},
+{k:"cover",l:"Main cover",o:["Open water","Timber or brush","Grass"],d:1},
+{k:"front",l:"Weather trend",o:["Stable","Front coming","Just after a front"],d:0},
+{k:"time",l:"Time of day",o:["low light","midday sun"],d:0},
+{k:"season",l:"Season",o:["Spring","Summer","Fall","Winter"],d:2}
+];
+var m=new Date().getMonth();
+G[6].d=m>=2&&m<=4?0:m>=5&&m<=7?1:m>=8&&m<=10?2:3;
+var S={};G.forEach(function(g){S[g.k]=g.d});
+
+/* name, tempMin, tempMax, depth, how, scores per group in G order */
+var L=[
+["Jig with craw trailer",40,72,"5–20 ft","Drag and hop slowly along the bottom",[1,1,1],[0,0],[1,0,-1],[0,2,1],[0,-1,2],[0,1],[1,0,1,2]],
+["Blade bait or jigging spoon",38,52,"12–30 ft","Lift and let it fall, mostly vertical",[2,1,-1],[0,1],[1,0,-1],[1,0,0],[0,0,2],[0,1],[0,-2,0,2]],
+["Suspending jerkbait",42,60,"4–12 ft","Twitch, then pause 3–10 seconds",[2,1,-2],[0,1],[1,1,-1],[1,1,0],[0,0,1],[1,0],[2,-2,1,1]],
+["Lipless crankbait",48,72,"2–8 ft","Burn it and rip it free of grass",[1,1,0],[0,1],[0,1,1],[0,1,2],[0,1,0],[1,0],[2,0,1,-1]],
+["Squarebill crankbait",50,74,"1–5 ft","Steady retrieve, bump it off wood",[0,2,1],[0,1],[0,1,1],[0,2,1],[0,1,0],[1,0],[2,0,2,-2]],
+["Deep-diving crankbait",58,86,"8–18 ft","Steady, dig it into the bottom",[1,1,0],[1,0],[0,1,1],[2,0,-1],[0,0,0],[0,1],[0,2,1,-1]],
+["Spinnerbait",52,78,"1–8 ft","Slow-roll or burn along cover",[0,2,2],[-1,2],[-1,1,2],[0,2,2],[0,2,0],[1,0],[1,0,2,-2]],
+["Bladed jig (Chatterbait)",55,80,"1–8 ft","Steady retrieve, pause at cover",[0,2,2],[0,1],[0,1,1],[-1,1,2],[0,1,0],[1,0],[2,0,1,-2]],
+["Texas-rig worm or creature",58,90,"2–20 ft","Slow drag, hop, or pitch into cover",[1,1,1],[1,0],[1,0,-1],[0,2,2],[0,0,2],[0,2],[1,2,1,-1]],
+["Ned rig or wacky worm",45,85,"3–15 ft","Dead slow, shake and rest",[2,1,-1],[1,0],[2,0,-1],[1,0,0],[0,-1,2],[0,1],[0,1,0,1]],
+["Drop shot",45,85,"10–25 ft","Hold the boat still and shake the bait",[2,1,-2],[2,0],[1,0,-1],[2,0,-1],[0,-1,2],[0,2],[0,1,1,1]],
+["Walking topwater or popper",66,90,"Surface","Walk it, pause after a splash",[1,1,-1],[-1,2],[2,1,-1],[0,1,1],[0,2,-2],[2,-2],[1,1,2,-6]],
+["Buzzbait",65,86,"Surface","Steady burn over cover",[0,2,2],[-1,2],[0,1,2],[0,2,2],[0,2,-1],[2,-1],[1,1,2,-6]],
+["Hollow-body frog",72,92,"Over mats and pads","Walk it, pause at holes",[0,1,2],[2,0],[1,0,-1],[-3,1,3],[0,1,0],[0,1],[0,2,1,-6]],
+["Swimbait",55,82,"3–15 ft","Steady, adjust depth with weight",[2,1,0],[0,1],[0,1,1],[2,0,0],[0,1,0],[1,0],[1,0,2,0]],
+["Carolina rig",68,90,"10–20 ft","Drag slowly along the bottom",[1,1,0],[1,0],[0,0,1],[2,0,-1],[0,0,1],[-1,2],[0,2,1,-3]]
+];
+
+function phase(t){return t<50?"Winter pattern":t<60?"Cold, prespawn":t<70?"Spawn and transition":t<80?"Post-spawn, early summer":"Peak summer heat"}
+
+function score(l,t){
+  var s=0,w=[],f=[];
+  if(t>=l[1]&&t<=l[2])s+=3;
+  else{var d=Math.min(Math.abs(t-l[1]),Math.abs(t-l[2]));s+=d<=4?1:d<=8?-2:-6}
+  G.forEach(function(g,i){
+    var v=l[5+i][S[g.k]];s+=v;
+    var lab=g.o[S[g.k]].toLowerCase();
+    if(v>=1)f.push(lab);else if(v<=-1)w.push(lab);
+  });
+  var bt=BT[l[0]]||{};BN.forEach(function(k){if(BF[k]&&bt[k]){s+=bt[k];f.push("matches "+BL[k])}});
+  return {s:s,f:f,w:w};
+}
+
+function render(){
+  var t=+document.getElementById("t").value;
+  document.getElementById("deg").textContent=t+"°F";
+  document.getElementById("phase").textContent=phase(t);
+  var all=L.map(function(l){var x=score(l,t);x.l=l;return x}).sort(function(a,b){return b.s-a.s}),src=$("tsrc").value,pool=src==="best"?BEST:src==="mine"?TB:null,r=(pool&&pool.length?all.filter(function(x){return pool.some(function(b){return b.c===x.l[0]})}):all).slice(0,5);$("srcnote").textContent=src==="mine"&&!TB.length?"Your tackle box is empty, so all lures are shown.":"";
+  document.getElementById("lures").innerHTML=r.map(function(x){
+    var tw=((t<x.l[1]||t>x.l[2])?" Outside its best temperature range.":"")+ownTxt(x.l[0]);
+    return '<div class="lure"><div class="lure-h"><h3>'+x.l[0]+'</h3><span class="score">'+(r.indexOf(x)===0?'Best match · ':'')+'Score '+x.s+'</span></div><p class="meta"><span class="depth">'+x.l[3]+'</span>'+x.l[4]+'</p><p class="why">'+
+      (x.f.length?'Fits: '+x.f.join(", ")+'.':'')+(x.w.length?' <span class="weak">Weaker in: '+x.w.join(", ")+'.</span>':'')+
+      '<span class="weak">'+tw+'</span></p>'+shopP(x.l[0])+'</div>';
+  }).join("");
+
+  var c=S.clar,cv=S.cover;
+  var col=["Natural: green pumpkin, watermelon, shad, ghost","Chartreuse and white, green pumpkin with chartreuse, bluegill","Black and blue, firetiger, bright white or chartreuse"][c];
+  var line=cv>0?"Braid 40–50 lb, or 17–20 lb fluorocarbon around wood and grass":c===0?"10–14 lb fluorocarbon; go lighter for finesse baits":"14–17 lb fluorocarbon";
+  var tone=S.sky===0&&c<2?"Bright sun: stay natural and subtle.":S.sky===1?"Overcast: bolder colors and more flash are fine.":"";
+  document.getElementById("gear").innerHTML="<p><b>Colors:</b> "+col+".</p>"+bcol()+"<p><b>Line:</b> "+line+".</p>"+(tone?"<p>"+tone+"</p>":"");
+
+  var n=[];
+  if(t<50)n.push("Cold water: slow down and fish deeper structure or sunny, wind-warmed banks.");
+  if(t>=84)n.push("Hot water: fish dawn and dusk, or go deep. Midday shallows can be low on oxygen.");
+  if(S.front===1)n.push("Fish often feed hard ahead of a front. Cover water with moving baits.");
+  if(S.front===2)n.push("After a front, bass tighten up. Downsize, slow down, and fish tight to cover.");
+  if(S.wind>=1)n.push("Wind from the "+DN[WD]+" blows toward the "+DN[(WD+4)%8]+" side. Work the "+DN[(WD+4)%8]+" banks and points, where wind-blown bait stacks up."+(S.wind===2?" Choppy water: use bigger, noisier baits.":""));
+ if(WS>=20)n.push("Strong wind. Check conditions and small-craft safety before launching.");
+  if(S.wind===0&&S.sky===0)n.push("Calm and bright: bass spook easily. Use lighter line and longer casts.");
+  if(cv===1)n.push("Timber and brush: pick baits that deflect or are weedless, and expect to lose a few.");
+  if(cv===2)n.push("Grass: find the edges, pockets, and points, since bass ambush from them.");
+  if(c===2)n.push("Muddy water: bass hunt by vibration and sound, so use noisy or bulky baits and dark silhouettes.");
+  if(BF.shad)n.push("Shad: look for bait on your electronics or flickering at the surface. Follow the schools along points and creek channels, and in fall expect them to push into creeks.");
+ if(BF.bg)n.push("Bluegill and perch stay tight to cover. Fish docks, brush, and grass edges, and shallow beds in spring.");
+ if(BF.craw)n.push("Crawfish: work rock, riprap, and hard bottom with baits that stay near the bottom. Go slower in cold water.");
+ if(!n.length)n.push("Conditions are fairly typical. Start with the top pick, then try the next one if you get no bites in 20 minutes.");
+  document.getElementById("notes").innerHTML=n.map(function(x){return "<li>"+x+"</li>"}).join("");
+ if(typeof renderScore==="function")renderScore();
+}
+
+var ctl=document.getElementById("ctl");
+G.forEach(function(g){
+  if(g.k==="wind"||g.k==="time")return;
+  var fs=document.createElement("fieldset");
+  fs.innerHTML="<legend>"+g.l+"</legend>";
+  var d=document.createElement("div");d.className="chips";
+  g.o.forEach(function(o,i){
+    var b=document.createElement("button");b.type="button";b.textContent=o;
+    b.setAttribute("aria-pressed",i===S[g.k]);
+    b.onclick=function(){S[g.k]=i;[].forEach.call(d.children,function(x,j){x.setAttribute("aria-pressed",j===i)});render()};
+    d.appendChild(b);
+  });
+  fs.appendChild(d);ctl.appendChild(fs);
+});
+document.getElementById("t").addEventListener("input",render);
+/* Solunar: approximate moon and sun positions, computed in the browser */
+var BASE=[["Lake Fork",32.82,-95.55],["Bois d’Arc",33.62,-95.98],["Richland-Chambers",31.98,-96.12],["Cedar Creek",32.25,-96.08],["Purtis Creek",32.34,-95.99],["Callender Lake",32.355,-95.692],["Lake Tawakoni",32.85,-95.95],["Lake Palestine",32.08,-95.5],["Lake O’ the Pines",32.78,-94.55],["Lake Texoma",33.85,-96.65],["Ray Roberts",33.4,-97.05],["Lewisville Lake",33.12,-96.97],["Eagle Mountain",32.9,-97.47],["Lake Conroe",30.4,-95.6],["Sam Rayburn",31.05,-94.15],["Toledo Bend",31.25,-93.65],["Choke Canyon",28.48,-98.33]],LK=BASE.slice(),lk=5,selName=null,dayO=0,R=Math.PI/180,E=23.4397*R,TZ="America/Chicago";
+function dd(ms){return ms/864e5-0.5+2440588-2451545}
+function moon(d){var L=R*(218.316+13.176396*d),M=R*(134.963+13.064993*d),F=R*(93.272+13.22935*d),l=L+R*6.289*Math.sin(M),b=R*5.128*Math.sin(F);return {ra:Math.atan2(Math.sin(l)*Math.cos(E)-Math.tan(b)*Math.sin(E),Math.cos(l)),dec:Math.asin(Math.sin(b)*Math.cos(E)+Math.cos(b)*Math.sin(E)*Math.sin(l)),lon:l}}
+function sun(d){var M=R*(357.5291+0.98560028*d),C=R*(1.9148*Math.sin(M)+0.02*Math.sin(2*M)+0.0003*Math.sin(3*M)),L=M+C+R*102.9372+Math.PI;return {ra:Math.atan2(Math.sin(L)*Math.cos(E),Math.cos(L)),dec:Math.asin(Math.sin(L)*Math.sin(E)),lon:L}}
+function norm(x){x%=2*Math.PI;if(x>Math.PI)x-=2*Math.PI;if(x<=-Math.PI)x+=2*Math.PI;return x}
+function hang(ms,c,lng){return R*(280.16+360.9856235*dd(ms))+lng*R-c.ra}
+function alt(ms,f,lat,lng){var c=f(dd(ms)),H=hang(ms,c,lng);return Math.asin(Math.sin(lat*R)*Math.sin(c.dec)+Math.cos(lat*R)*Math.cos(c.dec)*Math.cos(H))/R}
+function off(t){t=Math.floor(t/6e4)*6e4;var p={};new Intl.DateTimeFormat("en-US",{timeZone:TZ,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(t).forEach(function(x){p[x.type]=+x.value});return (Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-t)/6e4}
+function mid(y,m,d){var t=Date.UTC(y,m,d),u=t-off(t)*6e4;return t-off(u)*6e4}
+function ev(t0,lat,lng){
+ var o={mj:[],mn:[],sr:0,ss:0},st=24e4,p=null;
+ for(var t=t0-36e5;t<=t0+25*36e5;t+=st){
+  var c=moon(dd(t)),q={t:t,h:norm(hang(t,c,lng)),a:alt(t,moon,lat,lng),s:alt(t,sun,lat,lng)};q.u=norm(q.h+Math.PI);
+  if(p){
+   var z=function(a,b){return p.t+st*a/(a-b)},add=function(k,x,l){if(x>=t0&&x<t0+864e5)o[k].push({t:x,l:l})};
+   if(p.h<0&&q.h>=0&&q.h-p.h<1)add("mj",z(p.h,q.h),"Moon overhead");
+   if(p.u<0&&q.u>=0&&q.u-p.u<1)add("mj",z(p.u,q.u),"Moon underfoot");
+   if(p.a<.133&&q.a>=.133)add("mn",z(p.a-.133,q.a-.133),"Moonrise");
+   if(p.a>=.133&&q.a<.133)add("mn",z(p.a-.133,q.a-.133),"Moonset");
+   if(p.s<-.833&&q.s>=-.833)o.sr=z(p.s+.833,q.s+.833);
+   if(p.s>=-.833&&q.s<-.833)o.ss=z(p.s+.833,q.s+.833);
+  }
+  p=q;
+ }
+ return o}
+function sol(){
+ var P={};new Intl.DateTimeFormat("en-US",{timeZone:TZ,year:"numeric",month:"numeric",day:"numeric"}).formatToParts(Date.now()).forEach(function(x){P[x.type]=+x.value});
+ var t0=mid(P.year,P.month-1,P.day+dayO),k=LK[lk],o=ev(t0,k[1],k[2]),h=t0+432e5;
+ var el=norm(moon(dd(h)).lon-sun(dd(h)).lon),deg=(el/R+360)%360;
+ var names=["New moon","Waxing crescent","First quarter","Waxing gibbous","Full moon","Waning gibbous","Last quarter","Waning crescent"];
+ var ph=names[Math.round(deg/45)%8],ill=Math.round((1-Math.cos(el))/2*100),n=Math.round(1+Math.abs(Math.cos(el))*4);
+ SRH=o.sr?(o.sr-t0)/36e5:6.5;SSH=o.ss?(o.ss-t0)/36e5:19.5;
+ if(!tUser){TS=Math.floor(SRH*2)/2;TE=Math.min(24,TS+4);$("tstart").value=TS;$("tend").value=TE}
+ var F=function(x){return new Intl.DateTimeFormat("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit"}).format(x)};
+ var per=[];
+ o.mj.forEach(function(x){per.push({t:x.t,w:36e5,l:x.l,c:"mj",ty:"Major"})});
+ o.mn.forEach(function(x){per.push({t:x.t,w:18e5,l:x.l,c:"mn",ty:"Minor"})});
+ per.sort(function(a,b){return a.t-b.t});
+ var near=function(x){return (o.sr&&Math.abs(x-o.sr)<54e5)?"sunrise":(o.ss&&Math.abs(x-o.ss)<54e5)?"sunset":""};
+ var tl=per.map(function(x){return '<i class="'+x.c+'" style="left:'+((x.t-x.w-t0)/864e5*100)+'%;width:'+(x.w*2/864e5*100)+'%"></i>'}).join("");
+ [o.sr,o.ss].forEach(function(x){if(x)tl+='<i class="sn" style="left:'+((x-t0)/864e5*100)+'%"></i>'});
+ var rows=per.map(function(x){var nr=near(x.t);return '<div class="per"><span><b>'+x.ty+'</b> · '+x.l+(nr?' <span class="weak">near '+nr+(x.c==="mj"?", prime":"")+'</span>':'')+'</span><span>'+F(x.t-x.w)+'–'+F(x.t+x.w)+'</span></div>'}).join("");
+ var lab=new Intl.DateTimeFormat("en-US",{timeZone:TZ,weekday:"short",month:"short",day:"numeric"}).format(t0+432e5);
+ document.getElementById("dl").textContent=(dayO===0?"Today · ":"")+lab;
+ document.getElementById("sol").innerHTML='<p><b>'+ph+'</b>, '+ill+'% lit</p><p>Day rating: <span class="stars">'+"★".repeat(n)+"☆".repeat(5-n)+'</span> <span class="weak">(best near new and full moons)</span></p>'+
+  '<div class="tl" role="img" aria-label="24-hour timeline of major and minor periods">'+tl+'</div><div class="tla"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>'+
+  '<p class="weak">Green: major (about 2 hrs). Blue: minor (about 1 hr). Dark lines: sunrise'+(o.sr?' '+F(o.sr):'')+' and sunset'+(o.ss?' '+F(o.ss):'')+'.</p>'+rows+
+  '<p class="weak" style="margin-top:10px">Central time, estimated within about 10 minutes. Periods that overlap sunrise or sunset tend to be the strongest.</p>';
+ timeUI();render();
+}
+document.getElementById("pd").onclick=function(){dayO--;sol()};
+document.getElementById("nd").onclick=function(){dayO++;sol()};
+/* Journal time */
+var jtUser=false;
+function hm(x){var h=Math.floor(x),m=Math.round((x-h)*60);if(m===60){h++;m=0}h%=24;return (h<10?"0":"")+h+":"+(m<10?"0":"")+m}
+function t12(s){var p=s.split(":"),h=+p[0];return ((h%12)||12)+":"+p[1]+" "+(h>=12?"PM":"AM")}
+function jtSync(){if(!jtUser){$("jstart").value=hm(TS);$("jend").value=hm(TE)}}
+function todayStr(){var p={};new Intl.DateTimeFormat("en-US",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(Date.now()).forEach(function(x){p[x.type]=x.value});return p.year+"-"+p.month+"-"+p.day}
+function jTs(){var d=($("jdate").value||todayStr()).split("-"),s=($("jstart").value||"00:00").split(":");return mid(+d[0],+d[1]-1,+d[2])+(+s[0]+(+s[1])/60)*36e5}
+function jTm(){var a=$("jstart").value,b=$("jend").value;return a?t12(a)+(b?" – "+t12(b):""):""}
+$("jdate").value=todayStr();
+$("jstart").addEventListener("input",function(){jtUser=true});$("jend").addEventListener("input",function(){jtUser=true});
+jtSync();
+/* Shop vendors the user can pick from. Amazon uses the Associates tag below. Vendors with no ID still give plain search links. */
+var VEND=[
+ {k:"az",n:"Amazon",tag:"lurepicker-20",p:function(a){return "https://www.amazon.com/dp/"+a+"?tag="+encodeURIComponent(this.tag)},on:function(){return !!this.tag},u:function(q){return "https://www.amazon.com/s?k="+encodeURIComponent(q)+(this.tag?"&tag="+encodeURIComponent(this.tag):"")}}
+];
+var vk="az";try{vk=localStorage.getItem("bpv")||"az"}catch(e){}
+function V(){var r=VEND[0];VEND.forEach(function(v){if(v.k===vk)r=v});return r}
+var SHOP={"Jig with craw trailer":"bass jig","Blade bait or jigging spoon":"blade bait","Suspending jerkbait":"jerkbait","Lipless crankbait":"lipless crankbait","Squarebill crankbait":"squarebill crankbait","Deep-diving crankbait":"deep diving crankbait","Spinnerbait":"spinnerbait","Bladed jig (Chatterbait)":"bladed jig","Texas-rig worm or creature":"soft plastic creature bait","Ned rig or wacky worm":"ned rig","Drop shot":"drop shot","Walking topwater or popper":"walking topwater","Buzzbait":"buzzbait","Hollow-body frog":"hollow body frog","Swimbait":"swimbait","Carolina rig":"carolina rig"};
+function shopP(n){if(!SHOP[n])return "";var v=V();return '<p class="why" style="margin-top:8px"><a href="'+esc(v.u(SHOP[n]))+'" target="_blank" rel="noopener noreferrer'+(v.on()?' sponsored':'')+'">Shop at '+esc(v.n)+'</a></p>'}
+function affSync(){var v=V(),t=v.k==="az"?"As an Amazon Associate I earn from qualifying purchases.":"Shop links may earn a commission.";[].forEach.call(document.querySelectorAll("#affnote,.affn"),function(n){n.textContent=t;n.hidden=!v.on()})}affSync();
+/* Fix lake location */
+$("lfb").onclick=function(){var m=parseLoc($("lfix").value),n=LK[lk][0];if(!m||Math.abs(m[0])>90||Math.abs(m[1])>180){$("lfmsg").textContent="Couldn’t find coordinates. Paste a Google Maps link or type latitude, longitude.";return}selName=n;put("l_",{n:n,la:+m[0].toFixed(5),lo:+m[1].toFixed(5)},"lfmsg");$("lfix").value="";$("lfmsg").textContent="Location updated."};
+$("lfr").onclick=function(){var n=LK[lk][0];if(!BASE.some(function(b){return b[0]===n})){$("lfmsg").textContent="Added lakes can’t be reset. Update the location instead.";return}var a=CL.filter(function(c){return c.n===n});if(!a.length){$("lfmsg").textContent="This lake is already at its original location.";return}selName=n;a.forEach(function(c){del(c.id)});$("lfmsg").textContent="Reset to the original location."};
+/* Contacts */
+function ge(){var k=LK[lk];$("gearth").href="https://earth.google.com/web/@"+k[1]+","+k[2]+",100a,12000d,35y,0h,0t,0r";$("gmap").href="https://maps.apple.com/?ll="+k[1]+","+k[2]+"&z=13&q="+encodeURIComponent(k[0])}
+function parseLoc(s){try{s=decodeURIComponent(s)}catch(e){}var m=/(?:ll|coordinate|q|sll|center)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/.exec(s)||/@(-?\d+\.\d+),(-?\d+\.\d+)/.exec(s)||/(-?\d+(?:\.\d+)?)\s*[,\s]\s*(-?\d+(?:\.\d+)?)/.exec(s);return m?[+m[1],+m[2]]:null}
+var BS=String.fromCharCode(92),NL=String.fromCharCode(10),CRLF=String.fromCharCode(13,10);
+function ve(s){return String(s||"").split(BS).join(BS+BS).split(";").join(BS+";").split(",").join(BS+",").split(NL).join(BS+"n")}
+function renderC(){
+ var Lc=$("clist"),name=LK[lk][0],last="";Lc.innerHTML="";$("ch").textContent="Contacts for "+name;
+ var a=CT.filter(function(c){return c.all||c.lake===name}).sort(function(x,y){return (x.ty+x.n)<(y.ty+y.n)?-1:1});
+ if(!a.length)Lc.appendChild(h("p","weak","No contacts for this lake yet."));
+ a.forEach(function(c){
+  if(c.ty!==last){last=c.ty;var g=h("p","",c.ty);g.style.cssText="font-weight:700;margin:14px 0 6px";Lc.appendChild(g)}
+  var d=h("div","lure");d.appendChild(h("h3","",c.n));d.appendChild(h("p","meta",c.all?"All lakes":c.lake));
+  if(c.ph){var pp=h("p","why"),aa=h("a","",c.ph);aa.href="tel:"+c.ph.replace(/[^0-9+]/g,"");pp.appendChild(aa);d.appendChild(pp)}
+  if(typeof c.la==="number"){var lp=h("p","why"),lq=h("a","",c.la+", "+c.lo+" · Open in Maps");lq.href="https://maps.apple.com/?ll="+c.la+","+c.lo+"&q="+encodeURIComponent(c.n);lq.target="_blank";lq.rel="noopener noreferrer";lp.appendChild(lq);d.appendChild(lp)}
+  if(c.notes)d.appendChild(h("p","why weak",c.notes));
+  var b=h("button","del","Delete"),arm=false;b.type="button";
+  b.onclick=function(){if(!arm){arm=true;b.textContent="Tap again to delete"}else del(c.id)};
+  d.appendChild(b);Lc.appendChild(d)});
+}
+$("cb").onclick=function(){
+ var n=$("cn").value.trim();if(!n){$("cmsg").textContent="Enter a name.";return}
+ var lm0=parseLoc($("cloc").value),lm=lm0?[0,lm0[0],lm0[1]]:null,loc={};
+ if($("cloc").value.trim()){if(!lm||Math.abs(+lm[1])>90||Math.abs(+lm[2])>180){$("cmsg").textContent="Couldn’t find coordinates in that. Try a Google Maps link, or type latitude, longitude.";return}loc={la:+(+lm[1]).toFixed(5),lo:+(+lm[2]).toFixed(5)}}
+ var o={n:n.slice(0,80),ty:$("cty").value,ph:$("cph").value.trim().slice(0,30),notes:$("cnote").value.trim().slice(0,500),lake:LK[lk][0],all:$("call").checked,ts:Date.now()};if(loc.la!==undefined){o.la=loc.la;o.lo=loc.lo}put("k_",o,"cmsg");
+ $("cn").value="";$("cph").value="";$("cloc").value="";$("cnote").value="";$("call").checked=false;$("cmsg").textContent="Contact saved.";
+};
+/* Photo lookup */
+async function shrink(f){try{var bm=await createImageBitmap(f),s=Math.min(1,1280/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);return await new Promise(function(r){c.toBlob(function(b){r(b||f)},"image/jpeg",0.85)})}catch(e){return f}}
+async function photoId(f){
+ var st=$("tstat");st.textContent="Identifying…";
+ try{
+  var SM=await claude.use("sample");if(!SM){st.textContent="Photo lookup isn’t available here.";return}
+  var img=await shrink(f),types=L.map(function(l){return l[0]});
+  var r=await SM.json("This photo shows a fishing lure or bait (if several, use the most prominent). Identify it. Reply with only a JSON object with the keys name, type, color, and confidence. name: a short descriptive name, including a brand only if it is clearly visible. type: exactly one of "+JSON.stringify(types)+". color: a short plain-words color description. confidence: high, medium, or low. If no fishing lure is visible, use empty strings and low confidence.",{images:img});
+  if(!r||(!r.name&&!r.color)){st.textContent="Couldn’t spot a lure in that photo. Try a clearer shot.";return}
+  $("tn").value=String(r.name||"").slice(0,80);
+  if(types.indexOf(r.type)>=0)$("tc").value=r.type;
+  $("tcol").value=String(r.color||"").slice(0,40);
+  st.textContent="Filled in from your photo ("+(r.confidence||"unknown")+" confidence). Check the details, then tap Add.";
+ }catch(e){
+  var k=e&&e.code;
+  st.textContent=(k==="not_granted"||k==="declined"||k==="consent_required")?"Allow Claude to see photos when asked, then try again.":(k==="image_rejected")?"That photo couldn’t be used. Try another.":(k==="rate_limited")?"Try again in a moment.":(k==="images_unavailable")?"Photo lookup isn’t available here.":"Couldn’t identify that. Fill it in by hand.";
+ }
+}
+$("tcam").onclick=function(){$("tphoto").click()};
+$("tphoto").onchange=function(){var f=this.files[0];this.value="";if(f)photoId(f)};
+(async function(){try{if(typeof claude!=="undefined"){var SM=await claude.use("sample");if(SM){var lm=await SM.limits().catch(function(){return null});if(lm&&lm.images){$("tphoto").accept=lm.images.mediaTypes.join(",");$("tcam").hidden=false}}}}catch(e){}})();
+/* Export */
+function csv(rows){return rows.map(function(r){return r.map(function(v){if(v===undefined||v===null)v="";if(typeof v==="string"&&/^[=+\-@]/.test(v))v="'"+v;v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(",")}).join("\n")}
+function dstr(ts){return new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(ts)}
+async function saveFile(name,text){
+ var m=$("xmsg"),o=$("xout");o.hidden=true;m.textContent="";
+ try{
+  var D=typeof claude!=="undefined"?await claude.use("downloads"):null;
+  if(D){await D.save({filename:name,data:text});m.textContent="Saved "+name;return}
+  if(typeof claude!=="undefined"){o.value=text;o.hidden=false;m.textContent="Downloads aren’t available here. Select all the text below, copy it, and paste it into a notes app or spreadsheet.";return}
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));a.download=name;document.body.appendChild(a);a.click();a.remove();m.textContent="Exported "+name;
+ }catch(e){m.textContent=e&&e.code==="declined"?"Export canceled.":"Couldn’t export. Try again."}
+}
+function exp(k){
+ var d=todayStr(),n,b;
+ if(k==="j"){n="fishing-journal-"+d+".csv";b=csv([["Date","Time","Lake","Water temp F","Conditions","Moon","Spot","Lure","Fish caught","Biggest lb","Notes"]].concat(J.slice().sort(function(x,y){return x.ts-y.ts}).map(function(e){return [dstr(e.ts),e.tm||"",e.lake,e.temp,e.cond,e.moon,e.wp||"",e.lure||"",e.n||0,e.big||"",e.notes||""]})))}
+ else if(k==="w"){n="waypoints-"+d+".csv";b=csv([["Name","Lake","Type","Latitude","Longitude","Notes","Saved"]].concat(W.slice().sort(function(x,y){return x.ts-y.ts}).map(function(w){return [w.n,w.lake,w.ty,w.la,w.lo,w.notes||"",dstr(w.ts)]})))}
+ else if(k==="v"){n="contacts-"+d+".vcf";b=CT.map(function(c){return ["BEGIN:VCARD","VERSION:3.0","FN:"+ve(c.n),"N:"+ve(c.n)+";;;;","ORG:"+ve(c.ty)].concat(c.ph?["TEL;TYPE=WORK:"+ve(c.ph)]:[]).concat(typeof c.la==="number"?["GEO:"+c.la+";"+c.lo]:[]).concat(["NOTE:"+ve((c.all?"All lakes":c.lake)+(c.notes?" - "+c.notes:"")),"END:VCARD"]).join(CRLF)}).join(CRLF)}
+ else if(k==="g"){n="waypoints-"+d+".gpx";b='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Bass Fishing Buddy" xmlns="http://www.topografix.com/GPX/1/1">\n'+W.slice().sort(function(x,y){return x.ts-y.ts}).map(function(w){return '<wpt lat="'+w.la+'" lon="'+w.lo+'"><time>'+new Date(w.ts).toISOString()+'</time><name>'+esc(w.n)+'</name><desc>'+esc(w.lake+" - "+w.ty+(w.notes?" - "+w.notes:""))+'</desc></wpt>'}).join("\n")+"\n</gpx>"}
+ else if(k==="t"){n="tackle-box-"+d+".csv";b=csv([["Bait","Type","Color"]].concat(TB.map(function(x){return [x.n,x.c,x.col||""]})))}
+ else{n="fishing-backup-"+d+".json";b=JSON.stringify({exported:d,journal:J,waypoints:W,tackle:TB,contacts:CT,lakes:CL},null,2)}
+ saveFile(n,b);
+}
+[].forEach.call(document.querySelectorAll("[data-x]"),function(x){x.onclick=function(){exp(x.getAttribute("data-x"))}});
+/* Tabs */
+function tab(n){["1","2","3","4","5","6","7","9","10","11"].forEach(function(i){var on=i===String(n),b=$("tb"+i);$("pg"+i).hidden=!on;if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});$("pg1b").hidden=String(n)!=="1";var mo=n===6||n===7||n===9||n===10||n===11,mb=$("tbm");if(mo)mb.setAttribute("aria-current","page");else mb.removeAttribute("aria-current");$("more").hidden=true;mb.setAttribute("aria-expanded","false");try{window.scrollTo(0,0)}catch(e){}}
+$("tb1").onclick=function(){tab(1)};$("tb2").onclick=function(){tab(2)};$("tb3").onclick=function(){tab(3)};$("tb4").onclick=function(){tab(4)};$("tb5").onclick=function(){tab(5)};$("tb6").onclick=function(){tab(6)};$("tb7").onclick=function(){tab(7)};$("tb9").onclick=function(){tab(9)};$("tb10").onclick=function(){tab(10)};$("tb11").onclick=function(){tab(11)};$("scgo").onclick=function(){tab(1)};
+$("bphoto").onchange=function(){var f=this.files[0];this.value="";var k=bTarget;if(!f||!k)return;$("bmsg").textContent="Saving photo…";thumb(f).then(function(img){if(!img){$("bmsg").textContent="Couldn’t read that image. Try a JPEG or PNG.";return}$("bmsg").textContent="";savePhoto(k,img)})};
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-pk]");if(t)openPhoto(t.getAttribute("data-pk"))});
+$("pvx").onclick=closePhoto;$("pv").onclick=function(e){if(e.target===this)closePhoto()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("pv").hidden)closePhoto()});
+$("tbm").onclick=function(e){e.stopPropagation();var m=$("more");m.hidden=!m.hidden;this.setAttribute("aria-expanded",String(!m.hidden))};
+document.addEventListener("click",function(e){var m=$("more");if(!m.hidden&&!m.contains(e.target)){m.hidden=true;$("tbm").setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("more").hidden=true;$("tbm").setAttribute("aria-expanded","false")}});
+/* Forage */
+var BN=["shad","bg","craw"],BL={shad:"shad",bg:"bluegill and perch",craw:"crawfish"},BF={},BT={"Jig with craw trailer":{craw:3,bg:1},"Blade bait or jigging spoon":{shad:3},"Suspending jerkbait":{shad:2,bg:1},"Lipless crankbait":{shad:2,craw:1},"Squarebill crankbait":{craw:3,bg:1},"Deep-diving crankbait":{craw:2,shad:1},"Spinnerbait":{shad:2},"Bladed jig (Chatterbait)":{shad:2,bg:1,craw:1},"Texas-rig worm or creature":{craw:3,bg:1},"Ned rig or wacky worm":{craw:1},"Drop shot":{shad:1,bg:1},"Walking topwater or popper":{shad:2,bg:1},"Buzzbait":{shad:1,bg:1},"Hollow-body frog":{bg:2},"Swimbait":{shad:3,bg:3},"Carolina rig":{craw:2}};
+var bfc=$("bf"),BLAB={shad:"Shad",bg:"Bluegill or perch",craw:"Crawfish"};
+BN.forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=BLAB[k];b.setAttribute("aria-pressed",false);b.onclick=function(){BF[k]=!BF[k];b.setAttribute("aria-pressed",!!BF[k]);render()};bfc.appendChild(b)});
+function bcol(){var p=[];if(BF.shad)p.push("shad: white, chrome, pearl");if(BF.bg)p.push("bluegill: green, orange, and blue sheen");if(BF.craw)p.push("crawfish: red, brown, green pumpkin with orange");return p.length?"<p><b>Match the forage:</b> "+p.join("; ")+".</p>":""}
+/* Time window */
+var TS=6,TE=9,SRH=6.5,SSH=19.5,tUser=false;
+function ft(x){var h=Math.floor(x),m=Math.round((x-h)*60);if(m===60){h++;m=0}return ((h%12)||12)+":"+(m<10?"0":"")+m+" "+(h%24>=12?"PM":"AM")}
+function timeUI(){
+ var a=TS,b=TE,len=b-a,day=Math.max(0,Math.min(b,SSH-1.5)-Math.max(a,SRH+1.5));
+ S.time=len>0&&day/len>=0.5?1:0;
+ var night=b<=SRH-0.5||a>=SSH+0.5;
+ $("tdl").textContent=ft(a)+" – "+ft(b);
+ $("tlab").textContent="Fishing time · "+len+(len===1?" hr":" hrs");
+ $("tph").textContent=S.time===1?"Midday sun":night?"Night":((a+b)/2<12?"Dawn":"Dusk")+" low light";
+ var pa=a/24*100,pb=b/24*100;
+ $("trk").style.background="linear-gradient(90deg,var(--line) "+pa+"%,var(--accent) "+pa+"%,var(--accent) "+pb+"%,var(--line) "+pb+"%)";
+ $("tsun").textContent="Sunrise "+ft(SRH)+" · Sunset "+ft(SSH)+" (selected lake and day)";
+ jtSync();
+}
+function tIn(){
+ var a=+$("tstart").value,b=+$("tend").value;
+ if(this.id==="tstart"&&a>b-.5){a=Math.max(0,b-.5);$("tstart").value=a}
+ if(this.id==="tend"&&b<a+.5){b=Math.min(24,a+.5);$("tend").value=b}
+ TS=a;TE=b;tUser=true;$("tstart").style.zIndex=a>12?3:"";timeUI();render();
+}
+$("tstart").addEventListener("input",tIn);$("tend").addEventListener("input",tIn);
+timeUI();
+/* Wind */
+var DN=["north","northeast","east","southeast","south","southwest","west","northwest"],AB=["N","NE","E","SE","S","SW","W","NW"],WS=8,WD=4;
+function windUI(){S.wind=WS<5?0:WS<15?1:2;$("wsp").textContent=WS+" mph";$("wdr").textContent=S.wind===0?"Calm":"From the "+AB[WD]}
+var wdc=$("wd");
+AB.forEach(function(a,i){var b=document.createElement("button");b.type="button";b.textContent=a;b.setAttribute("aria-pressed",i===WD);b.onclick=function(){WD=i;[].forEach.call(wdc.children,function(x,j){x.setAttribute("aria-pressed",j===i)});windUI();render()};wdc.appendChild(b)});
+$("ws").addEventListener("input",function(){WS=+this.value;windUI();render()});
+windUI();
+/* Lakes and journal */
+var NM=["New moon","Waxing crescent","First quarter","Waxing gibbous","Full moon","Waning gibbous","Last quarter","Waning crescent"];
+function mp(ms){var d=dd(ms),el=norm(moon(d).lon-sun(d).lon);return NM[Math.round(((el/R+360)%360)/45)%8]+", "+Math.round((1-Math.cos(el))/2*100)+"% lit"}
+function $(i){return document.getElementById(i)}
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+var J=[],CL=[],W=[],TB=[],CT=[],PH=[],PKM={},bTarget=null,DB=null,UID=null;
+function fillLakes(){var s=$("lk");s.innerHTML="";LK.forEach(function(x,i){var o=document.createElement("option");o.value=i;o.textContent=x[0];s.appendChild(o)});s.value=lk}
+function after(){var M={};CL.forEach(function(c){M[c.n]=c});LK=BASE.map(function(b){var o=M[b[0]];return o?[b[0],o.la,o.lo]:b}).concat(Object.keys(M).filter(function(n){return !BASE.some(function(b){return b[0]===n})}).map(function(n){return [n,M[n].la,M[n].lo]}));if(selName){LK.forEach(function(x,i){if(x[0]===selName)lk=i});selName=null}if(lk>=LK.length)lk=0;fillLakes();sol();renderJ();renderW();renderT();renderC();ge()}
+function saveLocal(){try{localStorage.setItem("bpj",JSON.stringify({j:J,c:CL,w:W,t:TB,k:CT,p:PH}))}catch(e){}}
+function loadLocal(){try{var o=JSON.parse(localStorage.getItem("bpj")||"{}");J=o.j||[];CL=o.c||[];W=o.w||[];TB=o.t||[];CT=o.k||[];PH=o.p||[]}catch(e){}$("jstore").textContent="Saved on this device only.";after()}
+var lastId=0;
+function put(kind,v,msg){lastId=Math.max(Date.now(),lastId+1);var id=kind+lastId;v.id=id;
+ if(DB&&UID)DB.collection("data/users/"+UID).doc(id).set(v).catch(function(){$(msg).textContent="Couldn’t save. Try again."});
+ else{(kind==="j_"?J:kind==="w_"?W:kind==="t_"?TB:kind==="k_"?CT:CL).push(v);saveLocal();after()}}
+function del(id){if(DB&&UID)DB.collection("data/users/"+UID).doc(id).delete();else{J=J.filter(function(x){return x.id!==id});W=W.filter(function(x){return x.id!==id});TB=TB.filter(function(x){return x.id!==id});CT=CT.filter(function(x){return x.id!==id});CL=CL.filter(function(x){return x.id!==id});PH=PH.filter(function(x){return x.id!==id});saveLocal();after()}}
+function upd(id,p){var r=null;[J,W,TB,CT,CL].forEach(function(a){a.forEach(function(x){if(x.id===id)r=x})});if(!r)return;var m=Object.assign({},r,p);
+ if(DB&&UID)DB.collection("data/users/"+UID).doc(id).set(m).catch(function(){});else{Object.assign(r,p);saveLocal();after()}}
+function renderJ(){
+ var L=$("jlist");L.innerHTML="";
+ var a=J.slice().sort(function(x,y){return y.ts-x.ts});
+ if(!a.length){L.appendChild(h("p","weak","No trips yet. Save one above to start your log."));return}
+ var tc=0;a.forEach(function(e){tc+=e.n||0});
+ L.appendChild(h("p","weak",a.length+(a.length===1?" trip":" trips")+" · "+tc+" fish logged"));
+ a.forEach(function(e){
+  var c=h("div","lure");
+  c.appendChild(h("h3","",e.lake+" · "+new Date(e.ts).toLocaleDateString("en-US",{timeZone:TZ,month:"short",day:"numeric",year:"numeric"})));
+  c.appendChild(h("p","meta",(e.tm?e.tm+" · ":"")+e.temp+"°F · "+e.cond+" · "+e.moon));
+  c.appendChild(h("p","why",(e.wp?"Spot: "+e.wp+". ":"")+(e.lure?e.lure+". ":"")+(e.n||0)+" caught"+(e.big?", biggest "+e.big+" lb":"")+"."));
+  if(e.notes)c.appendChild(h("p","why weak",e.notes));
+  var b=h("button","del","Delete"),arm=false;b.type="button";
+  b.onclick=function(){if(!arm){arm=true;b.textContent="Tap again to delete"}else del(e.id)};
+  c.appendChild(b);L.appendChild(c)});
+}
+$("lk").onchange=function(){lk=+this.value;sol();renderW();renderC();ge()};
+$("js").onclick=function(){
+ var now=jTs(),cond=G[0].o[S.clar]+" water, "+G[1].o[S.sky].toLowerCase()+", "+WS+" mph wind from the "+DN[WD];
+ put("j_",{ts:now,lake:LK[lk][0],temp:+$("t").value,cond:cond,moon:mp(now),tm:jTm(),lure:$("jlure").value.trim().slice(0,120),n:+$("jcnt").value||0,big:+$("jbig").value||0,notes:$("jnote").value.trim().slice(0,1000),wp:wpName($("jwp").value)},"jmsg");
+ $("jlure").value="";$("jcnt").value=0;$("jbig").value="";$("jnote").value="";jtUser=false;jtSync();$("jmsg").textContent="Trip saved.";
+};
+$("ab").onclick=function(){
+ var n=$("ln").value.trim(),la=parseFloat($("lla").value),lo=parseFloat($("llo").value);
+ if(!n||!(la>=-60&&la<=70)||!(lo>=-180&&lo<=180)){$("amsg").textContent="Enter a name, latitude, and longitude.";return}
+ selName=n.slice(0,60);put("l_",{n:selName,la:la,lo:lo},"amsg");
+ $("ln").value="";$("lla").value="";$("llo").value="";$("amsg").textContent="Lake added.";
+};
+/* Waypoints */
+var wpre="",editW=null;
+function wEditForm(w){
+ var c=h("div","lure"),F={};
+ function fld(k,t,el){var l=h("label","f",t);l.appendChild(el);c.appendChild(l);F[k]=el;return el}
+ c.appendChild(h("h3","","Edit waypoint"));
+ var n=document.createElement("input");n.type="text";n.maxLength=60;n.value=w.n;fld("n","Name",n);
+ var ty=document.createElement("select");ty.innerHTML=$("wty").innerHTML;ty.value=w.ty;if(!ty.value)ty.selectedIndex=0;fld("ty","Type",ty);
+ var lk2=document.createElement("select");LK.forEach(function(x){var o=document.createElement("option");o.value=x[0];o.textContent=x[0];lk2.appendChild(o)});lk2.value=w.lake;fld("lake","Lake",lk2);
+ var la=document.createElement("input");la.type="number";la.step="any";la.value=w.la;fld("la","Latitude",la);
+ var lo=document.createElement("input");lo.type="number";lo.step="any";lo.value=w.lo;fld("lo","Longitude",lo);
+ var nt=document.createElement("input");nt.type="text";nt.maxLength=500;nt.value=w.notes||"";fld("notes","Notes",nt);
+ var s=h("button","save","Save changes"),x=h("button","del","Cancel"),m=h("span","weak","");s.type="button";x.type="button";m.setAttribute("role","status");
+ s.onclick=function(){
+  var a=parseFloat(la.value),o=parseFloat(lo.value),nm=n.value.trim();
+  if(!nm||!(a>=-60&&a<=70)||!(o>=-180&&o<=180)){m.textContent="Enter a name, latitude, and longitude.";return}
+  editW=null;upd(w.id,{n:nm.slice(0,60),ty:ty.value,lake:lk2.value,la:+a.toFixed(5),lo:+o.toFixed(5),notes:nt.value.trim().slice(0,500)});renderW()};
+ x.onclick=function(){editW=null;renderW()};
+ var r=h("div","","");r.style.marginTop="12px";r.appendChild(s);r.appendChild(document.createTextNode(" "));r.appendChild(x);r.appendChild(document.createTextNode(" "));r.appendChild(m);c.appendChild(r);
+ return c}
+function wpName(id){var r="";W.forEach(function(w){if(w.id===id)r=w.n});return r}
+function renderW(){
+ var L=$("wlist"),s=$("jwp"),cur=s.value,name=LK[lk][0];L.innerHTML="";s.innerHTML="";
+ var np=name+" - ",wn=$("wn");if(!wn.value||wn.value===wpre)wn.value=np;wpre=np;
+ var o0=document.createElement("option");o0.value="";o0.textContent="No spot";s.appendChild(o0);
+ var a=W.filter(function(w){return w.lake===name}).sort(function(x,y){return x.n<y.n?-1:1});
+ $("wh").textContent="Waypoints at "+name;
+ if(!a.length)L.appendChild(h("p","weak","No waypoints for this lake yet."));
+ a.forEach(function(w){
+  var o=document.createElement("option");o.value=w.id;o.textContent=w.n;s.appendChild(o);
+  if(editW===w.id){L.appendChild(wEditForm(w));return}
+  var c=h("div","lure");c.appendChild(h("h3","",w.n));c.appendChild(h("p","meta",w.ty+" · "+w.la+", "+w.lo));
+  if(w.notes)c.appendChild(h("p","why",w.notes));
+  var m=h("a","","Open in maps");m.href="https://www.google.com/maps?q="+w.la+","+w.lo;m.target="_blank";m.rel="noopener noreferrer";c.appendChild(m);c.appendChild(document.createElement("br"));
+  var e=h("button","del","Edit");e.type="button";e.onclick=function(){editW=w.id;renderW()};
+  var b=h("button","del","Delete"),arm=false;b.type="button";
+  b.onclick=function(){if(!arm){arm=true;b.textContent="Tap again to delete"}else del(w.id)};
+  var sh=h("button","del","Share"),sm=h("span","weak","");sh.type="button";sm.setAttribute("role","status");sh.onclick=function(){wShare(w,sm)};
+  c.appendChild(e);c.appendChild(sh);c.appendChild(b);c.appendChild(document.createTextNode(" "));c.appendChild(sm);L.appendChild(c)});
+ s.value=cur;if(!s.value)s.selectedIndex=0;
+}
+$("wgps").onclick=function(){
+ if(!navigator.geolocation){$("wmsg").textContent="Location isn’t available here. Enter coordinates instead.";return}
+ $("wmsg").textContent="Getting location…";
+ navigator.geolocation.getCurrentPosition(function(p){$("wla").value=p.coords.latitude.toFixed(5);$("wlo").value=p.coords.longitude.toFixed(5);$("wmsg").textContent="Location filled in."},function(){$("wmsg").textContent="Your browser blocked location inside this page. Paste coordinates from your maps app instead."},{enableHighAccuracy:true,timeout:15000});
+};
+$("wpaste").addEventListener("input",function(){var m=parseLoc(this.value);if(m){$("wla").value=m[0];$("wlo").value=m[1];$("wmsg").textContent="Coordinates filled in."}});
+$("wb").onclick=function(){
+ var n=$("wn").value.trim(),la=parseFloat($("wla").value),lo=parseFloat($("wlo").value);
+ if(!n||n===wpre.trim())n=LK[lk][0]+" "+(W.filter(function(w){return w.lake===LK[lk][0]}).length+1);
+ if(!n||!(la>=-60&&la<=70)||!(lo>=-180&&lo<=180)){$("wmsg").textContent="Enter a name, latitude, and longitude.";return}
+ put("w_",{n:n.slice(0,60),ty:$("wty").value,la:+la.toFixed(5),lo:+lo.toFixed(5),notes:$("wnote").value.trim().slice(0,500),lake:LK[lk][0],ts:Date.now()},"wmsg");
+ $("wn").value=wpre;$("wla").value="";$("wlo").value="";$("wnote").value="";$("wmsg").textContent="Waypoint saved.";
+};
+/* Share waypoints (link or file) */
+function b64e(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(t){t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";return JSON.parse(decodeURIComponent(escape(atob(t))))}
+function cleanW(x){if(!x||typeof x!=="object")return null;var a=parseFloat(x.la),o=parseFloat(x.lo),n=String(x.n||"").trim().slice(0,60);if(!n||!(a>=-60&&a<=70)||!(o>=-180&&o<=180))return null;return {n:n,ty:String(x.ty||"Other").slice(0,30),la:+a.toFixed(5),lo:+o.toFixed(5),notes:String(x.notes||"").slice(0,500),lake:String(x.lake||"").slice(0,80)}}
+function wLink(w){return location.href.split("#")[0]+"#wp="+b64e({n:w.n,ty:w.ty,la:w.la,lo:w.lo,notes:w.notes||"",lake:w.lake})}
+function copyOut(t,m){var f=function(){m.textContent=t};try{navigator.clipboard.writeText(t).then(function(){m.textContent="Copied. Paste it into a message."},f)}catch(e){f()}}
+function wShare(w,m){var u=wLink(w);m.textContent="";
+ if(navigator.share){navigator.share({title:"Waypoint: "+w.n,text:"Bass Buddy waypoint: "+w.n,url:u}).catch(function(e){if(!e||e.name!=="AbortError")copyOut(u,m)})}else copyOut(u,m)}
+function showImp(list){var B=$("wimp");B.innerHTML="";if(!list.length)return;var c=h("div","lure");
+ c.appendChild(h("h3","",list.length===1?"Waypoint shared with you":list.length+" waypoints shared with you"));
+ list.slice(0,6).forEach(function(w){c.appendChild(h("p","meta",w.n+" · "+w.ty+" · "+w.la+", "+w.lo))});
+ if(list.length>6)c.appendChild(h("p","meta","and "+(list.length-6)+" more"));
+ var sv=h("button","save","Save to my waypoints"),dm=h("button","del","Dismiss"),m=h("span","weak","");sv.type="button";dm.type="button";m.setAttribute("role","status");
+ sv.onclick=function(){var names=LK.map(function(x){return x[0]}),n=0;
+  list.forEach(function(w){if(W.some(function(e){return e.n===w.n&&e.la===w.la&&e.lo===w.lo}))return;
+   put("w_",{n:w.n,ty:w.ty,la:w.la,lo:w.lo,notes:w.notes,lake:names.indexOf(w.lake)>=0?w.lake:LK[lk][0],ts:Date.now()},"wmsg");n++});
+  B.innerHTML="";$("wsmsg").textContent=n?n+" saved.":"Already in your list."};
+ dm.onclick=function(){B.innerHTML=""};
+ c.appendChild(sv);c.appendChild(document.createTextNode(" "));c.appendChild(dm);c.appendChild(document.createTextNode(" "));c.appendChild(m);B.appendChild(c);tab(4)}
+function checkHash(){var m=/^#wp=([A-Za-z0-9_-]+)$/.exec(location.hash||"");if(!m)return;try{var c=cleanW(b64d(m[1]));if(c)showImp([c])}catch(e){}try{history.replaceState(null,"",location.href.split("#")[0])}catch(e){}}
+window.addEventListener("hashchange",checkHash);setTimeout(checkHash,500);
+$("wshall").onclick=function(){var m=$("wsmsg");if(!W.length){m.textContent="No waypoints to share yet.";return}
+ var data=JSON.stringify({bassbuddy:"waypoints",w:W.map(function(w){return {n:w.n,ty:w.ty,la:w.la,lo:w.lo,notes:w.notes||"",lake:w.lake}})}),f=null;
+ try{f=new File([data],"bass-buddy-waypoints.json",{type:"application/json"})}catch(e){}
+ if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Bass Buddy waypoints"}).catch(function(e){if(!e||e.name!=="AbortError")m.textContent="Couldn’t open the share sheet."});return}
+ try{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download="bass-buddy-waypoints.json";document.body.appendChild(a);a.click();a.remove();m.textContent="File saved to your downloads."}catch(e){m.textContent="Sharing a file isn’t available here."}};
+$("wimpf").onclick=function(){$("wfile").click()};
+$("wfile").onchange=function(){var f=this.files[0];this.value="";if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result),a=(o&&o.w||[]).slice(0,200).map(cleanW).filter(Boolean);if(!a.length){$("wsmsg").textContent="No waypoints found in that file.";return}$("wsmsg").textContent="";showImp(a)}catch(e){$("wsmsg").textContent="That file isn’t a waypoints file."}};r.readAsText(f)};
+/* Tackle box */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function cws(col){col=(col||"").toLowerCase();var K=[["green pumpkin","watermelon","shad","natural","ghost","pearl","smoke"],["chartreuse","white","bluegill","green pumpkin","pearl"],["black","blue","firetiger","chartreuse","white"]][S.clar],n=0;K.forEach(function(k){if(col.indexOf(k)>=0)n++});if(BF.craw&&/red|brown|orange|pumpkin/.test(col))n++;if(BF.shad&&/white|chrome|pearl|shad|silver/.test(col))n++;if(BF.bg&&/bluegill|bream|green|orange/.test(col))n++;return n}
+/* Bass Buddy’s Best Baits: the same list for every user. Edit this list to change it. */
+var BEST=[{"n": "Booyah Bait Spinner 3/8 oz (gold tandem willow)", "c": "Spinnerbait", "col": "shad gold shiner", "asin": "B003TI3V42"}, {"n": "6th Sense Panorama Soft Plastic Swimbait", "c": "Swimbait", "col": "Gizzard Shad", "asin": "B0CS4CMKL3"}, {"n": "Yamamoto Senko 5 in.", "c": "Ned rig or wacky worm", "col": "watermelon with green flake", "asin": "B000EQPBDQ"}, {"n": "Yamamoto Senko 5 in.", "c": "Ned rig or wacky worm", "col": "green pumpkin seed with red flakes", "asin": "B000EQPBDQ"}, {"n": "Yamamoto Senko 5 in.", "c": "Ned rig or wacky worm", "col": "green with chartreuse tip", "asin": "B000EQPBDQ"}, {"n": "Strike King Hack Attack Heavy Cover Jig 3/4 oz", "c": "Jig with craw trailer", "col": "", "asin": "B0043F0N8C"}, {"n": "River2Sea Whopper Plopper WPL90", "c": "Walking topwater or popper", "col": "", "asin": "B00R0QA6Y2"}, {"n": "Zoom Trick Worm 6 3/4 in. (pack of 20)", "c": "Texas-rig worm or creature", "col": "", "asin": "B003TT2ILS"}, {"n": "BOOYAH One Knocker", "c": "Lipless crankbait", "col": "", "asin": "B018KMB3S2"}, {"n": "H&H Single Spinner HHSS110-08", "c": "Spinnerbait", "col": "white", "asin": "B003CTOAIO"}, {"n": "H&H Single Spinner HHSS110-08", "c": "Spinnerbait", "col": "white/yellow skirt", "asin": "B003CTOAIO"}, {"n": "TRUSCEND Shadtale Easy Catch Swimbait", "c": "Swimbait", "col": "", "asin": "B08S6WVVL2"}, {"n": "Missile Baits D Bomb Creature", "c": "Texas-rig worm or creature", "col": "blue", "asin": "B081ZCPDD6"}, {"n": "Missile Baits D Bomb Creature", "c": "Texas-rig worm or creature", "col": "green pumpkin", "asin": "B081ZCPDD6"}, {"n": "Strike King KVD 1.5 Hard Knock Square Bill 3/8 oz", "c": "Squarebill crankbait", "col": "chartreuse and blue", "asin": "B018KMCNNQ"}, {"n": "Berkley PowerBait Power Worms", "c": "Texas-rig worm or creature", "col": "black with blue fleck", "asin": "B00EO96994"}, {"n": "Strike King Rage Bug 4 in.", "c": "Texas-rig worm or creature", "col": "black/blue fleck", "asin": "B00LDYOW0Q"}, {"n": "Strike King Rage Tail Toad", "c": "Texas-rig worm or creature", "col": "white", "asin": "B003THI2JC"}, {"n": "BOOYAH Buzz Buzzbait", "c": "Buzzbait", "col": "snow white shad", "asin": "B003ND5FO2"}];
+function hk(n,c){var t=((n||"")+"|"+(c||"")).toLowerCase(),x=0,i;for(i=0;i<t.length;i++)x=(x*31+t.charCodeAt(i))|0;return (x>>>0).toString(36)}
+function photoOf(k){var r=null;PH.forEach(function(x){if(x.k===k)r=x.img});if(r)return r;BEST.forEach(function(b){if(!r&&b.img&&hk(b.n,b.col)===k)r=b.img});return r}
+function openPhoto(k){var img=photoOf(k),m=PKM[k]||{n:"Bait",col:""};if(!img)return;$("pvi").src=img;$("pvi").alt=m.n;$("pvt").textContent=m.n+(m.col?" · "+m.col:"");$("pv").hidden=false;$("pvx").focus()}
+function closePhoto(){$("pv").hidden=true;$("pvi").removeAttribute("src")}
+async function thumb(f){try{var bm=await createImageBitmap(f),s=Math.min(1,480/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);var q=0.8,u=c.toDataURL("image/jpeg",q);while(u.length>150000&&q>0.4){q-=0.1;u=c.toDataURL("image/jpeg",q)}return u}catch(e){return ""}}
+function savePhoto(k,img){var id="p_"+k,v={id:id,k:k,img:img};
+ if(DB&&UID)DB.collection("data/users/"+UID).doc(id).set(v).catch(function(){$("bmsg").textContent="Couldn’t save the photo. Try a smaller one."});
+ else{PH=PH.filter(function(x){return x.k!==k});PH.push(v);saveLocal();after()}}
+function thBtn(k,label){var b=h("button","th"),im=document.createElement("img");b.type="button";im.src=photoOf(k);im.alt="";b.appendChild(im);b.setAttribute("aria-label","Show photo of "+label);b.onclick=function(){openPhoto(k)};return b}
+function ownTxt(name){var src=$("tsrc").value,anyp=false,parts=[];
+ function one(pool,label){var a=pool.filter(function(b){return b.c===name});if(!a.length)return;a.sort(function(x,y){return cws(y.col)-cws(x.col)});
+  parts.push(label+a.map(function(b){var k=hk(b.n,b.col),t=esc(b.n)+(b.col?" ("+esc(b.col)+")":"")+(cws(b.col)>0?" ✓":"");if(photoOf(k)){anyp=true;PKM[k]={n:b.n,col:b.col};return '<button type="button" class="pk" data-pk="'+k+'" aria-label="Show photo of '+esc(b.n)+'">'+t+"</button>"}return t}).join(", ")+".")}
+ if(src!=="mine")one(BEST,"Bass Buddy’s pick: ");if(src!=="best")one(TB,"You have: ");
+ if(!parts.length)return "";return " "+parts.join(" ")+" ✓ means the color fits today."+(anyp?" Tap an underlined bait to see its photo.":"")}
+var tlOpen=null;
+function asinOf(s){s=(s||"").trim();var m=/(?:\/dp\/|\/gp\/product\/|\/gp\/aw\/d\/|\/d\/)([A-Z0-9]{10})(?:[\/?#]|$)/i.exec(s);if(m)return m[1].toUpperCase();return /^[A-Z0-9]{10}$/i.test(s)?s.toUpperCase():""}
+/* Line and gear: edit this list to change the Line and Gear page. */
+var GEAR=[{"n": "Beyond Braid 8X No Fade Braided Line", "d": "Yellow, 8 strand, 20 lb", "link": "https://www.amazon.com/buy-for-me/product/B0HK8NF5TH?merchantId=A2HNLV2JYV3JD6&linkCode=ll2&tag=lurepicker-20&linkId=ab47564577dcc97a166db7753b052d7e&language=en_US&ref_=as_li_ss_tl"}, {"n": "Reaction Tackle 100% Fluorocarbon Fishing Line", "d": "Pro grade leader", "asin": "B07HDH9S14"}, {"n": "Berkley Trilene Big Game Monofilament Fishing Line", "d": "Fill spool", "asin": "B000B5A69Y"}, {"n": "Gamakatsu G-Finesse Hybrid Worm Hook 366214", "d": "Size 4/0", "asin": "B077GXWYFJ"}, {"n": "Gamakatsu Drop Shot Hook", "d": "Size 2", "asin": "B003FREILW"}, {"n": "Lew’s MACH Smash Baitcast Reel and Rod Combo", "d": "7 ft, 1-piece rod, right-hand retrieve", "asin": "B0G86NYJ5X"}, {"n": "Lew’s MACH Smash Spinning Reel and Rod Combo", "d": "7 ft, 2-piece rod", "asin": "B0G885LR7Z"}, {"n": "Evolution Fishing BallistiX Blade Runner Tackle Tray", "d": "", "asin": "B0G4VYDNJ9"}, {"n": "Beyond Fishing Hauler Tackle Bags", "d": "", "asin": "B0FB4C1VHD"}, {"n": "Beyond Fishing Pro Fishing Shears", "d": "6.5 in.", "asin": "B0FQPKQVWN"}, {"n": "Evolution Fishing BallistiX HANGR 3.7D Tackle Tray", "d": "", "asin": "B0DYXZDZ85"}, {"n": "Evolution Fishing BallistiX Terminal Tackle Tray", "d": "", "asin": "B0DYXRZSVV"}, {"n": "Reaction Tackle Clear Bait Bags for Soft Plastics", "d": "11 x 9.5 in.", "asin": "B0G6NQH5ZJ"}];
+function renderGear(){var L=$("glist"),v=V();if(!L)return;L.innerHTML="";$("gcnt").textContent="("+GEAR.length+")";
+ GEAR.forEach(function(g){var d=h("div","per"),lf=h("div","per-n");lf.appendChild(h("span","",g.n+(g.d?" · "+g.d:"")));d.appendChild(lf);
+  var ll=h("div","per-l"),a=h("a","","Shop at "+v.n);a.href=g.link?g.link:(g.asin&&v.p)?v.p(g.asin):v.u(g.n);a.target="_blank";a.rel="noopener noreferrer"+(v.on()?" sponsored":"");ll.appendChild(a);d.appendChild(ll);L.appendChild(d)})}
+function renderBest(){renderGear();
+ var L=$("blist"),v=V();L.innerHTML="";$("bcnt").textContent="("+BEST.length+")";
+ BEST.forEach(function(p){
+  var d=h("div","per"),have=TB.some(function(b){return b.n===p.n&&(b.col||"")===(p.col||"")}),btn=h("button","del",have?"In your box":"Add to my box");btn.type="button";btn.style.margin="0";btn.disabled=have;
+  btn.onclick=function(){put("t_",{n:p.n,c:p.c,col:p.col||"",asin:p.asin||"",ts:Date.now()},"tmsg")};
+  d.appendChild(h("span","",p.n+" · "+p.c+(p.col?" · "+p.col:"")));var r=h("div","per-r");r.appendChild(btn);d.appendChild(r);
+  var k=hk(p.n,p.col),ll=h("div","per-l"),a=h("a","","Shop at "+v.n);PKM[k]={n:p.n,col:p.col};a.href=p.link?p.link:(p.asin&&v.p)?v.p(p.asin):v.u(p.n);a.target="_blank";a.rel="noopener noreferrer"+(v.on()?" sponsored":"");ll.appendChild(a);
+  var sb=function(t,f){var q=h("button","del",t);q.type="button";q.style.minHeight="34px";q.onclick=f;return q},img=photoOf(k);
+  if(img)ll.insertBefore(thBtn(k,p.n),ll.firstChild);
+  ll.appendChild(sb(img?"Change photo":"Add photo",function(){bTarget=k;$("bmsg").textContent="";$("bphoto").click()}));
+  if(PH.some(function(x){return x.k===k}))ll.appendChild(sb("Remove my photo",function(){del("p_"+k)}));
+  d.appendChild(ll);L.appendChild(d)});
+}
+function renderT(){
+ var Lt=$("tlist");Lt.innerHTML="";$("tcnt").textContent=TB.length?"("+TB.length+")":"";
+ TB.slice().sort(function(x,y){return (x.c+x.n)<(y.c+y.n)?-1:1}).forEach(function(b){
+  var d=h("div","per"),x=h("button","del","Remove"),arm=false;x.type="button";x.style.margin="0";
+  x.onclick=function(){if(!arm){arm=true;x.textContent="Tap again"}else del(b.id)};
+  var r=h("div","per-r");r.appendChild(x);
+  var kk=hk(b.n,b.col),lf=h("div","per-n");PKM[kk]={n:b.n,col:b.col};if(photoOf(kk))lf.appendChild(thBtn(kk,b.n));lf.appendChild(h("span","",b.n+" · "+b.c+(b.col?" · "+b.col:"")));d.appendChild(lf);d.appendChild(r);
+  var ll=h("div","per-l"),sm=function(t,f){var q=h("button","del",t);q.type="button";q.style.minHeight="34px";q.onclick=f;return q};
+  if(b.asin){var al=h("a","","Linked to Amazon ("+b.asin+")");al.href=VEND[0].p(b.asin);al.target="_blank";al.rel="noopener noreferrer sponsored";ll.appendChild(al);ll.appendChild(sm("Remove link",function(){upd(b.id,{asin:""})}))}
+  else if(tlOpen===b.id){var ti=document.createElement("input");ti.type="text";ti.maxLength=300;ti.placeholder="Amazon product page address";ti.setAttribute("aria-label","Amazon link for "+b.n);var tm=h("span","weak","");tm.setAttribute("role","status");
+   ll.appendChild(ti);ll.appendChild(sm("Save link",function(){var a=asinOf(ti.value);if(!a){tm.textContent="No product code found. Paste the full amazon.com address.";return}tlOpen=null;upd(b.id,{asin:a});renderT()}));ll.appendChild(sm("Cancel",function(){tlOpen=null;renderT()}));ll.appendChild(tm)}
+  else ll.appendChild(sm("Add Amazon link",function(){tlOpen=b.id;renderT()}));
+  d.appendChild(ll);Lt.appendChild(d)});
+ renderBest();
+ render();
+}
+L.forEach(function(l){var o=document.createElement("option");o.value=l[0];o.textContent=l[0];$("tc").appendChild(o)});
+var sv="all";try{sv=localStorage.getItem("bsrc")||"all"}catch(e){}if(["all","best","mine"].indexOf(sv)<0)sv="all";$("tsrc").value=sv;$("tsrc").onchange=function(){try{localStorage.setItem("bsrc",this.value)}catch(e){}render()};
+VEND.forEach(function(v){var o=document.createElement("option");o.value=v.k;o.textContent=v.n;$("vend").appendChild(o)});$("vend").value=V().k;if(VEND.length<2)$("vend").parentNode.hidden=true;
+$("vend").onchange=function(){vk=this.value;try{localStorage.setItem("bpv",vk)}catch(e){}affSync();renderBest();render()};
+$("tadd").onclick=function(){var n=$("tn").value.trim();if(!n){$("tmsg").textContent="Enter a bait name.";return}var lv=$("tlink").value.trim(),as=asinOf(lv);if(lv&&!as){$("tmsg").textContent="No Amazon product code found. Paste the full product page address, or leave it blank.";return}put("t_",{n:n.slice(0,80),c:$("tc").value,col:$("tcol").value.trim().slice(0,40),asin:as,ts:Date.now()},"tmsg");$("tn").value="";$("tcol").value="";$("tlink").value="";$("tmsg").textContent="Added."};
+/* Live wind from the viewer's AccuWeather connector */
+var SV="AccuWeather®",LKEY={},D16=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"],TOWN={"Lake Fork":"Quitman, TX","Bois d’Arc":"Bonham, TX","Richland-Chambers":"Corsicana, TX","Cedar Creek":"Kemp, TX","Purtis Creek":"Eustace, TX","Callender Lake":"Murchison, TX","Lake Tawakoni":"Emory, TX","Lake Palestine":"Chandler, TX","Lake O’ the Pines":"Jefferson, TX","Lake Texoma":"Denison, TX","Ray Roberts":"Pilot Point, TX","Lewisville Lake":"Lewisville, TX","Eagle Mountain":"Azle, TX","Lake Conroe":"Conroe, TX","Sam Rayburn":"Jasper, TX","Toledo Bend":"Hemphill, TX","Choke Canyon":"Three Rivers, TX"};
+async function liveWind(){
+ var st=$("wlive"),b=$("wlv");st.textContent="Checking AccuWeather…";b.disabled=true;
+ try{
+  var M=await claude.use("mcp");if(!M){st.textContent="Live wind isn’t available in this view. Enter it by hand.";return}
+  var name=LK[lk][0],q=TOWN[name]||(LK[lk][1]+","+LK[lk][2]),key=LKEY[q];
+  if(!key){var r=await M.callTool(SV,"widgets-search-claude",{queryParams:{query:q}});var rs=r.payload&&r.payload.results;if(!rs||!rs.length){st.textContent="No weather location found for this lake. Enter wind by hand.";return}key=LKEY[q]=rs[0].locationKey}
+  var c=await M.callTool(SV,"widgets-current-claude",{queryParams:{locationKey:key,unit:"imperial"}});
+  var cc=c.payload&&c.payload.currentConditions,ex=cc&&cc.extended,w=ex&&ex.wind;
+  if(!w){st.textContent="No wind reading came back. Enter it by hand.";return}
+  var sp=typeof cc.windSpeedImperial==="number"?cc.windSpeedImperial:parseFloat((/(\d+(?:\.\d+)?)\s*mph/.exec(w)||[])[1]);
+  if(isNaN(sp)){st.textContent="Couldn’t read the wind speed. Enter it by hand.";return}
+  var dm=/^([NSEW]{1,3})\b/.exec(w),di=dm?D16.indexOf(dm[1]):-1;
+  WS=Math.max(0,Math.min(30,Math.round(sp)));if(di>=0)WD=Math.round(di/2)%8;
+  $("ws").value=WS;[].forEach.call(wdc.children,function(x,j){x.setAttribute("aria-pressed",j===WD)});
+  windUI();render();
+  st.textContent="Live from AccuWeather ("+(TOWN[name]||name)+(cc.now?", "+cc.now:"")+"): "+w+(ex.gusts?", gusts "+ex.gusts:"")+".";
+ }catch(e){
+  var k=e&&e.code;
+  st.textContent=(k==="needs_reauth"||k==="server_not_connected")?"AccuWeather isn’t connected. Connect it in Claude, then reload.":(k==="approval_required"||k==="consent_required"||k==="not_granted")?"Allow AccuWeather access when asked, then tap again.":(k==="rate_limited"||k==="server_unavailable"||k==="upstream_error")?"AccuWeather didn’t respond. Try again in a moment.":"Couldn’t get live wind. Enter it by hand.";
+ }finally{b.disabled=false}
+}
+$("wlv").onclick=liveWind;
+(async function(){try{if(typeof claude!=="undefined"){var M=await claude.use("mcp");if(M)$("wlv").hidden=false}}catch(e){}})();
+(async function(){
+ try{if(typeof claude!=="undefined"){DB=await claude.use("db");var U=await claude.use("user");UID=DB&&U?await U.id():null}}catch(e){DB=null;UID=null}
+ if(DB&&UID){
+  $("jstore").textContent="Saved to your account. Only you can see your entries.";
+  DB.collection("data/users/"+UID).onSnapshot(function(s){J=[];CL=[];W=[];TB=[];CT=[];PH=[];s.docs.forEach(function(d){var v=d.data();if(d.id.indexOf("j_")===0)J.push(v);else if(d.id.indexOf("l_")===0)CL.push(v);else if(d.id.indexOf("w_")===0)W.push(v);else if(d.id.indexOf("t_")===0)TB.push(v);else if(d.id.indexOf("k_")===0)CT.push(v);else if(d.id.indexOf("p_")===0)PH.push(v)});after()},function(){DB=null;loadLocal()});
+ }else loadLocal();
+})();
+
+/* Conditions score: reuses the Lures page settings, plus barometer and water level */
+var SCP=[["auto","Use weather trend"],["slowfall","Slowly falling"],["steady","Steady"],["fastfall","Falling fast"],["rising","Rising"],["postfront","High after a front"]],
+SCV=[["","Not sure"],["stable","Stable"],["slowrise","Rising slowly"],["falling","Falling"],["flood","Rising fast"]],
+SCS={p:"auto",v:""};
+try{var _s=JSON.parse(localStorage.getItem("bscore")||"{}");if(_s.p)SCS.p=_s.p;if(_s.v!==undefined)SCS.v=_s.v}catch(e){}
+function scChips(id,opts,key){var c=$(id);opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=o[1];b.setAttribute("aria-pressed",SCS[key]===o[0]);b.onclick=function(){SCS[key]=o[0];[].forEach.call(c.children,function(x,j){x.setAttribute("aria-pressed",opts[j][0]===o[0])});try{localStorage.setItem("bscore",JSON.stringify(SCS))}catch(e){}renderScore()};c.appendChild(b)})}
+var SCPT={slowfall:[90,"Slowly falling ahead of a front often turns fish on."],steady:[75,"Stable pressure keeps fish predictable."],fastfall:[70,"Can bring a short feeding burst before the front, then a slowdown."],rising:[55,"Fish are adjusting. Slow down and downsize."],postfront:[35,"High pressure after a front is the toughest. Fish slow and tight to cover."]},
+SCVT={stable:[80,"Stable water keeps fish settled."],slowrise:[70,"A slow rise pulls fish into freshly flooded cover."],falling:[55,"Falling water pushes fish toward deeper edges."],flood:[30,"Fast-rising muddy water scatters fish. Look for slack, clearer pockets."]};
+function scTemp(t){
+ if(t<45)return[20,"Cold and sluggish. Fish slow, deep and near the bottom."];
+ if(t<50)return[35,"Cool. Slow baits near deeper structure."];
+ if(t<58)return[55,"Prespawn. Fish stage on points and creek channels."];
+ if(t<70)return[95,"Prime range. Bass are shallow and feeding around cover."];
+ if(t<78)return[85,"Active. Cover, edges and moving baits work well."];
+ if(t<86)return[65,"Summer pattern. Fish early and late, or go deeper and find shade."];
+ return[40,"Very warm. Fish deep, in shade or near moving water at low light."]}
+function scWind(){var s,t;
+ if(WS<=3){s=55;t="Calm. Fish spread out; try finesse baits near cover."}
+ else if(WS<=12){s=90;t="Light chop. Fish the wind-blown banks where bait stacks up."}
+ else if(WS<=20){s=70;t="Windy. Work wind-blown points with heavier baits."}
+ else{s=35;t="Very windy. Tough to fish; find protected coves."}
+ if(WS>3&&(WD===0||WD===7))t+=" North winds often follow a front.";
+ return[s,t]}
+function scMoon(){var P={};new Intl.DateTimeFormat("en-US",{timeZone:TZ,year:"numeric",month:"numeric",day:"numeric"}).formatToParts(Date.now()).forEach(function(x){P[x.type]=+x.value});
+ var h=mid(P.year,P.month-1,P.day+dayO)+432e5,d=dd(h),el=norm(moon(d).lon-sun(d).lon),c=Math.abs(Math.cos(el));
+ return[Math.round(60+25*c),mp(h)+(c>.8?". Near new or full, so feeding windows tend to be stronger.":c<.4?". Quarter moon, average influence.":".")]}
+function scCol(v){return v>=70?"var(--good)":v>=50?"var(--mid)":"var(--bad)"}
+function renderScore(){
+ if(!$("scn")||!SCS)return;
+ var t=+$("t").value,rows=[],night=TE<=SRH-0.5||TS>=SSH+0.5;
+ rows.push(["Water temp",t+"°F",25].concat(scTemp(t)));
+ var pk=SCS.p==="auto"?["steady","slowfall","postfront"][S.front]:SCS.p;
+ rows.push(["Barometer",SCS.p==="auto"?"from weather trend":"",20].concat(SCPT[pk]));
+ rows.push(["Wind",WS+" mph"+(WS>3?" "+AB[WD]:""),15].concat(scWind()));
+ rows.push(["Sky",G[1].o[S.sky],10].concat(S.sky===1?[90,"Overcast keeps bass roaming and feeding shallow longer."]:[55,"Bright sun pushes bass to shade and deeper water."]));
+ rows.push(["Clarity",G[0].o[S.clar],10].concat([[65,"Clear water: natural colors and lighter line."],[85,"Ideal clarity for most baits."],[45,"Muddy: use noise, vibration and bold colors near cover."]][S.clar]));
+ if(SCS.v)rows.push(["Water level",SCV.filter(function(o){return o[0]===SCS.v})[0][1],10].concat(SCVT[SCS.v]));
+ rows.push(["Time",ft(TS)+" – "+ft(TE),5].concat(S.time===1?[55,"Mostly midday. Target shade and deeper structure."]:night?[65,"Night. Dark, noisy baits around lights and shallow flats."]:[90,"Low light around sunrise or sunset is prime time."]));
+ rows.push(["Moon","",5].concat(scMoon()));
+ var tw=0,ts=0;rows.forEach(function(r){tw+=r[2];ts+=r[2]*r[3]});
+ var s=Math.round(ts/tw),cl=scCol(s);
+ $("scn").textContent=s;$("scn").style.color=cl;
+ $("scl").textContent=s>=80?"Excellent bite window":s>=65?"Good conditions":s>=50?"Fair, be patient":"Tough conditions";
+ $("scw").textContent=LK[lk][0]+" · "+$("dl").textContent;
+ $("scb").style.width=s+"%";$("scb").style.background=cl;
+ $("scd").innerHTML=rows.map(function(r){return '<div class="sc-row"><div class="sc-rh"><span>'+r[0]+(r[1]?' <small>'+esc(r[1])+'</small>':'')+'</span><span style="color:'+scCol(r[3])+'">'+r[3]+'</span></div><p class="sc-tip">'+r[4]+'</p></div>'}).join("")+'<p class="weak small" style="margin-top:10px">Rules of thumb, weighted toward water temp and pressure. Structure, cover and fishing pressure still matter most.</p>';
+}
+scChips("scp",SCP,"p");scChips("scv",SCV,"v");
+render();fillLakes();sol();renderJ();renderScore();
+tab(5);
+</script>
+</body>
+</html>
