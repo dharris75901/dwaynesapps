@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu Maker</title>
+<meta name="description" content="Plan a week of meals for two on a Mediterranean, keto, carnivore or heart-healthy diet, with a shopping list, food journal and health log.">
+<meta name="theme-color" content="#3e4b25">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, practical kitchen tool; calm, a little homey.
+   IDEA: the week's menu board on the fridge, with a recipe-card box beside it.
+   PICTURE: the live week board itself — seven day cards, three meals each.
+   COLOUR and TYPE: olive dominant, butter support, tomato accent; Young Serif titles, Figtree body.
+   LAYOUT: olive header band with diet switch, sticky tabs, one working view at a time, sheets for detail. */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#14170f);--card:light-dark(#fff,#1d2117);--ink:light-dark(#1f2416,#eef0e6);--mut:light-dark(#646b58,#a3aa94);--line:light-dark(#e6e2d4,#323826);--ol:light-dark(#3e4b25,#2b3519);--ol2:light-dark(#566a2e,#b5c98a);--bt:light-dark(#f4e7b6,#3b3520);--tm:light-dark(#cf4126,#ff7a5c);--btn:light-dark(#3e4b25,#b5c98a);--btnink:light-dark(#fff,#14170f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tm);outline-offset:2px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--btn);color:var(--btnink);font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+label{font-size:14px;font-weight:600;color:var(--mut);display:block;margin:10px 0 4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+.muted{color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:var(--ol);color:#f6f3e4;padding:18px 0 16px}
+.toprow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.top h1{font-size:clamp(30px,5vw,44px);color:#fff}
+.home{color:#d9dcc6;font-size:14px;text-decoration:none;display:inline-block;margin-bottom:4px}
+.top .sub{font-size:15px;color:#d9dcc6;margin-top:4px}
+.diet{display:flex;background:rgba(0,0,0,.22);border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
+.diet button{min-height:40px;border:0;border-radius:10px;padding:0 14px;background:transparent;color:#eef0e0;font-weight:600}
+.diet button[aria-pressed=true]{background:#f4e7b6;color:#2b3519}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.tabs button{flex:none;min-height:48px;padding:0 14px;border:0;background:none;font-weight:600;color:var(--mut);border-bottom:3px solid transparent}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--tm)}
+#status{font-size:13px;color:var(--mut);padding:6px 0 0;min-height:24px}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div class="toprow">
+   <div><a href="/" class="home">‹ Dwayne's Apps</a><h1>Menu Maker</h1><div class="sub">Meals for two adults · plan, shop, journal, weigh in</div></div>
+   <div class="diet" role="group" aria-label="Diet">
+    <button data-diet="med">Mediterranean</button><button data-diet="keto">Keto</button><button data-diet="carn">Carnivore</button><button data-diet="heart">Heart-Healthy</button>
+   </div>
+  </div>
+ </div>
+</header>
+<nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
+ <button role="tab" data-tab="week">Week menu</button><button role="tab" data-tab="recipes">Recipes</button><button role="tab" data-tab="shop">Shopping list</button><button role="tab" data-tab="journal">Journal</button><button role="tab" data-tab="weight">Health metrics</button>
+</div></nav>
+<div class="wrap"><div id="status" aria-live="polite"></div></div>
+
+<style>
+main{padding-bottom:40px}
+.view[hidden]{display:none}
+.vhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:8px 0 16px}
+.vhead h2{font-size:clamp(24px,3.5vw,32px)}
+.wknav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.day{background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.day.today{border-color:var(--tm)}
+.day h3{font-size:19px;padding:12px 14px 10px;background:var(--bt);display:flex;justify-content:space-between;align-items:baseline}
+.day h3 small{font:500 13px Figtree,sans-serif;color:var(--mut)}
+.slot{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:10px 14px;min-height:58px}
+.slot .k{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.02em}
+.slot .n{font-weight:600;line-height:1.3}
+.slot .n.empty{color:var(--mut);font-weight:500}
+.slot:hover{background:light-dark(#faf7ec,#232818)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.d-med{background:#6f8a3a}.d-keto{background:#d9a72b}.d-carn{background:#b8321c}.d-heart{background:#2f7fa8}
+</style>
+<main class="wrap">
+<section class="view" id="v-week">
+ <div class="vhead">
+  <h2 id="wkTitle">This week</h2>
+  <div class="wknav">
+   <button class="btn ghost sm" id="wkPrev" aria-label="Previous week">‹ Prev</button>
+   <button class="btn ghost sm" id="wkNow">This week</button>
+   <button class="btn ghost sm" id="wkNext" aria-label="Next week">Next ›</button>
+   <button class="btn sm" id="autofill">Fill empty meals</button>
+   <button class="btn ghost sm" id="clearWk">Clear week</button>
+  </div>
+ </div>
+ <div class="board" id="board"></div>
+ <p class="muted">Tap any meal to choose a recipe. "Fill empty meals" uses your favorites first, then other recipes for your diet.</p>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.filters input{max-width:260px}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ol2);border-color:var(--ol2);color:var(--btnink)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.rc{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 50px 14px 14px;text-align:left;width:100%;min-height:92px}
+.rc .n{font-family:"Young Serif",Georgia,serif;font-size:18px;line-height:1.2}
+.rc .m{font-size:13px;color:var(--mut);margin-top:6px}
+.star{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;font-size:24px;color:var(--mut);line-height:1}
+.star[aria-pressed=true]{color:#e0a400}
+.links{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:4px 18px}
+.links li{padding:8px 0;border-bottom:1px solid var(--line)}
+.links a{color:var(--ol2);font-weight:700;display:block}
+.links span{font-size:13px;color:var(--mut)}
+.empty-note{padding:24px;border:1.5px dashed var(--line);border-radius:14px;color:var(--mut);text-align:center}
+</style>
+<section class="view" id="v-recipes" hidden>
+ <div class="vhead"><h2>Recipe box</h2>
+  <div class="wknav"><button class="btn" id="scanBtn" hidden>Scan a recipe card</button><button class="btn" id="addBtn">Add a recipe</button></div>
+ </div>
+ <input type="file" id="scanFile" accept="image/*" capture="environment" hidden>
+ <div class="filters">
+  <input type="search" id="rSearch" placeholder="Search recipes" aria-label="Search recipes">
+  <button class="chip" id="fMine" aria-pressed="false">My recipes</button><button class="chip" id="fFav" aria-pressed="false">★ Favorites</button>
+  <button class="chip" data-meal="" aria-pressed="true">All meals</button><button class="chip" data-meal="B" aria-pressed="false">Breakfast</button><button class="chip" data-meal="L" aria-pressed="false">Lunch</button><button class="chip" data-meal="D" aria-pressed="false">Dinner</button>
+  <button class="chip" id="fAll" aria-pressed="false">Show all diets</button>
+ </div>
+ <div class="rgrid" id="rgrid"></div>
+ <p class="muted">Starter recipes are included for each diet and are written for two servings. Your own recipes are scaled to two adults automatically.</p>
+ <div class="panel" style="margin-top:18px">
+  <h3>Find more recipes</h3>
+  <p class="muted" style="margin:4px 0 10px">Open a site, find a recipe you like, then tap <b>Add a recipe</b> and copy in the ingredients and steps.</p>
+  <ul class="links">
+   <li><a href="https://recipes.heart.org/en/" target="_blank" rel="noopener">American Heart Association recipes</a><span>Heart-healthy recipes by meal and course</span></li>
+   <li><a href="https://healthyeating.nhlbi.nih.gov/" target="_blank" rel="noopener">NIH Keep the Beat recipes</a><span>Free heart-healthy and DASH recipes</span></li>
+   <li><a href="https://millionhearts.hhs.gov/learn-prevent/recipes.html" target="_blank" rel="noopener">Million Hearts recipes</a><span>Government picks; low-sodium ones are marked</span></li>
+   <li><a href="https://www.mayoclinic.org/healthy-living/recipes/low-fat-recipes/RCS-20077196" target="_blank" rel="noopener">Mayo Clinic recipes</a><span>Low-fat recipes with nutrition facts</span></li>
+   <li><a href="https://health.clevelandclinic.org/tag/heart-healthy-recipes" target="_blank" rel="noopener">Cleveland Clinic heart-healthy recipes</a><span>Recipes from their dietitians</span></li>
+   <li><a href="https://www.eatingwell.com/recipes/" target="_blank" rel="noopener">EatingWell</a><span>Big library, including Mediterranean and keto</span></li>
+  </ul>
+ </div>
+</section>
+
+<style>
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+.aisle{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:6px 14px 10px}
+.aisle h3{font-size:19px;padding:8px 0;border-bottom:1px solid var(--line)}
+.it{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.it:last-child{border-bottom:0}
+.it input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--ol2)}
+.it .q{margin-left:auto;font-weight:700;white-space:nowrap;text-align:right}
+.it.done span{text-decoration:line-through;color:var(--mut)}
+.it small{display:block;color:var(--mut);font-size:13px}
+</style>
+<section class="view" id="v-shop" hidden>
+ <div class="vhead"><h2 id="shopTitle">Shopping list</h2>
+  <div class="wknav"><button class="btn" id="copyList">Copy list</button><button class="btn ghost" id="hideDone" aria-pressed="false">Hide checked</button><button class="btn ghost" id="uncheck">Uncheck all</button></div>
+ </div>
+ <p class="muted" id="shopNote"></p>
+ <div class="shop" id="shop"></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.panel h3{font-size:21px;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.entry{border-bottom:1px solid var(--line);padding:12px 0}
+.entry:last-child{border-bottom:0}
+.entry .d{font-weight:700}
+.entry p{margin:4px 0 6px;white-space:pre-wrap}
+.lnk{border:0;background:none;color:var(--tm);font-weight:600;padding:6px 8px 6px 0;min-height:36px;font-size:14px}
+.rate{display:flex;gap:6px}
+.rate button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.rate button[aria-pressed=true]{background:var(--bt);border-color:var(--tm)}
+</style>
+<section class="view" id="v-journal" hidden>
+ <div class="vhead"><h2>Food journal</h2></div>
+ <div class="two">
+  <form class="panel" id="jForm">
+   <h3 id="jFormTitle">New entry</h3>
+   <label for="jDate">Date</label><input type="date" id="jDate" required>
+   <label>Energy today</label><div class="rate" id="jRate"></div>
+   <label for="jText">What we ate, how we felt</label><textarea id="jText" rows="6" placeholder="Cravings, energy, sleep, wins…"></textarea>
+   <div class="row"><button class="btn" type="submit">Save entry</button><button class="btn ghost" type="button" id="jCancel" hidden>Cancel edit</button></div>
+  </form>
+  <div class="panel"><h3>Entries</h3><div id="jList"></div></div>
+ </div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-bottom:14px}
+.stat{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat .v{font-family:"Young Serif",Georgia,serif;font-size:clamp(26px,4vw,34px);line-height:1.1}
+.stat .l{font-size:13px;color:var(--mut)}
+.fig{position:relative;min-height:300px;background:var(--card);border:1.5px solid var(--line);border-radius:16px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:8px 0 18px}
+.wl{width:100%;border-collapse:collapse;font-size:15px}
+.wl td,.wl th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.wl td.num,.wl th.num{text-align:right;white-space:nowrap}
+.wl th{font-size:13px;color:var(--mut)}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+</style>
+<section class="view" id="v-weight" hidden>
+ <div class="vhead"><h2>Health metrics</h2></div>
+ <div class="filters" role="group" aria-label="Metric"><button class="chip" data-metric="weight">Weight</button><button class="chip" data-metric="waist">Waist</button><button class="chip" data-metric="bp">Blood pressure</button></div>
+ <div class="stats" id="wStats"></div>
+ <div class="fig" id="wFig"><svg id="wSvg" role="img" aria-label="Chart over time"></svg></div>
+ <div class="legend" id="wLegend"></div>
+ <div class="two">
+  <form class="panel" id="wForm">
+   <h3>Log today's numbers</h3>
+   <label for="wWho">Who</label><select id="wWho"></select>
+   <label for="wDate">Date</label><input type="date" id="wDate" required>
+   <div class="mgrid">
+    <div><label for="wVal">Weight (lb)</label><input type="number" id="wVal" step="0.1" min="50" max="700" inputmode="decimal"></div>
+    <div><label for="wWaist">Waist (in)</label><input type="number" id="wWaist" step="0.25" min="15" max="90" inputmode="decimal"></div>
+    <div><label for="wSys">BP top number</label><input type="number" id="wSys" min="60" max="260" inputmode="numeric" placeholder="e.g. 120"></div>
+    <div><label for="wDia">BP bottom number</label><input type="number" id="wDia" min="30" max="160" inputmode="numeric" placeholder="e.g. 80"></div>
+    <div><label for="wPulse">Pulse (optional)</label><input type="number" id="wPulse" min="25" max="250" inputmode="numeric"></div>
+   </div>
+   <p class="muted">Fill in whatever you measured — blanks are skipped. Measure your waist at the belly button, relaxed, after breathing out.</p>
+   <div class="row"><button class="btn" type="submit">Save reading</button></div>
+   <label for="n0">Names</label>
+   <div class="row" style="margin-top:0"><input id="n0" aria-label="First adult's name"><input id="n1" aria-label="Second adult's name"></div>
+  </form>
+  <div class="panel"><h3>History</h3><div style="overflow-x:auto"><table class="wl"><thead><tr><th>Date</th><th>Who</th><th class="num">Weight</th><th class="num">Waist</th><th class="num">BP</th><th class="num">Pulse</th><th></th></tr></thead><tbody id="wList"></tbody></table></div></div>
+ </div>
+</section>
+<div class="panel" id="backup" style="margin-top:28px">
+ <h3>Back up your data</h3>
+ <p class="muted" style="margin:4px 0 0">Your recipes, menus, journal and health numbers are saved on this phone or computer only. Copy a backup now and then, and paste it into a note or email to yourself. Restore it here on a new phone.</p>
+ <div class="row"><button class="btn ghost sm" id="bkCopy">Copy backup</button><button class="btn ghost sm" id="bkRestore">Restore from backup</button></div>
+</div>
+</main>
+
+<style>
+footer{border-top:1.5px solid var(--line);padding:18px 0 28px;font-size:13px;color:var(--mut);text-align:center}
+#sheet{position:fixed;inset:0;z-index:20;background:rgba(15,18,10,.55);display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+#sheet .in{background:var(--bg);width:min(720px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px max(4vw,16px) 28px}
+@media(min-width:700px){#sheet{align-items:center}#sheet .in{border-radius:20px}}
+.sh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:10px}
+.sh h2{font-size:clamp(22px,3.5vw,30px)}
+.x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:20px;flex:none}
+.pick{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:8px;min-height:52px}
+.pick b{font-weight:600}
+.ing{padding-left:20px}.ing li{margin:3px 0}
+ol.steps li{margin:6px 0}
+.grid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--tm);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;z-index:30;max-width:90vw}
+#toast[hidden]{display:none}
+</style>
+<footer>© 2026 Dwayne Harris · Created by Dwayne Harris</footer>
+<div id="sheet" hidden><div class="in" role="dialog" aria-modal="true" id="sheetIn"></div></div>
+<div id="toast" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DIETS={med:'Mediterranean',keto:'Keto',carn:'Carnivore',heart:'Heart-Healthy'},MEALS={B:'Breakfast',L:'Lunch',D:'Dinner'};
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const R=(id,diet,meal,name,ing,steps)=>({id,diet,meal,name,servings:2,ing,steps,builtin:true});
+const BUILT=[
+R('m1','med','B','Greek yogurt berry bowl',['2 cup plain Greek yogurt','1 cup mixed berries','1/4 cup walnuts','2 tsp honey'],['Spoon yogurt into two bowls.','Top with berries and walnuts, then drizzle with honey.']),
+R('m2','med','B','Spinach and feta omelet',['5 eggs','2 cup baby spinach','1/3 cup feta cheese','1 cup cherry tomatoes','1 tbsp olive oil','1/4 tsp salt'],['Wilt spinach in olive oil.','Pour in beaten eggs with salt; cook gently.','Add feta and halved tomatoes, fold and split in two.']),
+R('m3','med','L','Chickpea Greek salad',['1 can chickpeas','1 cucumber','1 cup cherry tomatoes','1/4 red onion','1/4 cup kalamata olives','1/3 cup feta cheese','2 tbsp olive oil','1 lemon','1 tsp dried oregano'],['Rinse chickpeas; chop the vegetables.','Toss with olives, feta, olive oil, lemon juice and oregano.']),
+R('m4','med','L','Lemony lentil soup',['1 cup dried lentils','1 onion','2 carrots','2 stalk celery','2 clove garlic','4 cup vegetable broth','1 tsp ground cumin','2 cup baby spinach','1 lemon','2 tbsp olive oil'],['Soften onion, carrot, celery and garlic in olive oil.','Add lentils, broth and cumin; simmer 25 minutes.','Stir in spinach and lemon juice.']),
+R('m5','med','D','Lemon herb salmon and roasted vegetables',['2 salmon fillets','1 zucchini','1 red bell pepper','1/2 red onion','2 tbsp olive oil','1 lemon','2 clove garlic','1 tsp dried oregano','1/4 tsp salt'],['Heat oven to 425°F. Toss chopped vegetables with oil and salt; roast 15 minutes.','Add salmon with garlic, lemon and oregano; roast 12 minutes more.']),
+R('m6','med','D','Chicken souvlaki with tzatziki',['1 lb chicken breast','2 tbsp olive oil','1 lemon','2 clove garlic','1 tsp dried oregano','1/2 cup plain Greek yogurt','1/2 cucumber','1 tbsp fresh dill','1 cup cherry tomatoes'],['Marinate cubed chicken in oil, lemon, garlic and oregano.','Grill or pan-sear until cooked through.','Stir grated cucumber and dill into yogurt; serve with tomatoes.']),
+R('m7','med','D','Shrimp and white bean skillet',['3/4 lb shrimp','1 can white beans','2 cup baby spinach','1 cup cherry tomatoes','3 clove garlic','2 tbsp olive oil','1/4 tsp red pepper flakes','1 lemon'],['Sizzle garlic and pepper flakes in oil.','Add shrimp; cook 2 minutes per side.','Add beans, tomatoes and spinach; finish with lemon.']),
+R('m8','med','L','Hummus and veggie plate',['1 cup hummus','1 cucumber','1 red bell pepper','1 cup cherry tomatoes','1/4 cup kalamata olives','2 whole wheat pita'],['Slice the vegetables and warm the pita.','Plate everything around the hummus.']),
+R('k1','keto','B','Bacon, eggs and avocado',['6 slice bacon','4 eggs','1 avocado','1 tbsp butter'],['Cook bacon until crisp.','Fry eggs in butter; serve with sliced avocado.']),
+R('k2','keto','B','Spinach mushroom frittata',['6 eggs','1/4 cup heavy cream','2 cup baby spinach','1 cup mushrooms','1/2 cup shredded cheddar','1 tbsp butter'],['Sauté mushrooms and spinach in butter in an oven-safe pan.','Pour in eggs whisked with cream; top with cheddar.','Bake at 375°F for 15 minutes.']),
+R('k3','keto','L','Cobb salad',['1 head romaine lettuce','1/2 lb chicken breast','4 slice bacon','2 eggs','1 avocado','1/4 cup blue cheese','1 cup cherry tomatoes','3 tbsp ranch dressing'],['Cook chicken and bacon; hard-boil eggs.','Chop and arrange everything over lettuce; dress.']),
+R('k4','keto','L','Tuna-stuffed avocados',['2 can tuna','2 avocado','2 tbsp mayonnaise','1 stalk celery','1 lemon'],['Mix tuna, mayo, diced celery and lemon juice.','Halve avocados and pile in the tuna.']),
+R('k5','keto','D','Garlic butter steak and asparagus',['2 sirloin steaks','1 bunch asparagus','3 tbsp butter','3 clove garlic','1/4 tsp salt'],['Sear salted steaks 4 minutes per side; rest.','Cook asparagus in the same pan with butter and garlic; spoon over steak.']),
+R('k6','keto','D','Creamy Tuscan chicken',['1 lb chicken thighs','1/2 cup heavy cream','1/4 cup parmesan cheese','1/4 cup sun-dried tomatoes','2 cup baby spinach','2 clove garlic','1 tbsp olive oil'],['Brown chicken in oil; set aside.','Add garlic, cream, parmesan and sun-dried tomatoes; simmer.','Stir in spinach and return chicken.']),
+R('k7','keto','D','Zucchini noodle shrimp scampi',['3/4 lb shrimp','3 zucchini','3 tbsp butter','3 clove garlic','1 lemon','1/4 cup parmesan cheese','1/4 tsp red pepper flakes'],['Spiralize zucchini.','Cook shrimp in butter with garlic and pepper flakes.','Toss in zucchini 2 minutes; finish with lemon and parmesan.']),
+R('k8','keto','D','Pork chops with cauliflower mash',['2 pork chops','1 head cauliflower','3 tbsp butter','1/4 cup sour cream','1/2 cup shredded cheddar','1/4 tsp salt'],['Steam cauliflower; mash with butter, sour cream and cheddar.','Season and pan-sear chops 5 minutes per side.']),
+R('c1','carn','B','Steak and eggs',['1 lb sirloin steak','4 eggs','2 tbsp butter'],['Sear steak to your liking; rest.','Fry eggs in butter in the same pan.']),
+R('c2','carn','B','Bacon and egg butter scramble',['6 slice bacon','6 eggs','2 tbsp butter'],['Cook and chop bacon.','Scramble eggs slowly in butter; fold in bacon.']),
+R('c3','carn','L','Cheddar beef patties',['1 lb ground beef','2 slice cheddar cheese','1/4 tsp salt'],['Form four patties and salt them.','Sear 4 minutes per side; melt cheddar on top.']),
+R('c4','carn','D','Butter-basted ribeye',['2 ribeye steaks','3 tbsp butter','1/4 tsp salt'],['Salt steaks and sear in a hot pan.','Add butter and baste for the last 2 minutes; rest 5 minutes.']),
+R('c5','carn','L','Crispy pork belly bites',['1 lb pork belly','1/4 tsp salt'],['Cube and salt pork belly.','Roast at 400°F for 35 to 40 minutes until crisp.']),
+R('c6','carn','D','Butter-seared salmon',['2 salmon fillets','3 tbsp butter','1/4 tsp salt'],['Sear salmon skin-side down 5 minutes.','Flip, add butter and baste 2 minutes.']),
+R('c7','carn','D','Slow-roasted chuck roast',['1 1/2 lb chuck roast','2 cup beef broth','1/4 tsp salt'],['Salt and sear the roast on all sides.','Add broth, cover and cook at 300°F for 3 hours.']),
+R('c8','carn','D','Lamb chops with butter',['6 lamb chops','2 tbsp butter','1/4 tsp salt'],['Salt chops; sear 3 minutes per side.','Finish with butter.']),
+R('h1','heart','B','Overnight oats with berries',['1 cup rolled oats','1 1/2 cup skim milk','1 cup mixed berries','2 tbsp ground flaxseed','1/4 cup walnuts'],['Stir oats, milk and flaxseed together in two jars; refrigerate overnight.','Top with berries and walnuts in the morning.']),
+R('h2','heart','B','Veggie egg-white scramble',['6 egg whites','1 cup baby spinach','1/2 red bell pepper','1/4 red onion','1 tsp olive oil','2 slice whole grain bread'],['Soften pepper and onion in olive oil; add spinach.','Scramble in the egg whites; serve with whole grain toast. Season with pepper and herbs instead of salt.']),
+R('h3','heart','L','Black bean and quinoa bowl',['1 cup quinoa','1 can no-salt-added black beans','1 cup cherry tomatoes','1 avocado','1 lime','1/4 cup fresh cilantro','1 tsp ground cumin'],['Cook quinoa in water.','Rinse beans; toss with quinoa, cumin and lime juice.','Top with tomatoes, avocado and cilantro.']),
+R('h4','heart','L','Turkey and avocado wrap',['1/2 lb roasted turkey breast','2 whole wheat tortillas','1 avocado','2 cup romaine lettuce','1 tomato'],['Slice turkey (home-roasted or low-sodium, not regular deli meat).','Mash avocado onto tortillas; add turkey, lettuce and tomato; roll up.']),
+R('h5','heart','D','Baked salmon, brown rice and broccoli',['2 salmon fillets','1 cup brown rice','1 head broccoli','1 lemon','1 tbsp olive oil','1 tsp dried dill'],['Cook brown rice.','Bake salmon with lemon and dill at 400°F for 12 to 15 minutes.','Steam broccoli and drizzle with olive oil.']),
+R('h6','heart','D','Herb chicken with sweet potatoes',['3/4 lb chicken breast','2 sweet potatoes','2 zucchini','2 tbsp olive oil','1 tsp dried rosemary','2 clove garlic'],['Heat oven to 425°F. Cube sweet potatoes and zucchini; toss with oil and rosemary.','Roast 15 minutes, add chicken with garlic, and roast 20 minutes more.']),
+R('h7','heart','D','No-salt-added turkey chili',['1 lb lean ground turkey','1 can no-salt-added kidney beans','1 can no-salt-added diced tomatoes','1 onion','1 red bell pepper','1 tbsp chili powder','1 tsp ground cumin'],['Brown turkey with onion and pepper.','Add beans, tomatoes and spices; simmer 25 minutes. Makes leftovers for lunch.']),
+R('h8','heart','D','Cod with tomatoes and spinach',['2 cod fillets','1 cup cherry tomatoes','2 cup baby spinach','2 clove garlic','1 tbsp olive oil','1 lemon'],['Sauté garlic and tomatoes in olive oil until they burst.','Nestle in cod, cover and cook 8 to 10 minutes.','Stir in spinach and finish with lemon.'])];
+
+// ---------- state ----------
+const S={diet:'med',fav:[],names:['Adult 1','Adult 2']};
+const D={recipes:{},plans:{},journal:{},weights:{}};
+let db=null,base='',ready=false,local=false;
+let fMine=false;
+let wk=monday(new Date()),tab='week',fMeal='',fFav=false,fAll=false,hideDone=false,editJ=null,rateJ=0;
+const LSK='menumaker.v1';
+
+function pad(n){return String(n).padStart(2,'0')}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function parseYmd(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function monday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+function fmtD(d,o){return d.toLocaleDateString(undefined,o||{month:'short',day:'numeric'})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+function status(t){$('#status').textContent=t||''}
+
+// ---------- storage ----------
+let q=Promise.resolve();
+function persist(col,id){
+ if(!ready){toast('Still loading your saved data — try again in a moment');return false}
+ if(local){try{localStorage.setItem(LSK,JSON.stringify({S,D}))}catch(e){}return true}
+ const path=col==='settings'?base+'/settings':base+'/lists/'+col+'/'+id;
+ const val=col==='settings'?{...S}:D[col][id];
+ q=q.then(()=>val?db.doc(path).set(val):db.doc(path).delete()).catch(()=>toast('Couldn’t save — check your connection'));
+ return true}
+function save(col,id,obj){if(!ready){toast('Still loading your saved data');return false}if(obj)D[col][id]=obj;else delete D[col][id];return persist(col,id)}
+function saveS(){return persist('settings')}
+
+async function boot(){
+ status('Loading your kitchen…');
+ const useLocal=()=>{local=true;try{const j=JSON.parse(localStorage.getItem(LSK)||'null');if(j){Object.assign(S,j.S||{});for(const k in D)Object.assign(D[k],(j.D||{})[k]||{})}}catch(e){}ready=true;status('');renderAll()};
+ if(!window.claude||!window.claude.use){useLocal();return}
+ const timer=setTimeout(()=>status('Still loading your saved data…'),10000);
+ try{
+  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+  if(!d||!u){clearTimeout(timer);useLocal();return}
+  base='data/users/'+(await u.id());
+  const s=await d.doc(base+'/settings').get();
+  if(s.exists)Object.assign(S,JSON.parse(JSON.stringify(s.data())));
+  for(const k in D){const r=await d.collection(base+'/lists/'+k).get();r.docs.forEach(x=>{D[k][x.id]=JSON.parse(JSON.stringify(x.data()))})}
+  db=d;ready=true;status('');
+ }catch(e){status('Couldn’t reach your saved data. Reload to try again.')}
+ clearTimeout(timer);renderAll()}
+
+// ---------- ingredients ----------
+const UNITS={cup:'cup',cups:'cup',c:'cup',tbsp:'tbsp',tablespoon:'tbsp',tablespoons:'tbsp',tsp:'tsp',teaspoon:'tsp',teaspoons:'tsp',lb:'lb',lbs:'lb',pound:'lb',pounds:'lb',oz:'oz',ounce:'oz',ounces:'oz',g:'g',kg:'kg',ml:'ml',l:'l',clove:'clove',cloves:'clove',can:'can',cans:'can',slice:'slice',slices:'slice',stalk:'stalk',stalks:'stalk',head:'head',heads:'head',bunch:'bunch',bunches:'bunch',pinch:'pinch',stick:'stick',sticks:'stick',pkg:'pkg',package:'pkg',qt:'qt',pt:'pt',jar:'jar',dozen:'dozen'};
+const FR={'½':' 1/2','¼':' 1/4','¾':' 3/4','⅓':' 1/3','⅔':' 2/3','⅛':' 1/8'};
+function num(s){s=s.trim();if(!s)return null;let t=0;for(const p of s.split(/\s+/)){if(p.includes('/')){const [a,b]=p.split('/').map(Number);if(b)t+=a/b}else t+=parseFloat(p)||0}return t||null}
+function parseIng(line){
+ line=String(line).replace(/[½¼¾⅓⅔⅛]/g,c=>FR[c]).trim();
+ const m=line.match(/^((?:\d+\s+)?\d+\/\d+|\d*\.?\d+)?\s*(.*)$/);
+ let qty=m&&m[1]?num(m[1]):null,rest=(m?m[2]:line).trim(),unit='';
+ const w=rest.split(/\s+/),u=(w[0]||'').toLowerCase().replace(/\.$/,'');
+ if(qty!=null&&UNITS[u]&&w.length>1){unit=UNITS[u];rest=w.slice(1).join(' ')}
+ rest=rest.replace(/^of\s+/i,'');
+ return{qty,unit,item:rest}}
+const AISLES=['Produce','Meat & seafood','Dairy & eggs','Pantry & spices','Other'];
+function aisle(item){const i=' '+item.toLowerCase()+' ';
+ const has=a=>a.some(k=>i.includes(k));
+ if(has(['no-salt-added','oats','flaxseed','quinoa','tortilla','oil','vinegar','salt','black pepper','powder','dried','ground cumin','paprika','flakes','broth','stock','beans','chickpea','lentil','rice','flour','honey','walnut','almond','pecan','tahini','hummus','olives','capers','mustard','mayo','sun-dried','canned','seasoning','cinnamon','sugar','pita','bread','pasta','tuna','dressing','sauce','nuts']))return 3;
+ if(has(['beef','steak','sirloin','ribeye','chuck','chicken','pork','bacon','salmon','shrimp','lamb','turkey','sausage','fish','cod','tilapia','ham','brisket','ribs']))return 1;
+ if(has(['egg','milk','cheese','cheddar','feta','parmesan','mozzarella','butter','cream','yogurt','ghee']))return 2;
+ if(has(['lettuce','romaine','spinach','tomato','onion','garlic','pepper','cucumber','lemon','lime','avocado','zucchini','mushroom','dill','parsley','basil','cilantro','mint','berries','berry','asparagus','broccoli','cauliflower','celery','carrot','potato','kale','apple','banana','cabbage','squash','herb','ginger','scallion']))return 0;
+ return 4}
+function fmtQ(n){if(n==null)return'';const w=Math.floor(n+1e-9),f=n-w;const F=[[0,''],[.125,'1/8'],[.25,'1/4'],[1/3,'1/3'],[.5,'1/2'],[2/3,'2/3'],[.75,'3/4'],[1,'']];
+ let best=F[0];for(const x of F)if(Math.abs(f-x[0])<Math.abs(f-best[0]))best=x;
+ const W=best[0]===1?w+1:w;if(Math.abs(f-best[0])>.06)return String(Math.round(n*100)/100);
+ return(W?W+(best[1]?' ':''):'')+(best[1]||(W?'':'0'))}
+function ingText(p,f){const q=p.qty!=null?fmtQ(p.qty*f):'';return[q,p.unit,p.item].filter(Boolean).join(' ')}
+
+// ---------- recipes ----------
+function allRecipes(){return[...BUILT,...Object.values(D.recipes)]}
+function rec(id){return BUILT.find(r=>r.id===id)||D.recipes[id]}
+const isFav=id=>S.fav.includes(id);
+function toggleFav(id){if(!ready)return toast('Still loading');S.fav=isFav(id)?S.fav.filter(x=>x!==id):[...S.fav,id];saveS();renderRecipes();if(!$('#sheet').hidden&&$('#sheetIn').dataset.rid===id)showRecipe(id)}
+function plan(){const k=ymd(wk);return D.plans[k]||(D.plans[k]={slots:{},have:{}})}
+function savePlan(){save('plans',ymd(wk),plan())}
+
+// ---------- render: week ----------
+function renderWeek(){
+ const p=plan(),today=ymd(new Date()),end=addDays(wk,6);
+ $('#wkTitle').textContent=ymd(wk)===ymd(monday(new Date()))?'This week':`Week of ${fmtD(wk)}`;
+ $('#board').innerHTML=DAYS.map((dn,i)=>{const d=addDays(wk,i);
+  return `<div class="day${ymd(d)===today?' today':''}"><h3>${dn}<small>${esc(fmtD(d))}</small></h3>${Object.keys(MEALS).map(m=>{const r=rec(p.slots[i+m]);
+   return `<button class="slot" data-slot="${i}${m}"><div class="k">${MEALS[m]}</div><div class="n${r?'':' empty'}">${r?`<span class="dot d-${r.diet}"></span>${esc(r.name)}`:'+ Choose a meal'}</div></button>`}).join('')}</div>`}).join('');
+ $('#wkTitle').title=`${fmtD(wk)} – ${fmtD(end)}`}
+
+function pickSheet(slot){
+ const i=+slot[0],m=slot[1],cur=plan().slots[slot];
+ const list=allRecipes().filter(r=>r.diet===S.diet||fAll).sort((a,b)=>(isFav(b.id)-isFav(a.id))||((b.meal===m)-(a.meal===m))||a.name.localeCompare(b.name));
+ openSheet(`<div class="sh"><h2>${DAYS[i]} ${MEALS[m].toLowerCase()}</h2><button class="x" data-close aria-label="Close">×</button></div>
+ <p class="muted">${esc(DIETS[S.diet])} recipes — favorites first, then ${MEALS[m].toLowerCase()} dishes.</p>
+ ${cur?'<button class="btn ghost" data-clear style="margin-bottom:12px">Clear this meal</button>':''}
+ ${list.map(r=>`<button class="pick" data-pick="${esc(r.id)}"><span class="dot d-${r.diet}"></span><b>${esc(r.name)}</b>${isFav(r.id)?' ★':''}<div class="muted">${MEALS[r.meal]||''}${r.id===cur?' · current choice':''}</div></button>`).join('')||'<div class="empty-note">No recipes for this diet yet.</div>'}`);
+ $('#sheetIn').onclick=e=>{const b=e.target.closest('[data-pick],[data-clear],[data-close]');if(!b)return;
+  if(b.dataset.close!==undefined)return closeSheet();
+  if(!ready)return toast('Still loading');
+  const p=plan();if(b.dataset.pick)p.slots[slot]=b.dataset.pick;else delete p.slots[slot];
+  savePlan();closeSheet();renderWeek();renderShop()}}
+
+function autofill(){
+ if(!ready)return toast('Still loading');
+ const p=plan(),used=new Set(Object.values(p.slots));let n=0;
+ for(let i=0;i<7;i++)for(const m of 'BLD'){const k=i+m;if(p.slots[k])continue;
+  const pool=allRecipes().filter(r=>r.diet===S.diet&&r.meal===m);if(!pool.length)continue;
+  const fav=pool.filter(r=>isFav(r.id)),fresh=a=>a.filter(r=>!used.has(r.id));
+  const choices=fresh(fav).length?fresh(fav):fresh(pool).length?fresh(pool):fav.length?fav:pool;
+  const r=choices[Math.floor(Math.random()*choices.length)];p.slots[k]=r.id;used.add(r.id);n++}
+ savePlan();renderWeek();renderShop();toast(n?`Filled ${n} meals`:'Every meal is already planned')}
+
+// ---------- render: recipes ----------
+function renderRecipes(){
+ const s=$('#rSearch').value.trim().toLowerCase();
+ const list=allRecipes().filter(r=>(fMine?!r.builtin:(fAll||r.diet===S.diet))&&(!fMeal||r.meal===fMeal)&&(!fFav||isFav(r.id))&&(!s||r.name.toLowerCase().includes(s)||r.ing.join(' ').toLowerCase().includes(s)))
+  .sort((a,b)=>(isFav(b.id)-isFav(a.id))||a.name.localeCompare(b.name));
+ $('#rgrid').innerHTML=list.map(r=>`<div style="position:relative"><button class="rc" data-open="${esc(r.id)}"><div class="n">${esc(r.name)}</div><div class="m"><span class="dot d-${r.diet}"></span>${DIETS[r.diet]||''} · ${MEALS[r.meal]||''}${r.builtin?'':' · My recipe'}</div></button><button class="star" data-star="${esc(r.id)}" aria-pressed="${isFav(r.id)}" aria-label="Favorite ${esc(r.name)}">★</button></div>`).join('')
+  ||`<div class="empty-note">${fMine&&!Object.keys(D.recipes).length?'You haven\u2019t added any recipes yet — type one in with "Add a recipe".':fFav?'No favorites here yet — tap the star on any recipe.':'No recipes match.'}</div>`;
+ $$('[data-meal]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.meal===fMeal));
+ $('#fFav').setAttribute('aria-pressed',fFav);$('#fMine').setAttribute('aria-pressed',fMine);$('#fAll').setAttribute('aria-pressed',fAll)}
+
+function showRecipe(id){
+ const r=rec(id);if(!r)return;const f=2/(r.servings||2);
+ openSheet(`<div class="sh"><h2>${esc(r.name)}</h2><button class="x" data-close aria-label="Close">×</button></div>
+ <p class="muted"><span class="dot d-${r.diet}"></span>${DIETS[r.diet]||''} · ${MEALS[r.meal]||''} · amounts for 2 adults${r.servings&&r.servings!==2?` (recipe makes ${esc(r.servings)})`:''}</p>
+ <div class="row" style="margin:6px 0 12px"><button class="btn sm" data-star="${esc(r.id)}">${isFav(r.id)?'★ Favorite':'☆ Add to favorites'}</button>${r.builtin?'':`<button class="btn ghost sm" data-edit>Edit</button><button class="btn ghost sm" data-del>Delete</button>`}</div>
+ <h3 style="font-size:20px">Ingredients</h3><ul class="ing">${r.ing.map(l=>`<li>${esc(ingText(parseIng(l),f))}</li>`).join('')}</ul>
+ ${r.steps&&r.steps.length?`<h3 style="font-size:20px;margin-top:14px">Steps</h3><ol class="steps">${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}
+ ${r.notes?`<p class="muted">${esc(r.notes)}</p>`:''}`);
+ $('#sheetIn').dataset.rid=id;
+ $('#sheetIn').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.close!==undefined)closeSheet();
+  else if(b.dataset.star)toggleFav(b.dataset.star);
+  else if(b.dataset.edit!==undefined)recipeForm(r);
+  else if(b.dataset.del!==undefined){if(b.dataset.sure){if(save('recipes',r.id,null)){S.fav=S.fav.filter(x=>x!==r.id);saveS();closeSheet();renderAll()}}else{b.dataset.sure=1;b.textContent='Tap again to delete'}}}}
+
+function recipeForm(r,scanNote){
+ r=r||{diet:S.diet,meal:'D',servings:2,ing:[],steps:[],name:''};
+ openSheet(`<div class="sh"><h2>${r.id?'Edit recipe':'New recipe'}</h2><button class="x" data-close aria-label="Close">×</button></div>
+ ${scanNote?`<p class="muted">${esc(scanNote)}</p>`:''}
+ <form id="rf"><label for="rfN">Name</label><input id="rfN" required value="${esc(r.name)}">
+ <div class="grid2"><div><label for="rfD">Diet</label><select id="rfD">${Object.entries(DIETS).map(([k,v])=>`<option value="${k}"${r.diet===k?' selected':''}>${v}</option>`).join('')}</select></div>
+ <div><label for="rfM">Meal</label><select id="rfM">${Object.entries(MEALS).map(([k,v])=>`<option value="${k}"${r.meal===k?' selected':''}>${v}</option>`).join('')}</select></div>
+ <div><label for="rfS">Recipe serves</label><input id="rfS" type="number" min="1" max="24" value="${esc(r.servings||2)}"></div></div>
+ <label for="rfI">Ingredients — one per line, like "1 lb ground beef"</label><textarea id="rfI" rows="8">${esc(r.ing.join('\n'))}</textarea>
+ <label for="rfT">Steps — one per line</label><textarea id="rfT" rows="6">${esc((r.steps||[]).join('\n'))}</textarea>
+ <label for="rfX">Notes (optional)</label><input id="rfX" value="${esc(r.notes||'')}">
+ <div class="row"><button class="btn" type="submit">Save recipe</button><label style="display:flex;gap:8px;align-items:center;margin:0;color:var(--ink)"><input type="checkbox" id="rfF" style="width:22px;min-height:0;height:22px"${!r.id||isFav(r.id)?' checked':''}> Favorite</label></div></form>`);
+ $('#sheetIn').onclick=e=>{if(e.target.closest('[data-close]'))closeSheet()};
+ $('#rf').onsubmit=e=>{e.preventDefault();
+  const lines=v=>$(v).value.split('\n').map(s=>s.replace(/^\s*[-•*\d]+[.)]\s+/,'').trim()).filter(Boolean);
+  const o={id:r.id||'u'+uid(),name:$('#rfN').value.trim(),diet:$('#rfD').value,meal:$('#rfM').value,servings:Math.max(1,+$('#rfS').value||2),ing:$('#rfI').value.split('\n').map(s=>s.replace(/^\s*[-•*]\s*/,'').trim()).filter(Boolean),steps:lines('#rfT'),notes:$('#rfX').value.trim()};
+  if(!o.name)return;if(!save('recipes',o.id,o))return;
+  const f=$('#rfF').checked;if(f!==isFav(o.id)){S.fav=f?[...S.fav,o.id]:S.fav.filter(x=>x!==o.id);saveS()}
+  closeSheet();renderAll();toast('Recipe saved')}}
+
+// ---------- scan ----------
+let sample=null;
+async function scan(file){
+ if(!sample)return toast('Photo reading isn’t available here — type the recipe instead');
+ openSheet(`<div class="sh"><h2>Reading your recipe card</h2><button class="x" data-close aria-label="Close">×</button></div><p><span class="spin"></span>Reading the photo… this takes a few seconds.</p>`);
+ $('#sheetIn').onclick=e=>{if(e.target.closest('[data-close]'))closeSheet()};
+ try{
+  const bmp=await createImageBitmap(file),k=Math.min(1,1600/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
+  c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+  const prompt=`This image is a photo of a recipe card (it may be handwritten). Transcribe it into JSON and reply with ONLY the JSON object, no other text:
+{"name":string,"diet":"med"|"keto"|"carn"|"heart","meal":"B"|"L"|"D","servings":number,"ingredients":[string],"steps":[string],"notes":string}
+- ingredients: one string per ingredient, written as quantity, unit, item, e.g. "1 1/2 cup heavy cream", "2 clove garlic", "1 lb ground beef".
+- steps: the directions, one string per step.
+- diet: whichever of Mediterranean (med), keto (keto), carnivore (carn) or heart-healthy low-sodium (heart) fits the dish best.
+- meal: breakfast B, lunch L or dinner D, your best guess.
+- servings: as written, or your best estimate.
+- notes: anything else on the card worth keeping, or "".
+If the image is not a recipe or cannot be read, reply {"error":"short reason"}.`;
+  const res=await sample(prompt,{images:[blob],modelTier:'default'});
+  const t=res.text||'',j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+  if(j.error)throw{message:j.error};
+  recipeForm({name:String(j.name||''),diet:DIETS[j.diet]?j.diet:S.diet,meal:MEALS[j.meal]?j.meal:'D',servings:+j.servings||2,ing:(j.ingredients||[]).map(String),steps:(j.steps||[]).map(String),notes:String(j.notes||'')},'Check what was read from the card, fix anything that looks off, then save.');
+ }catch(e){
+  if(e&&e.code==='not_granted'){sample=null;$('#scanBtn').hidden=true}
+  openSheet(`<div class="sh"><h2>Couldn’t read that photo</h2><button class="x" data-close aria-label="Close">×</button></div><p>${esc(e&&e.message?e.message:'Something went wrong.')}</p><div class="row"><button class="btn" data-retry>Try another photo</button><button class="btn ghost" data-type>Type it in</button></div>`);
+  $('#sheetIn').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.retry!==undefined){closeSheet();$('#scanFile').click()}else if(b.dataset.type!==undefined)recipeForm();else closeSheet()}}}
+
+// ---------- shopping ----------
+function shopItems(){
+ const p=plan(),map={};
+ for(const [slot,id] of Object.entries(p.slots)){const r=rec(id);if(!r)continue;const f=2/(r.servings||2);
+  for(const l of r.ing){const g=parseIng(l),key=g.item.toLowerCase().replace(/s$/,'')+'|'+g.unit;
+   const e=map[key]||(map[key]={item:g.item,unit:g.unit,qty:0,noqty:false,uses:new Set(),a:aisle(g.item),key});
+   if(g.qty==null)e.noqty=true;else e.qty+=g.qty*f;e.uses.add(r.name)}}
+ return Object.values(map).sort((a,b)=>a.a-b.a||a.item.localeCompare(b.item))}
+function renderShop(){
+ const items=shopItems(),have=plan().have||{};
+ $('#shopTitle').textContent='Shopping list · week of '+fmtD(wk);
+ const planned=Object.keys(plan().slots).length;
+ const hrt=Object.values(plan().slots).some(id=>(rec(id)||{}).diet==='heart');
+ $('#shopNote').textContent=planned?`${planned} meals planned · ${items.length} items · amounts are for two adults`+(hrt?' · Heart tip: pick low-sodium or no-salt-added canned goods, broth and bread, and check labels for sodium.':''):'';
+ if(!items.length){$('#shop').innerHTML='<div class="empty-note">Plan some meals on the Week menu tab and your list builds itself here.</div>';return}
+ $('#shop').innerHTML=AISLES.map((a,ai)=>{const its=items.filter(x=>x.a===ai&&!(hideDone&&have[x.key]));if(!its.length)return'';
+  return `<div class="aisle"><h3>${a}</h3>${its.map(x=>`<label class="it${have[x.key]?' done':''}"><input type="checkbox" data-have="${esc(x.key)}"${have[x.key]?' checked':''}><span>${esc(x.item)}<small>${esc([...x.uses].join(', '))}</small></span><b class="q">${esc(x.qty?fmtQ(x.qty)+(x.unit?' '+x.unit:''):'as needed')}</b></label>`).join('')}</div>`}).join('')}
+
+// ---------- journal ----------
+function renderJournal(){
+ $('#jRate').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-rate="${n}" aria-pressed="${rateJ===n}" aria-label="Energy ${n} of 5">${n}</button>`).join('');
+ const list=Object.values(D.journal).sort((a,b)=>b.date.localeCompare(a.date)||(b.t||0)-(a.t||0));
+ $('#jList').innerHTML=list.map(j=>`<div class="entry"><div class="d">${esc(fmtD(parseYmd(j.date),{weekday:'short',month:'short',day:'numeric',year:'numeric'}))}${j.energy?` <span class="muted">· energy ${esc(j.energy)}/5</span>`:''}</div>${(()=>{const p=D.plans[ymd(monday(parseYmd(j.date)))],i=(parseYmd(j.date).getDay()+6)%7;const ms=p?'BLD'.split('').map(m=>rec(p.slots[i+m])).filter(Boolean).map(r=>r.name):[];return ms.length?`<div class="muted">Menu: ${esc(ms.join(' · '))}</div>`:''})()}<p>${esc(j.text)}</p><button class="lnk" data-jedit="${esc(j.id)}">Edit</button><button class="lnk" data-jdel="${esc(j.id)}">Delete</button></div>`).join('')||'<div class="muted">No entries yet. Jot down meals, cravings and how you both felt.</div>'}
+
+// ---------- weight ----------
+let metric='weight';
+const MK={weight:['lb','lb',1],waist:['waist','in',2]};
+function mRows(){return Object.values(D.weights).sort((a,b)=>a.date.localeCompare(b.date)||(a.t||0)-(b.t||0))}
+function bpCat(s,d){if(s>180||d>120)return'Very high — contact your doctor';if(s>=140||d>=90)return'High (stage 2)';if(s>=130||d>=80)return'High (stage 1)';if(s>=120)return'Elevated';return'Normal'}
+const r1=n=>(Math.round(n*100)/100).toString();
+function renderWeight(){
+ $('#n0').value=S.names[0];$('#n1').value=S.names[1];
+ const keep=$('#wWho').value;$('#wWho').innerHTML=S.names.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join('');if(keep)$('#wWho').value=keep;
+ $$('[data-metric]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.metric===metric));
+ const all=mRows(),cols=['var(--ol2)','var(--tm)'];
+ $('#wStats').innerHTML=[0,1].map(i=>{const l=all.filter(w=>+w.who===i),nm=`<div class="l"><span class="dot" style="background:${cols[i]}"></span>${esc(S.names[i])}</div>`;
+  if(metric==='bp'){const b=l.filter(w=>w.sys>0&&w.dia>0);if(!b.length)return`<div class="stat">${nm}<div class="v">—</div><div class="l">No blood pressure readings yet</div></div>`;
+   const last=b[b.length-1],r=b.slice(-7),as=Math.round(r.reduce((a,w)=>a+w.sys,0)/r.length),ad=Math.round(r.reduce((a,w)=>a+w.dia,0)/r.length);
+   return `<div class="stat">${nm}<div class="v">${esc(last.sys)}/${esc(last.dia)}</div><div class="l">${esc(bpCat(last.sys,last.dia))}${last.pulse?' · pulse '+esc(last.pulse):''}</div><div class="l">Average of last ${r.length}: ${as}/${ad}</div></div>`}
+  const [k,u]=MK[metric],b=l.filter(w=>w[k]>0);if(!b.length)return`<div class="stat">${nm}<div class="v">—</div><div class="l">No ${metric} entries yet</div></div>`;
+  const last=b[b.length-1],ch=last[k]-b[0][k];
+  return `<div class="stat">${nm}<div class="v">${esc(r1(last[k]))} ${u}</div><div class="l">${Math.abs(ch)<.005?'No change':(ch<0?'▼ ':'▲ ')+r1(Math.abs(ch))+' '+u} since ${esc(fmtD(parseYmd(b[0].date)))}</div></div>`}).join('');
+ $('#wLegend').innerHTML=S.names.map((n,i)=>`<span><span class="dot" style="background:${cols[i]}"></span>${esc(n)}</span>`).join('')+(metric==='bp'?'<span class="muted">Solid line: top number · dashed: bottom number · guides at 120 and 80. Follow the targets your doctor gives you.</span>':'');
+ $('#wList').innerHTML=[...all].reverse().map(w=>`<tr><td>${esc(fmtD(parseYmd(w.date),{month:'short',day:'numeric',year:'numeric'}))}</td><td>${esc(S.names[+w.who]||'')}</td><td class="num">${w.lb>0?esc(r1(w.lb))+' lb':''}</td><td class="num">${w.waist>0?esc(r1(w.waist))+' in':''}</td><td class="num">${w.sys>0?esc(w.sys)+'/'+esc(w.dia):''}</td><td class="num">${w.pulse>0?esc(w.pulse):''}</td><td class="num"><button class="lnk" data-wdel="${esc(w.id)}">Delete</button></td></tr>`).join('')||'<tr><td class="muted" colspan="7">Nothing logged yet.</td></tr>';
+ drawW()}
+function drawW(){
+ const s=$('#wSvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const all=mRows(),ser=[];
+ [0,1].forEach(i=>{if(metric==='bp')ser.push({i,k:'sys'},{i,k:'dia',dash:1});else ser.push({i,k:MK[metric][0]})});
+ const zs=ser.map(z=>({...z,p:all.filter(w=>+w.who===z.i&&w[z.k]>0).map(w=>[parseYmd(w.date).getTime(),+w[z.k]])})).filter(z=>z.p.length);
+ if(!zs.length){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".6" font-size="15">Log a reading to start the chart</text>`;return}
+ const t=zs.flatMap(z=>z.p.map(p=>p[0])),v=zs.flatMap(z=>z.p.map(p=>p[1]));if(metric==='bp')v.push(120,80);
+ let t0=Math.min(...t),t1=Math.max(...t);if(t0===t1){t0-=864e5*3;t1+=864e5*3}
+ let v0=Math.min(...v),v1=Math.max(...v);const pd=Math.max(2,(v1-v0)*.15);v0=Math.floor(v0-pd);v1=Math.ceil(v1+pd);
+ const L=W<520?40:52,Rr=16,T=18,B=34,x=d=>L+(d-t0)/(t1-t0)*(W-L-Rr),y=n=>T+(v1-n)/(v1-v0)*(H-T-B);
+ let g='';for(let k=0;k<=4;k++){const n=v0+(v1-v0)*k/4;g+=`<line x1="${L}" x2="${W-Rr}" y1="${y(n)}" y2="${y(n)}" stroke="currentColor" opacity=".12"/><text x="${L-8}" y="${y(n)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".65">${Math.round(n)}</text>`}
+ g+=`<text x="${L}" y="${H-10}" font-size="12" fill="currentColor" opacity=".65">${esc(fmtD(new Date(t0)))}</text><text x="${W-Rr}" y="${H-10}" text-anchor="end" font-size="12" fill="currentColor" opacity=".65">${esc(fmtD(new Date(t1)))}</text>`;
+ const cols=['var(--ol2)','var(--tm)'];
+ if(metric==='bp')[120,80].forEach(n=>{g+=`<line x1="${L}" x2="${W-Rr}" y1="${y(n)}" y2="${y(n)}" stroke="currentColor" opacity=".45" stroke-dasharray="2 4"/><text x="${W-Rr}" y="${y(n)-5}" text-anchor="end" font-size="12" fill="currentColor" opacity=".7">${n}</text>`});
+ zs.forEach(z=>{const pts=z.p.map(p=>[x(p[0]),y(p[1])]),c=cols[z.i];
+  g+=`<polyline fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"${z.dash?' stroke-dasharray="7 5"':''} points="${pts.map(p=>p.join(',')).join(' ')}"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${z.dash?'var(--card)':c}" stroke="${c}" stroke-width="2"/>`).join('')});
+ s.innerHTML=g}
+const ro=new ResizeObserver(drawW);ro.observe($('#wFig'));
+
+// ---------- sheet & tabs ----------
+let lastFocus=null;
+function openSheet(h){lastFocus=lastFocus||document.activeElement;const i=$('#sheetIn');i.innerHTML=h;i.dataset.rid='';$('#sheet').hidden=false;const f=i.querySelector('input,button');f&&f.focus()}
+function closeSheet(){$('#sheet').hidden=true;$('#sheetIn').innerHTML='';lastFocus&&lastFocus.focus&&lastFocus.focus();lastFocus=null}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
+function setTab(t){tab=t;$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$$('.view').forEach(v=>v.hidden=v.id!=='v-'+t);if(t==='weight')requestAnimationFrame(drawW);try{localStorage.setItem(LSK+'.tab',t)}catch(e){}}
+function renderAll(){$$('[data-diet]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.diet===S.diet));renderWeek();renderRecipes();renderShop();renderJournal();renderWeight()}
+
+// ---------- events ----------
+$$('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$$('[data-diet]').forEach(b=>b.onclick=()=>{S.diet=b.dataset.diet;if(ready)saveS();renderAll()});
+$('#board').onclick=e=>{const b=e.target.closest('[data-slot]');if(b)pickSheet(b.dataset.slot)};
+$('#wkPrev').onclick=()=>{wk=addDays(wk,-7);renderWeek();renderShop()};
+$('#wkNext').onclick=()=>{wk=addDays(wk,7);renderWeek();renderShop()};
+$('#wkNow').onclick=()=>{wk=monday(new Date());renderWeek();renderShop()};
+$('#autofill').onclick=autofill;
+$('#clearWk').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to clear';setTimeout(()=>{b.dataset.sure='';b.textContent='Clear week'},3000);return}
+ b.dataset.sure='';b.textContent='Clear week';const p=plan();p.slots={};p.have={};savePlan();renderWeek();renderShop()};
+$('#rgrid').onclick=e=>{const s=e.target.closest('[data-star]');if(s)return toggleFav(s.dataset.star);const o=e.target.closest('[data-open]');if(o)showRecipe(o.dataset.open)};
+$('#rSearch').oninput=renderRecipes;
+$('#fFav').onclick=()=>{fFav=!fFav;renderRecipes()};
+$('#fMine').onclick=()=>{fMine=!fMine;renderRecipes()};
+$('#fAll').onclick=()=>{fAll=!fAll;renderRecipes()};
+$$('[data-meal]').forEach(b=>b.onclick=()=>{fMeal=b.dataset.meal;renderRecipes()});
+$('#addBtn').onclick=()=>recipeForm();
+$('#scanBtn').onclick=()=>{if(!ready)return toast('Still loading');$('#scanFile').click()};
+$('#scanFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)scan(f)};
+$('#shop').onchange=e=>{const c=e.target.closest('[data-have]');if(!c)return;const p=plan();p.have=p.have||{};if(c.checked)p.have[c.dataset.have]=true;else delete p.have[c.dataset.have];savePlan();renderShop()};
+$('#hideDone').onclick=e=>{hideDone=!hideDone;e.currentTarget.setAttribute('aria-pressed',hideDone);e.currentTarget.textContent=hideDone?'Show checked':'Hide checked';renderShop()};
+$('#uncheck').onclick=()=>{plan().have={};savePlan();renderShop()};
+$('#copyList').onclick=async()=>{const its=shopItems(),have=plan().have||{};
+ const txt='Shopping list — week of '+fmtD(wk)+'\n'+AISLES.map((a,ai)=>{const l=its.filter(x=>x.a===ai&&!have[x.key]);return l.length?'\n'+a+'\n'+l.map(x=>'- '+x.item+(x.qty?' ('+fmtQ(x.qty)+(x.unit?' '+x.unit:'')+')':'')).join('\n'):''}).join('');
+ try{await navigator.clipboard.writeText(txt);toast('List copied')}catch(e){toast('Couldn’t copy — select the list and copy it')}};
+$('#jRate').onclick=e=>{const b=e.target.closest('[data-rate]');if(!b)return;rateJ=rateJ===+b.dataset.rate?0:+b.dataset.rate;renderJournal()};
+$('#jForm').onsubmit=e=>{e.preventDefault();const text=$('#jText').value.trim();if(!text&&!rateJ)return;
+ const old=editJ?D.journal[editJ]:null,o={id:editJ||'j'+uid(),date:$('#jDate').value,text,energy:rateJ,t:old?old.t:Date.now()};
+ if(!save('journal',o.id,o))return;resetJ();renderJournal();toast('Entry saved')};
+function resetJ(){editJ=null;rateJ=0;$('#jText').value='';$('#jDate').value=ymd(new Date());$('#jFormTitle').textContent='New entry';$('#jCancel').hidden=true;renderJournal()}
+$('#jCancel').onclick=resetJ;
+$('#jList').onclick=e=>{const ed=e.target.closest('[data-jedit]'),dl=e.target.closest('[data-jdel]');
+ if(ed){const j=D.journal[ed.dataset.jedit];editJ=j.id;rateJ=j.energy||0;$('#jDate').value=j.date;$('#jText').value=j.text;$('#jFormTitle').textContent='Edit entry';$('#jCancel').hidden=false;renderJournal();$('#jText').focus()}
+ if(dl){if(dl.dataset.sure){save('journal',dl.dataset.jdel,null);renderJournal()}else{dl.dataset.sure=1;dl.textContent='Tap again to delete'}}};
+$('#wForm').onsubmit=e=>{e.preventDefault();const g=id=>{const v=parseFloat($(id).value);return v>0?v:null};
+ const lb=g('#wVal'),wa=g('#wWaist'),sy=g('#wSys'),di=g('#wDia'),pu=g('#wPulse');
+ if(!sy!==!di)return toast('Enter both blood pressure numbers');
+ if(sy&&di&&di>=sy)return toast('The top BP number should be the larger one');
+ if(!lb&&!wa&&!sy&&!pu)return toast('Enter at least one measurement');
+ const o={id:'w'+uid(),who:+$('#wWho').value,date:$('#wDate').value,t:Date.now()};
+ if(lb)o.lb=lb;if(wa)o.waist=wa;if(sy){o.sys=Math.round(sy);o.dia=Math.round(di)}if(pu)o.pulse=Math.round(pu);
+ if(!save('weights',o.id,o))return;['#wVal','#wWaist','#wSys','#wDia','#wPulse'].forEach(s=>$(s).value='');renderWeight();toast('Reading saved')};
+$$('[data-metric]').forEach(b=>b.onclick=()=>{metric=b.dataset.metric;renderWeight()});
+['#n0','#n1'].forEach((s,i)=>$(s).onchange=()=>{const v=$(s).value.trim()||('Adult '+(i+1));S.names=[...S.names];S.names[i]=v;if(saveS())renderWeight()});
+$('#bkCopy').onclick=async()=>{const txt=JSON.stringify({app:'menumaker',v:1,saved:ymd(new Date()),S,D});try{await navigator.clipboard.writeText(txt);toast('Backup copied — paste it somewhere safe')}catch(e){openSheet(`<div class="sh"><h2>Your backup</h2><button class="x" data-close aria-label="Close">×</button></div><p class="muted">Select all of this text and copy it.</p><textarea rows="10" readonly>${esc(txt)}</textarea>`);$('#sheetIn').onclick=ev=>{if(ev.target.closest('[data-close]'))closeSheet()}}};
+$('#bkRestore').onclick=()=>{openSheet(`<div class="sh"><h2>Restore from backup</h2><button class="x" data-close aria-label="Close">×</button></div><p class="muted">Paste a backup you copied earlier. This replaces what's on this device now.</p><textarea id="bkTxt" rows="8"></textarea><div class="row"><button class="btn" id="bkGo">Restore</button></div>`);
+ $('#sheetIn').onclick=ev=>{if(ev.target.closest('[data-close]'))closeSheet()};
+ $('#bkGo').onclick=()=>{try{const j=JSON.parse($('#bkTxt').value);if(j.app!=='menumaker'||!j.D)throw 0;Object.assign(S,j.S||{});for(const k in D){D[k]={...((j.D||{})[k]||{})}}persist();closeSheet();renderAll();toast('Backup restored')}catch(e){toast('That doesn\u2019t look like a Menu Maker backup')}}};
+$('#wList').onclick=e=>{const d=e.target.closest('[data-wdel]');if(!d)return;if(d.dataset.sure){save('weights',d.dataset.wdel,null);renderWeight()}else{d.dataset.sure=1;d.textContent='Sure?'}};
+
+// ---------- start ----------
+$('#jDate').value=ymd(new Date());$('#wDate').value=ymd(new Date());
+let t0='week';try{t0=localStorage.getItem(LSK+'.tab')||'week'}catch(e){}
+setTab(['week','recipes','shop','journal','weight'].includes(t0)?t0:'week');
+renderAll();boot();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+(async()=>{try{if(!window.claude||!window.claude.use)throw 0;const s=await claude.use('sample');if(s){const lim=await s.limits().catch(()=>null);if(lim&&lim.images){sample=s;return}}}catch(e){}$('#scanBtn').hidden=true;$('#scanBtn').onclick=()=>toast('Photo reading isn’t available in this view — use "Type a recipe"')})();
+}
+</script>
+</body>
+</html>
