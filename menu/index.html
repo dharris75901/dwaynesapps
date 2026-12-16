@@ -70,7 +70,7 @@ nav.tabs button{min-height:42px;padding:0 12px}
   <div class="toprow">
    <a href="/" class="home">‹ Dwayne's Apps</a>
    <div><h1>Menu Maker</h1><div class="sub">Meals for two adults · plan, stock the pantry, shop</div></div>
-   <div class="diet" role="group" aria-label="Diet">
+   <div class="diet" role="group" aria-label="Diets — tap to choose one or more">
     <button data-diet="med">Mediterranean</button><button data-diet="keto">Keto</button><button data-diet="carn">Carnivore</button><button data-diet="heart">Heart-Healthy</button><button data-diet="mine">My Diet</button>
    </div>
   </div>
@@ -395,7 +395,9 @@ const MW4='Heat in the microwave in its bowl, following the package (about 4 min
 ].forEach(([id,meal,name,how,n,note])=>BUILT.push(RM(id,'any',meal,name,how,(note?note+' ':'')+'Not a match for your four diets.',n||2)));
 
 // ---------- state ----------
-const S={diet:'med',fav:[],names:['Adult 1','Adult 2']};
+const S={diet:'med',diets:['med'],fav:[],names:['Adult 1','Adult 2']};
+function normD(){if(!Array.isArray(S.diets))S.diets=[S.diet||'med'];S.diets=S.diets.filter(d=>DIETS[d]);if(!S.diets.length)S.diets=['med'];S.diet=S.diets[0]}
+const dietNames=()=>S.diets.map(d=>DIETS[d]).join(' + ');
 const D={recipes:{},plans:{},journal:{},weights:{},pantry:{}};
 let db=null,base='',ready=false,local=false;
 let fMine=false,fReady=false;
@@ -472,7 +474,7 @@ function allRecipes(){return[...BUILT,...Object.values(D.recipes)]}
 function rec(id){return BUILT.find(r=>r.id===id)||D.recipes[id]}
 const isFav=id=>S.fav.includes(id);
 const inMy=id=>(S.my||[]).includes(id);
-const inDiet=r=>r.diet===S.diet||(S.diet==='mine'&&inMy(r.id));
+const inDiet=r=>S.diets.some(d=>r.diet===d||(d==='mine'&&inMy(r.id)));
 function toggleMy(id){if(!ready)return toast('Still loading');S.my=inMy(id)?S.my.filter(x=>x!==id):[...(S.my||[]),id];saveS();renderRecipes();toast(inMy(id)?'Added to My Diet':'Removed from My Diet');if(!$('#sheet').hidden&&$('#sheetIn').dataset.rid===id)showRecipe(id)}
 function toggleFav(id){if(!ready)return toast('Still loading');S.fav=isFav(id)?S.fav.filter(x=>x!==id):[...S.fav,id];saveS();renderRecipes();if(!$('#sheet').hidden&&$('#sheetIn').dataset.rid===id)showRecipe(id)}
 function plan(){const k=ymd(wk);return D.plans[k]||(D.plans[k]={slots:{},have:{}})}
@@ -491,7 +493,7 @@ function pickSheet(slot){
  const i=+slot[0],m=slot[1],cur=plan().slots[slot],pp=(plan().ppl||{})[slot]||2;
  const list=allRecipes().filter(r=>inDiet(r)||fAll||r.diet==='any').sort((a,b)=>(isFav(b.id)-isFav(a.id))||((a.diet==='any')-(b.diet==='any'))||((b.meal===m)-(a.meal===m))||a.name.localeCompare(b.name));
  openSheet(`<div class="sh"><h2>${DAYS[i]} ${MEALS[m].toLowerCase()}</h2><button class="x" data-close aria-label="Close">×</button></div>
- <p class="muted">${esc(DIETS[S.diet])} recipes — favorites first, then ${MEALS[m].toLowerCase()} dishes.</p>
+ <p class="muted">${esc(dietNames())} recipes — favorites first, then ${MEALS[m].toLowerCase()} dishes.</p>
  <div class="row" style="margin:0 0 12px;align-items:center"><span class="muted">Cooking for</span><button class="chip" data-ppl="1" aria-pressed="${pp===1}">1 person</button><button class="chip" data-ppl="2" aria-pressed="${pp===2}">2 people</button></div>
  <div class="row" style="margin:0 0 12px"><button class="btn ghost sm" data-flag="_skip">— Skip this meal</button><button class="btn ghost sm" data-flag="_out">🍽 Dining out</button>${cur?'<button class="btn ghost sm" data-clear>Clear this meal</button>':''}</div>
  ${list.map(r=>`<button class="pick" data-pick="${esc(r.id)}"><span class="dot d-${r.diet}"></span><b>${esc(r.name)}</b>${isFav(r.id)?' ★':''}<div class="muted">${MEALS[r.meal]||''}${r.id===cur?' · current choice':''}</div></button>`).join('')||'<div class="empty-note">No recipes for this diet yet.</div>'}`);
@@ -519,7 +521,7 @@ function renderRecipes(){
  const list=allRecipes().filter(r=>(fMine?!r.builtin:fReady?r.ready:(fAll||inDiet(r)))&&(!fMeal||r.meal===fMeal)&&(!fFav||isFav(r.id))&&(!s||r.name.toLowerCase().includes(s)||r.ing.join(' ').toLowerCase().includes(s)))
   .sort((a,b)=>(isFav(b.id)-isFav(a.id))||a.name.localeCompare(b.name));
  $('#rgrid').innerHTML=list.map(r=>`<div style="position:relative"><button class="rc" data-open="${esc(r.id)}"><div class="n">${esc(r.name)}</div><div class="m"><span class="dot d-${r.diet}"></span>${DIETS[r.diet]||'Any diet'} · ${MEALS[r.meal]||''}${r.ready?' · H-E-B ready meal':r.builtin?'':' · My recipe'}</div></button><button class="star" data-star="${esc(r.id)}" aria-pressed="${isFav(r.id)}" aria-label="Favorite ${esc(r.name)}">★</button></div>`).join('')
-  ||`<div class="empty-note">${fMine&&!Object.keys(D.recipes).length?'You haven’t added any recipes yet — scan a card, paste one or type one in.':fFav?'No favorites here yet — tap the star on any recipe.':(S.diet==='mine'&&!fAll&&!fReady?'Nothing in My Diet yet. Open any recipe and tap “+ Add to My Diet,” or type your own and set its diet to My Diet.':'No recipes match.')}</div>`;
+  ||`<div class="empty-note">${fMine&&!Object.keys(D.recipes).length?'You haven’t added any recipes yet — scan a card, paste one or type one in.':fFav?'No favorites here yet — tap the star on any recipe.':(S.diets.length===1&&S.diets[0]==='mine'&&!fAll&&!fReady?'Nothing in My Diet yet. Open any recipe and tap “+ Add to My Diet,” or type your own and set its diet to My Diet.':'No recipes match.')}</div>`;
  $$('[data-meal]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.meal===fMeal));
  $('#fFav').setAttribute('aria-pressed',fFav);$('#fReady').setAttribute('aria-pressed',fReady);$('#fMine').setAttribute('aria-pressed',fMine);$('#fAll').setAttribute('aria-pressed',fAll)}
 
@@ -742,11 +744,11 @@ function closeSheet(){$('#sheet').hidden=true;$('#sheetIn').innerHTML='';lastFoc
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 function setTab(t){tab=t;$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$$('.view').forEach(v=>v.hidden=v.id!=='v-'+t);if(t==='weight')requestAnimationFrame(drawW);try{localStorage.setItem(LSK+'.tab',t)}catch(e){}}
-function renderAll(){$$('[data-diet]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.diet===S.diet));renderWeek();renderRecipes();renderShop();renderJournal();renderWeight()}
+function renderAll(){normD();$$('[data-diet]').forEach(b=>b.setAttribute('aria-pressed',S.diets.includes(b.dataset.diet)));renderWeek();renderRecipes();renderShop();renderJournal();renderWeight()}
 
 // ---------- events ----------
 $$('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
-$$('[data-diet]').forEach(b=>b.onclick=()=>{S.diet=b.dataset.diet;if(ready)saveS();renderAll()});
+$$('[data-diet]').forEach(b=>b.onclick=()=>{normD();const d=b.dataset.diet;if(S.diets.includes(d)){if(S.diets.length===1)return toast('Keep at least one diet selected');S.diets=S.diets.filter(x=>x!==d)}else S.diets=[...S.diets,d];S.diet=S.diets[0];if(ready)saveS();renderAll();toast('Menu from: '+dietNames())});
 $('#board').onclick=e=>{const b=e.target.closest('[data-slot]');if(b)pickSheet(b.dataset.slot)};
 $('#wkPrev').onclick=()=>{wk=addDays(wk,-7);renderWeek();renderShop()};
 $('#wkNext').onclick=()=>{wk=addDays(wk,7);renderWeek();renderShop()};
