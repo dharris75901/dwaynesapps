@@ -138,7 +138,7 @@ main{padding-bottom:40px}
  <div class="vhead"><h2>Recipe box</h2>
   <div class="wknav"><button class="btn" id="scanBtn">Scan a recipe card</button><button class="btn ghost" id="pasteBtn">Paste a recipe</button><button class="btn ghost" id="addBtn">Type a recipe</button></div>
  </div>
- <input type="file" id="scanFile" accept="image/*" capture="environment" hidden>
+ <input type="file" id="scanFile" accept="image/*" hidden>
  <div class="filters">
   <input type="search" id="rSearch" placeholder="Search recipes" aria-label="Search recipes">
   <button class="chip" id="fMine" aria-pressed="false">My recipes</button><button class="chip" id="fReady" aria-pressed="false">H-E-B ready meals</button><button class="chip" id="fFav" aria-pressed="false">★ Favorites</button>
@@ -561,17 +561,53 @@ function recipeForm(r,scanNote){
   const f=$('#rfF').checked;if(f!==isFav(o.id)){S.fav=f?[...S.fav,o.id]:S.fav.filter(x=>x!==o.id);saveS()}
   closeSheet();renderAll();toast('Recipe saved')}}
 
+// ---------- reading without Claude: on-phone text recognition + simple recipe parser ----------
+function localParse(txt){
+ const L=txt.replace(/\r/g,'').split('\n').map(x=>x.replace(/[▢□☐•●▪◦]/g,'').trim()).filter(Boolean);
+ const isHead=(x,re)=>x.length<40&&re.test(x);
+ const ING=/^(ingredients?|what you.?ll need|you.?ll need)\b/i,DIR=/^(directions?|instructions?|method|steps?|preparation|how to make( it)?)\b/i,NOTE=/^(notes?|tips?|nutrition)\b/i;
+ let name='',serv=2,mode='',ing=[],steps=[],notes=[];
+ const m=txt.match(/(?:serves|servings?|yield|makes)\s*:?\s*(\d+)/i);if(m)serv=+m[1];
+ const looksIng=x=>/^([\d½¼¾⅓⅔⅛]|a\s|an\s|one\s|two\s|pinch|dash|salt|pepper)/i.test(x)&&x.length<90;
+ for(const x of L){
+  if(isHead(x,ING)){mode='i';continue}if(isHead(x,DIR)){mode='d';continue}if(isHead(x,NOTE)){mode='n';continue}
+  if(!name&&!mode){if(!/^(prep|cook|total|serves|servings|yield|print|jump|rate)/i.test(x)&&x.length<70&&!looksIng(x)){name=x;continue}}
+  if(/^(prep|cook|total|active)\s*time|^(serves|servings|yield)\b/i.test(x))continue;
+  const clean=x.replace(/^(step\s*)?\d+[.):]\s+/i,'').replace(/^[-*–]\s*/,'');
+  if(mode==='i')ing.push(clean);else if(mode==='d')steps.push(clean);else if(mode==='n')notes.push(clean);
+  else if(looksIng(x))ing.push(clean);else if(x.length>25)steps.push(clean)}
+ // join step lines that were wrapped mid-sentence
+ const st=[];steps.forEach(x=>{if(st.length&&!/[.!?:)]$/.test(st[st.length-1])&&/^[a-z]/.test(x))st[st.length-1]+=' '+x;else st.push(x)});
+ const all=(name+' '+ing.join(' ')).toLowerCase();
+ const meal=/pancake|waffle|oat|granola|omelet|frittata|muffin|breakfast|scramble|smoothie/.test(all)?'B':/salad|sandwich|wrap|soup/.test(all)?'L':'D';
+ return{name:name||'New recipe',diet:S.diet,meal,servings:serv,ing,steps:st,notes:notes.join(' ')}}
+let tessP=null;
+function loadTess(){return tessP||(tessP=new Promise((ok,no)=>{if(window.Tesseract)return ok(window.Tesseract);const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=()=>ok(window.Tesseract);sc.onerror=()=>{tessP=null;no(new Error('Couldn’t load the text reader. Check your internet connection.'))};document.head.appendChild(sc)}))}
+async function localScan(file){
+ openSheet(`<div class="sh"><h2>Reading your screenshot</h2><button class="x" data-close aria-label="Close">×</button></div><p><span class="spin"></span><span id="ocrMsg">Getting the text reader ready… the first time takes a little longer.</span></p>`);
+ $('#sheetIn').onclick=e=>{if(e.target.closest('[data-close]'))closeSheet()};
+ try{
+  const T=await loadTess();
+  const r=await T.recognize(file,'eng',{logger:m=>{const el=$('#ocrMsg');if(el&&m.status==='recognizing text')el.textContent='Reading the text… '+Math.round(m.progress*100)+'%'}});
+  const txt=(r&&r.data&&r.data.text||'').trim();
+  if(txt.length<15)throw new Error('No text was found in that picture. Try a clearer screenshot.');
+  pasteSheet(txt,'Here’s the text from your picture. Fix anything that was misread, then tap Read recipe. Printed recipes and screenshots read best; handwriting may need more fixing.');
+ }catch(e){openSheet(`<div class="sh"><h2>Couldn’t read that picture</h2><button class="x" data-close aria-label="Close">×</button></div><p>${esc(e&&e.message||'Something went wrong.')}</p><div class="row"><button class="btn" data-retry>Try another picture</button><button class="btn ghost" data-type>Type it in</button></div>`);
+  $('#sheetIn').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.retry!==undefined){closeSheet();$('#scanFile').click()}else if(b.dataset.type!==undefined)recipeForm();else closeSheet()}}}
+
 // ---------- scan ----------
 let sample=null,sampleT=null;
-function pasteSheet(){
- if(!sampleT)return toast('Recipe reading isn’t available here — use "Type a recipe"');
+function pasteSheet(pre,msg){
  if(!ready)return toast('Still loading');
- openSheet(`<div class="sh"><h2>Paste a recipe</h2><button class="x" data-close aria-label="Close">×</button></div>
- <p class="muted">Copy the recipe from any website — the name, ingredients and directions — and paste it here. A link alone won’t work; paste the recipe text itself.</p>
- <textarea id="pTxt" rows="10" placeholder="Paste the recipe here"></textarea>
+ pre=typeof pre==='string'?pre:'';
+ openSheet(`<div class="sh"><h2>${pre?'Check the text':'Paste a recipe'}</h2><button class="x" data-close aria-label="Close">×</button></div>
+ <p class="muted">${esc(msg||'Copy the recipe from any website — the name, ingredients and directions — and paste it here. A link alone won’t work; paste the recipe text itself.')}</p>
+ <textarea id="pTxt" rows="12" placeholder="Paste the recipe here">${esc(pre)}</textarea>
  <div class="row"><button class="btn" id="pGo">Read recipe</button></div><p id="pMsg" class="muted"></p>`);
  $('#sheetIn').onclick=e=>{if(e.target.closest('[data-close]'))closeSheet()};
  $('#pGo').onclick=async()=>{const txt=$('#pTxt').value.trim();if(txt.length<20){$('#pMsg').textContent='Paste a little more of the recipe first.';return}
+  if(!sampleT){const j=localParse(txt);if(!j.ing.length&&!j.steps.length){$('#pMsg').textContent='Couldn’t find ingredients or steps. Make sure the words "Ingredients" and "Directions" are in the text, or use Type a recipe.';return}
+   return recipeForm(j,'Check what was read, fix anything that looks off, pick the diet, then save.')}
   const b=$('#pGo');b.disabled=true;$('#pMsg').innerHTML='<span class="spin"></span>Reading the recipe…';
   try{
    const prompt=`Below is recipe text copied from a website (it may include extra page text such as ads or comments — ignore those). Extract the recipe and reply with ONLY this JSON object, no other text:
@@ -592,7 +628,7 @@ RECIPE TEXT:
    recipeForm({name:String(j.name||''),diet:DIETS[j.diet]?j.diet:S.diet,meal:MEALS[j.meal]?j.meal:'D',servings:+j.servings||2,ing:(j.ingredients||[]).map(String),steps:(j.steps||[]).map(String),notes:String(j.notes||'')},'Check what was read from the recipe, fix anything that looks off, then save.');
   }catch(e){if(e&&e.code==='not_granted'){sampleT=null}b.disabled=false;$('#pMsg').textContent=(e&&e.message)?'Couldn’t read that: '+e.message:'Couldn’t read that recipe. Try again or type it in.'}}}
 async function scan(file){
- if(!sample)return toast('Photo reading isn’t available here — type the recipe instead');
+ if(!sample)return localScan(file);
  openSheet(`<div class="sh"><h2>Reading your recipe card</h2><button class="x" data-close aria-label="Close">×</button></div><p><span class="spin"></span>Reading the photo… this takes a few seconds.</p>`);
  $('#sheetIn').onclick=e=>{if(e.target.closest('[data-close]'))closeSheet()};
  try{
@@ -764,7 +800,7 @@ $('#fReady').onclick=()=>{fReady=!fReady;if(fReady)fMine=false;renderRecipes()};
 $('#fAll').onclick=()=>{fAll=!fAll;renderRecipes()};
 $$('[data-meal]').forEach(b=>b.onclick=()=>{fMeal=b.dataset.meal;renderRecipes()});
 $('#addBtn').onclick=()=>recipeForm();
-$('#pasteBtn').onclick=pasteSheet;
+$('#pasteBtn').onclick=()=>pasteSheet();
 $('#scanBtn').onclick=()=>{if(!ready)return toast('Still loading');$('#scanFile').click()};
 $('#scanFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)scan(f)};
 $('#shop').onchange=e=>{const c=e.target.closest('[data-have]');if(!c)return;const p=plan();p.have=p.have||{};if(c.checked)p.have[c.dataset.have]=true;else delete p.have[c.dataset.have];savePlan();renderShop()};
@@ -817,7 +853,7 @@ $('#jDate').value=ymd(new Date());$('#wDate').value=ymd(new Date());
 let t0='week';try{t0=localStorage.getItem(LSK+'.tab')||'week'}catch(e){}
 setTab(['week','recipes','shop','pantry'].includes(t0)?t0:'week');
 renderAll();boot();
-(async()=>{try{if(!window.claude||!window.claude.use)throw 0;const s=await claude.use('sample');if(s){sampleT=s;const lim=await s.limits().catch(()=>null);if(lim&&lim.images){sample=s;return}}}catch(e){}$('#scanBtn').hidden=true;if(!sampleT){$('#pasteBtn').hidden=true;$('#findHint').textContent='Open a site and find a recipe you like, then tap Type a recipe to add it.'}})();
+(async()=>{try{if(!window.claude||!window.claude.use)throw 0;const s=await claude.use('sample');if(s){sampleT=s;const lim=await s.limits().catch(()=>null);if(lim&&lim.images){sample=s;return}}}catch(e){}$('#scanBtn').textContent='Scan a screenshot'})();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
