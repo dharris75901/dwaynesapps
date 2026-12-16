@@ -302,6 +302,8 @@ footer{border-top:1.5px solid var(--line);padding:18px 0 28px;font-size:13px;col
 #sheet .in{background:var(--bg);width:min(720px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px max(4vw,16px) 28px}
 @media(min-width:700px){#sheet{align-items:center}#sheet .in{border-radius:20px}}
 .sh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:10px}
+@media(max-width:699px){#sheet{align-items:stretch;height:100dvh}#sheet .in{max-height:none;height:100%;border-radius:0;padding-top:max(14px,env(safe-area-inset-top))}}
+#sheet .sh{position:sticky;top:-18px;background:var(--bg);z-index:2;padding:8px 0;margin-top:-8px}
 .sh h2{font-size:clamp(22px,3.5vw,30px)}
 .x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:20px;flex:none}
 .pick{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:8px;min-height:52px}
@@ -602,8 +604,8 @@ function pasteSheet(pre,msg){
  pre=typeof pre==='string'?pre:'';
  openSheet(`<div class="sh"><h2>${pre?'Check the text':'Paste a recipe'}</h2><button class="x" data-close aria-label="Close">×</button></div>
  <p class="muted">${esc(msg||'Copy the recipe from any website — the name, ingredients and directions — and paste it here. A link alone won’t work; paste the recipe text itself.')}</p>
- <textarea id="pTxt" rows="12" placeholder="Paste the recipe here">${esc(pre)}</textarea>
- <div class="row"><button class="btn" id="pGo">Read recipe</button></div><p id="pMsg" class="muted"></p>`);
+ <div class="row" style="margin:0 0 10px"><button class="btn" id="pGo">Read recipe</button></div><p id="pMsg" class="muted"></p>
+ <textarea id="pTxt" rows="8" placeholder="Paste the recipe here">${esc(pre)}</textarea>`);
  $('#sheetIn').onclick=e=>{if(e.target.closest('[data-close]'))closeSheet()};
  $('#pGo').onclick=async()=>{const txt=$('#pTxt').value.trim();if(txt.length<20){$('#pMsg').textContent='Paste a little more of the recipe first.';return}
   if(!sampleT){const j=localParse(txt);if(!j.ing.length&&!j.steps.length){$('#pMsg').textContent='Couldn’t find ingredients or steps. Make sure the words "Ingredients" and "Directions" are in the text, or use Type a recipe.';return}
