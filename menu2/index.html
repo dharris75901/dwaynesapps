@@ -112,6 +112,7 @@ main{padding-bottom:40px}
    <button class="btn ghost sm" id="wkNow">This week</button>
    <button class="btn ghost sm" id="wkNext" aria-label="Next week">Next ›</button>
    <button class="btn sm" id="autofill">Fill in my menu</button>
+   <button class="btn ghost sm" id="copyWk">Copy to next week</button>
    <button class="btn ghost sm" id="clearWk">Clear all</button>
    <button class="chip" id="hebFill" aria-pressed="true">H-E-B meals in fill: On</button>
   </div>
@@ -854,6 +855,13 @@ $('#wkPrev').onclick=()=>{wk=addDays(wk,-7);renderWeek();renderShop()};
 $('#wkNext').onclick=()=>{wk=addDays(wk,7);renderWeek();renderShop()};
 $('#wkNow').onclick=()=>{wk=monday(new Date());renderWeek();renderShop()};
 $('#autofill').onclick=autofill;
+$('#copyWk').onclick=e=>{if(!ready)return toast('Still loading');const b=e.currentTarget,src=plan();
+ if(!Object.keys(src.slots).length)return toast('Nothing on this week’s menu to copy');
+ const nk=ymd(addDays(wk,7)),dst=D.plans[nk];
+ if(dst&&Object.keys(dst.slots||{}).length&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Next week has meals — tap again to replace';setTimeout(()=>{b.dataset.sure='';b.textContent='Copy to next week'},4000);return}
+ b.dataset.sure='';b.textContent='Copy to next week';
+ const o={slots:{...src.slots},have:{},cnt:{...counts()}};if(src.heb)o.heb=JSON.parse(JSON.stringify(src.heb));
+ if(!save('plans',nk,o))return;wk=addDays(wk,7);renderWeek();renderShop();toast('Copied — now showing next week')};
 $('#clearWk').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to clear';setTimeout(()=>{b.dataset.sure='';b.textContent='Clear all'},3000);return}
  b.dataset.sure='';b.textContent='Clear all';const p=plan();p.slots={};p.have={};p.ppl={};savePlan();renderWeek();renderShop()};
 $('#rgrid').onclick=e=>{const s=e.target.closest('[data-star]');if(s)return toggleFav(s.dataset.star);const o=e.target.closest('[data-open]');if(o)showRecipe(o.dataset.open)};
