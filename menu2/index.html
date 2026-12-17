@@ -114,6 +114,7 @@ main{padding-bottom:40px}
    <button class="btn sm" id="autofill">Fill in my menu</button>
    <button class="btn ghost sm" id="copyWk">Copy to next week</button>
    <button class="btn ghost sm" id="clearWk">Clear all</button>
+   <button class="chip" id="favOnly" aria-pressed="false">★ Favorites only: Off</button>
    <button class="chip" id="hebFill" aria-pressed="true">H-E-B meals in fill: On</button>
   </div>
  </div>
@@ -551,12 +552,12 @@ function setCount(m,d){if(!ready)return toast('Still loading');const p=plan(),c=
 
 function pickSheet(slot){
  const m=slot[0],i=+slot.slice(1),cur=plan().slots[slot],tot=counts()[m]||0;let times=1;
- const list=allRecipes().filter(r=>inDiet(r)||fAll||r.diet==='any').sort((a,b)=>(isFav(b.id)-isFav(a.id))||((a.diet==='any')-(b.diet==='any'))||((b.meal===m)-(a.meal===m))||a.name.localeCompare(b.name));
+ const list=allRecipes().filter(r=>(inDiet(r)||fAll||r.diet==='any')&&(!S.favOnly||isFav(r.id))).sort((a,b)=>(isFav(b.id)-isFav(a.id))||((a.diet==='any')-(b.diet==='any'))||((b.meal===m)-(a.meal===m))||a.name.localeCompare(b.name));
  openSheet(`<div class="sh"><h2>${MEALS[m]} ${i+1}</h2><button class="x" data-close aria-label="Close">×</button></div>
  <p class="muted">${esc(dietNames())} recipes — favorites first, then ${MEALS[m].toLowerCase()} dishes.</p>
  ${tot-i>1?`<div class="row" style="margin:0 0 12px;align-items:center"><span class="muted">Use this dish for</span>${Array.from({length:Math.min(7,tot-i)},(_,n)=>`<button class="chip" data-times="${n+1}" aria-pressed="${n===0}">${n+1}</button>`).join('')}<span class="muted">${PLUR[m].toLowerCase()}</span></div>`:''}
  <div class="row" style="margin:0 0 12px"><button class="btn ghost sm" data-flag="_skip">— Leave blank</button><button class="btn ghost sm" data-flag="_out">🍽 Dining out</button>${cur?'<button class="btn ghost sm" data-clear>Clear this one</button>':''}</div>
- ${list.map(r=>`<button class="pick" data-pick="${esc(r.id)}"><span class="dot d-${r.diet}"></span><b>${esc(r.name)}</b>${isFav(r.id)?' ★':''}<div class="muted">${MEALS[r.meal]||''}${r.id===cur?' · current choice':''}</div></button>`).join('')||'<div class="empty-note">No recipes for this diet yet.</div>'}`);
+ ${list.map(r=>`<button class="pick" data-pick="${esc(r.id)}"><span class="dot d-${r.diet}"></span><b>${esc(r.name)}</b>${isFav(r.id)?' ★':''}<div class="muted">${MEALS[r.meal]||''}${r.id===cur?' · current choice':''}</div></button>`).join('')||`<div class="empty-note">${S.favOnly?'No starred recipes here yet. Turn off ★ Favorites only on the Menu tab, or star recipes on the Recipes tab.':'No recipes for this diet yet.'}</div>`}`);
  $('#sheetIn').onclick=e=>{const b=e.target.closest('[data-pick],[data-clear],[data-close],[data-flag],[data-times]');if(!b)return;
   if(b.dataset.close!==undefined)return closeSheet();
   if(!ready)return toast('Still loading');
@@ -573,12 +574,12 @@ function autofill(){
  if(!ready)return toast('Still loading');
  const p=plan(),used=new Set(Object.values(p.slots)),uses={};Object.values(p.slots).forEach(id=>uses[id]=(uses[id]||0)+1);let n=0;
  const c=counts();for(const m of ORDER)for(let i=0;i<(c[m]||0);i++){const k=m+i;if(p.slots[k])continue;
-  const pool=allRecipes().filter(r=>r.meal===m&&(r.ready?(S.hebFill!==false||isFav(r.id)):inDiet(r)));if(!pool.length)continue;
+  const pool=allRecipes().filter(r=>r.meal===m&&(!S.favOnly||isFav(r.id))&&(r.ready?(S.hebFill!==false||isFav(r.id)):inDiet(r)));if(!pool.length)continue;
   const fav=pool.filter(r=>isFav(r.id)),fresh=a=>a.filter(r=>!used.has(r.id));
   const least=a=>{const lo=Math.min(...a.map(r=>uses[r.id]||0));return a.filter(r=>(uses[r.id]||0)===lo)};
   const choices=fresh(fav).length?fresh(fav):fresh(pool).length?fresh(pool):least(pool);
   const r=choices[Math.floor(Math.random()*choices.length)];p.slots[k]=r.id;used.add(r.id);uses[r.id]=(uses[r.id]||0)+1;n++}
- savePlan();renderWeek();renderShop();toast(n?`Filled in ${n}`:Object.values(c).some(Boolean)?'Everything is already filled in':'Tap + to choose how many of each you want')}
+ savePlan();renderWeek();renderShop();toast(n?`Filled in ${n}`:S.favOnly&&!S.fav.length?'Favorites only is on, but nothing is starred yet — star recipes on the Recipes tab':Object.values(c).some(Boolean)?'Everything is already filled in':'Tap + to choose how many of each you want')}
 
 // ---------- render: recipes ----------
 function renderRecipes(){
@@ -845,7 +846,7 @@ function closeSheet(){$('#sheet').hidden=true;$('#sheetIn').innerHTML='';lastFoc
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 function setTab(t){tab=t;$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$$('.view').forEach(v=>v.hidden=v.id!=='v-'+t);if(t==='weight')requestAnimationFrame(drawW);try{localStorage.setItem(LSK+'.tab',t)}catch(e){}}
-function renderAll(){normD();hebBtn();$$('[data-diet]').forEach(b=>b.setAttribute('aria-pressed',S.diets.includes(b.dataset.diet)));renderWeek();renderRecipes();renderShop();renderJournal();renderWeight()}
+function renderAll(){normD();hebBtn();favBtn();$$('[data-diet]').forEach(b=>b.setAttribute('aria-pressed',S.diets.includes(b.dataset.diet)));renderWeek();renderRecipes();renderShop();renderJournal();renderWeight()}
 
 // ---------- events ----------
 $$('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
@@ -873,6 +874,8 @@ $('#fAll').onclick=()=>{fAll=!fAll;renderRecipes()};
 $$('[data-meal]').forEach(b=>b.onclick=()=>{fMeal=b.dataset.meal;renderRecipes()});
 $('#addBtn').onclick=()=>recipeForm();
 $('#hebFill').onclick=()=>{if(!ready)return toast('Still loading');S.hebFill=S.hebFill===false;saveS();hebBtn()};
+function favBtn(){const on=!!S.favOnly,b=$('#favOnly');b.setAttribute('aria-pressed',on);b.textContent='★ Favorites only: '+(on?'On':'Off')}
+$('#favOnly').onclick=()=>{if(!ready)return toast('Still loading');S.favOnly=!S.favOnly;saveS();favBtn();toast(S.favOnly?'Fill and meal choices now use only your starred recipes':'Using all recipes again')};
 function hebBtn(){const on=S.hebFill!==false,b=$('#hebFill');b.setAttribute('aria-pressed',on);b.textContent='H-E-B meals in fill: '+(on?'On':'Off')}
 
 $('#pasteBtn').onclick=()=>pasteSheet();
