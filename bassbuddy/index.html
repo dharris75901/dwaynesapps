@@ -675,14 +675,34 @@ function renderC(){
  if(!a.length)Lc.appendChild(h("p","weak","No contacts for this lake yet."));
  a.forEach(function(c){
   if(c.ty!==last){last=c.ty;var g=h("p","",c.ty);g.style.cssText="font-weight:700;margin:14px 0 6px";Lc.appendChild(g)}
+  if(editC===c.id){Lc.appendChild(cEditForm(c));return}
   var d=h("div","lure");d.appendChild(h("h3","",c.n));d.appendChild(h("p","meta",c.all?"All lakes":c.lake));
   if(c.ph){var pp=h("p","why"),aa=h("a","",c.ph);aa.href="tel:"+c.ph.replace(/[^0-9+]/g,"");pp.appendChild(aa);d.appendChild(pp)}
   if(typeof c.la==="number"){var lp=h("p","why"),lq=h("a","",c.la+", "+c.lo+" · Open in Maps");lq.href="https://maps.apple.com/?ll="+c.la+","+c.lo+"&q="+encodeURIComponent(c.n);lq.target="_blank";lq.rel="noopener noreferrer";lp.appendChild(lq);d.appendChild(lp)}
   if(c.notes)d.appendChild(h("p","why weak",c.notes));
+  var e=h("button","del","Edit");e.type="button";e.onclick=function(){editC=c.id;renderC()};
   var b=h("button","del","Delete"),arm=false;b.type="button";
   b.onclick=function(){if(!arm){arm=true;b.textContent="Tap again to delete"}else del(c.id)};
-  d.appendChild(b);Lc.appendChild(d)});
+  d.appendChild(e);d.appendChild(document.createTextNode(" "));d.appendChild(b);Lc.appendChild(d)});
 }
+var editC=null;
+function cEditForm(c){
+ var d=h("div","lure"),F=function(t,el){var l=h("label","f",t);l.appendChild(el);d.appendChild(l);return el},I=function(v,ml,ty){var x=document.createElement("input");x.type=ty||"text";x.maxLength=ml;x.value=v||"";return x};
+ d.appendChild(h("h3","","Edit contact"));
+ var n=F("Name",I(c.n,80)),ty=document.createElement("select");ty.innerHTML=$("cty").innerHTML;ty.value=c.ty;if(!ty.value)ty.selectedIndex=0;F("Type",ty);
+ var ph=F("Phone",I(c.ph,30,"tel")),loc=F("Location (optional)",I(typeof c.la==="number"?c.la+", "+c.lo:"",500));
+ var nt=document.createElement("textarea");nt.rows=2;nt.maxLength=500;nt.value=c.notes||"";F("Notes (hours, prices, website)",nt);
+ var lk2=document.createElement("select"),names=LK.map(function(x){return x[0]});if(c.lake&&names.indexOf(c.lake)<0)names.unshift(c.lake);names.forEach(function(x){var o=document.createElement("option");o.value=x;o.textContent=x;lk2.appendChild(o)});lk2.value=c.lake||LK[lk][0];F("Lake",lk2);
+ var tg=h("label","toggle"),al=document.createElement("input");al.type="checkbox";al.className="switch";al.checked=!!c.all;tg.appendChild(h("span","","Show for every lake"));tg.appendChild(al);tg.style.marginTop="12px";d.appendChild(tg);
+ var s=h("button","save","Save changes"),x=h("button","del","Cancel"),m=h("span","weak","");s.type="button";x.type="button";m.setAttribute("role","status");
+ s.onclick=function(){
+  var nm=n.value.trim();if(!nm){m.textContent="Enter a name.";return}
+  var p={n:nm.slice(0,80),ty:ty.value,ph:ph.value.trim().slice(0,30),notes:nt.value.trim().slice(0,500),lake:lk2.value,all:al.checked,la:null,lo:null};
+  if(loc.value.trim()){var g=parseLoc(loc.value);if(!g||Math.abs(g[0])>90||Math.abs(g[1])>180){m.textContent="Couldn’t find coordinates in that. Try 32.8123, -95.5678, or clear the box.";return}p.la=+g[0].toFixed(5);p.lo=+g[1].toFixed(5)}
+  editC=null;upd(c.id,p);renderC();$("cmsg").textContent="Contact updated."};
+ x.onclick=function(){editC=null;renderC()};
+ var r=h("div","");r.style.marginTop="12px";r.appendChild(s);r.appendChild(document.createTextNode(" "));r.appendChild(x);r.appendChild(document.createTextNode(" "));r.appendChild(m);d.appendChild(r);
+ return d}
 $("cb").onclick=function(){
  var n=$("cn").value.trim();if(!n){$("cmsg").textContent="Enter a name.";return}
  var lm0=parseLoc($("cloc").value),lm=lm0?[0,lm0[0],lm0[1]]:null,loc={};
