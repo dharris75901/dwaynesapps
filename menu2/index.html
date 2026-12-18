@@ -179,7 +179,7 @@ main{padding-bottom:40px}
 </style>
 <section class="view" id="v-shop" hidden>
  <div class="vhead"><h2 id="shopTitle">Shopping list</h2>
-  <div class="wknav"><button class="btn" id="hebBtn">H-E-B cart</button><button class="btn ghost" id="copyList">Copy list</button><button class="btn ghost" id="hideDone" aria-pressed="false">Hide checked</button><button class="btn ghost" id="uncheck">Uncheck all</button></div>
+  <div class="wknav"><button class="btn" id="hebBtn">H-E-B cart</button><button class="btn ghost" id="copyList">Copy list</button><button class="btn ghost" id="saveList">Save list as file</button><button class="btn ghost" id="hideDone" aria-pressed="false">Hide checked</button><button class="btn ghost" id="uncheck">Uncheck all</button></div>
  </div>
  <p class="muted" id="shopNote"></p>
  <div class="shop" id="shop"></div>
@@ -295,8 +295,9 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 </section>
 <div class="panel" id="backup" style="margin-top:28px">
  <h3>Back up your data</h3>
- <p class="muted" style="margin:4px 0 0">Your recipes, menus, pantry and settings are saved on this phone or computer only. Copy a backup now and then, and paste it into a note or email to yourself. Restore it here on a new phone.</p>
- <div class="row"><button class="btn ghost sm" id="bkCopy">Copy backup</button><button class="btn ghost sm" id="bkRestore">Restore from backup</button></div>
+ <p class="muted" style="margin:4px 0 0">Your recipes, menus, pantry and settings are saved on this phone or computer only. Now and then tap <b>Save backup file</b> and choose <b>Save to Files</b> to keep a text file of everything. On a new phone, tap <b>Open backup file</b> and pick it.</p>
+ <div class="row"><button class="btn sm" id="bkFile">Save backup file</button><button class="btn ghost sm" id="bkOpen">Open backup file</button><button class="btn ghost sm" id="bkCopy">Copy backup</button><button class="btn ghost sm" id="bkRestore">Paste a backup</button></div>
+ <input type="file" id="bkFileIn" accept=".txt,.json,text/plain,application/json" hidden>
 </div>
 </main>
 
@@ -898,8 +899,17 @@ $('#pantry').onchange=e=>{const r=e.target.closest('[data-plev]');if(!r)return;c
  if(p&&save('pantry',p.id,{...p,level:v,have:v>25})){const was=lvl(p)>25;renderShop();if(was&&v<=25)toast(p.name+' is on the shopping list');else if(!was&&v>25)toast(p.name+' is off the shopping list')}};
 $('#hideDone').onclick=e=>{hideDone=!hideDone;e.currentTarget.setAttribute('aria-pressed',hideDone);e.currentTarget.textContent=hideDone?'Show checked':'Hide checked';renderShop()};
 $('#uncheck').onclick=()=>{plan().have={};savePlan();renderShop()};
-$('#copyList').onclick=async()=>{const its=shopItems(),have=plan().have||{};
- const txt='Shopping list — week of '+fmtD(wk)+'\n'+AISLES.map((a,ai)=>{const l=its.filter(x=>x.a===ai&&!have[x.key]&&!pantryHas(x.item));return l.length?'\n'+a+'\n'+l.map(x=>'- '+x.item+(x.qty?' ('+fmtQ(x.qty)+(x.unit?' '+x.unit:'')+')':'')).join('\n'):''}).join('');
+function listText(){const its=shopItems(),have=plan().have||{};
+ return 'Shopping list — week of '+fmtD(wk)+'\n'+AISLES.map((a,ai)=>{const l=its.filter(x=>x.a===ai&&!have[x.key]&&!pantryHas(x.item));return l.length?'\n'+a+'\n'+l.map(x=>'- '+x.item+(x.qty?' ('+fmtQ(x.qty)+(x.unit?' '+x.unit:'')+')':'')).join('\n'):''}).join('')}
+async function saveText(name,txt){
+ try{const dl=window.claude&&window.claude.use?await claude.use('downloads'):null;
+  if(dl){await dl.save({filename:name,data:txt});toast('Saved '+name);return true}
+  const file=new File([txt],name,{type:'text/plain'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return true}
+  throw 0}
+ catch(e){if(e&&(e.name==='AbortError'||e.code==='declined'||e.code==='cancelled'))return false;openSheet(`<div class="sh"><h2>${esc(name)}</h2><button class="x" data-close aria-label="Close">×</button></div><p class="muted">Your device wouldn’t save the file. Select all of this text and copy it.</p><textarea rows="10" readonly>${esc(txt)}</textarea>`);$('#sheetIn').onclick=ev=>{if(ev.target.closest('[data-close]'))closeSheet()};return false}}
+$('#saveList').onclick=()=>{if(!ready)return toast('Still loading');saveText('Shopping list '+ymd(wk)+'.txt',listText())};
+$('#copyList').onclick=async()=>{const txt=listText();
  try{await navigator.clipboard.writeText(txt);toast('List copied')}catch(e){toast('Couldn’t copy — select the list and copy it')}};
 $('#jRate').onclick=e=>{const b=e.target.closest('[data-rate]');if(!b)return;rateJ=rateJ===+b.dataset.rate?0:+b.dataset.rate;renderJournal()};
 $('#jForm').onsubmit=e=>{e.preventDefault();const text=$('#jText').value.trim();if(!text&&!rateJ)return;
@@ -921,6 +931,12 @@ $('#wForm').onsubmit=e=>{e.preventDefault();const g=id=>{const v=parseFloat($(id
 $$('[data-metric]').forEach(b=>b.onclick=()=>{metric=b.dataset.metric;renderWeight()});
 ['#n0','#n1'].forEach((s,i)=>$(s).onchange=()=>{const v=$(s).value.trim()||('Adult '+(i+1));S.names=[...S.names];S.names[i]=v;if(saveS())renderWeight()});
 $('#bkCopy').onclick=async()=>{const txt=JSON.stringify({app:'menumaker',v:1,saved:ymd(new Date()),S,D});try{await navigator.clipboard.writeText(txt);toast('Backup copied — paste it somewhere safe')}catch(e){openSheet(`<div class="sh"><h2>Your backup</h2><button class="x" data-close aria-label="Close">×</button></div><p class="muted">Select all of this text and copy it.</p><textarea rows="10" readonly>${esc(txt)}</textarea>`);$('#sheetIn').onclick=ev=>{if(ev.target.closest('[data-close]'))closeSheet()}}};
+function restoreTxt(t){try{const j=JSON.parse(t);if(j.app!=='menumaker'||!j.D)throw 0;Object.assign(S,j.S||{});for(const k in D){D[k]={...((j.D||{})[k]||{})}}persist();closeSheet();renderAll();toast('Backup restored');return true}catch(e){toast('That doesn\u2019t look like a Menu Maker backup');return false}}
+$('#bkFile').onclick=()=>{if(!ready)return toast('Still loading');saveText('Menu Maker backup '+ymd(new Date())+'.txt',JSON.stringify({app:'menumaker',v:1,saved:ymd(new Date()),S,D}))};
+$('#bkOpen').onclick=()=>{if(!ready)return toast('Still loading');$('#bkFileIn').click()};
+$('#bkFileIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const t=await f.text();
+ openSheet(`<div class="sh"><h2>Restore this backup?</h2><button class="x" data-close aria-label="Close">×</button></div><p>${esc(f.name)}</p><p class="muted">This replaces the recipes, menus, pantry and settings in Menu Maker 2 now.</p><div class="row"><button class="btn" data-go>Restore</button><button class="btn ghost" data-close>Cancel</button></div>`);
+ $('#sheetIn').onclick=ev=>{if(ev.target.closest('[data-close]'))return closeSheet();if(ev.target.closest('[data-go]'))restoreTxt(t)}};
 $('#bkRestore').onclick=()=>{openSheet(`<div class="sh"><h2>Restore from backup</h2><button class="x" data-close aria-label="Close">×</button></div><p class="muted">Paste a backup you copied earlier. This replaces what's on this device now.</p><textarea id="bkTxt" rows="8"></textarea><div class="row"><button class="btn" id="bkGo">Restore</button></div>`);
  $('#sheetIn').onclick=ev=>{if(ev.target.closest('[data-close]'))closeSheet()};
  $('#bkGo').onclick=()=>{try{const j=JSON.parse($('#bkTxt').value);if(j.app!=='menumaker'||!j.D)throw 0;Object.assign(S,j.S||{});for(const k in D){D[k]={...((j.D||{})[k]||{})}}persist();closeSheet();renderAll();toast('Backup restored')}catch(e){toast('That doesn\u2019t look like a Menu Maker backup')}}};
