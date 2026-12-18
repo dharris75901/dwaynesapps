@@ -246,7 +246,7 @@ main>div[id^="pg"]{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;ali
 <label class="f">Name<input id="ln" type="text" maxlength="60"></label>
 <label class="f">Location<input id="lloc" type="text" maxlength="500" autocomplete="off" placeholder="32.8123, -95.5678"></label>
 <p class="weak small">In Apple Maps, touch and hold the lake, swipe up, and tap the coordinates to copy them. Then paste here. A map link or 32.81° N, 95.56° W also works. Times are shown in Central time.</p>
-<button type="button" class="del" id="lgps">Use my location</button>
+<button type="button" class="del" id="lgps">Use my location</button> <button type="button" class="del" id="lclr">Clear</button>
 <button type="button" class="save" id="ab">Add lake</button> <span class="weak" id="amsg" role="status"></span>
 </div>
 </details>
@@ -818,6 +818,7 @@ $("js").onclick=function(){
  put("j_",{ts:now,lake:LK[lk][0],temp:+$("t").value,cond:cond,moon:mp(now),tm:jTm(),lure:$("jlure").value.trim().slice(0,120),n:+$("jcnt").value||0,big:+$("jbig").value||0,notes:$("jnote").value.trim().slice(0,1000),wp:wpName($("jwp").value)},"jmsg");
  $("jlure").value="";$("jcnt").value=0;$("jbig").value="";$("jnote").value="";jtUser=false;jtSync();$("jmsg").textContent="Trip saved.";
 };
+$("lclr").onclick=function(){$("lloc").value="";$("amsg").textContent="";$("lloc").focus()};
 $("lgps").onclick=function(){
  if(!navigator.geolocation){$("amsg").textContent="Location isn’t available here. Paste coordinates instead.";return}
  $("amsg").textContent="Getting location…";
