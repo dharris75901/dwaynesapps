@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Command Vault</title>
+<meta name="description" content="A personal library of frequently used command lines for Cisco UCS Manager, fabric interconnect NX-OS, Cisco NX-OS and Nexus switches, HPE Nimble, ESXCLI, Proxmox and nano editor keys, plus saved scripts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#5f5f5f,#a0a0a0);--line:light-dark(#e2e2e2,#2b2b2b);--code:light-dark(#f3f3f3,#181818);--red:#e4002b;--mark:light-dark(#ffe3e8,#4a0f1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+code,pre,textarea.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;padding:0 14px;border:1.5px solid var(--ink);background:transparent;border-radius:0;font-weight:600;font-size:14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.solid{background:var(--ink);color:var(--bg)}
+.red{background:var(--red);border-color:var(--red);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-top:8px solid var(--ink);padding:18px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;border-bottom:1.5px solid var(--ink)}
+header h1{margin:0;font-weight:800;font-stretch:112%;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.01em;flex:1 1 auto}
+header h1 b{color:var(--red)}
+.sbox{flex:1 1 280px;display:flex;gap:8px}
+.sbox input{flex:1;min-height:44px;font-size:16px;padding:0 12px;border:1.5px solid var(--ink);background:var(--bg);border-radius:0}
+.hbtns{display:flex;flex-wrap:wrap;gap:8px}
+#status{font-size:13px;color:var(--mute);width:100%}
+.modes{display:flex;border:1.5px solid var(--ink);flex:none}
+.modes button{border:0;min-height:44px;padding:0 18px;font-size:15px}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<header>
+  <h1>Command Vault<b>.</b></h1>
+  <div class="modes" role="group" aria-label="Section"><button data-mode="cmd" aria-pressed="true">Commands</button><button data-mode="script" aria-pressed="false">Scripts</button></div>
+  <div class="sbox"><input id="q" type="search" placeholder="Search commands  ( / )" aria-label="Search commands" autocomplete="off"><button id="add" class="red">Add</button></div>
+  <div class="hbtns"><button id="floatBtn" hidden>Float on top</button><button id="keyBtn" hidden>Enable Alt+Shift+K</button><button id="installBtn" hidden>Pop out as desktop app</button><button id="backupBtn">Backup</button></div>
+  <div id="status">Loading your saved commands…</div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(170px,230px) minmax(0,1fr);max-width:1400px}
+nav{border-right:1.5px solid var(--ink);padding:10px 0}
+nav button{display:flex;width:100%;align-items:baseline;justify-content:space-between;gap:10px;border:0;border-bottom:1px solid var(--line);padding:10px max(4vw,16px) 10px max(2vw,16px);min-height:52px;text-align:left;font-size:15px}
+nav button span{font-weight:800;font-stretch:112%;font-size:28px;line-height:1;color:var(--mute)}
+nav button[aria-current=true]{background:var(--ink);color:var(--bg)}
+nav button[aria-current=true] span{color:var(--red)}
+main{padding:16px max(3vw,16px) 40px}
+.pins{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0 0 16px;border-bottom:1.5px solid var(--ink)}
+.pins h2,.grp h2{width:100%;margin:0 0 4px;font-size:14px;font-weight:600;color:var(--mute)}
+.chip{border:1.5px solid var(--red);color:var(--ink);font-weight:600;font-size:14px}
+.chip small{color:var(--mute);font-weight:400;margin-left:6px}
+.grp h2{display:flex;justify-content:space-between;align-items:baseline;border-top:6px solid var(--ink);padding-top:8px;margin-top:22px;font-size:20px;font-weight:800;font-stretch:112%;color:var(--ink)}
+.grp h2 span{color:var(--red)}
+.cmd{border-bottom:1px solid var(--line);padding:12px 0}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.top h3{margin:0;font-size:16px;font-weight:600;flex:1 1 200px}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;background:var(--code);color:var(--mute)}
+.acts{display:flex;gap:4px}
+.acts button{border:0;min-height:36px;padding:0 10px;font-size:13px;color:var(--mute)}
+.acts button:hover{color:var(--ink)}
+.acts .pin svg{width:18px;height:18px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:2}
+.acts .pin.on{color:var(--red)}.acts .pin.on svg{fill:var(--red)}
+.code{display:flex;gap:0;margin-top:8px;border:1.5px solid var(--ink)}
+.code pre{flex:1;margin:0;padding:10px 12px;background:var(--code);overflow-x:auto;font-size:14px;line-height:1.5;white-space:pre}
+.code .copy{border:0;border-left:1.5px solid var(--ink);min-width:76px}
+.code .copy.done{background:var(--red);color:#fff}
+mark{background:var(--mark);color:inherit;padding:0 2px}
+.note{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.empty{padding:40px 0;color:var(--mute)}
+.empty strong{display:block;color:var(--ink);font-size:22px;font-weight:800;font-stretch:112%;margin-bottom:6px}
+.scr .desc{margin:6px 0 0;font-size:15px}
+.scr .meta{font-size:13px;color:var(--mute)}
+.scr:not(.open) pre.long{max-height:12.6em;overflow:hidden}
+.more{border:0;padding:0;min-height:36px;font-size:14px;color:var(--red)}
+@media(max-width:720px){.wrap{grid-template-columns:minmax(0,1fr)}nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1.5px solid var(--ink);padding:0}nav button{width:auto;flex:none;border-bottom:0;border-right:1px solid var(--line);padding:8px 14px;min-height:48px}nav button span{font-size:20px}}
+</style>
+<div class="wrap">
+  <nav id="tabs" aria-label="Categories"></nav>
+  <main>
+    <div id="pins" class="pins" hidden></div>
+    <div id="list"></div>
+  </main>
+</div>
+
+<style>
+footer{border-top:1.5px solid var(--ink);padding:14px max(4vw,16px);font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+dialog{border:1.5px solid var(--ink);border-top:8px solid var(--ink);background:var(--bg);color:var(--ink);padding:20px;width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog h2{margin:0 0 12px;font-weight:800;font-stretch:112%;font-size:26px;line-height:1.1}
+dialog label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+dialog input,dialog textarea{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border:1.5px solid var(--ink);background:var(--bg);border-radius:0}
+dialog textarea{min-height:110px;resize:vertical}
+dialog .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:16px}
+dialog .chk{display:flex;gap:8px;align-items:center;font-weight:400}
+dialog .chk input{width:20px;min-height:20px}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+#prev{margin-top:12px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;font-size:14px;z-index:9}
+#toast button{border-color:var(--bg);min-height:34px}
+</style>
+<footer><span>Starter set included — check syntax against your UCSM, NX-OS, NimbleOS, ESXi and Proxmox versions. Use {{name}} in a command or script for fill-in values.</span><span>© 2026 Dwayne Harris · Created by Dwayne Harris</span></footer>
+
+<dialog id="ed"><form id="edf" method="dialog">
+  <h2 id="edt">Add command</h2>
+  <label for="f-cat">Category</label><input id="f-cat" list="catlist" required autocomplete="off"><datalist id="catlist"></datalist>
+  <label for="f-title">Name</label><input id="f-title" required autocomplete="off">
+  <label for="f-cmd">Command line</label><textarea id="f-cmd" class="mono" required spellcheck="false"></textarea>
+  <p class="hint">Put fill-in values in double braces, like <code>{{vmid}}</code> — you'll be asked for them when you copy.</p>
+  <label for="f-notes">Notes (optional)</label><input id="f-notes" autocomplete="off">
+  <label class="chk"><input id="f-pin" type="checkbox"> Pin to the top</label>
+  <div class="row"><button type="button" id="edCancel">Cancel</button><button type="submit" class="solid">Save</button></div>
+</form></dialog>
+
+<dialog id="sd"><form id="sdf" method="dialog">
+  <h2 id="sdt">Add script</h2>
+  <label for="s-name">Name</label><input id="s-name" required autocomplete="off">
+  <label for="s-prod">Product</label><input id="s-prod" list="prodlist" required autocomplete="off" placeholder="Nexus switch, UCS, Nimble…"><datalist id="prodlist"></datalist>
+  <label for="s-desc">Description</label><textarea id="s-desc" rows="2" style="min-height:64px"></textarea>
+  <label for="s-body">Script — paste it here</label><textarea id="s-body" class="mono" wrap="off" spellcheck="false" required style="min-height:300px;font-size:14px;white-space:pre;overflow-x:auto"></textarea>
+  <p class="hint">Optional: mark values to fill in at copy time with double braces, like <code>{{vlan_id}}</code>.</p>
+  <div class="row"><button type="button" id="sdCancel">Cancel</button><button type="submit" class="solid">Save script</button></div>
+</form></dialog>
+
+<dialog id="fill"><form id="fillf" method="dialog">
+  <h2 id="fillt">Fill in</h2>
+  <div id="fields"></div>
+  <div class="code" id="prev"><pre><code id="prevc"></code></pre></div>
+  <div class="row"><button type="button" id="fillCancel">Cancel</button><button type="submit" class="red">Copy</button></div>
+</form></dialog>
+
+<dialog id="bk"><form id="bkf" method="dialog">
+  <h2>Backup and restore</h2>
+  <label for="bkout">Your added and edited commands, as JSON</label>
+  <textarea id="bkout" class="mono" readonly spellcheck="false"></textarea>
+  <div class="row"><button type="button" id="bkCopy" class="solid">Copy JSON</button></div>
+  <label for="bkin">Restore: paste a backup here</label>
+  <textarea id="bkin" class="mono" spellcheck="false"></textarea>
+  <div class="row"><button type="button" id="bkClose">Close</button><button type="button" id="bkImport" class="red">Import</button></div>
+</form></dialog>
+
+<div id="toast" hidden></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+const RAW={
+'UCSM':[
+['Fabric interconnect status','show fabric-interconnect','',1],
+['Cluster HA state','show cluster extended-state'],
+['Active faults','show fault'],
+['Chassis list','show chassis'],
+['Server status','show server status'],
+['Service profile status','scope org /\nshow service-profile status'],
+['Service profile circuits for a blade','show service-profile circuit server {{chassis}}/{{blade}}','Shows vNIC/vHBA paths to each fabric'],
+['vHBA WWPNs of a service profile','scope org /\nscope service-profile {{service_profile}}\nshow vhba'],
+['Create a VLAN','scope eth-uplink\ncreate vlan {{vlan_name}} {{vlan_id}}\ncommit-buffer'],
+['FI firmware version','scope fabric-interconnect {{fabric}}\nshow version'],
+['Make an FI the cluster lead','connect local-mgmt\ncluster lead {{fabric}}','Fabric a or b'],
+['Full-state backup to SCP','scope system\ncreate backup scp://{{user}}@{{host}}/{{path}}/ucsm-full.tgz full-state enabled\ncommit-buffer']
+],
+'FI NX-OS':[
+['Drop into NX-OS on an FI','connect nxos {{fabric}}','Run from UCSM CLI; fabric a or b'],
+['Interface summary','show interface brief'],
+['Port-channel summary','show port-channel summary'],
+['VLANs','show vlan brief'],
+['MAC table for a VLAN','show mac address-table vlan {{vlan_id}}'],
+['Interface error counters','show interface {{interface}} counters errors','e.g. ethernet1/1'],
+['FC logins (FC switch mode)','show flogi database','',1],
+['FC logins (end-host / NPV mode)','show npv flogi-table'],
+['Active zoneset','show zoneset active vsan {{vsan}}'],
+['FC port detail','show interface fc1/{{port}}'],
+['LLDP neighbors','show lldp neighbors']
+],
+'NX-OS':[
+['Version and uptime','show version'],
+['Interface status','show interface status','',1],
+['Interface detail','show interface {{interface}}','e.g. ethernet1/1'],
+['Optic levels','show interface {{interface}} transceiver details'],
+['IP interfaces, all VRFs','show ip interface brief vrf all'],
+['VLANs','show vlan brief'],
+['Find a MAC address','show mac address-table address {{mac}}','Format aaaa.bbbb.cccc'],
+['ARP lookup','show ip arp {{ip}} vrf all'],
+['Route lookup','show ip route {{ip}} vrf {{vrf}}'],
+['Neighbors (CDP / LLDP)','show cdp neighbors\nshow lldp neighbors'],
+['Spanning tree for a VLAN','show spanning-tree vlan {{vlan_id}}'],
+['Recent log','show logging last 50'],
+['Ping from management VRF','ping {{ip}} vrf management'],
+['Create a VLAN','configure terminal\nvlan {{vlan_id}}\n  name {{vlan_name}}\nend'],
+['Access port','configure terminal\ninterface {{interface}}\n  description {{description}}\n  switchport\n  switchport mode access\n  switchport access vlan {{vlan_id}}\n  no shutdown\nend'],
+['Add VLANs to a trunk','configure terminal\ninterface {{interface}}\n  switchport trunk allowed vlan add {{vlans}}\nend','Always use add, or you replace the whole allowed list'],
+['Jumbo MTU on a port','configure terminal\ninterface {{interface}}\n  mtu 9216\nend'],
+['Checkpoint before a change','checkpoint {{name}}'],
+['Roll back to a checkpoint','rollback running-config checkpoint {{name}}'],
+['Unsaved changes','show running-config diff'],
+['Save config','copy running-config startup-config'],
+['CPU and memory','show system resources'],
+['Power, fans, temperature','show environment'],
+['NTP status','show ntp peer-status']
+],
+'Nexus':[
+['vPC status','show vpc','',1],
+['vPC brief','show vpc brief'],
+['vPC peer keepalive','show vpc peer-keepalive'],
+['vPC global consistency','show vpc consistency-parameters global'],
+['vPC consistency for a port-channel','show vpc consistency-parameters interface port-channel {{po}}'],
+['Port-channel summary','show port-channel summary'],
+['LACP neighbors','show lacp neighbor'],
+['vPC trunk port-channel','configure terminal\ninterface port-channel {{po}}\n  description {{description}}\n  switchport mode trunk\n  switchport trunk allowed vlan {{vlans}}\n  vpc {{po}}\ninterface {{member_interface}}\n  channel-group {{po}} mode active\n  no shutdown\nend','Run on both vPC peers'],
+['FEX list','show fex'],
+['FEX detail','show fex {{fex_id}} detail'],
+['Modules and line cards','show module'],
+['Serial numbers and parts','show inventory'],
+['Interface error counters','show interface counters errors'],
+['QoS queues on a port','show queuing interface {{interface}}'],
+['Upgrade impact check','show install all impact nxos bootflash:{{image}}'],
+['Upgrade NX-OS','install all nxos bootflash:{{image}}','Run the impact check first; upgrade one vPC peer at a time']
+],
+'nano':[
+['Open a file','nano {{file}}','e.g. /etc/network/interfaces'],
+['Back up, then edit','cp {{file}} {{file}}.bak && nano {{file}}','Safe habit for config files'],
+['Open with line numbers','nano -l {{file}}'],
+['Open at a line','nano +{{line}} {{file}}'],
+['Save','Ctrl+O, then Enter','Enter keeps the same file name'],
+['Save and exit','Ctrl+O, Enter, Ctrl+X','',1],
+['Exit without saving','Ctrl+X, then N'],
+['Search','Ctrl+W, type text, Enter','Alt+W finds the next match'],
+['Search and replace','Ctrl+\\','Then A replaces all, Y one at a time'],
+['Go to a line number','Ctrl+_ (or Alt+G)'],
+['Cut a line','Ctrl+K','Press again to cut more lines'],
+['Paste','Ctrl+U'],
+['Copy a line','Alt+6'],
+['Select text','Alt+A, then move the cursor','Then Ctrl+K cuts or Alt+6 copies the selection'],
+['Undo / redo','Alt+U undo, Alt+E redo'],
+['Start / end of line','Ctrl+A start, Ctrl+E end'],
+['Top / bottom of file','Alt+\\ top, Alt+/ bottom'],
+['Show cursor position','Ctrl+C'],
+['Toggle line numbers','Alt+#'],
+['Help','Ctrl+G','Ctrl+X closes help']
+],
+'Nimble':[
+['Group info','group --info'],
+['Arrays','array --list'],
+['Controllers','ctrlr --list'],
+['FC interfaces','fc --list'],
+['Disks','disk --list'],
+['Volumes','vol --list','',1],
+['Volume detail','vol --info {{volume}}'],
+['Create a volume','vol --create {{volume}} --size {{size_mib}} --pool default','Size in MiB (1 TiB = 1048576)'],
+['Grow a volume','vol --edit {{volume}} --size {{size_mib}}'],
+['Initiator groups','initiatorgroup --list'],
+['Create FC initiator group','initiatorgroup --create {{group}} --access_protocol fc'],
+['Add a WWPN to a group','initiatorgroup --add_initiators {{group}} --label {{label}} --wwpn {{wwpn}}'],
+['Give a group access to a volume','vol --addacl {{volume}} --initiatorgrp {{group}}'],
+['Volume snapshots','snap --list --vol {{volume}}'],
+['Volume collections','volcoll --list']
+],
+'ESXCLI':[
+['ESXi version','esxcli system version get'],
+['Enter maintenance mode','esxcli system maintenanceMode set --enable true'],
+['FC HBA WWPNs','esxcli storage san fc list'],
+['Rescan all adapters','esxcli storage core adapter rescan --all'],
+['Paths for a LUN','esxcli storage core path list -d {{naa_id}}','',1],
+['Multipath devices','esxcli storage nmp device list'],
+['Set Round Robin on a LUN','esxcli storage nmp device set --device {{naa_id}} --psp VMW_PSP_RR'],
+['Datastores','esxcli storage filesystem list'],
+['Physical NICs','esxcli network nic list'],
+['VMkernel IPs','esxcli network ip interface ipv4 get'],
+['Jumbo frame test','vmkping -I {{vmk}} -s 8972 -d {{target_ip}}'],
+['Find a VIB','esxcli software vib list | grep -i {{name}}'],
+['Patch from offline depot','esxcli software profile update -d {{depot_zip}} -p {{profile}}'],
+['Reboot with reason','esxcli system shutdown reboot -r "{{reason}}"','Host must be in maintenance mode']
+],
+'Proxmox':[
+['Cluster and quorum','pvecm status'],
+['HA status','ha-manager status'],
+['Storage status','pvesm status'],
+['Multipath devices','multipath -ll','',1],
+['Host FC WWPNs','cat /sys/class/fc_host/host*/port_name'],
+['Rescan SCSI buses','for h in /sys/class/scsi_host/host*; do echo "- - -" > $h/scan; done'],
+['List VMs','qm list'],
+['VM config','qm config {{vmid}}'],
+['Live migrate a VM','qm migrate {{vmid}} {{node}} --online'],
+['Back up a VM now','vzdump {{vmid}} --storage {{storage}} --mode snapshot'],
+['Package versions','pveversion -v'],
+['Stop the firewall (lockout rescue)','pve-firewall stop','Run from the KVM console if you are locked out; start it again when fixed'],
+['Start the firewall','pve-firewall start'],
+['Firewall status','pve-firewall status'],
+['Firewall local network','pve-firewall localnet','Shows which network the firewall treats as the cluster network'],
+['Check firewall rules compile','pve-firewall compile']
+]};
+const STARTERS=[];
+for(const [cat,rows] of Object.entries(RAW))for(const [title,cmd,notes,pin] of rows)STARTERS.push({id:'s-'+slug(cat)+'-'+slug(title),cat,title,cmd,notes:notes||'',pinned:!!pin,starter:true});
+const BASECATS=Object.keys(RAW);
+
+let mine={},DB=null,base='',local=false,q='',tab='All',mode='cmd',stab='All';
+const open=new Set();
+const PRODUCTS=['Nexus switch','Catalyst switch','UCS Manager','Fabric interconnect','Nimble','ESXi','vCenter','Proxmox','Windows / PowerShell','Linux'];
+const FIELDS=['kind','cat','title','cmd','notes','pinned','hidden','ts'];
+const clean=o=>{const r={};for(const k of FIELDS)if(o[k]!==undefined)r[k]=o[k];return r};
+
+function all(){
+  const m=new Map(STARTERS.map(s=>[s.id,{...s}]));
+  for(const [id,d] of Object.entries(mine)){if(d.hidden){m.delete(id);continue}m.set(id,{...(m.get(id)||{}),...d,id})}
+  return [...m.values()].filter(c=>c.cmd);
+}
+const cats=list=>[...new Set([...BASECATS,...list.map(c=>c.cat)])];
+const match=(c,words)=>{const h=(c.title+' '+c.cmd+' '+c.notes+' '+c.cat).toLowerCase();return words.every(w=>h.includes(w))};
+const hl=s=>esc(s).replace(/\{\{([\w .|-]+)\}\}/g,'<mark>{{$1}}</mark>');
+const PIN='<svg viewBox="0 0 24 24"><path d="M14 3l7 7-3 1-4 4 1 5-2 1-4-5-5 5-1-1 5-5-5-4 1-2 5 1 4-4z"/></svg>';
+const card=c=>`<article class="cmd" data-id="${esc(c.id)}"><div class="top">${tab==='All'?'':`<span class="tag">${esc(c.cat)}</span>`}<h3>${esc(c.title)}</h3><div class="acts"><button class="pin${c.pinned?' on':''}" data-a="pin" aria-pressed="${!!c.pinned}" aria-label="${c.pinned?'Unpin':'Pin'}">${PIN}</button><button data-a="edit">Edit</button><button data-a="del">Delete</button></div></div><div class="code"><pre><code>${hl(c.cmd)}</code></pre><button class="copy" data-a="copy">Copy</button></div>${c.notes?`<p class="note">${esc(c.notes)}</p>`:''}</article>`;
+
+const cmds=()=>all().filter(c=>c.kind!=='script');
+const scripts=()=>all().filter(c=>c.kind==='script');
+const snap=()=>window.claude?.hot?.snapshot?.(()=>({q,tab,mode,stab}));
+const scard=c=>{const n=c.cmd.split('\n').length,long=n>8,o=open.has(c.id);return `<article class="cmd scr${o?' open':''}" data-id="${esc(c.id)}"><div class="top">${stab==='All'?`<span class="tag">${esc(c.cat)}</span>`:''}<h3>${esc(c.title)}</h3><div class="acts"><button data-a="edit">Edit</button><button data-a="del">Delete</button></div></div>${c.notes?`<p class="desc">${esc(c.notes)}</p>`:''}<div class="code"><pre${long?' class="long"':''}><code>${hl(c.cmd)}</code></pre><button class="copy" data-a="copy">Copy</button></div><div class="meta">${n} line${n===1?'':'s'}${long?` · <button class="more" data-a="more">${o?'Show less':'Show all '+n+' lines'}</button>`:''}</div></article>`};
+function renderS(){
+  const list=scripts(),words=q.toLowerCase().split(/\s+/).filter(Boolean);
+  const ps=[...new Set(list.map(c=>c.cat))].sort();
+  if(stab!=='All'&&!ps.includes(stab))stab='All';
+  $('tabs').innerHTML=[['All',list.length],...ps.map(p=>[p,list.filter(x=>x.cat===p).length])].map(([n,k])=>`<button data-tab="${esc(n)}" aria-current="${n===stab}">${esc(n==='All'?'All scripts':n)}<span>${k}</span></button>`).join('');
+  $('pins').hidden=true;
+  let shown=list.filter(c=>match(c,words));if(stab!=='All')shown=shown.filter(c=>c.cat===stab);
+  shown.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  $('list').innerHTML=shown.length?shown.map(scard).join(''):list.length?`<p class="empty">No scripts match “${esc(q)}”.</p>`:`<div class="empty"><strong>No scripts saved yet</strong>Click <b>Add script</b>, give it a name, product and description, and paste the script in. It's saved in this browser, and one click copies it back out.</div>`;
+  snap();
+}
+function render(){
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+  $('add').textContent=mode==='script'?'Add script':'Add';
+  $('q').placeholder=mode==='script'?'Search scripts  ( / )':'Search commands  ( / )';
+  $('prodlist').innerHTML=[...new Set([...PRODUCTS,...scripts().map(c=>c.cat)])].map(p=>`<option value="${esc(p)}">`).join('');
+  if(mode==='script')return renderS();
+  const list=cmds(),cs=cats(list),words=q.toLowerCase().split(/\s+/).filter(Boolean);
+  const pinned=list.filter(c=>c.pinned);
+  const tabs=[['All',list.length],['Pinned',pinned.length],...cs.map(c=>[c,list.filter(x=>x.cat===c).length])];
+  if(!tabs.some(t=>t[0]===tab))tab='All';
+  $('tabs').innerHTML=tabs.map(([n,k])=>`<button data-tab="${esc(n)}" aria-current="${n===tab}">${esc(n)}<span>${k}</span></button>`).join('');
+  $('catlist').innerHTML=cs.map(c=>`<option value="${esc(c)}">`).join('');
+  const pe=$('pins');
+  if(tab==='All'&&!words.length&&pinned.length){pe.hidden=false;pe.innerHTML='<h2>Pinned — click to copy</h2>'+pinned.map(c=>`<button class="chip" data-id="${esc(c.id)}" data-a="copy">${esc(c.title)}<small>${esc(c.cat)}</small></button>`).join('')}else pe.hidden=true;
+  let shown=list.filter(c=>match(c,words));
+  if(tab==='Pinned')shown=shown.filter(c=>c.pinned);else if(tab!=='All')shown=shown.filter(c=>c.cat===tab);
+  let html='';
+  if(!shown.length)html=`<p class="empty">${words.length?'No commands match “'+esc(q)+'”.':'Nothing here yet — use Add to save a command.'}</p>`;
+  else if(tab==='All')for(const c of cs){const g=shown.filter(x=>x.cat===c);if(g.length)html+=`<section class="grp"><h2>${esc(c)}<span>${g.length}</span></h2>${g.map(card).join('')}</section>`}
+  else html=shown.map(card).join('');
+  $('list').innerHTML=html;
+  snap();
+}
+
+function persist(id,doc){
+  if(doc)mine[id]=doc;else delete mine[id];
+  render();
+  if(DB){const d=DB.doc(base+'/'+id);(doc?d.set(doc):d.delete()).catch(()=>status('Could not save that change — check your connection.'))}
+  else ls.set('cmdvault.v1',JSON.stringify(mine));
+}
+const get=id=>all().find(c=>c.id===id);
+function status(t){$('status').textContent=t}
+
+let tt;
+function toast(msg,undo){
+  const t=$('toast');t.innerHTML='<span></span>'+(undo?'<button>Undo</button>':'');t.firstChild.textContent=msg;t.hidden=false;
+  if(undo)t.querySelector('button').onclick=()=>{undo();t.hidden=true};
+  clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?6000:1600);
+}
+
+async function writeClip(text,btn){
+  try{await navigator.clipboard.writeText(text)}
+  catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}
+  if(btn){btn.classList.add('done');const o=btn.textContent;if(btn.classList.contains('copy'))btn.textContent='Copied';setTimeout(()=>{btn.classList.remove('done');if(btn.classList.contains('copy'))btn.textContent=o},1200)}
+  toast('Copied');
+}
+
+let vars={};try{vars=JSON.parse(ls.get('cmdvault.vars')||'{}')}catch(e){}
+let fillCmd='';
+const names=cmd=>[...new Set([...cmd.matchAll(/\{\{([\w .|-]+)\}\}/g)].map(m=>m[1]))];
+const subst=()=>fillCmd.replace(/\{\{([\w .|-]+)\}\}/g,(m,n)=>{const e=document.querySelector(`[data-var="${CSS.escape(n)}"]`);return e&&e.value?e.value:m});
+function copyCmd(c,btn){
+  const ns=names(c.cmd);
+  if(!ns.length)return writeClip(c.cmd,btn);
+  fillCmd=c.cmd;$('fillt').textContent=c.title;
+  $('fields').innerHTML=ns.map((n,i)=>`<label for="v${i}">${esc(n.replace(/_/g,' '))}</label><input id="v${i}" data-var="${esc(n)}" autocomplete="off" spellcheck="false">`).join('');
+  ns.forEach((n,i)=>{$('v'+i).value=vars[n]||''});
+  $('prevc').textContent=subst();$('fill').showModal();$('v0').select();
+}
+$('fields').addEventListener('input',()=>$('prevc').textContent=subst());
+$('fillf').addEventListener('submit',e=>{e.preventDefault();document.querySelectorAll('[data-var]').forEach(i=>{if(i.value)vars[i.dataset.var]=i.value});ls.set('cmdvault.vars',JSON.stringify(vars));writeClip(subst());$('fill').close()});
+$('fillCancel').onclick=()=>$('fill').close();
+
+let editing=null;
+function openEd(c){
+  editing=c?c.id:null;$('edt').textContent=c?'Edit command':'Add command';
+  $('f-cat').value=c?c.cat:(tab!=='All'&&tab!=='Pinned'?tab:'');$('f-title').value=c?c.title:'';$('f-cmd').value=c?c.cmd:'';$('f-notes').value=c?c.notes:'';$('f-pin').checked=c?!!c.pinned:false;
+  $('ed').showModal();(c?$('f-cmd'):($('f-cat').value?$('f-title'):$('f-cat'))).focus();
+}
+$('edf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const doc={cat:$('f-cat').value.trim(),title:$('f-title').value.trim(),cmd:$('f-cmd').value.replace(/\s+$/,''),notes:$('f-notes').value.trim(),pinned:$('f-pin').checked,ts:Date.now()};
+  if(!doc.cat||!doc.title||!doc.cmd)return;
+  const id=editing||('u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+  persist(id,doc);$('ed').close();toast(editing?'Saved':'Added to '+doc.cat);
+});
+$('edCancel').onclick=()=>$('ed').close();
+$('add').onclick=()=>mode==='script'?openSd(null):openEd(null);
+
+let sediting=null;
+function openSd(c){
+  sediting=c?c.id:null;$('sdt').textContent=c?'Edit script':'Add script';
+  $('s-name').value=c?c.title:'';$('s-prod').value=c?c.cat:(stab!=='All'?stab:'');$('s-desc').value=c?c.notes:'';$('s-body').value=c?c.cmd:'';
+  $('sd').showModal();(c?$('s-body'):$('s-name')).focus();
+}
+$('sdf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const doc={kind:'script',cat:$('s-prod').value.trim(),title:$('s-name').value.trim(),notes:$('s-desc').value.trim(),cmd:$('s-body').value.replace(/\s+$/,''),ts:Date.now()};
+  if(!doc.cat||!doc.title||!doc.cmd)return;
+  const id=sediting||('x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+  persist(id,doc);$('sd').close();toast(sediting?'Script saved':'Script added to '+doc.cat);
+});
+$('sdCancel').onclick=()=>$('sd').close();
+
+function act(a,id,btn){
+  const c=get(id);if(!c)return;
+  const prev=mine[id]?{...mine[id]}:null;
+  if(a==='copy')copyCmd(c,btn);
+  else if(a==='edit')c.kind==='script'?openSd(c):openEd(c);
+  else if(a==='more'){open.has(id)?open.delete(id):open.add(id);render()}
+  else if(a==='pin')persist(id,clean({...c,pinned:!c.pinned,ts:Date.now()}));
+  else if(a==='del'){persist(id,c.starter?{hidden:true,ts:Date.now()}:null);toast('Deleted “'+c.title+'”',()=>persist(id,prev))}
+}
+document.addEventListener('click',e=>{
+  const md=e.target.closest('[data-mode]');if(md){mode=md.dataset.mode;ls.set('cmdvault.mode',mode);render();return}
+  const t=e.target.closest('[data-tab]');if(t){if(mode==='script')stab=t.dataset.tab;else tab=t.dataset.tab;render();return}
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const id=b.dataset.id||b.closest('[data-id]')?.dataset.id;act(b.dataset.a,id,b);
+});
+$('q').addEventListener('input',e=>{q=e.target.value;render()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();$('q').focus()}
+  else if(e.key==='Escape'&&document.activeElement===$('q')&&q){q='';$('q').value='';render()}
+});
+
+$('backupBtn').onclick=()=>{$('bkout').value=JSON.stringify(mine,null,1);$('bkin').value='';$('bk').showModal()};
+$('bkClose').onclick=()=>$('bk').close();
+$('bkCopy').onclick=e=>writeClip($('bkout').value,e.target);
+$('bkImport').onclick=()=>{
+  let data;try{data=JSON.parse($('bkin').value)}catch(e){return toast('That isn\'t valid backup JSON')}
+  let n=0;for(const [id,d] of Object.entries(data||{})){if(d&&typeof d==='object'&&/^[\w-]+$/.test(id)){persist(id,clean(d));n++}}
+  $('bk').close();toast('Imported '+n+' item'+(n===1?'':'s'));
+};
+
+addEventListener('claude:export',e=>e.detail.setRows('#list',all().map(c=>({Type:c.kind==='script'?'Script':'Command',Category:c.cat,Name:c.title,Command:c.cmd,Notes:c.notes,Pinned:c.pinned?'Yes':''}))));
+
+function useLocal(){
+  if(DB)return;local=true;
+  try{mine=JSON.parse(ls.get('cmdvault.v1')||'{}')}catch(e){mine={}}
+  status('Saved in this browser — use Backup to move your commands to another device.');render();
+}
+
+function start(d){
+  q=d.q||'';tab=d.tab||'All';stab=d.stab||'All';mode=d.mode||ls.get('cmdvault.mode')||'cmd';if(mode!=='script')mode='cmd';$('q').value=q;render();
+  const timer=setTimeout(useLocal,10000);
+  (async()=>{
+    try{
+      const use=window.claude?.use;if(!use){clearTimeout(timer);return useLocal()}
+      const [db,user]=await Promise.all([use('db'),use('user')]);
+      if(!db||!user){clearTimeout(timer);return useLocal()}
+      const uid=await user.id();base='data/users/'+uid;
+      db.collection(base).onSnapshot(s=>{
+        clearTimeout(timer);DB=db;local=false;const m={};
+        s.docs.forEach(x=>{m[x.id]={...x.data()}});mine=m;
+        const ns=scripts().length;status('Saved to your account — '+cmds().length+' commands, '+ns+' script'+(ns===1?'':'s')+'.');render();
+      },()=>{clearTimeout(timer);useLocal()});
+    }catch(e){clearTimeout(timer);useLocal()}
+  })();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+function icon(){
+  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+  x.fillStyle='#111';x.fillRect(0,0,256,256);x.fillStyle='#e4002b';x.fillRect(140,168,72,20);
+  x.strokeStyle='#fff';x.lineWidth=22;x.lineCap='square';x.lineJoin='miter';x.beginPath();x.moveTo(58,78);x.lineTo(112,128);x.lineTo(58,178);x.stroke();
+  return c.toDataURL('image/png');
+}
+(async()=>{
+  let dk=null;try{dk=await window.claude?.use?.('desktop')}catch(e){}
+  if(dk?.window&&dk?.permissions){
+    dk.app?.dock?.setIcon(icon()).catch(()=>{});
+    const ov=await dk.permissions.state('overlay').catch(()=>'unavailable');
+    const fl=ls.get('cmdvault.float')==='1'&&ov==='granted';
+    dk.window.setOptions(fl?{alwaysOnTop:true,width:480,height:780}:{width:1060,height:800}).catch(()=>{});
+    const fb=$('floatBtn');
+    if(ov!=='unavailable'){fb.hidden=false;fb.textContent=fl?'Stop floating':'Float on top';
+      fb.onclick=async()=>{
+        if(!fl){const r=await dk.permissions.request(['overlay']).catch(()=>null);if(r?.overlay!=='granted')return toast('Floating needs the window permission');ls.set('cmdvault.float','1');dk.window.setOptions({alwaysOnTop:true,width:480,height:780}).catch(()=>toast('Couldn\'t float the window'))}
+        else{ls.set('cmdvault.float','0');dk.window.setOptions({width:1060,height:800}).catch(()=>{})}
+      }}
+    const hk='Alt+Shift+K',kb=$('keyBtn');
+    const reg=()=>dk.globalShortcut.register(hk,()=>{dk.window.show().then(()=>{$('q').focus();$('q').select()}).catch(()=>{})});
+    const ks=await dk.permissions.state('shortcuts').catch(()=>'unavailable');
+    if(ks==='granted')reg().catch(()=>{});
+    else if(ks==='prompt'){kb.hidden=false;kb.onclick=async()=>{const r=await dk.permissions.request(['shortcuts']).catch(()=>null);if(r?.shortcuts==='granted'&&await reg().catch(()=>false)){kb.hidden=true;toast('Press Alt+Shift+K from anywhere to bring this up')}}}
+    return;
+  }
+  const st=await dk?.install?.state?.().catch(()=>'unavailable');
+  const ib=$('installBtn');
+  if(st==='available'||(st==='installed'&&dk.install.open)){
+    ib.hidden=false;ib.textContent=st==='installed'?'Open desktop app':'Pop out as desktop app';
+    ib.onclick=async()=>{const r=await (st==='installed'?dk.install.open():dk.install.request()).catch(()=>'failed');if(r==='failed')toast('Couldn\'t do that from here')};
+  }
+})();
+}
+</script>
+</body>
+</html>
