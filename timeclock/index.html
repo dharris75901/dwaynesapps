@@ -22,6 +22,8 @@ h1{font-size:17px;font-weight:600;margin:0}
 .on #go{background:#fff;color:#0b6e4f}
 #sums{display:flex;justify-content:center;gap:44px;margin:24px 0 0}
 #sums div{display:flex;flex-direction:column}#sums dt{font-size:15px}#sums dd{margin:0;font-size:28px;font-weight:700;line-height:1.2}
+#streak{margin:22px 0 0;font-size:20px;font-weight:700;line-height:1.3}
+#goal{margin:4px 0 0;font-size:15px}
 main{max-width:680px;margin:auto;padding:24px 16px 32px}
 h2{font-size:22px;margin:0 0 6px}
 #note{color:var(--dim);margin:0;font-size:15px}
@@ -51,6 +53,8 @@ dialog input{display:block;width:100%;min-height:46px;font-size:16px;margin-top:
 <p id="state">Stopped</p>
 <button id="go" type="button">Start</button>
 <dl id="sums"><div><dt>Today</dt><dd id="today">0:00:00</dd></div><div><dt>This week</dt><dd id="week">0:00:00</dd></div></dl>
+<p id="streak"></p>
+<p id="goal"></p>
 </header>
 <main>
 <h2>Log</h2>
@@ -78,6 +82,7 @@ const nextDay=t=>{const d=new Date(t);return +new Date(d.getFullYear(),d.getMont
 const load=()=>{try{return JSON.parse(localStorage.getItem('tc-items'))||{}}catch{return {}}};
 // items: id -> {a:start ms, b:stop ms or null}. An id is its first day, "_", and its start ms.
 let items=load();
+const GOAL=30*60000; // a day counts toward the streak once it is over 30 minutes
 let shown=14,editing=null,gone=null,tt=0,base={},drawnDay='';
 const open=new Set([key(Date.now())]);
 
@@ -98,9 +103,18 @@ function days(now){
   }
   return out;
 }
+// Streak of goal days ending yesterday, and the longest run before today.
+function streaks(by,now){
+  const met=k=>(by[k]||[]).reduce((n,x)=>n+x.e-x.s,0)>GOAL;
+  const back=(k,n)=>{const [y,m,d]=k.split('-');return key(new Date(y,m-1,d-n))};
+  const run=k=>{let n=0;while(met(back(k,n)))n++;return n};
+  const tk=key(now);let best=0;
+  for(const k in by)if(k<tk&&!met(back(k,-1))||k===back(tk,1))best=Math.max(best,run(k));
+  return {prev:run(back(tk,1)),best};
+}
 function draw(){
   const now=Date.now(),by=days(now),ks=Object.keys(by).sort().reverse(),tk=key(now),box=$('log');
-  drawnDay=tk;box.textContent='';base={now,today:0,week:0};
+  drawnDay=tk;box.textContent='';base={now,today:0,week:0,...streaks(by,now)};
   const w=new Date(now);w.setHours(0,0,0,0);w.setDate(w.getDate()-w.getDay());const wk=key(+w);
   ks.forEach((k,i)=>{
     const list=by[k].sort((x,y)=>y.s-x.s),sum=list.reduce((n,x)=>n+x.e-x.s,0);
@@ -136,6 +150,10 @@ function tick(){
   const add=(now-base.now)*l.length;
   $('clock').textContent=fmt(l[0]?now-items[l[0]].a:0);
   $('today').textContent=fmt(base.today+add);$('week').textContent=fmt(base.week+add);
+  const today=base.today+add,done=today>GOAL,n=base.prev+done,best=Math.max(base.best,n),left=Math.max(1,Math.ceil((GOAL-today)/60000));
+  const say=(i,t)=>{if($(i).textContent!==t)$(i).textContent=t};
+  say('streak',n?'🔥 '+n+(n===1?' day':' days in a row')+' over 30 minutes':'No streak yet');
+  say('goal',(done?'Today counts!':left+' more minute'+(left===1?'':'s')+' today to '+(n?'keep it going.':'start a streak.'))+(best>n?' Best: '+best+(best===1?' day':' days'):''));
   if($('tsum'))$('tsum').textContent=fmt(base.today+add);
   document.querySelectorAll('[data-from]').forEach(n=>n.textContent=fmt(now-n.dataset.from));
 }
