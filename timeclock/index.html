@@ -31,7 +31,12 @@ details{border-bottom:1px solid var(--line)}
 summary{display:flex;justify-content:space-between;gap:12px;padding:13px 0;font-weight:700;font-size:18px;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary small{display:block;font-weight:400;font-size:14px;color:var(--dim)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:46px;padding:6px 0 6px 14px;border:0;border-top:1px solid var(--line);background:none;text-align:start}
+.row{display:flex;align-items:center;border-top:1px solid var(--line)}
+.row button{border:0;background:none;min-height:48px}
+.row .ed{flex:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 4px 6px 14px;text-align:start}
+.row .x{flex:none;width:48px;margin-right:-12px;color:var(--dim);display:grid;place-items:center}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-bottom:4px}.lh h2{margin:0}
+#reset.sure{background:light-dark(#b3261e,#ff9d94);border-color:transparent;color:light-dark(#fff,#171612)}
 .row.live{color:var(--run);font-weight:600}
 .plain{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:none;font-weight:600}
 #more{margin-top:18px}[hidden]{display:none!important}
@@ -57,7 +62,7 @@ dialog input{display:block;width:100%;min-height:46px;font-size:16px;margin-top:
 <p id="goal"></p>
 </header>
 <main>
-<h2>Log</h2>
+<div class="lh"><h2>Log</h2><button id="reset" class="plain" type="button" hidden>Reset today</button></div>
 <p id="note" role="status">Your times are saved in this browser on this device.</p>
 <div id="log"></div>
 <button id="more" class="plain" type="button" hidden>Show older days</button>
@@ -70,7 +75,7 @@ dialog input{display:block;width:100%;min-height:46px;font-size:16px;margin-top:
 <p id="err" role="alert"></p>
 <div class="acts"><button class="plain save">Save</button><button class="plain" type="button" id="cancel">Cancel</button><button class="plain del" type="button" id="del">Delete</button></div>
 </form></dialog>
-<div id="toast" role="status" hidden><span>Entry deleted</span><button id="undo" type="button">Undo</button></div>
+<div id="toast" role="status" hidden><span id="tmsg">Entry deleted</span><button id="undo" type="button">Undo</button></div>
 <script>
 {
 const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0');
@@ -84,6 +89,7 @@ const load=()=>{try{return JSON.parse(localStorage.getItem('tc-items'))||{}}catc
 let items=load();
 const GOAL=30*60000; // a day counts toward the streak once it is over 30 minutes
 let shown=14,editing=null,gone=null,tt=0,base={},drawnDay='';
+const MIN=6e5; // sessions shorter than 10 minutes are never logged or counted
 const open=new Set([key(Date.now())]);
 
 function put(id,v){
@@ -99,6 +105,7 @@ function days(now){
   const out={};
   for(const id in items){
     const {a,b}=items[id],end=b??Math.max(now,a);let s=a;
+    if(end-a<MIN)continue;
     do{const e=Math.min(end,nextDay(s)),k=key(s);(out[k]??=[]).push({id,s,e,on:b==null&&e===end});s=e}while(s<end);
   }
   return out;
@@ -112,9 +119,10 @@ function streaks(by,now){
   for(const k in by)if(k<tk&&!met(back(k,-1))||k===back(tk,1))best=Math.max(best,run(k));
   return {prev:run(back(tk,1)),best};
 }
+const counted=now=>live().filter(i=>now-items[i].a>=MIN).length;
 function draw(){
   const now=Date.now(),by=days(now),ks=Object.keys(by).sort().reverse(),tk=key(now),box=$('log');
-  drawnDay=tk;box.textContent='';base={now,today:0,week:0,...streaks(by,now)};
+  drawnDay=tk;box.textContent='';base={now,today:0,week:0,...streaks(by,now),n:counted(now)};
   const w=new Date(now);w.setHours(0,0,0,0);w.setDate(w.getDate()-w.getDay());const wk=key(+w);
   ks.forEach((k,i)=>{
     const list=by[k].sort((x,y)=>y.s-x.s),sum=list.reduce((n,x)=>n+x.e-x.s,0);
@@ -129,25 +137,30 @@ function draw(){
     sm.append(l,r);det.append(sm);det.open=open.has(k);
     det.ontoggle=()=>det.open?open.add(k):open.delete(k);
     for(const x of list){
-      const b=document.createElement('button'),t=document.createElement('span'),n=document.createElement('span');
-      b.type='button';b.className='row'+(x.on?' live':'');
+      const w2=document.createElement('div'),b=document.createElement('button'),z=document.createElement('button'),t=document.createElement('span'),n=document.createElement('span');
+      w2.className='row'+(x.on?' live':'');b.type=z.type='button';b.className='ed';z.className='x';
       t.textContent=clk(x.s)+' to '+(x.on?'now':clk(x.e));n.textContent=fmt(x.e-x.s);
       if(x.on){n.dataset.from=x.s}
-      b.append(t,n);b.setAttribute('aria-label','Edit '+t.textContent);b.onclick=()=>edit(x.id);det.append(b);
+      b.append(t,n);b.setAttribute('aria-label','Edit '+t.textContent);b.onclick=()=>edit(x.id);
+      z.innerHTML='<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>';
+      z.setAttribute('aria-label','Delete '+t.textContent);z.onclick=()=>remove([x],'Entry deleted');
+      w2.append(b,z);det.append(w2);
     }
     box.append(det);
   });
-  $('more').hidden=ks.length<=shown;
-  if(!ks.length){const e=document.createElement('p');e.textContent='No sessions yet. Press Start and your first one shows up here.';box.append(e)}
+  $('more').hidden=ks.length<=shown;$('reset').hidden=!by[tk];
+  if(!ks.length){const e=document.createElement('p');e.textContent='Nothing logged yet. Sessions of 10 minutes or more show up here.';box.append(e)}
   const on=live()[0];
   $('top').classList.toggle('on',!!on);$('go').textContent=on?'Stop':'Start';
-  $('state').textContent=on?'Running since '+clk(items[on].a):'Stopped';
+  if(!on)$('state').textContent='Stopped';
   tick();
 }
 function tick(){
   const now=Date.now(),l=live();
   if(key(now)!==drawnDay){open.add(key(now));return draw()}
-  const add=(now-base.now)*l.length;
+  if(counted(now)!==base.n)return draw();
+  const add=(now-base.now)*base.n;
+  if(l[0])$('state').textContent=now-items[l[0]].a<MIN?'Counts once it reaches 10 minutes':'Running since '+clk(items[l[0]].a);
   $('clock').textContent=fmt(l[0]?now-items[l[0]].a:0);
   $('today').textContent=fmt(base.today+add);$('week').textContent=fmt(base.week+add);
   const today=base.today+add,done=today>GOAL,n=base.prev+done,best=Math.max(base.best,n),left=Math.max(1,Math.ceil((GOAL-today)/60000));
@@ -159,7 +172,11 @@ function tick(){
 }
 $('go').onclick=()=>{
   const now=Date.now(),l=live();
-  if(l.length)l.forEach(id=>put(id,{a:items[id].a,b:Math.max(now,items[id].a)}));
+  if(l.length){
+    const short=[];
+    for(const id of l){const it=items[id];if(now-it.a<MIN){short.push([id,it]);put(id,null)}else put(id,{a:it.a,b:now})}
+    if(short.length)toast('Under 10 minutes, not logged',short);
+  }
   else{open.add(key(now));put(key(now)+'_'+now,{a:now,b:null})}
 };
 $('more').onclick=()=>{shown+=30;draw()};
@@ -173,16 +190,37 @@ $('frm').onsubmit=e=>{
   // Leave a time alone unless it was changed, so its milliseconds survive.
   const get=(f,old)=>f.value===inp(old)?old:+new Date(f.value);
   const a=get($('es'),x.a),b=x.b==null?null:get($('ee'),x.b),now=Date.now();
-  const bad=!Number.isFinite(a)||(b!==null&&!Number.isFinite(b))?'Enter both times.':b!==null&&b<a?'Stopped must be after Started.':a>now||b>now?'That time is in the future.':'';
+  const bad=!Number.isFinite(a)||(b!==null&&!Number.isFinite(b))?'Enter both times.':b!==null&&b<a?'Stopped must be after Started.':a>now||b>now?'That time is in the future.':b!==null&&b-a<MIN?'An entry has to be at least 10 minutes.':'';
   if(bad)return $('err').textContent=bad;
   $('dlg').close();put(editing,{a,b});
 };
 $('cancel').onclick=()=>$('dlg').close();
-$('del').onclick=()=>{
-  gone=[editing,items[editing]];$('dlg').close();put(editing,null);
-  $('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000);
+// Puts back exactly what was there before the last delete or reset.
+function toast(msg,old){
+  gone=old;$('tmsg').textContent=msg;$('toast').hidden=false;
+  clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;gone=null},10000);
+}
+// Removes only the listed part of a session, so an overnight one keeps its other day.
+function remove(parts,msg){
+  const old=[];
+  for(const x of parts){
+    const it=items[x.id];if(!it)continue;
+    old.push([x.id,it]);
+    const before=x.s>it.a,after=!x.on&&(it.b===null||x.e<it.b);
+    if(before&&after){const n=key(x.e)+'_'+x.e;old.push([n,items[n]||null]);put(n,{a:x.e,b:it.b});put(x.id,{a:it.a,b:x.s})}
+    else put(x.id,before?{a:it.a,b:x.s}:after?{a:x.e,b:it.b}:null);
+  }
+  toast(msg,old);
+}
+$('del').onclick=()=>{const id=editing,it=items[id];$('dlg').close();if(it){put(id,null);toast('Entry deleted',[[id,it]])}};
+$('undo').onclick=()=>{$('toast').hidden=true;(gone||[]).forEach(([id,v])=>put(id,v));gone=null};
+let rt=0;const calm=()=>{clearTimeout(rt);$('reset').classList.remove('sure');$('reset').textContent='Reset today'};
+$('reset').onclick=()=>{
+  if(!$('reset').classList.contains('sure')){$('reset').classList.add('sure');$('reset').textContent='Tap again to reset';rt=setTimeout(calm,4000);return}
+  calm();const now=Date.now();const parts=days(now)[key(now)]||[];
+  live().forEach(id=>{if(!parts.some(x=>x.id===id))parts.push({id,s:items[id].a,e:now,on:true})});
+  remove(parts,'Today reset to zero');
 };
-$('undo').onclick=()=>{$('toast').hidden=true;if(gone?.[1])put(...gone);gone=null};
 draw();setInterval(tick,250);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 // Keep other open tabs of this page in step.
