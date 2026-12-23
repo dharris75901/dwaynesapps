@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salt Tracker</title>
+<meta name="description" content="Track your daily sodium: read a nutrition label with your phone, tap common foods, and see how much of your limit is left.">
+<meta name="theme-color" content="#1450a3">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Salt Tracker">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1626);--ink:light-dark(#10233c,#eaf1fb);--soft:light-dark(#e6effb,#16283f);--mute:light-dark(#4c5f78,#a9bbd2);--line:light-dark(#b9cbe2,#34496a);--blue:light-dark(#1450a3,#2563b8);--hero:light-dark(#1450a3,#123a73);--link:light-dark(#1450a3,#93bdf7);--hot:#ff6a55;--bad:light-dark(#b3261a,#ff9485)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h2{font-size:24px;line-height:1.15;font-weight:800;margin-bottom:12px}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;padding:8px 14px;background:var(--soft);font-weight:600;cursor:pointer}
+button.main{background:var(--blue);color:#fff}button:disabled{opacity:.45;cursor:default}
+input,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg);font-size:16px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:600}
+.band{padding:28px max(5vw,16px)}.in{max-width:900px;margin:auto}.mute{color:var(--mute);font-size:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--hero);color:#fff;padding-top:14px}
+h1{font-size:20px;font-weight:800}
+.days{display:flex;align-items:center;gap:6px;margin-top:10px}.days button{background:#ffffff26;color:#fff;min-width:44px}.days b{flex:1;text-align:center}
+.read{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:12px;margin-top:14px}
+#left{font-size:clamp(52px,15vw,104px);line-height:1;font-weight:800;letter-spacing:-.03em}
+#leftl{font-size:20px;font-weight:600;margin-bottom:12px}#eaten{color:#dbe8fb}
+.meter{margin-top:16px}.mt{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}.mt b{font-size:30px;line-height:1;font-weight:800}
+.bar{height:22px;border-radius:11px;background:#ffffff33;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:11px;background:#fff;transition:width .6s}.bar.over i{background:var(--hot)}
+.read svg{width:100%;max-height:300px;display:block}#fill{transition:transform .6s}
+</style>
+<section class="band hero"><div class="in">
+<h1>Salt Tracker</h1>
+<div class="days"><button id="prev" aria-label="Previous day">‹</button><b id="day"></b><button id="next" aria-label="Next day">›</button></div>
+<div class="meter"><div class="mt"><b id="pct">–</b><span>of today's limit used</span></div><div class="bar" id="bar" role="progressbar" aria-label="Daily sodium limit used" aria-valuemin="0" aria-valuemax="100"><i id="barf"></i></div></div>
+<div class="read"><div aria-live="polite"><div id="left">–</div><p id="leftl">loading your day</p><p id="eaten"></p></div>
+<svg viewBox="0 0 200 270" role="img" aria-label="Salt shaker that fills as you eat">
+<defs><clipPath id="jar"><path d="M52 92h96l18 146q1 16-16 16H50q-17 0-16-16z"/></clipPath><linearGradient id="cap" x2="1"><stop stop-color="#f6f9fd"/><stop offset="1" stop-color="#9db4d0"/></linearGradient></defs>
+<ellipse cx="104" cy="257" rx="80" ry="9" fill="#07244d" opacity=".45"/>
+<path d="M52 92h96l18 146q1 16-16 16H50q-17 0-16-16z" fill="#fff" opacity=".18"/>
+<g clip-path="url(#jar)"><g id="fill" style="transform:translateY(162px)"><path id="salt" d="M20 98q40-14 80-3t84-5v170H20z" fill="#fff"/><path d="M128 90h60v170h-44z" fill="#b9cde6" opacity=".45"/></g></g>
+<path d="M52 92h96l18 146q1 16-16 16H50q-17 0-16-16z" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M62 112l-11 112" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<path d="M46 92V64q0-46 54-46t54 46v28z" fill="url(#cap)"/><path d="M42 78h116v18H42z" rx="4" fill="#dfe9f5"/><path d="M42 91h116v5H42z" fill="#8ba5c4"/>
+<g fill="#1f3f6b"><circle cx="100" cy="32" r="4"/><circle cx="80" cy="40" r="4"/><circle cx="120" cy="40" r="4"/><circle cx="91" cy="51" r="4"/><circle cx="110" cy="51" r="4"/></g>
+</svg></div>
+<p id="status" role="status"></p>
+</div></section>
+
+<style>
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.acts button{min-height:54px}
+#msg{margin-top:12px;font-weight:600}
+#draft{background:var(--soft);border-radius:16px;padding:16px;margin-top:16px}#draft input{background:var(--bg)}
+.it{padding:12px 0;border-bottom:1px solid var(--line)}.nums{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:8px}
+.ck{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:400}.ck input{width:22px;min-height:22px;height:22px}
+.it button,#draft .no{background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{text-align:left}.chips span{font-weight:400;color:var(--mute)}
+details{margin-top:18px}summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer;color:var(--link)}
+</style>
+<section class="band"><div class="in">
+<h2>Add food</h2>
+<label for="what">What are you eating?</label>
+<textarea id="what" rows="2" placeholder="Bread, eggs, soup"></textarea>
+<p class="mute">Pick a match from common foods below, read a label, or enter it yourself.</p>
+<div class="acts"><button class="main" id="blabel">Photo of a label</button><button id="btype">Enter it myself</button></div>
+<input type="file" id="flabel" accept="image/*" hidden>
+<div class="row"><p id="msg" role="status"></p><button id="stop" hidden>Cancel</button></div>
+<div id="draft" hidden><h2 id="dh">Check it before adding</h2><p id="dnote"></p><div id="dl"></div>
+<p style="margin:14px 0;font-size:20px;font-weight:800" id="dt"></p>
+<div class="row"><button class="main" id="dadd">Add</button><button class="no" id="dmore">Add another item</button><button class="no" id="dx">Discard</button></div></div>
+<div id="favs" hidden style="margin-top:24px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Your usual foods</h2><button id="fedit">Edit</button></div><p class="mute" id="fh" style="margin:4px 0 10px">Tap to add one serving.</p><div class="chips" id="fl"></div></div>
+<details id="cd"><summary>Common foods and their usual sodium</summary><p class="mute" style="margin-bottom:10px">About how much is typical. Brands vary, so use the label when you have it. Tap to add.</p><p id="none" hidden>No match here. Use the label or enter it yourself.</p><div class="chips" id="common"></div></details>
+</div></section>
+
+<style>
+.list{border-top:2px solid var(--ink)}.e{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.e b{overflow-wrap:anywhere}.e strong{font-size:18px;white-space:nowrap;text-align:right}.e .row button{padding:4px 12px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:480px;margin:auto;background:#10233c;color:#fff;border-radius:12px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 0 0 1px #ffffff40}#toast button{background:#ffffff2b;color:#fff}
+</style>
+<section class="band" style="padding-top:0"><div class="in"><h2 id="lh">Eaten today</h2><div class="list" id="list"></div></div></section>
+
+<style>
+.wk{background:var(--soft)}.wk button{background:var(--bg)}
+.chart{position:relative;height:190px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:26px}
+.chart button{background:none;padding:0;border-radius:6px;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.chart i{display:block;background:var(--blue);border-radius:6px 6px 0 0;width:100%}.chart .over i{background:var(--hot)}
+.chart span{font-size:13px;text-align:center}
+#lim{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);pointer-events:none;z-index:1}
+.lab{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;margin-top:6px}.lab .on{font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px}.bp{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+</style>
+<section class="band wk"><div class="in">
+<div class="row" style="justify-content:space-between"><h2 style="margin:0" id="wh">Last 7 days</h2><div class="row"><button id="wp" aria-label="Earlier week">‹</button><button id="wn" aria-label="Later week">›</button></div></div>
+<p id="avg" class="mute"></p><div class="chart" id="chart"></div><div class="lab" id="lab"></div>
+<p class="mute" style="margin-top:10px">Dashed line: your daily limit. Under each day: morning blood pressure, if you entered it. Tap a day to open it.</p>
+</div></section>
+
+<section class="band"><div class="in two">
+<div><h2>Morning blood pressure</h2><p class="mute" id="bpd" style="margin-bottom:8px"></p><div class="bp"><label for="sys">Top number<input id="sys" type="number" inputmode="numeric" min="50" max="280"></label><label for="dia">Bottom number<input id="dia" type="number" inputmode="numeric" min="30" max="180"></label><button class="main" id="bps">Save</button></div><p id="bpm" role="status" style="margin-top:10px"></p></div>
+<div><h2>Daily limit</h2><p class="mute" style="margin-bottom:8px">Use your doctor's number if they gave you one.</p><div class="bp" style="grid-template-columns:1fr auto"><label for="limit">Sodium, in mg<input id="limit" type="number" inputmode="numeric" min="200" max="10000" step="50"></label><button class="main" id="ls">Save</button></div><p id="lm" role="status" style="margin-top:10px"></p><p class="mute" style="margin-top:8px">The American Heart Association advises no more than 2,300 mg a day, and ideally 1,500 mg for most adults.</p></div>
+</div></section>
+
+<footer class="band mute" style="padding-top:0"><div class="in"><p>This is a food log, not medical advice. Label photos are read on your device and never uploaded. Your log is saved only in this browser, so keep a backup. On an iPhone, add this page to your Home Screen before you start, so your log isn't cleared.</p><div class="row" style="margin-top:12px;color:var(--ink)"><button id="bk">Save a backup</button><button id="rs">Restore a backup</button><input type="file" id="rf" accept=".json,application/json" hidden></div><p id="bm" role="status" style="margin-top:8px"></p><p style="margin-top:12px">© 2026 Dwayne Harris · Created by Dwayne Harris</p></div></footer>
+<div id="toast" hidden><span id="tt"></span><button id="undo">Undo</button></div>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>=0?n:null},fmt=n=>Math.round(n).toLocaleString('en-US');
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dt=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c,12)},add=(k,n)=>{const d=dt(k);d.setDate(d.getDate()+n);return key(d)},today=()=>key(new Date());
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const SRC={label:'from label',photo:'photo estimate',guess:'estimate',common:'typical amount',typed:'',usual:''};
+const COMMON=[['Salt, 1/4 teaspoon',590],['Soy sauce, 1 tablespoon',880],['Ketchup, 1 tablespoon',150],['Bread, 1 slice',140],['Flour tortilla, 8 inch',350],['Egg, 1 large',70],['Bacon, 2 slices',270],['Deli turkey, 2 oz',500],['Hot dog, no bun',500],['Cheddar, 1 oz',180],['American cheese, 1 slice',270],['Cottage cheese, 1/2 cup',350],['Milk, 1 cup',105],['Salted butter, 1 tablespoon',90],['Cheese pizza, 1 slice',640],['Canned chicken noodle soup, 1 cup',870],['Canned beans, 1/2 cup',400],['Dill pickle spear',300],['Potato chips, 1 oz',150],['Chicken breast, 3 oz, no salt added',65],['Baked potato, plain',15],['Apple or banana',2]];
+let days={},foods=[],limit=1500,db=null,base='',ready=false,sel=today(),was=today(),week=0,draft=null,ctl=null,fed=false,bpDirty=false,undoFn=null,tm;
+
+const items=k=>Object.entries(days[k]?.items||{}).filter(e=>e[1]).map(([id,x])=>({id,...x})).sort((a,b)=>(a.at||0)-(b.at||0));
+const mgOf=x=>Math.round((num(x.mg)||0)*(num(x.servings)??1)),tot=k=>items(k).reduce((s,x)=>s+mgOf(x),0);
+const dname=(k,l)=>k===today()?'Today':k===add(today(),-1)?'Yesterday':dt(k).toLocaleDateString('en-US',l?{weekday:'long',month:'long',day:'numeric'}:{weekday:'short',month:'short',day:'numeric'});
+
+/* saving: one document per day, merged so two devices don't overwrite each other */
+let q=Promise.resolve();
+const fail=e=>{$('status').textContent=e?.code==='quota_exceeded'?'Storage is full, so that was not saved.':'That was not saved. Check your connection and try again.'};
+const run=f=>q=q.then(f).then(()=>true,e=>{fail(e);return false});
+function merge(k,p){const o=days[k]||{};days={...days,[k]:{...o,...p,items:{...o.items,...p.items}}}}
+function put(k,p){
+  if(!db){merge(k,p);render();return Promise.resolve(true)}
+  const ref=db.doc(base+'/lists/days/'+k);
+  return run(async()=>{const body={date:k,...p};try{await ref.update(body)}catch(e){if(e.code!=='invalid_argument')throw e;const s=await ref.get();if(s.exists)throw e;await ref.set(body)}});
+}
+function toast(t,f){$('tt').textContent=t;undoFn=f;$('undo').hidden=!f;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,7000)}
+async function addItems(list,k=sel){
+  const m={},gone={};for(const x of list){const id=rid();m[id]={name:x.name,mg:x.mg,servings:x.servings,src:x.src,at:Date.now()};gone[id]=null}
+  if(await put(k,{items:m}))toast('Added '+fmt(list.reduce((s,x)=>s+mgOf(x),0))+' mg',()=>put(k,{items:gone}));
+}
+
+function render(){
+  const t=tot(sel),l=limit-t,list=items(sel),T=today();
+  $('day').textContent=dname(sel,1);$('next').disabled=sel>=T;$('prev').disabled=sel<=add(T,-89);
+  if(ready){$('left').textContent=fmt(Math.abs(l));$('leftl').textContent=l>=0?'mg of sodium left':'mg over your limit';$('eaten').textContent=fmt(t)+' of '+fmt(limit)+' mg eaten'}
+  if(ready){const p=Math.round(t/limit*100);$('pct').textContent=p+'%';$('pct').nextElementSibling.textContent=sel===T?"of today's limit used":"of that day's limit used";$('barf').style.width=Math.min(100,p)+'%';$('bar').classList.toggle('over',l<0);$('bar').setAttribute('aria-valuenow',Math.min(100,p));$('bar').setAttribute('aria-valuetext',p+'%')}
+  $('fill').style.transform=`translateY(${162*(1-Math.min(1,t/limit))}px)`;$('salt').setAttribute('fill',l<0?'#ff6a55':'#fff');
+  $('lh').textContent=sel===T?'Eaten today':'Eaten '+(sel===add(T,-1)?'yesterday':dname(sel));
+  $('list').innerHTML=list.length?list.map(x=>`<div class="e"><div><b>${esc(x.name)}</b><div class="mute">${[x.servings!=1?esc(x.servings)+' servings':'',SRC[x.src]||'',x.at&&key(new Date(x.at))===sel?new Date(x.at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):''].filter(Boolean).join(' · ')}</div></div><strong>${fmt(mgOf(x))} mg</strong><div class="row"><button data-ed="${esc(x.id)}">Edit</button><button data-rm="${esc(x.id)}">Remove</button></div></div>`).join(''):`<p style="padding:16px 0">${ready?'Nothing logged yet. Start with a photo of your plate.':'Loading…'}</p>`;
+  $('favs').hidden=!foods.length;$('fedit').textContent=fed?'Done':'Edit';$('fh').textContent=fed?'Tap a food to take it off this list.':'Tap to add one serving.';
+  $('fl').innerHTML=foods.map(f=>`<button data-f="${esc(f.id)}">${fed?'✕ ':''}${esc(f.name)} <span>${fmt(num(f.mg)||0)} mg</span></button>`).join('');
+  const end=add(T,-7*week),ks=[6,5,4,3,2,1,0].map(n=>add(end,-n)),ts=ks.map(tot),max=Math.max(limit*1.25,...ts),lg=ks.filter(k=>items(k).length);
+  $('wh').textContent=week?dt(ks[0]).toLocaleDateString('en-US',{month:'short',day:'numeric'})+' to '+dt(end).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'Last 7 days';
+  $('wn').disabled=!week;$('wp').disabled=week>=11;
+  $('avg').textContent=lg.length?`Average ${fmt(lg.reduce((s,k)=>s+tot(k),0)/lg.length)} mg over ${lg.length} logged day${lg.length>1?'s':''}`:'No days logged in this week';
+  $('chart').innerHTML=`<div id="lim" style="bottom:${limit/max*86}%"></div>`+ks.map((k,i)=>`<button data-k="${k}" class="${ts[i]>limit?'over':''}" aria-label="${dname(k,1)}, ${fmt(ts[i])} mg"><span>${ts[i]?fmt(ts[i]):''}</span><i style="height:${ts[i]/max*86}%"></i></button>`).join('');
+  $('lab').innerHTML=ks.map(k=>{const b=days[k]?.bp;return`<div><div class="${k===sel?'on':''}">${dt(k).toLocaleDateString('en-US',{weekday:'short'})}</div>${b?`<div>${esc(b.sys)}/<wbr>${esc(b.dia)}</div>`:''}</div>`}).join('');
+  $('bpd').textContent=dname(sel,1);
+  if(!bpDirty){const b=days[sel]?.bp;$('sys').value=b?.sys??'';$('dia').value=b?.dia??''}
+  if(document.activeElement!==$('limit')&&!$('limit').dataset.d)$('limit').value=limit;
+  if(ready)persist();
+}
+function go(k){sel=k>today()?today():k;bpDirty=false;$('bpm').textContent='';render();if(draft)dtotal()}
+
+/* review panel */
+function dtotal(){const t=draft.items.reduce((s,x)=>s+mgOf(x),0);$('dt').textContent=`Total ${fmt(t)} mg`;$('dadd').textContent=draft.edit?'Save changes':draft.day||sel===today()?'Add to today':'Add to '+dname(sel);if(!draft.edit&&sel===today())$('dadd').textContent='Add to today';$('dadd').disabled=!draft.items.length||draft.items.some(x=>!x.name.trim()||num(x.mg)===null||num(x.servings)===null)}
+function drawDraft(){
+  $('draft').hidden=!draft;if(!draft)return;
+  $('dh').textContent=draft.edit?'Edit this food':'Check it before adding';$('dmore').hidden=!!draft.edit;
+  $('dnote').textContent=draft.note||'';
+  $('dl').innerHTML=draft.items.map((x,i)=>`<div class="it"><label for="n${i}">Food${SRC[x.src]?' ('+SRC[x.src]+')':''}</label><input id="n${i}" data-i="${i}" data-p="name" value="${esc(x.name)}"><div class="nums"><label for="m${i}">Sodium per serving, mg<input id="m${i}" data-i="${i}" data-p="mg" type="number" inputmode="decimal" min="0" value="${esc(x.mg??'')}"></label><label for="s${i}">Servings eaten<input id="s${i}" data-i="${i}" data-p="servings" type="number" inputmode="decimal" min="0" step="0.25" value="${esc(x.servings)}"></label><button data-dx="${i}" aria-label="Remove item">✕</button></div>${x.size?`<p class="mute" style="margin-top:6px">One serving: ${esc(x.size)}</p>`:''}${draft.edit?'':`<label class="ck"><input type="checkbox" id="f${i}" data-i="${i}" data-p="fav" ${x.fav?'checked':''}>Keep in my usual foods</label>`}</div>`).join('');
+  dtotal();
+}
+function open(list,note){if(!draft||draft.edit)draft={items:[],note:''};draft.items.push(...list);draft.note=note||draft.note;drawDraft();$('draft').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+$('dl').addEventListener('input',e=>{const{i,p}=e.target.dataset;if(!p)return;const x=draft.items[i];x[p]=p==='fav'?e.target.checked:e.target.value;if(p==='mg')x.src='typed';dtotal()});
+$('dl').addEventListener('click',e=>{const b=e.target.closest('[data-dx]');if(b){draft.items.splice(+b.dataset.dx,1);if(!draft.items.length)draft=null;drawDraft()}});
+$('dx').onclick=()=>{draft=null;drawDraft()};
+$('dmore').onclick=()=>open([{name:'',mg:'',servings:1,src:'typed'}]);
+$('dadd').onclick=async()=>{
+  const d=draft,list=d.items.map(x=>({...x,name:x.name.trim(),mg:num(x.mg),servings:num(x.servings)}));draft=null;drawDraft();
+  if(d.edit){const x=list[0];put(d.day,{items:{[d.edit]:{name:x.name,mg:x.mg,servings:x.servings,src:x.src,at:x.at}}});return}
+  $('what').value='';filt();$('msg').textContent='';addItems(list);
+  for(const x of list)if(x.fav&&!foods.some(f=>f.name.toLowerCase()===x.name.toLowerCase())){const f={name:x.name,mg:x.mg};if(db)run(()=>db.collection(base+'/lists/foods').add(f));else{foods.push({id:rid(),...f});render()}}
+};
+
+/* reading a label on the device */
+async function shrink(file){
+  const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();const s=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.87));if(!b)throw 0;return b}finally{URL.revokeObjectURL(u)}
+}
+let tess;
+const loadTess=()=>tess||(tess=new Promise((ok,no)=>{const c=document.createElement('script');c.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';c.onload=()=>ok(window.Tesseract);c.onerror=()=>{tess=null;no({code:'net'})};document.head.append(c)}));
+/* only trust a number followed by mg, and check it against the printed percent of 2,300 mg */
+function sodium(t){
+  for(const line of t.split('\n')){const m=line.match(/[s5]od[il1]um\D{0,12}?([\dOo][\dOo,]{0,5})\s*m[gq]\b[^\d]*(\d{1,3})?\s*(%)?/i);if(!m)continue;
+    const mg=+m[1].replace(/[Oo]/g,'0').replace(/,/g,'');if(mg>6000)continue;const pct=m[3]?+m[2]:null;
+    return{mg,ok:pct!==null&&Math.abs(mg/2300*100-pct)<=Math.max(1.5,pct*.06),pct}}
+  return null}
+async function ask(kind,file){
+  if(ctl)return;const c=ctl=new AbortController(),txt=$('what').value.trim();busy(true);$('msg').textContent='Reading the label. The first time can take a minute.';let w;
+  try{
+    let img;try{img=await shrink(file)}catch{throw{code:'badimg'}}
+    const T=await loadTess();w=await T.createWorker('eng');const{data}=await w.recognize(img);if(c.signal.aborted)return;
+    const f=sodium(data.text),bad=f&&f.pct!==null&&!f.ok;$('msg').textContent='';
+    open([{name:txt,mg:f&&!bad?f.mg:'',servings:1,src:f&&!bad?'label':'typed'}],!f||bad?"The sodium number couldn't be read for sure. Type it in from the label.":f.ok?'Check the sodium against the package, then set how many servings you ate.':'Check this number closely against the package before you add it.');
+  }catch(e){if(!c.signal.aborted)$('msg').textContent=e?.code==='badimg'?"That picture couldn't be opened. Try a new photo.":"The label reader couldn't load or run. Check your connection, or enter the number yourself."}
+  finally{w?.terminate();if(ctl===c){ctl=null;busy(false)}}
+}
+function busy(b){for(const i of['blabel'])$(i).disabled=b;$('stop').hidden=!b}
+$('stop').onclick=()=>{ctl?.abort();ctl=null;busy(false);$('msg').textContent=''};
+for(const k of['label']){$('b'+k).onclick=()=>$('f'+k).click();$('f'+k).onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)ask(k,f)}}
+$('btype').onclick=()=>open([{name:$('what').value.trim(),mg:'',servings:1,src:'typed'}]);
+
+$('prev').onclick=()=>go(add(sel,-1));$('next').onclick=()=>go(add(sel,1));
+$('wp').onclick=()=>{week++;render()};$('wn').onclick=()=>{week--;render()};
+$('chart').onclick=e=>{const b=e.target.closest('[data-k]');if(b){go(b.dataset.k);scrollTo({top:0,behavior:'smooth'})}};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.ed||b.dataset.rm,{id:_,...x}=items(sel).find(x=>x.id===id)||{},k=sel;if(!x.name)return;
+  if(b.dataset.ed){draft={edit:id,day:k,items:[x]};drawDraft();$('draft').scrollIntoView({block:'center'})}else put(k,{items:{[id]:null}}).then(ok=>ok&&toast('Removed '+x.name,()=>put(k,{items:{[id]:x}})))};
+$('fedit').onclick=()=>{fed=!fed;render()};
+$('fl').onclick=e=>{const f=foods.find(f=>f.id===e.target.closest('[data-f]')?.dataset.f);if(!f)return;if(!fed)return addItems([{name:f.name,mg:f.mg,servings:1,src:'usual'}]);if(db)run(()=>db.doc(base+'/lists/foods/'+f.id).delete());else{foods=foods.filter(x=>x!==f);render()}};
+$('common').innerHTML=COMMON.map((c,i)=>`<button data-c="${i}">${c[0]} <span>${c[1]} mg</span></button>`).join('');
+const filt=()=>{const ws=$('what').value.toLowerCase().split(/[^a-z]+/).filter(w=>w.length>2&&!['and','with','the'].includes(w)).map(w=>w.replace(/s$/,''));let n=0;[...$('common').children].forEach((b,i)=>{const on=!ws.length||ws.some(w=>COMMON[i][0].toLowerCase().includes(w));b.hidden=!on;n+=on});$('none').hidden=!!n;if(ws.length)$('cd').open=true};
+$('what').addEventListener('input',filt);
+$('common').onclick=e=>{const c=COMMON[e.target.closest('[data-c]')?.dataset.c];if(c)addItems([{name:c[0],mg:c[1],servings:1,src:'common'}])};
+$('undo').onclick=()=>{$('toast').hidden=true;undoFn?.()};
+for(const i of['sys','dia'])$(i).oninput=()=>bpDirty=true;
+$('bps').onclick=async()=>{const s=num($('sys').value),d=num($('dia').value),m=$('bpm'),k=sel;
+  if(!$('sys').value&&!$('dia').value){if(await put(k,{bp:null})){bpDirty=false;m.textContent='Cleared.'}return}
+  if(!(s>=50&&s<=280&&d>=30&&d<=180&&s>d)){m.textContent='Check the numbers: the top one should be the larger.';return}
+  const high=s>180||d>120;if(high)m.textContent='This is very high. Call 911 now if you have chest pain, trouble breathing, weakness, numbness, back pain, or trouble seeing or speaking. If not, wait a minute and check again. If it is still this high, call your doctor right away.';m.style.color=high?'var(--bad)':'';
+  if(await put(k,{bp:{sys:s,dia:d}})){bpDirty=false;if(!high)m.textContent='Saved.'}};
+$('limit').oninput=()=>$('limit').dataset.d=1;
+$('ls').onclick=async()=>{const n=num($('limit').value);if(!(n>=200&&n<=10000)){$('lm').textContent='Enter a number from 200 to 10,000.';return}
+  if(!db||await run(()=>db.doc(base+'/settings').set({limit:n}))){limit=n;delete $('limit').dataset.d;$('lm').textContent='Saved.';render()}};
+document.addEventListener('visibilitychange',()=>{const T=today();if(!document.hidden&&T!==was){if(sel===was&&!draft)sel=T;was=T;render()}});
+
+function boot(d){
+  if(d?.sel){sel=d.sel;week=d.week||0;draft=d.draft||null;$('what').value=d.what||'';if(d.bp){bpDirty=true;[$('sys').value,$('dia').value]=d.bp}if(d.lim){$('limit').value=d.lim;$('limit').dataset.d=1}}
+  drawDraft();render();
+}
+boot();
+
+const KEY='salttracker.v1',clean=o=>{if(!o||typeof o!=='object'||!o.days||typeof o.days!=='object')return null;const d={};for(const k in o.days)if(/^\d{4}-\d\d-\d\d$/.test(k)&&o.days[k])d[k]=o.days[k];return{days:d,foods:(Array.isArray(o.foods)?o.foods:[]).filter(f=>f&&f.name).map(f=>({id:String(f.id||rid()),name:String(f.name),mg:num(f.mg)||0})),limit:num(o.limit)||1500}};
+const all=()=>JSON.stringify({days,foods,limit});let last='';
+const take=o=>{({days,foods,limit}=o);last=all()};
+function persist(){if(!ready)return;const j=all();if(j===last)return;try{localStorage.setItem(KEY,j);last=j;$('status').textContent=''}catch{$('status').textContent="This browser isn't saving, so entries will be lost when you close it. Turn off private browsing."}}
+try{const o=clean(JSON.parse(localStorage.getItem(KEY)||'null'));if(o)take(o)}catch{}
+ready=true;last=all();render();navigator.storage?.persist?.().catch(()=>{});
+addEventListener('storage',e=>{if(e.key===KEY)try{const o=clean(JSON.parse(e.newValue));if(o){take(o);render()}}catch{}});
+$('bk').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([all()],{type:'application/json'}));a.href=u;a.download='salt-tracker-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),9000)};
+$('rs').onclick=()=>$('rf').click();
+$('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let o;try{o=clean(JSON.parse(await f.text()))}catch{}if(!o){$('bm').textContent="That isn't a Salt Tracker backup.";return}
+  const old=all();({days,foods,limit}=o);render();$('bm').textContent='Restored.';toast('Backup restored',()=>{({days,foods,limit}=JSON.parse(old));render()})};
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>
