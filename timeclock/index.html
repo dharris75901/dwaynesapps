@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Daily Time Clock</title>
+<meta name="description" content="A start and stop timer that logs every session and adds them up for each day and week.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171612);--ink:light-dark(#14130f,#f4f2ea);--dim:light-dark(#5d5a50,#b3afa2);--line:light-dark(#dedbd0,#38362e);--run:light-dark(#0b6e4f,#5fd3a8)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+#top{background:#ffd84a;color:#14130f;text-align:center;padding:12px 16px 28px;transition:background .25s,color .25s}
+#top.on{background:#0b6e4f;color:#fff}
+.home{display:flex;align-items:center;width:fit-content;min-height:44px;color:inherit;font-size:15px;font-weight:600;text-decoration:none}
+.home:hover{text-decoration:underline}
+h1{font-size:17px;font-weight:600;margin:0}
+#clock{font-size:clamp(56px,18vw,132px);font-weight:700;line-height:1.05;letter-spacing:-.04em;margin:14px 0 2px}
+#state{margin:0 0 20px;min-height:24px}
+#go{width:min(62vw,250px);aspect-ratio:1;border-radius:50%;border:0;background:#14130f;color:#ffd84a;font-size:44px;font-weight:700;transition:transform .1s}
+#go:active{transform:scale(.96)}
+.on #go{background:#fff;color:#0b6e4f}
+#sums{display:flex;justify-content:center;gap:44px;margin:24px 0 0}
+#sums div{display:flex;flex-direction:column}#sums dt{font-size:15px}#sums dd{margin:0;font-size:28px;font-weight:700;line-height:1.2}
+main{max-width:680px;margin:auto;padding:24px 16px 32px}
+h2{font-size:22px;margin:0 0 6px}
+#note{color:var(--dim);margin:0;font-size:15px}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;gap:12px;padding:13px 0;font-weight:700;font-size:18px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary small{display:block;font-weight:400;font-size:14px;color:var(--dim)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:46px;padding:6px 0 6px 14px;border:0;border-top:1px solid var(--line);background:none;text-align:start}
+.row.live{color:var(--run);font-weight:600}
+.plain{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:none;font-weight:600}
+#more{margin-top:18px}[hidden]{display:none!important}
+footer{text-align:center;font-size:13px;color:var(--dim);padding:0 16px 28px}
+dialog{width:min(92vw,380px);border:0;border-radius:18px;padding:22px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+dialog label{display:block;font-weight:600;margin-top:14px}
+dialog input{display:block;width:100%;min-height:46px;font-size:16px;margin-top:4px;padding:0 10px;border:1px solid var(--dim);border-radius:10px;background:var(--bg)}
+#err{color:light-dark(#b3261e,#ff9d94);min-height:24px;margin:8px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts .save{background:var(--ink);color:var(--bg);border-color:var(--ink)}.acts .del{margin-left:auto}
+#toast{position:fixed;left:16px;right:16px;bottom:18px;max-width:380px;margin:auto;display:flex;justify-content:space-between;align-items:center;background:#14130f;color:#fff;border:1px solid #55524a;border-radius:14px;padding:6px 8px 6px 16px}
+#toast button{min-height:44px;padding:0 14px;border:0;background:none;color:#ffd84a;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header id="top">
+<a class="home" href="/">&larr; Dwayne's Apps</a>
+<h1>Daily Time Clock</h1>
+<div id="clock" role="timer">0:00:00</div>
+<p id="state">Stopped</p>
+<button id="go" type="button">Start</button>
+<dl id="sums"><div><dt>Today</dt><dd id="today">0:00:00</dd></div><div><dt>This week</dt><dd id="week">0:00:00</dd></div></dl>
+</header>
+<main>
+<h2>Log</h2>
+<p id="note" role="status">Your times are saved in this browser on this device.</p>
+<div id="log"></div>
+<button id="more" class="plain" type="button" hidden>Show older days</button>
+</main>
+<footer>© 2026 Dwayne Harris · Created by Dwayne Harris</footer>
+<dialog id="dlg" aria-labelledby="dt"><form id="frm">
+<h2 id="dt">Edit entry</h2>
+<label for="es">Started</label><input id="es" type="datetime-local" step="1" required>
+<label for="ee" id="el">Stopped</label><input id="ee" type="datetime-local" step="1">
+<p id="err" role="alert"></p>
+<div class="acts"><button class="plain save">Save</button><button class="plain" type="button" id="cancel">Cancel</button><button class="plain del" type="button" id="del">Delete</button></div>
+</form></dialog>
+<div id="toast" role="status" hidden><span>Entry deleted</span><button id="undo" type="button">Undo</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0');
+const key=t=>{const d=new Date(t);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/3600)+':'+p2(Math.floor(s/60)%60)+':'+p2(s%60)};
+const clk=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+const inp=t=>{const d=new Date(t);return key(t)+'T'+p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())};
+const nextDay=t=>{const d=new Date(t);return +new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)};
+const load=()=>{try{return JSON.parse(localStorage.getItem('tc-items'))||{}}catch{return {}}};
+// items: id -> {a:start ms, b:stop ms or null}. An id is its first day, "_", and its start ms.
+let items=load();
+let shown=14,editing=null,gone=null,tt=0,base={},drawnDay='';
+const open=new Set([key(Date.now())]);
+
+function put(id,v){
+  if(v)items[id]=v;else delete items[id];
+  try{localStorage.setItem('tc-items',JSON.stringify(items))}
+  catch{$('note').textContent='This browser is not letting the page save. Times will be lost when you close it.'}
+  draw();
+}
+const live=()=>Object.keys(items).filter(i=>items[i].b==null).sort((x,y)=>items[y].a-items[x].a);
+
+// A session that runs past midnight counts toward each day it touches.
+function days(now){
+  const out={};
+  for(const id in items){
+    const {a,b}=items[id],end=b??Math.max(now,a);let s=a;
+    do{const e=Math.min(end,nextDay(s)),k=key(s);(out[k]??=[]).push({id,s,e,on:b==null&&e===end});s=e}while(s<end);
+  }
+  return out;
+}
+function draw(){
+  const now=Date.now(),by=days(now),ks=Object.keys(by).sort().reverse(),tk=key(now),box=$('log');
+  drawnDay=tk;box.textContent='';base={now,today:0,week:0};
+  const w=new Date(now);w.setHours(0,0,0,0);w.setDate(w.getDate()-w.getDay());const wk=key(+w);
+  ks.forEach((k,i)=>{
+    const list=by[k].sort((x,y)=>y.s-x.s),sum=list.reduce((n,x)=>n+x.e-x.s,0);
+    if(k===tk)base.today=sum;
+    if(k>=wk&&k<=tk)base.week+=sum;
+    if(i>=shown)return;
+    const det=document.createElement('details'),sm=document.createElement('summary'),l=document.createElement('span'),r=document.createElement('span'),c=document.createElement('small');
+    const [y,m,d]=k.split('-');
+    l.textContent=k===tk?'Today':new Date(y,m-1,d).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric',...(+y!==w.getFullYear()&&{year:'numeric'})});
+    c.textContent=list.length+(list.length===1?' session':' sessions');l.append(c);
+    r.textContent=fmt(sum);if(k===tk)r.id='tsum';
+    sm.append(l,r);det.append(sm);det.open=open.has(k);
+    det.ontoggle=()=>det.open?open.add(k):open.delete(k);
+    for(const x of list){
+      const b=document.createElement('button'),t=document.createElement('span'),n=document.createElement('span');
+      b.type='button';b.className='row'+(x.on?' live':'');
+      t.textContent=clk(x.s)+' to '+(x.on?'now':clk(x.e));n.textContent=fmt(x.e-x.s);
+      if(x.on){n.dataset.from=x.s}
+      b.append(t,n);b.setAttribute('aria-label','Edit '+t.textContent);b.onclick=()=>edit(x.id);det.append(b);
+    }
+    box.append(det);
+  });
+  $('more').hidden=ks.length<=shown;
+  if(!ks.length){const e=document.createElement('p');e.textContent='No sessions yet. Press Start and your first one shows up here.';box.append(e)}
+  const on=live()[0];
+  $('top').classList.toggle('on',!!on);$('go').textContent=on?'Stop':'Start';
+  $('state').textContent=on?'Running since '+clk(items[on].a):'Stopped';
+  tick();
+}
+function tick(){
+  const now=Date.now(),l=live();
+  if(key(now)!==drawnDay){open.add(key(now));return draw()}
+  const add=(now-base.now)*l.length;
+  $('clock').textContent=fmt(l[0]?now-items[l[0]].a:0);
+  $('today').textContent=fmt(base.today+add);$('week').textContent=fmt(base.week+add);
+  if($('tsum'))$('tsum').textContent=fmt(base.today+add);
+  document.querySelectorAll('[data-from]').forEach(n=>n.textContent=fmt(now-n.dataset.from));
+}
+$('go').onclick=()=>{
+  const now=Date.now(),l=live();
+  if(l.length)l.forEach(id=>put(id,{a:items[id].a,b:Math.max(now,items[id].a)}));
+  else{open.add(key(now));put(key(now)+'_'+now,{a:now,b:null})}
+};
+$('more').onclick=()=>{shown+=30;draw()};
+function edit(id){
+  editing=id;const x=items[id],run=x.b==null;
+  $('es').value=inp(x.a);$('ee').value=run?'':inp(x.b);
+  $('ee').hidden=$('el').hidden=run;$('err').textContent='';$('dlg').showModal();
+}
+$('frm').onsubmit=e=>{
+  e.preventDefault();const x=items[editing];if(!x)return $('dlg').close();
+  // Leave a time alone unless it was changed, so its milliseconds survive.
+  const get=(f,old)=>f.value===inp(old)?old:+new Date(f.value);
+  const a=get($('es'),x.a),b=x.b==null?null:get($('ee'),x.b),now=Date.now();
+  const bad=!Number.isFinite(a)||(b!==null&&!Number.isFinite(b))?'Enter both times.':b!==null&&b<a?'Stopped must be after Started.':a>now||b>now?'That time is in the future.':'';
+  if(bad)return $('err').textContent=bad;
+  $('dlg').close();put(editing,{a,b});
+};
+$('cancel').onclick=()=>$('dlg').close();
+$('del').onclick=()=>{
+  gone=[editing,items[editing]];$('dlg').close();put(editing,null);
+  $('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000);
+};
+$('undo').onclick=()=>{$('toast').hidden=true;if(gone?.[1])put(...gone);gone=null};
+draw();setInterval(tick,250);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+// Keep other open tabs of this page in step.
+addEventListener('storage',e=>{if(e.key==='tc-items'||e.key===null){items=load();draw()}});
+}
+</script>
+</body></html>
