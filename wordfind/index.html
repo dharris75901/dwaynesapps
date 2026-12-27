@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Word Find</title>
+<meta name="claude:search" content="A word find (word search) puzzle game. The player swipes across letters in a grid, or taps the first and last letter, to find hidden words from a list. It has ten themes including Bible, fishing and American history, three levels, hints, a timer with best times, and a place to type your own words. A white puzzle sheet with highlighter marks sits on a bright teal page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#19b3aa,#07403e);--deep:light-dark(#0b7f7a,#052e2d);--ink:light-dark(#0c2b2a,#eafaf8);--sheet:light-dark(#fff,#102625);--hot:#ffde3b;--on:#0c2b2a;
+--h0:light-dark(#ffe45c,#8a7200);--h1:light-dark(#ffb0cb,#a3365f);--h2:light-dark(#b4ec8c,#3d7a1c);--h3:light-dark(#ffc38a,#a3561a);--h4:light-dark(#a9d8ff,#1f659c);--h5:light-dark(#d9c2ff,#6b46ad)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 34px/1.05 "Lilita One",Rubik,sans-serif;margin:0}
+button,select,textarea{font:500 16px Rubik,system-ui,sans-serif;color:var(--ink)}
+button,select{min-height:44px;border:0;border-radius:12px;background:var(--sheet);padding:0 16px;cursor:pointer}
+button.go{background:var(--hot);color:var(--on);font-weight:700}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{max-width:1060px;margin:auto;padding:14px 16px 24px;display:grid;gap:12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#clock{font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+.set{display:flex;flex-wrap:wrap;gap:10px}
+.set select{flex:1 1 180px}
+.lv{display:flex;flex:1 1 230px;background:var(--deep);border-radius:12px;padding:3px}
+.lv button{flex:1;min-height:44px;padding:0 6px;background:none;color:#fff;border-radius:9px}
+.lv button[aria-pressed=true]{background:var(--sheet);color:var(--ink)}
+.play{display:grid;gap:14px}
+#sheet{position:relative;background:var(--sheet);border-radius:16px;padding:8px;box-shadow:0 7px 0 var(--deep);width:100%;max-width:min(100%,max(330px,calc(100svh - 190px)));margin:auto;aspect-ratio:1}
+#grid{position:relative;width:100%;height:100%;display:grid;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;container-type:inline-size;border-radius:10px}
+#grid span{display:grid;place-items:center;font-weight:500;line-height:1;font-size:calc(62cqw/var(--n));position:relative;pointer-events:none}
+#grid svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#grid line{stroke-width:.8;stroke-linecap:round}
+#grid span.at{outline:3px solid var(--ink);outline-offset:-3px;border-radius:50%}
+#grid span.hint{animation:pop .5s ease-in-out 5 alternate;background:var(--hot);color:var(--on);border-radius:50%}
+@keyframes pop{from{transform:scale(.9)}to{transform:scale(1.25)}}
+@media(min-width:800px){.play{grid-template-columns:minmax(0,1fr) 270px;align-items:start}#sheet{margin:0}}
+</style>
+<main>
+<header><h1>Word Find</h1><div id="clock" role="timer" aria-label="Time">0:00</div></header>
+<div class="set"><select id="theme" aria-label="Puzzle theme"></select>
+<div class="lv" role="group" aria-label="Level"><button data-l="0">Easy</button><button data-l="1">Medium</button><button data-l="2">Hard</button></div></div>
+<div class="play">
+<div id="sheet"><div id="grid" tabindex="0" role="application" aria-label="Letter grid. Arrow keys move, Enter marks the first and last letter."></div></div>
+<style>
+aside{display:grid;gap:12px}
+#count{font-weight:700}
+#words{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px}
+#words li{background:var(--sheet);border-radius:9px;padding:5px 10px;font-weight:500;font-size:15px;overflow-wrap:anywhere}
+#words li.done{text-decoration:line-through;text-decoration-thickness:2px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acts .go{grid-column:1/-1}
+#tip{margin:0;font-size:15px}
+footer{text-align:center;font-size:13px;padding:0 16px 20px}
+dialog{border:0;border-radius:18px;background:var(--sheet);color:var(--ink);width:min(420px,calc(100vw - 32px));padding:22px}
+dialog::backdrop{background:#031c1bb3}
+dialog p{margin:8px 0 14px}
+dialog button{background:var(--bg)}
+textarea{width:100%;height:170px;border:2px solid var(--deep);border-radius:12px;padding:10px;background:none;resize:vertical}
+.row{display:flex;gap:10px;margin-top:14px}.row button{flex:1}
+#err{font-weight:700;margin:8px 0 0}
+</style>
+<aside>
+<div id="count" aria-live="polite"></div>
+<ul id="words"></ul>
+<div class="acts"><button class="go" id="new">New puzzle</button><button id="hint">Hint</button><button id="show">Show answers</button></div>
+<button id="edit">Use my own words</button>
+<p id="tip">Swipe across a word, or tap its first letter and then its last.</p>
+</aside></div></main>
+<footer>© 2026 Dwayne Harris · Created by Dwayne Harris</footer>
+
+<dialog id="win" aria-labelledby="wt"><h2 id="wt">You found them all!</h2><p id="wmsg"></p><div class="row"><button id="look">See the grid</button><button class="go" id="again">New puzzle</button></div></dialog>
+<dialog id="own" aria-labelledby="ot"><h2 id="ot">My own words</h2><p>Type 3 to 20 words, one per line or separated by commas. Each can be 3 to 12 letters.</p><textarea id="mine" aria-label="My words" autocapitalize="characters" spellcheck="false"></textarea><p id="err" role="alert"></p><div class="row"><button id="cancel">Cancel</button><button class="go" id="make">Make puzzle</button></div></dialog>
+
+<script>{
+const T={
+'Bible people':'ABRAHAM ISAAC JACOB JOSEPH MOSES JOSHUA GIDEON SAMSON RUTH SAMUEL DAVID SOLOMON ELIJAH ELISHA ESTHER DANIEL JONAH MARY PETER PAUL TIMOTHY BARNABAS LYDIA NOAH',
+'Books of the Bible':'GENESIS EXODUS LEVITICUS NUMBERS JUDGES KINGS PSALMS PROVERBS ISAIAH JEREMIAH EZEKIEL HOSEA AMOS MICAH MATTHEW MARK LUKE JOHN ACTS ROMANS GALATIANS EPHESIANS HEBREWS JAMES JUDE REVELATION',
+'Faith and prayer':'GRACE MERCY FAITH HOPE LOVE JOY PEACE PATIENCE KINDNESS GOODNESS GENTLENESS PRAYER GOSPEL SALVATION WORSHIP CROSS SAVIOR SHEPHERD BLESSING PRAISE AMEN GLORY',
+'Bass fishing':'BASS LURE CRANKBAIT JIG WORM SPINNER TOPWATER ROD REEL HOOK SINKER LINE TACKLE BOAT ANCHOR TROLLING SONAR DOCK STUMP COVE CAST LIVEWELL CRAPPIE',
+'American history':'LIBERTY FREEDOM CONGRESS LINCOLN JEFFERSON FRANKLIN ADAMS YORKTOWN PILGRIM COLONY MAYFLOWER PATRIOT ALAMO PIONEER FRONTIER RAILROAD EAGLE FLAG TREATY CONCORD VICTORY',
+'US states':'TEXAS OKLAHOMA ALASKA MONTANA WYOMING UTAH IDAHO NEVADA OREGON KANSAS IOWA OHIO MAINE VERMONT GEORGIA FLORIDA ALABAMA TENNESSEE KENTUCKY VIRGINIA HAWAII COLORADO ARIZONA',
+'On the farm':'TRACTOR BARN CHICKEN ROOSTER EGGS COOP GOAT HORSE CATTLE FENCE PASTURE HAY SILO PLOW HARVEST CORN WHEAT GARDEN PIG SHEEP SADDLE WINDMILL',
+'Workshop':'HAMMER WRENCH PLIERS DRILL SANDER CHISEL CLAMP PLYWOOD WELDER PLASMA GRINDER SAWDUST TOOLBOX LEVEL SQUARE BOLT SCREW RATCHET TORCH VISE LATHE',
+'National parks':'DENALI ZION YOSEMITE YELLOWSTONE GLACIER ARCHES ACADIA BADLANDS BIGBEND OLYMPIC SEQUOIA REDWOOD SAGUARO EVERGLADES CANYON GEYSER BISON RANGER TRAIL CAMPFIRE',
+'In the kitchen':'SKILLET BISCUIT GRAVY BRISKET CORNBREAD PEPPER GARLIC ONION BUTTER WHISK SPATULA OVEN RECIPE PANCAKE BACON COFFEE PECAN PIE APRON KETTLE CHILI'};
+const OWN='My own words',L=[{n:8,w:6,name:'Easy'},{n:10,w:9,name:'Medium'},{n:12,w:13,name:'Hard'}],
+D=[[1,0],[0,1],[1,1],[1,-1],[-1,0],[0,-1],[-1,-1],[-1,1]],FILL='AABCDEEFGHKLMNPRSTVWY',
+$=i=>document.getElementById(i),grid=$('grid'),rnd=n=>Math.floor(Math.random()*n);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('wordfind.'+k))??d}catch(e){return d}},
+put=(k,v)=>{try{localStorage.setItem('wordfind.'+k,JSON.stringify(v))}catch(e){}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const rev=s=>[...s].reverse().join('');
+let S,mine=get('mine',[]),drag=null,anchor=null,cur=0,key=false;
+
+function build(words,n,dirs){
+  for(let size=n;size<20;size++)for(let t=0;t<40;t++){
+    const g=Array(size*size).fill(''),pos=[];
+    const ok=[...words].sort((a,b)=>b.length-a.length).every(w=>{
+      for(let k=0;k<150;k++){
+        const [dx,dy]=D[rnd(dirs)],x=rnd(size),y=rnd(size),m=w.length-1,ex=x+dx*m,ey=y+dy*m;
+        if(ex<0||ey<0||ex>=size||ey>=size)continue;
+        const c=[...w].map((_,i)=>(y+dy*i)*size+x+dx*i);
+        if(c.every((q,i)=>!g[q]||g[q]===w[i])){c.forEach((q,i)=>g[q]=w[i]);pos.push({w,a:c[0],b:c[m]});return true}
+      }return false});
+    if(ok)return{n:size,g:g.map(c=>c||FILL[rnd(FILL.length)]),pos};
+  }
+}
+function pick(theme,lv){
+  if(theme===OWN)return mine;
+  const {n,w}=L[lv],out=[];
+  for(const x of shuf(T[theme].split(' '))){
+    if(x.length>n||out.some(o=>o.includes(x)||x.includes(o)||o.includes(rev(x))||x.includes(rev(o))))continue;
+    out.push(x);if(out.length===w)break}
+  return out}
+function fresh(theme,lv){
+  const words=pick(theme,lv),long=Math.max(...words.map(w=>w.length));
+  const p=build(words,Math.max(L[lv].n,long),[2,4,8][lv]);
+  S={theme,lv,...p,words:[...words].sort(),found:[],sec:0,hints:0,over:false};
+  anchor=drag=null;cur=0;save();draw()}
+const save=()=>put('game',S);
+const time=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const seg=(a,b,c)=>{const n=S.n;return `<line x1="${a%n+.5}" y1="${Math.floor(a/n)+.5}" x2="${b%n+.5+.001}" y2="${Math.floor(b/n)+.5}" style="stroke:var(--h${c%6})"/>`};
+function marks(){
+  let h=S.found.map((f,i)=>seg(f.a,f.b,i)).join('');
+  if(drag)h+=seg(drag.a,drag.b,S.found.length);else if(anchor!==null)h+=seg(anchor,anchor,S.found.length);
+  grid.firstChild.innerHTML=h;
+  [...grid.children].slice(1).forEach((e,i)=>e.classList.toggle('at',key&&i===cur))}
+function list(){
+  $('words').innerHTML=S.words.map(w=>{const i=S.found.findIndex(f=>f.w===w);return `<li${i<0?'':` class="done" style="background:var(--h${i%6})"`}>${w}</li>`}).join('');
+  $('count').textContent=S.over==='shown'?'Answers shown':S.found.length+' of '+S.words.length+' found';
+  $('hint').disabled=$('show').disabled=!!S.over;$('hint').style.opacity=$('show').style.opacity=S.over?.5:1;
+  $('clock').textContent=time(S.sec)}
+function draw(){
+  $('theme').value=S.theme;
+  document.querySelectorAll('.lv button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===S.lv));
+  grid.style.setProperty('--n',S.n);grid.style.gridTemplate=`repeat(${S.n},minmax(0,1fr))/repeat(${S.n},minmax(0,1fr))`;
+  grid.innerHTML=`<svg viewBox="0 0 ${S.n} ${S.n}" aria-hidden="true"></svg>`+S.g.map(c=>`<span>${c}</span>`).join('');
+  marks();list()}
+function cell(e){const r=grid.getBoundingClientRect(),f=v=>Math.max(0,Math.min(S.n-1,Math.floor(v*S.n)));return f((e.clientY-r.top)/r.height)*S.n+f((e.clientX-r.left)/r.width)}
+function snap(a,b){ // pull the end onto the nearest straight or diagonal line
+  const n=S.n,ax=a%n,ay=Math.floor(a/n),x=b%n-ax,y=Math.floor(b/n)-ay;if(!x&&!y)return a;
+  const t=Math.round(Math.atan2(y,x)/(Math.PI/4))*Math.PI/4,dx=Math.round(Math.cos(t)),dy=Math.round(Math.sin(t));
+  let m=Math.max(Math.abs(x),Math.abs(y));
+  while(ax+dx*m<0||ay+dy*m<0||ax+dx*m>=n||ay+dy*m>=n)m--;
+  return(ay+dy*m)*n+ax+dx*m}
+function read(a,b){const n=S.n,x=b%n-a%n,y=Math.floor(b/n)-Math.floor(a/n),m=Math.max(Math.abs(x),Math.abs(y));let s='';for(let i=0;i<=m;i++)s+=S.g[a+(Math.sign(y)*n+Math.sign(x))*i];return s}
+function attempt(a,b){
+  const s=read(a,b),w=[s,rev(s)].find(q=>S.words.includes(q)&&!S.found.some(f=>f.w===q));
+  if(!w)return false;
+  S.found.push({w,a,b});
+  if(S.found.length===S.words.length){
+    S.over='won';const best=get('best',{}),k=L[S.lv].name,clean=!S.hints&&S.theme!==OWN,rec=clean&&(!best[k]||S.sec<best[k]);
+    if(rec){best[k]=S.sec;put('best',best)}
+    $('wmsg').textContent=`${S.words.length} words in ${time(S.sec)}`+(S.hints?` with ${S.hints} hint${S.hints>1?'s':''}.`:'.')+(rec?` That's your best ${k} time.`:best[k]?` Your best ${k} time is ${time(best[k])}.`:'');
+    setTimeout(()=>$('win').open||$('win').showModal(),500)}
+  save();list();return true}
+function tap(c){
+  if(anchor===null)anchor=c;
+  else if(anchor===c)anchor=null;
+  else{const b=snap(anchor,c);anchor=b===c&&attempt(anchor,c)?null:c}}
+grid.addEventListener('pointerdown',e=>{if(S.over||!e.isPrimary)return;key=false;try{grid.setPointerCapture(e.pointerId)}catch(_){}const c=cell(e);drag={a:c,b:c,moved:false};if(anchor===null)marks()});
+grid.addEventListener('pointermove',e=>{if(!drag||!e.isPrimary)return;const b=snap(drag.a,cell(e));if(b!==drag.b){drag.b=b;drag.moved=true;marks()}});
+grid.addEventListener('pointerup',e=>{if(!drag||!e.isPrimary)return;const d=drag;drag=null;
+  if(d.a!==d.b){anchor=null;attempt(d.a,d.b)}else if(!d.moved)tap(d.a);marks()});
+grid.addEventListener('pointercancel',()=>{drag=null;marks()});
+grid.addEventListener('keydown',e=>{const n=S.n,x=cur%n,y=Math.floor(cur/n),k=e.key;
+  if(k==='ArrowLeft'&&x)cur--;else if(k==='ArrowRight'&&x<n-1)cur++;else if(k==='ArrowUp'&&y)cur-=n;else if(k==='ArrowDown'&&y<n-1)cur+=n;
+  else if(k==='Enter'||k===' '){if(!S.over)tap(cur)}else if(k==='Escape')anchor=null;else if(!k.startsWith('Arrow'))return;
+  e.preventDefault();key=true;marks()});
+$('hint').onclick=()=>{const left=S.pos.filter(p=>!S.found.some(f=>f.w===p.w));if(!left.length)return;
+  const p=left[rnd(left.length)],e=grid.children[p.a+1];S.hints++;save();
+  e.classList.remove('hint');void e.offsetWidth;e.classList.add('hint');setTimeout(()=>e.classList.remove('hint'),2800);
+  $('count').textContent='Look for '+p.w;setTimeout(list,2800);$('sheet').scrollIntoView({block:'nearest'})};
+$('show').onclick=()=>{S.pos.forEach(p=>S.found.some(f=>f.w===p.w)||S.found.push(p));S.over='shown';anchor=null;save();marks();list();$('sheet').scrollIntoView({block:'nearest'})};
+const next=()=>{fresh(S.theme,S.lv);scrollTo(0,0)};
+$('new').onclick=next;$('again').onclick=()=>{$('win').close();next()};$('look').onclick=()=>$('win').close();
+const openOwn=()=>{if(!$('mine').value)$('mine').value=mine.join('\n');$('err').textContent='';$('own').showModal()};
+$('edit').onclick=openOwn;$('cancel').onclick=()=>$('own').close();$('own').onclose=()=>$('theme').value=S.theme;
+$('theme').innerHTML=[...Object.keys(T),OWN].map(t=>`<option>${t}</option>`).join('');
+$('theme').onchange=e=>{const t=e.target.value;if(t===OWN&&!mine.length)openOwn();else fresh(t,S.lv)};
+document.querySelectorAll('.lv button').forEach(b=>b.onclick=()=>fresh(S.theme,+b.dataset.l));
+$('make').onclick=()=>{
+  const w=[...new Set($('mine').value.toUpperCase().normalize('NFD').split(/[\n,;]+/).map(x=>x.replace(/[^A-Z]/g,'')).filter(Boolean))],bad=w.filter(x=>x.length<3||x.length>12);
+  if(bad.length)return $('err').textContent='Needs 3 to 12 letters: '+bad.join(', ');
+  if(w.length<3||w.length>20)return $('err').textContent=`You have ${w.length} words. Use 3 to 20.`;
+  mine=w;put('mine',w);fresh(OWN,S.lv);$('own').close();scrollTo(0,0)};
+setInterval(()=>{if(!S||S.over||document.hidden||$('own').open)return;S.sec++;$('clock').textContent=time(S.sec);if(S.sec%5===0)save()},1000);
+const hot=window.claude?.hot;
+function start(d){
+  const g=d?.S||get('game',null);
+  if(g?.g&&g.words&&(T[g.theme]||g.theme===OWN)){S=g;draw()}else fresh('Bible people',1);
+  if(d?.open){$('mine').value=d.draft;$('own').showModal()}
+  hot?.snapshot?.(()=>({S,draft:$('mine').value,open:$('own').open}))}
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script>
+</body></html>
