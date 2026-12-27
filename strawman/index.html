@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spot the Straw Man</title>
-<meta name="claude:search" content="An app that teaches and tests logical fallacies, also called argument traps, such as straw man, ad hominem and red herring. Short lessons explain each of 17 traps with an example and a reply, then quizzes at several levels test them and a progress page tracks scores. Illustrated with a scarecrow in a golden wheat field.">
+<meta name="claude:search" content="An app that teaches and tests logical fallacies, also called argument traps, such as straw man, ad hominem and red herring. An Argue well section shows how to present a good argument, with a worked example and practice. Short lessons explain each of 17 traps with an example and a reply, then quizzes at several levels test them and a progress page tracks scores. Illustrated with a scarecrow in a golden wheat field.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Rokkitt:wght@700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7c948,#271a0b);--ink:light-dark(#2b1a0e,#fbeccb);--card:light-dark(#fff,#3b2912);--line:light-dark(#d9a520,#6b4c1f);--red:light-dark(#a8231b,#ff8f7d);--on:light-dark(#fff,#2b0f0a);--good:light-dark(#1f6b35,#8fdc9f);--sky:light-dark(#8fd0ee,#1c2f5c);--sun:light-dark(#fff3b8,#f4ecd0);--hill:light-dark(#6fa15a,#26402f);--wheat:light-dark(#f7c948,#7d5817);--wheat2:light-dark(#dc9f1f,#573a0d)}
@@ -25,7 +25,8 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}h2:focus{ou
 @media(max-width:600px){.hero{display:flex;flex-direction:column-reverse}.hero .say{position:static}.hero h1{max-width:none}.hero p{max-width:none;margin-bottom:0}.hero svg{height:230px}}
 nav{background:var(--ink);color:var(--bg);position:sticky;top:0;z-index:2}
 nav .wrap{display:flex;gap:4px}
-nav button{flex:1;background:none;border:0;border-radius:0;text-align:center;border-bottom:4px solid transparent;padding-inline:6px}
+nav button{flex:1 1 auto;background:none;border:0;border-radius:0;text-align:center;border-bottom:4px solid transparent;padding-inline:4px}
+@media(max-width:420px){nav button{font-size:16px}}
 nav button[aria-current=page]{border-color:var(--bg)}
 nav button:focus-visible{outline-color:var(--bg);outline-offset:-5px}
 .quiet .hero{display:none}
@@ -51,9 +52,9 @@ nav button:focus-visible{outline-color:var(--bg);outline-offset:-5px}
 </g>
 <g id="wheat"></g>
 </svg>
-<div class="say"><div class="wrap"><h1>Spot the Straw Man</h1><p>Learn 17 argument traps, then catch them in the wild.</p></div></div>
+<div class="say"><div class="wrap"><h1>Spot the Straw Man</h1><p>Learn 17 argument traps, catch them in the wild, and make a better case yourself.</p></div></div>
 </header>
-<nav aria-label="Main"><div class="wrap"><button id="n-learn" data-a="nav" data-v="learn">Learn</button><button id="n-quiz" data-a="nav" data-v="quiz">Quiz</button><button id="n-progress" data-a="nav" data-v="progress">Progress</button></div></nav>
+<nav aria-label="Main"><div class="wrap"><button id="n-learn" data-a="nav" data-v="learn">Learn</button><button id="n-argue" data-a="nav" data-v="argue">Argue well</button><button id="n-quiz" data-a="nav" data-v="quiz">Quiz</button><button id="n-progress" data-a="nav" data-v="progress">Progress</button></div></nav>
 <style>
 main{padding-block:28px 40px;min-height:60vh}
 .grp{margin-top:30px}.grp>p{margin:4px 0 12px}
@@ -69,6 +70,10 @@ main{padding-block:28px 40px;min-height:60vh}
 .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--red)}
 .big{font:800 72px/1 Rokkitt,Rockwell,serif}
 .st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:12px 0;border-bottom:1px solid var(--line)}.st .bar{grid-column:1/-1;margin:6px 0 0}
+.steps{list-style:none;margin:16px 0 0;padding:0;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding:18px 0;border-top:1px solid var(--line)}.steps li:first-child{border:0}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--red);color:var(--on);display:grid;place-items:center;font:800 24px/1 Rokkitt,Rockwell,serif}
+.steps h3{margin:8px 0 6px}.steps p{margin:0 0 6px}.steps .eg{font-weight:700}.tips{margin:12px 0 0;padding-left:20px}.tips li{margin-bottom:10px;max-width:66ch}
+#practice{scroll-margin-top:64px}
 footer{padding:18px 0 28px;font-size:14px;text-align:center}
 </style>
 <main class="wrap" id="app"></main>
@@ -140,10 +145,34 @@ const quiz=()=>{const z=S.quiz,n=z.list.length,sc=z.list.filter(q=>q.pick!==null
  const q=z.list[z.at];return `<button data-a="quit">← Leave quiz</button><section class="panel"><h2 tabindex="-1" style="font-size:24px">${M[z.mode][0]}: question ${z.at+1} of ${n}</h2><div class="bar"><i style="width:${(z.at+(q.pick!==null))/n*100}%"></i></div>${ask(q,'pick')}${q.pick!==null?`<div class="row"><button class="go" id="next" data-a="next">${z.at+1<n?'Next question':'See my score'}</button></div>`:''}</section>`};
 const progress=()=>{const r=ORDER.filter(i=>P.read[i]).length,T=Object.values(P.score).reduce((a,s)=>[a[0]+s[0],a[1]+s[1]],[0,0]);return `<h2 tabindex="-1">Your progress</h2><section class="panel"><p><strong>${r} of ${F.length}</strong> lessons done. ${T[1]?`<strong>${T[0]} of ${T[1]}</strong> quiz questions right.`:'Take a quiz and your scores will show up here.'}</p>${ORDER.map(i=>{const s=P.score[i];return `<div class="st"><strong>${by(i).n}</strong><span>${s?`${s[0]} of ${s[1]}`:'Not tried'}</span><div class="bar"><i style="width:${s?s[0]/s[1]*100:0}%"></i></div></div>`}).join('')}<div class="row"><button class="go" data-a="begin" data-v="miss">Fix my weak spots</button><button data-a="wipe">${S.wipe?'Tap again to erase everything':'Erase my progress'}</button></div></section><p style="margin-top:14px;font-size:15px">Progress is saved in this browser on this device.</p>`};
 function draw(focus){const v=S.v;document.body.classList.toggle('quiet',!!(v==='learn'&&S.id||v==='quiz'&&S.quiz));
- $('#app').innerHTML=v==='learn'?(S.id?lesson():learn()):v==='quiz'?(S.quiz?quiz():menu()):progress();
- for(const k of['learn','quiz','progress'])k===v?$('#n-'+k).setAttribute('aria-current','page'):$('#n-'+k).removeAttribute('aria-current');
- if(focus==='top'){scrollTo(0,0);$('#app h2').focus({preventScroll:true})}else if(focus==='next'){const b=$('#next');if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})}}}
+ $('#app').innerHTML=v==='learn'?(S.id?lesson():learn()):v==='quiz'?(S.quiz?quiz():menu()):v==='argue'?argue():progress();
+ for(const k of['learn','argue','quiz','progress'])k===v?$('#n-'+k).setAttribute('aria-current','page'):$('#n-'+k).removeAttribute('aria-current');
+ if(focus==='top'){scrollTo(0,0);$('#app h2').focus({preventScroll:true})}else if(focus==='practice'){$('#practice').scrollIntoView();const b=$('#practice button');b.focus({preventScroll:true})}else if(focus==='next'){const b=$('#next');if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})}}}
+const STEPS=[
+['Know your one point','Say it in a single sentence before you start. If you can’t, you aren’t ready to argue it yet.','“We should get the truck serviced before the trip.”'],
+['Say their side fairly','State the other view so well that they’d answer, “Yes, exactly.” This is called a steel man, the opposite of a straw man.','“You’d like to save the $150 and not hold up the trip. That makes sense.”'],
+['Give your best reason','Lead with your strongest one or two. A weak extra reason only gives people something easy to knock down.','“A breakdown on the road would cost us more time and money than the service.”'],
+['Back it up','Use facts that can be checked: numbers, records, or an expert on that very subject.','“The oil change is 2,000 miles overdue, and the manual says not to go past due.”'],
+['Answer the best objection','Bring up the strongest point against you before they do, and answer it honestly.','“It does run fine today. But worn-out oil can do damage before you notice anything.”'],
+['Admit what you don’t know','Claim only what your evidence supports. Words like “probably” and “usually” make you easier to trust.','“I can’t say it would break down. I just think the risk is bigger than the bill.”'],
+['Finish with a clear ask','Tell them exactly what you want to happen next, and make it easy to say yes.','“Could I take it in Wednesday? We’d still leave Friday.”']];
+const TIPS=[['Ask before you argue.','“What makes you see it that way?” often shows you what the real disagreement is.'],['Stay calm and keep your voice down.','People stop weighing your reasons once they feel attacked.'],['Stick to one point at a time.','Settle it, or agree to set it aside, before you move on.'],['Give ground when they’re right.','“Good point, I hadn’t thought of that” makes the rest of your case stronger.'],['Know when to stop.','You can leave it at “Let’s both think it over.” Keeping the friendship may matter more than winning.']];
+// practice: prompt, options, index of the best one, why
+const PR=[
+['You want the family to eat dinner earlier. Which opening is strongest?',['“Everybody knows eating late is bad.”','“I’d like us to eat at 6, so the kids can be in bed by 8.”','“Either we eat at 6 or this family falls apart.”'],1,'It makes one clear point with a reason. The others are a bandwagon and a false dilemma.'],
+['A neighbor opposes a new fence because of the cost. Which reply states his side fairly?',['“You’re worried the price is more than we can afford right now. Is that right?”','“So you don’t care if the dogs get out.”','“You’ve always been cheap.”'],0,'It says his concern back to him and checks it. The others are a straw man and an ad hominem.'],
+['You say the church van needs new tires. Which evidence is best?',['“I’ve got a bad feeling about them.”','“My barber says they look old.”','“The tread measures 2/32 of an inch, which is worn out.”'],2,'A measurement can be checked by anyone. A feeling can’t, and a barber isn’t a tire expert.'],
+['Someone says, “Your plan will take longer.” They’re right. What’s the best answer?',['“And your last plan was a disaster.”','“It will, by about a week. I think the lower cost is worth the wait.”','“Prove it will take longer.”'],1,'It admits the true part, then explains why the plan still makes sense.'],
+['You tried a new feed, and your hens laid more eggs for one week. Which claim fits the evidence?',['“It looks promising. Let’s try it a month and keep count.”','“This feed doubles egg production.”','“Anyone not using this feed is wasting money.”'],0,'One good week is a hint, not proof. This claim goes only as far as the evidence does.'],
+['You’ve made your case for a Saturday workday. Which ending is best?',['“Anyway, that’s just what I think.”','“If you really cared, you’d be there.”','“Can you come this Saturday from 8 to noon to help paint?”'],2,'It asks for something specific, so it’s easy to answer. The second one leans on guilt.']];
+const argue=()=>{const a=S.arg||(S.arg={at:0,pick:null,n:0}),q=PR[a.at],d=a.pick!=null;return `<h2 tabindex="-1">How to present a good argument</h2><p style="margin-top:10px">Spotting bad arguments is half the job. Here is how to make a good one, with one example built step by step.</p>
+<section class="panel"><ol class="steps">${STEPS.map(([t,x,e])=>`<li><div><h3>${t}</h3><p>${x}</p><p class="eg">${e}</p></div></li>`).join('')}</ol></section>
+<section class="grp"><h3>While you’re talking</h3><ul class="tips">${TIPS.map(([t,x])=>`<li><strong>${t}</strong> ${x}</li>`).join('')}</ul></section>
+<section class="panel" id="practice">${q?`<h3 style="margin-top:0">Practice: ${a.at+1} of ${PR.length}</h3><p class="quote">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button data-a="argpick" data-v="${i}" ${d?'disabled':''} class="${d&&i===q[2]?'yes':d&&i===a.pick?'no':''}">${o}${d&&i===q[2]?' ✓':d&&i===a.pick?' ✗':''}</button>`).join('')}</div>${d?`<div class="fb" role="status"><b class="${a.pick===q[2]?'ok':'bad'}">${a.pick===q[2]?'Well argued.':'Not the strongest one.'}</b><p>${q[3]}</p></div><div class="row"><button class="go" id="next" data-a="argnext">${a.at+1<PR.length?'Next question':'See my score'}</button></div>`:''}`:`<h3 style="margin-top:0">You picked the stronger argument</h3><p class="big" style="margin:14px 0">${a.n} of ${PR.length}</p><div class="row"><button class="go" data-a="argagain">Practice again</button><button data-a="nav" data-v="quiz">Take a trap quiz</button></div>`}</section>`};
 const act={
+ argpick(v){const a=S.arg;if(a.pick!=null)return;a.pick=+v;if(+v===PR[a.at][2])a.n++;return'next'},
+ argnext(){S.arg.at++;S.arg.pick=null;return'practice'},
+ argagain(){S.arg=null;return'practice'},
  nav(v){S.v=v;S.id=null;if(S.quiz&&S.quiz.at>=S.quiz.list.length)S.quiz=null;return'top'},
  open(v){if(S.quiz&&S.quiz.at>=S.quiz.list.length)S.quiz=null;S.v='learn';S.id=v;S.chk=make(v,'medium');return'top'},
  chk(v){if(S.chk.pick!==null)return;S.chk.pick=+v;if(right(S.chk,S.chk.o[+v])){P.read[S.id]=1;save()}},
