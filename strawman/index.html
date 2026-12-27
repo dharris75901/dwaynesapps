@@ -73,6 +73,7 @@ main{padding-block:28px 40px;min-height:60vh}
 .steps{list-style:none;margin:16px 0 0;padding:0;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding:18px 0;border-top:1px solid var(--line)}.steps li:first-child{border:0}
 .steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--red);color:var(--on);display:grid;place-items:center;font:800 24px/1 Rokkitt,Rockwell,serif}
 .steps h3{margin:8px 0 6px}.steps p{margin:0 0 6px}.steps .eg{font-weight:700}.tips{margin:12px 0 0;padding-left:20px}.tips li{margin-bottom:10px;max-width:66ch}
+.whys button:disabled{opacity:1}.whys span{display:block;font-weight:400;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.whys span b{display:block}
 #practice{scroll-margin-top:64px}
 footer{padding:18px 0 28px;font-size:14px;text-align:center}
 </style>
@@ -157,18 +158,36 @@ const STEPS=[
 ['Admit what you don’t know','Claim only what your evidence supports. Words like “probably” and “usually” make you easier to trust.','“I can’t say it would break down. I just think the risk is bigger than the bill.”'],
 ['Finish with a clear ask','Tell them exactly what you want to happen next, and make it easy to say yes.','“Could I take it in Wednesday? We’d still leave Friday.”']];
 const TIPS=[['Ask before you argue.','“What makes you see it that way?” often shows you what the real disagreement is.'],['Stay calm and keep your voice down.','People stop weighing your reasons once they feel attacked.'],['Stick to one point at a time.','Settle it, or agree to set it aside, before you move on.'],['Give ground when they’re right.','“Good point, I hadn’t thought of that” makes the rest of your case stronger.'],['Know when to stop.','You can leave it at “Let’s both think it over.” Keeping the friendship may matter more than winning.']];
-// practice: prompt, options, index of the best one, why
+// practice: prompt, options as [text, name of the move, why], index of the best one
 const PR=[
-['You want the family to eat dinner earlier. Which opening is strongest?',['“Everybody knows eating late is bad.”','“I’d like us to eat at 6, so the kids can be in bed by 8.”','“Either we eat at 6 or this family falls apart.”'],1,'It makes one clear point with a reason. The others are a bandwagon and a false dilemma.'],
-['A neighbor opposes a new fence because of the cost. Which reply states his side fairly?',['“You’re worried the price is more than we can afford right now. Is that right?”','“So you don’t care if the dogs get out.”','“You’ve always been cheap.”'],0,'It says his concern back to him and checks it. The others are a straw man and an ad hominem.'],
-['You say the church van needs new tires. Which evidence is best?',['“I’ve got a bad feeling about them.”','“My barber says they look old.”','“The tread measures 2/32 of an inch, which is worn out.”'],2,'A measurement can be checked by anyone. A feeling can’t, and a barber isn’t a tire expert.'],
-['Someone says, “Your plan will take longer.” They’re right. What’s the best answer?',['“And your last plan was a disaster.”','“It will, by about a week. I think the lower cost is worth the wait.”','“Prove it will take longer.”'],1,'It admits the true part, then explains why the plan still makes sense.'],
-['You tried a new feed, and your hens laid more eggs for one week. Which claim fits the evidence?',['“It looks promising. Let’s try it a month and keep count.”','“This feed doubles egg production.”','“Anyone not using this feed is wasting money.”'],0,'One good week is a hint, not proof. This claim goes only as far as the evidence does.'],
-['You’ve made your case for a Saturday workday. Which ending is best?',['“Anyway, that’s just what I think.”','“If you really cared, you’d be there.”','“Can you come this Saturday from 8 to noon to help paint?”'],2,'It asks for something specific, so it’s easy to answer. The second one leans on guilt.']];
+['You want the family to eat dinner earlier. Which opening is strongest?',[
+ ['“Everybody knows eating late is bad.”','Bandwagon','It leans on “everybody knows” and never gives a reason.'],
+ ['“I’d like us to eat at 6, so the kids can be in bed by 8.”','One clear point','It says what you want and gives a reason people can weigh.'],
+ ['“Either we eat at 6 or this family falls apart.”','False dilemma','It offers only two choices, one of them a disaster. You could eat at 6:30, or early on school nights.']],1],
+['A neighbor opposes a new fence because of the cost. Which reply states his side fairly?',[
+ ['“You’re worried the price is more than we can afford right now. Is that right?”','Steel man','It says his real concern back to him, then checks that you got it right.'],
+ ['“So you don’t care if the dogs get out.”','Straw man','He talked about cost. This swaps in something he never said because it’s easier to attack.'],
+ ['“You’ve always been cheap.”','Ad hominem','It insults him and never touches the question of cost.']],0],
+['You say the church van needs new tires. Which evidence is best?',[
+ ['“I’ve got a bad feeling about them.”','Gut feeling, not evidence','A hunch is a good reason to go look at the tires. By itself, it gives others nothing to check.'],
+ ['“My barber says they look old.”','Appeal to authority','He may be right, but tires aren’t his field. A tire shop’s opinion would count.'],
+ ['“The tread measures 2/32 of an inch, which is worn out.”','Evidence you can check','Anyone can measure the tread and see for themselves.']],2],
+['Someone says, “Your plan will take longer.” They’re right. What’s the best answer?',[
+ ['“And your last plan was a disaster.”','Whataboutism','It points at their past mistake and leaves the timing problem unanswered.'],
+ ['“It will, by about a week. I think the lower cost is worth the wait.”','Giving ground','It admits the true part, then explains why the plan still makes sense.'],
+ ['“Prove it will take longer.”','Stalling','Asking for proof is fair when you doubt a claim. Here you know they’re right, so it only dodges.']],1],
+['You tried a new feed, and your hens laid more eggs for one week. Which claim fits the evidence?',[
+ ['“It looks promising. Let’s try it a month and keep count.”','Claiming only what you know','One good week is a hint, not proof. This goes no further than that and plans a better test.'],
+ ['“This feed doubles egg production.”','False cause','The eggs came after the feed, but weather or daylight could be the reason. “Doubles” also claims more than you saw.'],
+ ['“Anyone not using this feed is wasting money.”','Hasty generalization','It takes one flock and one week and makes a rule for everybody’s hens.']],0],
+['You’ve made your case for a Saturday workday. Which ending is best?',[
+ ['“Anyway, that’s just what I think.”','Trailing off','It isn’t a trap, just a weak finish. Nobody knows what you want them to do.'],
+ ['“If you really cared, you’d be there.”','Appeal to emotion','It uses guilt to push people. Someone can care and still be busy that day.'],
+ ['“Can you come this Saturday from 8 to noon to help paint?”','A clear ask','It names the day, the time and the job, so it’s easy to answer.']],2]];
 const argue=()=>{const a=S.arg||(S.arg={at:0,pick:null,n:0}),q=PR[a.at],d=a.pick!=null;return `<h2 tabindex="-1">How to present a good argument</h2><p style="margin-top:10px">Spotting bad arguments is half the job. Here is how to make a good one, with one example built step by step.</p>
 <section class="panel"><ol class="steps">${STEPS.map(([t,x,e])=>`<li><div><h3>${t}</h3><p>${x}</p><p class="eg">${e}</p></div></li>`).join('')}</ol></section>
 <section class="grp"><h3>While you’re talking</h3><ul class="tips">${TIPS.map(([t,x])=>`<li><strong>${t}</strong> ${x}</li>`).join('')}</ul></section>
-<section class="panel" id="practice">${q?`<h3 style="margin-top:0">Practice: ${a.at+1} of ${PR.length}</h3><p class="quote">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button data-a="argpick" data-v="${i}" ${d?'disabled':''} class="${d&&i===q[2]?'yes':d&&i===a.pick?'no':''}">${o}${d&&i===q[2]?' ✓':d&&i===a.pick?' ✗':''}</button>`).join('')}</div>${d?`<div class="fb" role="status"><b class="${a.pick===q[2]?'ok':'bad'}">${a.pick===q[2]?'Well argued.':'Not the strongest one.'}</b><p>${q[3]}</p></div><div class="row"><button class="go" id="next" data-a="argnext">${a.at+1<PR.length?'Next question':'See my score'}</button></div>`:''}`:`<h3 style="margin-top:0">You picked the stronger argument</h3><p class="big" style="margin:14px 0">${a.n} of ${PR.length}</p><div class="row"><button class="go" data-a="argagain">Practice again</button><button data-a="nav" data-v="quiz">Take a trap quiz</button></div>`}</section>`};
+<section class="panel" id="practice">${q?`<h3 style="margin-top:0">Practice: ${a.at+1} of ${PR.length}</h3><p class="quote">${q[0]}</p><div class="opts whys">${q[1].map(([o,nm,y],i)=>`<button data-a="argpick" data-v="${i}" ${d?'disabled':''} class="${d&&i===q[2]?'yes':d&&i===a.pick?'no':''}">${o}${d&&i===q[2]?' ✓':d&&i===a.pick?' ✗':''}${d?`<span><b class="${i===q[2]?'ok':'bad'}">${nm}</b>${y}</span>`:''}</button>`).join('')}</div>${d?`<div class="fb" role="status"><b class="${a.pick===q[2]?'ok':'bad'}">${a.pick===q[2]?'Well argued.':'Not the strongest one.'}</b> See what each answer is doing above.</div><div class="row"><button class="go" id="next" data-a="argnext">${a.at+1<PR.length?'Next question':'See my score'}</button></div>`:''}`:`<h3 style="margin-top:0">You picked the stronger argument</h3><p class="big" style="margin:14px 0">${a.n} of ${PR.length}</p><div class="row"><button class="go" data-a="argagain">Practice again</button><button data-a="nav" data-v="quiz">Take a trap quiz</button></div>`}</section>`};
 const act={
  argpick(v){const a=S.arg;if(a.pick!=null)return;a.pick=+v;if(+v===PR[a.at][2])a.n++;return'next'},
  argnext(){S.arg.at++;S.arg.pick=null;return'practice'},
