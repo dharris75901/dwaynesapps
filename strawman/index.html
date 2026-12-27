@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spot the Straw Man</title>
+<meta name="claude:search" content="An app that teaches and tests logical fallacies, also called argument traps, such as straw man, ad hominem and red herring. Short lessons explain each of 17 traps with an example and a reply, then quizzes at several levels test them and a progress page tracks scores. Illustrated with a scarecrow in a golden wheat field.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Rokkitt:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7c948,#271a0b);--ink:light-dark(#2b1a0e,#fbeccb);--card:light-dark(#fff,#3b2912);--line:light-dark(#d9a520,#6b4c1f);--red:light-dark(#a8231b,#ff8f7d);--on:light-dark(#fff,#2b0f0a);--good:light-dark(#1f6b35,#8fdc9f);--sky:light-dark(#8fd0ee,#1c2f5c);--sun:light-dark(#fff3b8,#f4ecd0);--hill:light-dark(#6fa15a,#26402f);--wheat:light-dark(#f7c948,#7d5817);--wheat2:light-dark(#dc9f1f,#573a0d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rokkitt,Rockwell,Georgia,serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:34px}h3{font-size:23px}p{margin:0 0 12px;max-width:66ch}
+button{font:700 17px/1.25 Karla,system-ui,sans-serif;color:inherit;cursor:pointer;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:10px 16px;text-align:left}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px}h2:focus{outline:0}
+.go{background:var(--red);color:var(--on);border-color:var(--red);text-align:center}
+.wrap{max-width:1000px;margin:auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--sky);position:relative;overflow:hidden}
+.hero svg{display:block;width:100%;height:clamp(250px,42vw,400px)}
+.hero .say{position:absolute;inset:0;pointer-events:none}
+.hero h1{font-size:clamp(34px,6.5vw,52px);padding-top:clamp(18px,4vw,44px);max-width:6.5em}
+.hero p{max-width:17em;margin-top:8px;font-weight:600}
+@media(max-width:600px){.hero{display:flex;flex-direction:column-reverse}.hero .say{position:static}.hero h1{max-width:none}.hero p{max-width:none;margin-bottom:0}.hero svg{height:230px}}
+nav{background:var(--ink);color:var(--bg);position:sticky;top:0;z-index:2}
+nav .wrap{display:flex;gap:4px}
+nav button{flex:1;background:none;border:0;border-radius:0;text-align:center;border-bottom:4px solid transparent;padding-inline:6px}
+nav button[aria-current=page]{border-color:var(--bg)}
+nav button:focus-visible{outline-color:var(--bg);outline-offset:-5px}
+.quiet .hero{display:none}
+</style>
+<header class="hero">
+<svg viewBox="0 0 1000 400" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="A scarecrow in a wheat field with a crow sitting on its arm">
+<circle cx="610" cy="90" r="46" fill="var(--sun)"/>
+<path d="M0 300Q220 210 480 280T1000 240V400H0Z" fill="var(--hill)"/>
+<path d="M0 330Q300 280 600 318T1000 300V400H0Z" fill="var(--wheat2)"/>
+<g transform="translate(800 0)">
+<path d="M-8 90H8V400H-8Z" fill="#6b4423"/><path d="M-150 172H150V186H-150Z" fill="#7d5230"/>
+<path d="M-150 168l-26-14 12 20-20 4 20 8-14 16 28-12zM150 168l26-14-12 20 20 4-20 8 14 16-28-12z" fill="#e8b53a"/>
+<path d="M-140 160Q-60 146 0 150T140 160V200Q90 196 56 204L64 320Q0 334-64 320L-56 204Q-90 196-140 200Z" fill="#b3342a"/>
+<path d="M0 150Q80 150 140 160V200Q90 196 56 204L64 320Q36 328 16 328Z" fill="#8a231c"/>
+<path d="M-36 230h30v32h-30z" fill="#3f6fa3"/><path d="M-36 230h30v32h-30z" fill="none" stroke="#f3d9a0" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M-60 318l-10 34 16-14 4 24 14-26 12 28 12-28 14 28 10-28 14 24 6-22 18 10-8-32Q0 334-60 318Z" fill="#e8b53a"/>
+<path d="M-28 146l-14 18 20-6 8 14 14-14 14 14 8-14 20 6-14-18z" fill="#e8b53a"/>
+<ellipse cy="104" rx="42" ry="46" fill="#e6c48c"/><path d="M12 60Q42 72 42 104T8 149Q34 104 12 60Z" fill="#cda566"/>
+<path d="M-24 92l12 12m0-12l-12 12M12 92l12 12m0-12l-12 12M-20 124Q0 138 20 124M-10 125v8M0 128v8M10 125v8" stroke="#3a2413" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M0 106l-6 12h12z" fill="#c8571b"/>
+<path d="M-74 72Q0 48 74 72Q0 88-74 72Z" fill="#7a4f22"/><path d="M-36 66Q-30 8 6 14Q32 18 36 66Q0 76-36 66Z" fill="#94632d"/><path d="M-37 56Q0 66 36 56V66Q0 76-37 66Z" fill="#b3342a"/>
+<g transform="translate(-104 128)" fill="#1d1a24"><path d="M-34 30Q-20-6 8-6Q18-20 32-12L46-6L32 0Q30 32 0 34Z"/><path d="M-4 32v10M8 32v10" stroke="#1d1a24" stroke-width="3"/><circle cx="25" cy="-7" r="3" fill="#fff"/></g>
+</g>
+<g id="wheat"></g>
+</svg>
+<div class="say"><div class="wrap"><h1>Spot the Straw Man</h1><p>Learn 17 argument traps, then catch them in the wild.</p></div></div>
+</header>
+<nav aria-label="Main"><div class="wrap"><button id="n-learn" data-a="nav" data-v="learn">Learn</button><button id="n-quiz" data-a="nav" data-v="quiz">Quiz</button><button id="n-progress" data-a="nav" data-v="progress">Progress</button></div></nav>
+<style>
+main{padding-block:28px 40px;min-height:60vh}
+.grp{margin-top:30px}.grp>p{margin:4px 0 12px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.tile{display:block;width:100%}.tile b{display:block;font:800 22px/1.1 Rokkitt,Rockwell,serif}.tile span{font-weight:400;font-size:16px}
+.tile i{font-style:normal;font-weight:700;font-size:14px;color:var(--good);display:block;margin-top:4px}
+.panel{background:var(--card);border-radius:14px;padding:clamp(18px,4vw,34px);margin-top:16px}
+.panel h3{margin:20px 0 6px}.quote{font:700 clamp(22px,4vw,28px)/1.25 Rokkitt,Rockwell,serif;margin:10px 0 18px;overflow-wrap:break-word}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.row button{flex:1 1 150px}
+.opts{display:grid;gap:10px}.opts button:disabled{cursor:default;opacity:.6;color:inherit}
+.opts .yes:disabled,.opts .no:disabled{opacity:1}.opts .yes{border-color:var(--good);box-shadow:inset 0 0 0 2px var(--good)}.opts .no{border-color:var(--red);border-style:dashed}
+.fb{margin-top:18px}.fb b{font-size:19px}.ok{color:var(--good)}.bad{color:var(--red)}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--red)}
+.big{font:800 72px/1 Rokkitt,Rockwell,serif}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:12px 0;border-bottom:1px solid var(--line)}.st .bar{grid-column:1/-1;margin:6px 0 0}
+footer{padding:18px 0 28px;font-size:14px;text-align:center}
+</style>
+<main class="wrap" id="app"></main>
+<footer class="wrap">© 2026 Dwayne Harris · Created by Dwayne Harris</footer>
+<script>
+{
+const G={person:['Attacking the person','The speaker gets targeted instead of what they said.'],dodge:['Dodging the point','The real question quietly gets swapped or skipped.'],logic:['Faking the logic','It sounds like reasoning, but the pieces do not connect.']};
+// id, name, group, short, how it works, example, why it fails, how to answer, tell, quiz examples
+const F=[
+['straw','Straw man','dodge','Twisting a view into a weaker one','Someone restates your position as something extreme or silly, then knocks that version down.','“We should trim the budget.” “So you want to shut everything down?”','The version being beaten is not the one you hold. Your real point is still standing.','“That’s not what I said. My point is ___.”','A person’s view was restated as something they never said.',['“I’d like the kids to have less screen time.” “So you want them cut off from the whole modern world.”','“Maybe we should eat out less.” “Oh, so we’re never allowed to enjoy a meal again.”','“I think the dog needs some training.” “I can’t believe you want to break his spirit.”','“Let’s add a safety check before we ship.” “Sam thinks nobody here can do their job.”']],
+['adhom','Ad hominem','person','Attacking the speaker, not the claim','A trait of the person is used as the reason to reject what they say.','“You’re divorced, so why listen to you about marriage?”','A flawed person can still be right. The claim has to be tested by itself.','“Set me aside for a minute. Is the point true?”','The reason given is about the person, not the claim.',['“Don’t bother with his plan for the parking lot. The man can’t even dress himself.”','“Her math on the roof cost must be off. She’s always been a snob.”','“You say the bridge needs repair? You didn’t even finish college.”','“His idea for the church picnic is no good. He’s a grouch.”']],
+['tu','Whataboutism','person','“You do it too”','Also called tu quoque. A criticism gets answered by pointing at the critic’s own faults.','“You speed too, so don’t tell me to slow down.”','Two people doing wrong does not make either one right. The criticism may still be true.','“Maybe I do. Is it still a problem?”','A criticism was answered with “you do it too.”',['“You should quit smoking.” “You smoked for twenty years!”','“You were late again today.” “Well, you were late last Tuesday.”','“You left your tools out in the rain.” “And who left the gate open last week?”','“You spend too much on gear.” “Says the one with forty pairs of shoes.”']],
+['well','Poisoning the well','person','Discrediting someone before they speak','Listeners are warned against a person ahead of time so nothing they say gets a fair hearing.','“Before he talks, remember that everything out of his mouth is a sales pitch.”','It decides the verdict before any evidence is heard.','“Let’s hear it first, then judge it.”','The person was discredited before saying anything.',['“Karen is up next. Just know that nothing she tells you can be trusted.”','“You’ll meet my brother tonight. Whatever he says about the accident, he’s making it up.”','“Before the other bidder presents, keep in mind that only a fool would believe him.”','“He’s about to give you his side. Fair warning: he twists everything.”']],
+['red','Red herring','dodge','Changing the subject','Something interesting but unrelated is dropped in to pull attention off the real question.','“Did you pay the electric bill?” “You know, this kitchen really needs painting.”','The new topic may matter, but it does not answer the one on the table.','“Happy to talk about that next. First, back to ___.”','The answer changed to an unrelated subject.',['“Why is the project over budget?” “Let me tell you how hard this team has worked on the new logo.”','“Did you break the window?” “Have you noticed how nice the garden looks this year?”','“Is this truck’s transmission any good?” “Just listen to that stereo!”','“Why did you miss the meeting?” “What we should be discussing is the coffee machine.”']],
+['goal','Moving the goalposts','dodge','Raising the bar after it’s met','Proof is requested, proof is given, and then a new and harder standard appears.','“Show me one study.” Here’s one. “Well, one isn’t enough. Show me ten.”','If the standard always moves, no evidence could ever count.','“What would change your mind? Let’s settle that first.”','The standard was met, then changed.',['“Get a B and you can use the car.” She gets a B. “Well, I meant an A.”','“If it runs a week, I’ll believe you fixed it.” A week passes. “Let’s see it run a year.”','“Catch one over five pounds and I’ll call you a fisherman.” He does. “It has to be over eight.”','“Bring me two references and the job is yours.” He brings two. “Actually, I need five.”']],
+['emo','Appeal to emotion','dodge','Feelings in place of evidence','Fear, pity or guilt is used to win agreement on a question of fact.','“You have to give me an A. I’ll be heartbroken if you don’t.”','Feelings matter, but they do not show that a claim is true.','“I understand how you feel. What’s the evidence?”','Fear, pity or guilt stood in for a reason.',['“My report has to be accurate. I cried the whole time I wrote it.”','“This alarm is the best one made. Picture your family, alone, in the dark.”','“You can’t say my casserole is salty. Think how sad I’d be.”','“Officer, I couldn’t have been speeding. I’ve had such a miserable week.”']],
+['burden','Burden of proof','dodge','“Prove me wrong”','The person making a claim skips proving it and demands that others disprove it.','“There’s a monster in the lake. Prove there isn’t.”','A lack of disproof is not proof. Whoever makes the claim owes the evidence.','“It’s your claim. What’s your evidence?”','The one making the claim asked others to disprove it.',['“My house is haunted. You can’t show me that it isn’t.”','“This bracelet improves your balance. If you doubt it, prove it doesn’t.”','“Someone has been in my shed. Unless you can prove nobody was, I’m right.”','“This lure is lucky. Nobody has ever proved otherwise.”']],
+['dil','False dilemma','logic','Only two choices, when there are more','Two options are offered as if they were the only ones, and one is usually awful.','“You’re either with us or against us.”','The choices in the middle, and off to the side, were left out.','“Are those really the only two options?”','Other options were left out.',['“Either we buy the new boat or we never go fishing again.”','“You can go to college or you can be a failure.”','“Either you love this song or you hate music.”','“We replace the whole roof today, or we let the house fall down.”']],
+['slip','Slippery slope','logic','One small step leads to disaster','A chain of worse and worse results is predicted without showing why each step would follow.','“Let him skip one chore and he’ll end up never holding a job.”','Each link in the chain needs its own support. Some slopes are real, but they must be shown.','“What makes the first step lead to the last one?”','A chain of disasters was predicted without support.',['“If you miss one workout, you’ll miss them all, and soon you won’t leave the couch.”','“Let the kids stay up late once and before long there’ll be no rules in this house at all.”','“If we allow one food truck, next it’s a carnival, and then the whole town is ruined.”','“Borrow one tool from him and soon he’ll be running your life.”']],
+['circ','Circular reasoning','logic','The claim proves itself','The reason offered is the conclusion again, in different words.','“He’s honest because he says he is.”','You would need to accept the conclusion already to accept the reason.','“That’s the same claim again. What supports it?”','The reason only repeated the conclusion.',['“This is the best diner in town because no other diner is better.”','“You can trust this website. It says right here that it’s trustworthy.”','“The rule is fair because it’s the right rule to have.”','“He’s the boss because he’s the one in charge.”']],
+['hasty','Hasty generalization','logic','A big conclusion from a tiny sample','A couple of cases get stretched into a rule about everybody or everything.','“Two bad mechanics, so they’re all crooks.”','A handful of cases may be unusual. A broad rule needs a broad sample.','“How many have you seen? Is that typical?”','A rule about everyone came from a few cases.',['“I met two rude people from that town. Folks there are just rude.”','“I tried one fishing app and it crashed. Those apps are all junk.”','“My first two days here were rainy. It must rain here all year.”','“Both of my neighbor’s beagles are loud, so every beagle must be loud.”']],
+['cause','False cause','logic','It came first, so it caused it','Two things happen close together, and one is declared the cause of the other.','“I washed the truck, so it rained.”','Timing alone shows a coincidence. A cause needs more evidence.','“Could something else explain it?”','Timing was treated as proof of a cause.',['“I wore my old cap and we won. That cap won us the game.”','“The rooster crowed and the sun came up, so his crowing brings the sun.”','“The power went out right after you called. Your call knocked it out.”','“I changed my socks and caught a bass. It was the socks.”']],
+['band','Bandwagon','logic','Everybody thinks so','Popularity is offered as the proof.','“Everybody believes it, so it’s true.”','Crowds have been wrong plenty of times. Popular is not the same as correct.','“Lots of people think so. Why do they?”','Popularity was used as the proof.',['“Ten million people take this vitamin, so it has to work.”','“Nobody on our street believes that, so it must be false.”','“It’s the best-selling truck, so it must be the best-built truck.”','“The whole office says the building is sinking. It must be true.”']],
+['auth','Appeal to authority','logic','Leaning on the wrong expert','A famous or respected name is used as proof on a subject outside that person’s expertise.','“A movie star says this diet works, so it works.”','Fame does not carry over. Real experts on the actual subject do count as evidence.','“Is that their field? What do people in that field say?”','The person cited is not an expert on this subject.',['“My dentist says the engine is fine, so the engine is fine.”','“A champion golfer uses this bank, so it’s the safest bank.”','“A famous singer said this mattress cures back pain, so it does.”','“My pilot friend says that mushroom is safe to eat, so it must be.”']],
+['scot','No true Scotsman','logic','Redefining the group to dodge','A counterexample shows up, so the group gets redefined to leave it out.','“No fisherman uses live bait.” “My uncle does.” “Well, no real fisherman does.”','The claim was rescued by changing the meaning of a word, not by evidence.','“What makes someone a real one? Who decided that?”','The word “real” or “true” was used to throw out a counterexample.',['“Texans all love hot weather.” “I’m a Texan and I hate it.” “Then you’re not a true Texan.”','“Cooks never use canned beans.” “My grandmother did.” “No real cook would.”','“Dog lovers don’t own cats.” “I have both.” “Then you’re not a genuine dog lover.”','“Carpenters never use glue.” “I’m one, and I do.” “A proper carpenter wouldn’t.”']],
+['load','Loaded question','dodge','A question with a trap inside','The question assumes something unproven, so any straight answer seems to admit it.','“Have you stopped cheating at cards?”','Yes or no both accept the hidden assumption.','“That assumes something I don’t agree with.”','The question assumed something unproven.',['“Why are you always so careless with money?”','“When did you decide to stop telling the truth?”','“Do you still blame everyone else for your mistakes?”','“How long have you been ignoring your mother?”']]
+].map(a=>({id:a[0],n:a[1],g:a[2],s:a[3],how:a[4],ex:a[5],why:a[6],ans:a[7],tell:a[8],q:a[9]}));
+const FAIR=[
+['“He has missed four of his last five deadlines, so I’d plan for this one to be late.”','A solid track record is good evidence for a prediction.'],
+['“I asked three heart doctors about it, and all three gave me the same advice.”','These are experts speaking on their own subject.'],
+['“The truck won’t start and the lights are dead. Let’s check the battery first.”','The symptoms fit the likely cause, and the idea will be tested.'],
+['“You said you’d be here by noon, and it’s two o’clock. I’d like to know what happened.”','It sticks to the facts and asks an open question.'],
+['“The bus only runs at 8 and 10. If you miss both, you’ll need a ride.”','There really are only two buses, so nothing was left out.'],
+['“We tested 2,000 bulbs, picked at random, and 3 failed. The failure rate looks low.”','A large random sample supports a general conclusion.'],
+['“The witness was convicted of lying under oath, so let’s double-check his testimony.”','Honesty matters when we rely on someone’s word, and he still gets a hearing.'],
+['“If we leave the boat plug out, water comes in, and the boat can sink.”','Every step in the chain has a clear cause.'],
+['“You’re saying we should wait until spring. Have I got that right? I see it differently.”','It restates the other view fairly before disagreeing.'],
+['“I can’t say whether the roof will last. I haven’t seen it, so let’s get an inspection.”','It admits what is unknown and goes looking for evidence.']
+];
+const M={easy:['Warm-up','Three choices that are easy to tell apart',10],medium:['Name that trap','Four choices from all 17 traps',10],hard:['Sharp eye','Similar traps, plus some fair arguments mixed in',12],fair:['Trap or fair?','Decide if an argument is sound or a trap',10],miss:['Fix my weak spots','Traps you have missed or not tried yet',10]};
+// pairs that overlap, so they are never offered against each other
+const X='adhom-tu adhom-well tu-well adhom-red tu-red well-red emo-red load-red straw-red goal-red burden-red goal-scot goal-burden hasty-scot hasty-cause straw-load straw-dil straw-slip load-dil load-circ load-adhom load-well emo-band emo-dil emo-slip slip-dil emo-adhom hasty-adhom straw-adhom cause-emo circ-burden circ-auth circ-scot hasty-slip hasty-band hasty-auth'.split(' ');
+const clash=(a,b)=>X.includes(a+'-'+b)||X.includes(b+'-'+a);
+const by=id=>F.find(f=>f.id===id),$=s=>document.querySelector(s),rnd=n=>Math.floor(Math.random()*n);
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='straw-man-v1';let P={read:{},score:{},best:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)P={read:o.read||{},score:o.score||{},best:o.best||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+let S={v:'learn',id:null,quiz:null,chk:null,wipe:false};
+const rate=id=>{const s=P.score[id];return s&&s[1]?s[0]/s[1]:-1};
+const choices=(id,n,hard)=>{const f=by(id);let r=mix(F.filter(x=>x.id!==id&&!clash(id,x.id)));r.sort((a,b)=>hard?(b.g===f.g)-(a.g===f.g):0);return r.slice(0,n).map(x=>x.id)};
+const make=(id,mode)=>{const f=by(id),q={id,i:rnd(f.q.length),pick:null};
+ q.o=mode==='fair'?['trap','fair']:mode==='hard'?[...mix([id,...choices(id,3,true)]),'fair']:mix([id,...choices(id,mode==='easy'?2:3)]);return q};
+const makeFair=(i,mode)=>({id:'fair',i,pick:null,o:mode==='fair'?['trap','fair']:[...mix(F).slice(0,4).map(f=>f.id),'fair']});
+function begin(mode){const n=M[mode][2],nf=mode==='hard'?3:mode==='fair'?5:0;
+ let ids=mix(F).map(f=>f.id);if(mode==='miss')ids.sort((a,b)=>rate(a)-rate(b));
+ const L=ids.slice(0,n-nf).map(id=>make(id,mode)),K=mix(FAIR.map((_,i)=>i)).slice(0,nf).map(i=>makeFair(i,mode));
+ S.quiz={mode,at:0,list:mix([...L,...K])}}
+const right=(q,o)=>o===q.id||(o==='trap'&&q.id!=='fair');
+const label=o=>o==='fair'?'Fair argument, no trap':o==='trap'?'It’s a trap':by(o).n;
+const text=q=>q.id==='fair'?FAIR[q.i][0]:by(q.id).q[q.i];
+function ask(q,a){const d=q.pick!==null;return `<p class="quote">${text(q)}</p><div class="opts">${q.o.map((o,i)=>`<button data-a="${a}" data-v="${i}" ${d?'disabled':''} class="${d&&right(q,o)?'yes':d&&q.pick===i?'no':''}">${label(o)}${d&&right(q,o)?' ✓':d&&q.pick===i?' ✗':''}</button>`).join('')}</div>`+(d?`<div class="fb" role="status"><b class="${right(q,q.o[q.pick])?'ok':'bad'}">${right(q,q.o[q.pick])?'Good catch.':'Not this time.'}</b><p>${q.id==='fair'?'This one is a fair argument. '+FAIR[q.i][1]:`This is <strong>${by(q.id).n}</strong>. ${by(q.id).tell}`}</p></div>`:'')}
+const learn=()=>`<h2 tabindex="-1">Pick a trap to learn</h2>`+Object.entries(G).map(([g,[t,d]])=>`<section class="grp"><h3>${t}</h3><p>${d}</p><div class="grid">${F.filter(f=>f.g===g).map(f=>`<button class="tile" data-a="open" data-v="${f.id}"><b>${f.n}</b><span>${f.s}</span>${P.read[f.id]?'<i>Lesson done ✓</i>':''}</button>`).join('')}</div></section>`).join('');
+const ORDER=Object.keys(G).flatMap(g=>F.filter(f=>f.g===g).map(f=>f.id));
+const lesson=()=>{const f=by(S.id),i=ORDER.indexOf(S.id);return `<button data-a="nav" data-v="learn">← All lessons</button><article class="panel"><h2 tabindex="-1">${f.n}</h2><p style="margin-top:12px">${f.how}</p><p class="quote">${f.ex}</p><h3>Why it fails</h3><p>${f.why}</p><h3>What to say back</h3><p>${f.ans}</p></article><section class="panel"><h3 style="margin-top:0">Quick check: which trap is this?</h3>${ask(S.chk,'chk')}</section><div class="row">${i?`<button data-a="open" data-v="${ORDER[i-1]}">← ${by(ORDER[i-1]).n}</button>`:''}${i<ORDER.length-1?`<button class="go" data-a="open" data-v="${ORDER[i+1]}">Next: ${by(ORDER[i+1]).n}</button>`:`<button class="go" data-a="nav" data-v="quiz">Take a quiz</button>`}</div>`};
+const menu=()=>`<h2 tabindex="-1">Choose a quiz</h2><div class="grid" style="margin-top:18px">${Object.entries(M).map(([k,m])=>`<button class="tile" data-a="begin" data-v="${k}"><b>${m[0]}</b><span>${m[1]}. ${m[2]} questions.</span>${P.best[k]!=null?`<i>Best: ${P.best[k]} of ${m[2]}</i>`:''}</button>`).join('')}</div>`;
+const quiz=()=>{const z=S.quiz,n=z.list.length,sc=z.list.filter(q=>q.pick!==null&&right(q,q.o[q.pick])).length;
+ if(z.at>=n){const bad=[...new Set(z.list.filter(q=>!right(q,q.o[q.pick])).map(q=>q.id))].filter(x=>x!=='fair');return `<section class="panel"><h2 tabindex="-1">${sc===n?'You caught every one':sc>=n*.7?'Sharp work':'Good practice'}</h2><p class="big" style="margin:14px 0">${sc} of ${n}</p>${bad.length?`<h3>Worth another look</h3><div class="grid">${bad.map(b=>`<button class="tile" data-a="open" data-v="${b}"><b>${by(b).n}</b><span>${by(b).s}</span></button>`).join('')}</div>`:''}<div class="row"><button class="go" data-a="begin" data-v="${z.mode}">Play again</button><button data-a="quit">Other quizzes</button></div></section>`}
+ const q=z.list[z.at];return `<button data-a="quit">← Leave quiz</button><section class="panel"><h2 tabindex="-1" style="font-size:24px">${M[z.mode][0]}: question ${z.at+1} of ${n}</h2><div class="bar"><i style="width:${(z.at+(q.pick!==null))/n*100}%"></i></div>${ask(q,'pick')}${q.pick!==null?`<div class="row"><button class="go" id="next" data-a="next">${z.at+1<n?'Next question':'See my score'}</button></div>`:''}</section>`};
+const progress=()=>{const r=ORDER.filter(i=>P.read[i]).length,T=Object.values(P.score).reduce((a,s)=>[a[0]+s[0],a[1]+s[1]],[0,0]);return `<h2 tabindex="-1">Your progress</h2><section class="panel"><p><strong>${r} of ${F.length}</strong> lessons done. ${T[1]?`<strong>${T[0]} of ${T[1]}</strong> quiz questions right.`:'Take a quiz and your scores will show up here.'}</p>${ORDER.map(i=>{const s=P.score[i];return `<div class="st"><strong>${by(i).n}</strong><span>${s?`${s[0]} of ${s[1]}`:'Not tried'}</span><div class="bar"><i style="width:${s?s[0]/s[1]*100:0}%"></i></div></div>`}).join('')}<div class="row"><button class="go" data-a="begin" data-v="miss">Fix my weak spots</button><button data-a="wipe">${S.wipe?'Tap again to erase everything':'Erase my progress'}</button></div></section><p style="margin-top:14px;font-size:15px">Progress is saved in this browser on this device.</p>`};
+function draw(focus){const v=S.v;document.body.classList.toggle('quiet',!!(v==='learn'&&S.id||v==='quiz'&&S.quiz));
+ $('#app').innerHTML=v==='learn'?(S.id?lesson():learn()):v==='quiz'?(S.quiz?quiz():menu()):progress();
+ for(const k of['learn','quiz','progress'])k===v?$('#n-'+k).setAttribute('aria-current','page'):$('#n-'+k).removeAttribute('aria-current');
+ if(focus==='top'){scrollTo(0,0);$('#app h2').focus({preventScroll:true})}else if(focus==='next'){const b=$('#next');if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})}}}
+const act={
+ nav(v){S.v=v;S.id=null;if(S.quiz&&S.quiz.at>=S.quiz.list.length)S.quiz=null;return'top'},
+ open(v){if(S.quiz&&S.quiz.at>=S.quiz.list.length)S.quiz=null;S.v='learn';S.id=v;S.chk=make(v,'medium');return'top'},
+ chk(v){if(S.chk.pick!==null)return;S.chk.pick=+v;if(right(S.chk,S.chk.o[+v])){P.read[S.id]=1;save()}},
+ begin(v){S.v='quiz';begin(v);return'top'},
+ pick(v){const q=S.quiz.list[S.quiz.at];if(q.pick!==null)return;q.pick=+v;const ok=right(q,q.o[+v]);if(q.id!=='fair'){const s=P.score[q.id]||[0,0];P.score[q.id]=[s[0]+ok,s[1]+1];save()}return'next'},
+ next(){const z=S.quiz;z.at++;if(z.at>=z.list.length){const n=z.list.filter(q=>right(q,q.o[q.pick])).length;P.best[z.mode]=Math.max(P.best[z.mode]||0,n);save()}return'top'},
+ quit(){S.quiz=null;S.v='quiz';return'top'},
+ wipe(){if(S.wipe){P={read:{},score:{},best:{}};save();S.wipe=false}else S.wipe=true}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(b.dataset.a!=='wipe')S.wipe=false;draw(act[b.dataset.a](b.dataset.v))});
+let w='';for(let i=0;i<62;i++){const x=i*16.5,h=46+(i*37%34),l=(i*13%9)-4;w+=`<path d="M${x} 404Q${x} ${400-h/2} ${x+l} ${400-h}" stroke="var(--wheat)" stroke-width="4" fill="none"/><ellipse cx="${x+l}" cy="${392-h}" rx="6" ry="15" fill="var(--wheat)" transform="rotate(${l*3} ${x+l} ${392-h})"/>`}
+$('#wheat').innerHTML=w+'<path d="M0 376H1000V400H0Z" fill="var(--wheat)"/>';
+const start=d=>{if(d&&d.v)S={...S,...d};draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script></body></html>
