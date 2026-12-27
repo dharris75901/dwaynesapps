@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Speed Math</title>
+<meta name="claude:search" content="Speed Math is a mental math trainer. It teaches ten calculation shortcuts with worked examples, then gives stopwatch quizzes at easy, medium and hard levels, or climbing from easy to hard, and keeps a best time for each quiz and level. Looks like a red running track, with each trick in its own lane. Also: mental arithmetic drills, fast math tricks, brain training.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17110f);--ink:light-dark(#1d1210,#f7eeeb);--soft:light-dark(#66524d,#c3afa9);--line:light-dark(#dccfcb,#46342f);--red:light-dark(#b23420,#7c2314);--deep:light-dark(#8f2413,#5c170b);--gold:#ffd338;--good:light-dark(#11663a,#7fdca6);--bad:light-dark(#a82312,#ff9d8b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,9vw,52px)}h2{font-size:32px}h3{font-size:22px}p{margin:0}
+.w{max-width:860px;margin:auto;padding-inline:max(16px,3vw)}
+.red{background:var(--red);color:#fff}
+button{font:600 17px/1.2 Barlow,system-ui,sans-serif;color:inherit;background:none;border:2px solid currentColor;border-radius:8px;min-height:48px;padding:10px 18px;cursor:pointer;touch-action:manipulation}
+button.go{background:var(--gold);color:#1d1210;border-color:var(--gold)}
+button.plain{border:0;padding-inline:0;text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 7px #1d1210}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding-block:28px 24px}.top p{margin:8px 0 18px;max-width:34em}
+.lane{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;text-align:left;border:0;border-top:3px solid #fff;border-radius:0;padding:12px 0;min-height:72px}
+.lane:last-child{border-bottom:3px solid #fff}
+.lane .n{font-size:44px}.lane b{font:700 24px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;display:block}.lane small{font-size:15px;font-weight:500}
+.lane .p{font-size:14px;font-weight:600;color:var(--gold);text-align:right}
+@media(hover:hover){.lane:hover{background:var(--deep)}}
+.tracks{padding-bottom:32px}
+.panel{padding-block:32px;display:grid;gap:22px}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border-color:var(--line);min-height:46px;padding:8px 15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--soft);font-size:15px}
+.lesson{padding-block:18px 28px}.lesson h1{margin:10px 0 10px}
+.ex{border-top:3px solid #fff;padding-top:18px;margin-top:22px}
+.ex .q{font-size:clamp(46px,13vw,76px)}
+ol.st{margin:14px 0 0;padding:0;list-style:none;font-size:19px}
+ol.st li{padding:9px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+ol.st li:last-child{font-weight:600}
+footer{color:var(--soft);font-size:14px;padding-block:22px 30px}
+</style>
+<main id="app"></main>
+<style>
+.quiz{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-block:10px 16px;max-width:520px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.run{position:relative;height:30px;border-block:3px solid #fff;margin:6px 0 10px}
+.run i{position:absolute;top:2px;width:20px;height:20px;border-radius:50%;background:var(--gold);transition:left .3s}
+.sw{font-size:46px;text-align:center;font-variant-numeric:tabular-nums;color:var(--gold)}#msg{min-height:26px;font-weight:600}
+.times{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}.times th,.times td{padding:11px 4px;border-top:1px solid var(--line);text-align:right;font-weight:500}.times th:first-child{text-align:left;font-weight:600}.times thead th{border:0;color:var(--soft)}
+@media(max-width:600px){.times{font-size:14px}}
+.ask{flex:1;display:grid;place-content:center;text-align:center;padding-block:14px;gap:10px}
+.ask .q{font-size:clamp(50px,15vw,80px)}
+.out{font-size:48px;min-width:180px;min-height:62px;border-bottom:4px solid #fff;margin:auto;padding:4px 16px}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pad button{min-height:60px;font:700 30px/1 "Barlow Condensed","Arial Narrow",sans-serif;background:var(--deep);border-color:transparent}
+.pad button.go{background:var(--gold)}.pad .t{font-size:20px}
+.fix{flex:1;padding-top:18px;display:grid;align-content:start;gap:12px}.fix .q{font-size:46px}
+.res{padding-block:28px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 0}
+.stats .num{font-size:clamp(38px,11vw,60px)}.stats span{font-size:15px}
+.miss{border-top:2px solid var(--line);padding:18px 0}.miss .st{font-size:17px}
+</style>
+<script>
+{
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[r(0,a.length-1)],f=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const M='\u2212',X='\u00d7',D='\u00f7';
+const P=[[1000,'Thousands'],[100,'Hundreds'],[10,'Tens'],[1,'Ones']];
+// each make(level 0-2) returns {q, a, s:[steps]}
+const T=[
+{id:'ltr',name:'Left to right',eg:'47 + 38',why:'Add the biggest places first and keep a running total. You say the answer in the order you read it, with nothing to carry on paper.',use:'Use it for any addition.',
+ make(l){const a=l==0?r(12,79):l==1?r(125,899):r(1125,8899),b=l==0?r(12,79):l==1?pick([r(25,99),r(125,899)]):r(135,989);let t=0,s=[];
+  for(const[v,n]of P){const x=Math.floor(a/v)%10*v,y=Math.floor(b/v)%10*v;if(!x&&!y)continue;const o=t;t+=x+y;s.push(`${n}: ${f(x)} + ${f(y)} = ${f(x+y)}`+(o?`. Running total ${f(t)}`:''))}
+  return{q:`${f(a)} + ${f(b)}`,a:a+b,s}}},
+{id:'round',name:'Round, then fix',eg:`63 ${M} 29`,why:'Move an awkward number up to the next round one, do the easy problem, then undo the small change you made.',use:'Use it when a number ends in 7, 8 or 9.',
+ make(l){const k=pick(l==0?['-','-','+']:['-','+','x']);let u,d,b,a;
+  if(k=='x'){a=r(3,9);u=l==1?r(2,10)*10:r(2,9)*100;d=r(1,l==1?2:3)}else{u=l==0?r(2,6)*10:l==1?r(3,9)*10:r(13,58)*10;d=r(1,l==0?2:3);a=l==0?r(u+3,98):l==1?r(u+15,480):r(u+25,990)}
+  b=u-d;
+  if(k=='-')return{q:`${a} ${M} ${b}`,a:a-b,s:[`Round ${b} up to ${u}`,`${a} ${M} ${u} = ${a-u}`,`You took away ${d} too many, so add ${d} back: ${a-b}`]};
+  if(k=='+')return{q:`${a} + ${b}`,a:a+b,s:[`Round ${b} up to ${u}`,`${a} + ${u} = ${f(a+u)}`,`You added ${d} too many, so take ${d} off: ${f(a+b)}`]};
+  return{q:`${a} ${X} ${b}`,a:a*b,s:[`Round ${b} up to ${u}`,`${a} ${X} ${u} = ${f(a*u)}`,`That is ${a} ${X} ${d} = ${a*d} too many: ${f(a*u)} ${M} ${a*d} = ${f(a*b)}`]}}},
+{id:'x5',name:'Times 5',eg:`48 ${X} 5`,why:'Five is half of ten. Cut the number in half, then multiply by 10.',use:'With an odd number, half ends in .5, so the answer ends in 5.',
+ make(l){const n=l==0?r(6,49)*2:l==1?r(11,99):r(101,989);return{q:`${n} ${X} 5`,a:n*5,s:[`Half of ${n} is ${n/2}`,`${n/2} ${X} 10 = ${f(n*5)}`]}}},
+{id:'x9',name:'Times 9',eg:`34 ${X} 9`,why:'Nine is one less than ten. Multiply by 10, then take the number away once.',use:`The hard level adds ${X} 99, which works the same way from 100.`,
+ make(l){const h=l==2&&Math.random()<.5,n=l==0?r(12,39):l==1?r(41,99):h?r(12,89):r(101,489),t=h?100:10;return{q:`${n} ${X} ${t-1}`,a:n*(t-1),s:[`${n} ${X} ${t} = ${f(n*t)}`,`Take away one ${n}: ${f(n*t)} ${M} ${n} = ${f(n*(t-1))}`]}}},
+{id:'x11',name:'Times 11',eg:`52 ${X} 11`,why:'Keep the outside digits and put the sum of the neighbors between them.',use:'If a sum is 10 or more, carry the 1 to the left.',
+ make(l){let a,b,c;if(l==2){a=r(1,8);b=r(1,9);c=r(1,9);const n=a*100+b*10+c;return{q:`${n} ${X} 11`,a:n*11,s:[`Keep the ends: ${a} and ${c}`,`Add neighbors: ${a} + ${b} = ${a+b}, and ${b} + ${c} = ${b+c}`,`Line up ${a} | ${a+b} | ${b+c} | ${c}`+(a+b>9||b+c>9?' and carry':'')+`: ${f(n*11)}`]}}
+  do{a=r(1,9);b=r(1,9)}while((a+b>9)!=(l==1));const n=a*10+b;
+  return{q:`${n} ${X} 11`,a:n*11,s:[`Add the digits: ${a} + ${b} = ${a+b}`,l==0?`Put ${a+b} between ${a} and ${b}: ${n*11}`:`Put ${a+b-10} in the middle and carry 1 to the ${a}: ${f(n*11)}`]}}},
+{id:'x25',name:'Times 25',eg:`36 ${X} 25`,why:'Twenty-five is a quarter of 100. Divide by 4, then multiply by 100.',use:'If 4 leaves a remainder, each 1 left over is worth 25. Think in quarters and dollars.',
+ make(l){const n=l==0?r(2,25)*4:l==1?r(13,99):r(101,399),q=Math.floor(n/4),m=n%4;return{q:`${n} ${X} 25`,a:n*25,s:[`${n} ${D} 4 = ${q}`+(m?`, with ${m} left over`:''),`${q} ${X} 100 = ${f(q*100)}`,...(m?[`Left over: ${m} ${X} 25 = ${m*25}, so ${f(q*100)} + ${m*25} = ${f(n*25)}`]:[])]}}},
+{id:'dh',name:'Double and halve',eg:`16 ${X} 35`,why:'Halve one number and double the other. The answer stays the same, but the problem gets easier.',use:'Use it when one number is even and the other ends in 5.',
+ make(l){let a=l==0?r(3,9)*2:l==1?r(6,16)*2:pick([12,16,24,28,32,36,44,48,64]),b=l==0?pick([15,25,35,45]):l==1?pick([15,35,45,55,65]):pick([45,55,75,125,175]);const q=`${a} ${X} ${b}`,n=a*b,s=[];
+  while(a%2==0&&!(a<10&&b%10==0)){a/=2;b*=2;s.push(`${s.length?'Again: halve':'Halve'} to ${a}, double to ${b}`)}
+  s.push(`${a} ${X} ${b} = ${f(n)}`);return{q,a:n,s}}},
+{id:'sq',name:'Squares ending in 5',eg:'65\u00b2',why:'Multiply the part before the 5 by the next number up, then write 25 on the end.',use:`Medium and hard also use its cousin: same first part, last digits that add to 10, like 43 ${X} 47. Multiply the last digits for the ending.`,
+ make(l){const t=l==0||l==1?r(1,9):r(10,19),e=l==0||(l==2&&Math.random()<.5)?5:r(1,4),x=t*10+e,y=t*10+10-e,h=t*(t+1),z=e*(10-e),zz=String(z).padStart(2,'0');
+  return{q:e==5?`${x}\u00b2`:`${x} ${X} ${y}`,a:x*y,s:[`${t} ${X} ${t+1} = ${h}`,e==5?'The ending is always 25':`The ending is ${e} ${X} ${10-e} = ${zz}`,`Put them together: ${f(x*y)}`]}}},
+{id:'pct',name:'Percents from 10%',eg:'15% of 80',why:'Find 10% by moving the decimal point one place left. Build every other percent from that.',use:'5% is half of 10%. 1% is a tenth of it.',
+ make(l){const o1=l==2&&Math.random()<.4,p=l==0?pick([5,10,20,30]):l==1?pick([15,25,40,60,70]):o1?pick([11,12,21,22,31]):pick([35,45,65,85]),n=o1?r(2,9)*100:l==0?r(1,10)*20:l==1?r(2,15)*20:r(6,40)*20,t=Math.floor(p/10),v=p%10>=5?1:0,o=p%10-5*v,d=n/10,s=[`10% of ${n} is ${d}`],parts=[];
+  if(t){parts.push(t*d);if(t>1)s.push(`${t*10}% is ${t} ${X} ${d} = ${t*d}`)}
+  if(v){parts.push(d/2);s.push(`5% is half of ${d}, which is ${d/2}`)}
+  if(o){parts.push(o*n/100);s.push(`${o}% is ${o} ${X} ${n/100} = ${o*n/100}`)}
+  if(parts.length>1)s.push(`Add them: ${parts.join(' + ')} = ${p*n/100}`);
+  return{q:`${p}% of ${n}`,a:p*n/100,s}}},
+{id:'flip',name:'Flip the percent',eg:'4% of 75',why:'A% of B always equals B% of A. Swap them when the other way is easier.',use:'Watch for 20, 25, 50 and 75 as the second number.',
+ make(l){const n=pick(l==0?[50,25,20]:l==1?[25,50,75]:[75,150,250,350]),p=l==0?(n==50?r(2,24)*2:n==25?r(1,12)*4:r(1,9)*5):l==1?(n==50?r(12,49)*2:r(2,24)*4):r(2,24)*4,
+  h={20:'a fifth of',25:'a quarter of',50:'half of',75:'three quarters of',150:'one and a half times',250:'two and a half times',350:'three and a half times'}[n];
+  return{q:`${p}% of ${n}`,a:p*n/100,s:[`Flip it: ${n}% of ${p}`,`That is ${h} ${p}, which is ${p*n/100}`]}}}
+];
+const L=['Easy','Medium','Hard','Easy to hard'],by=id=>T.find(t=>t.id==id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let best=load('speedmath-times',{}),S={view:'home',trick:null,ex:null,exl:0,quiz:null,set:{lvl:0,n:10,on:T.map(t=>t.id),...load('speedmath-set',{})}};
+S.set.on=S.set.on.filter(by);if(!S.set.on.length)S.set.on=T.map(t=>t.id);
+const app=document.getElementById('app'),$=s=>app.querySelector(s);
+const steps=s=>`<ol class="st">${s.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+const foot='<footer class="w">\u00a9 2026 Dwayne Harris \u00b7 Created by Dwayne Harris</footer>';
+const seg=(k,opts)=>`<div class="seg">${opts.map(([v,t])=>`<button id="${k}-${v}" data-do="set" data-k="${k}" data-v="${v}" aria-pressed="${S.set[k]===v}">${t}</button>`).join('')}</div>`;
+const tm=ms=>{const t=Math.floor(ms/100);return Math.floor(t/600)+':'+String(Math.floor(t/10)%60).padStart(2,'0')+'.'+t%10},bk=(id,l,n)=>id+'|'+l+'|'+n,total=z=>z.log.reduce((s,x)=>s+x.ms,0)+(z.log[z.i]?0:z.ms);
+const bestText=(id,l)=>{const b=best[bk(id,l,S.set.n)];return b?`Best time, ${L[l]}, ${S.set.n} questions: <b>${tm(b)}</b>`:`No best time yet for ${L[l]}, ${S.set.n} questions.`};
+const setup=id=>`<section class="w panel"><h2>${id=='mix'?'Mixed quiz':'Practice quiz'}</h2>
+<fieldset><legend>Level</legend>${seg('lvl',L.map((t,i)=>[i,t]))}</fieldset>
+<fieldset><legend>Questions</legend>${seg('n',[[10,'10'],[20,'20'],[30,'30']])}</fieldset>
+${id=='mix'?`<fieldset><legend>Tricks to include</legend><div class="seg">${T.map(t=>`<button id="on-${t.id}" data-do="on" data-v="${t.id}" aria-pressed="${S.set.on.includes(t.id)}">${t.name}</button>`).join('')}</div></fieldset>`:''}
+<div class="row"><button class="go" id="start" data-do="start" data-v="${id}">Start quiz</button><p class="note">${bestText(id,S.set.lvl)}</p></div></section>`;
+const passed=id=>{for(const l of[3,2,1,0]){const b=best[bk(id,l,S.set.n)];if(b)return L[l]+'<br>'+tm(b)}return''};
+const V={
+home:()=>`<div class="red"><div class="w top"><h1>Speed Math</h1><p>Learn a trick, then race the clock. Tap a lane for the lesson and its quizzes.</p><button class="go" id="mixgo" data-do="mix">Mixed quiz</button> <button data-do="times">Best times</button></div>
+<div class="w tracks">${T.map((t,i)=>`<button class="lane" id="lane-${t.id}" data-do="learn" data-v="${t.id}"><span class="n num">${i+1}</span><span><b>${t.name}</b><small>${t.eg}</small></span><span class="p">${passed(t.id)}</span></button>`).join('')}</div></div>${foot}`,
+learn:()=>{const i=T.findIndex(t=>t.id==S.trick),t=T[i],n=T[i+1];return`<div class="red"><div class="w lesson"><button class="plain" data-do="home">All tricks</button><h1>${t.name}</h1><p>${t.why}</p><p style="margin-top:8px">${t.use}</p>
+<div class="ex"><div class="q num">${S.ex.q}</div>${steps(S.ex.s)}<div class="row" style="margin-top:18px"><button data-do="ex" data-v="${S.exl}">Another example</button>${S.exl<2?`<button data-do="ex" data-v="${S.exl+1}">Harder example</button>`:'<button data-do="ex" data-v="0">Easy example</button>'}</div></div></div></div>
+${setup(t.id)}${n?`<div class="w"><button class="plain" data-do="learn" data-v="${n.id}">Next trick: ${n.name}</button></div>`:''}${foot}`},
+times:()=>`<div class="red"><div class="w lesson"><button class="plain" data-do="home">All tricks</button><h1>Best times</h1><p>Your fastest total for each quiz and level.</p></div></div><section class="w panel"><fieldset><legend>Questions</legend>${seg('n',[[10,'10'],[20,'20'],[30,'30']])}</fieldset><table class="times"><thead><tr><th>Quiz</th><th>Easy</th><th>Medium</th><th>Hard</th><th>Easy to hard</th></tr></thead><tbody>${[{id:'mix',name:'Mixed quiz'},...T].map(t=>`<tr><th>${t.name}</th>${[0,1,2,3].map(l=>`<td>${best[bk(t.id,l,S.set.n)]?tm(best[bk(t.id,l,S.set.n)]):'\u2013'}</td>`).join('')}</tr>`).join('')}</tbody></table></section>${foot}`,
+mix:()=>`<div class="red"><div class="w lesson"><button class="plain" data-do="home">All tricks</button><h1>Mixed quiz</h1><p>The real skill is spotting which trick fits. This quiz shuffles them together.</p></div></div>${setup('mix')}${foot}`,
+quiz:()=>{const z=S.quiz,q=z.qs[z.i],fix=z.phase=='wrong';return`<div class="red"><div class="w quiz"><div class="bar"><button class="plain" data-do="quit">Quit</button><span>${z.i+1} of ${z.qs.length}, ${L[q.l].toLowerCase()}</span><span>${z.redo||!best[bk(z.id,z.lvl,z.qs.length)]?'':'Best '+tm(best[bk(z.id,z.lvl,z.qs.length)])}</span></div>
+<div class="run"><i style="left:calc((100% - 20px)*${z.i/z.qs.length})"></i></div><div class="sw num" id="secs"></div>
+${fix?`<div class="fix" role="status"><h3>Here is how</h3><div class="q num">${q.q} = ${f(q.a)}</div><p>${by(q.t).name}</p>${steps(q.s)}</div><button class="go" id="next" data-do="next">${z.i+1<z.qs.length?'Next question':'See results'}</button>`
+:`<div class="ask"><div class="q num">${q.q}</div><div class="out num" id="out" role="status"></div><p id="msg" role="status"></p></div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-do="key" data-v="${d}">${d}</button>`).join('')}<button class="t" data-do="key" data-v="del">Delete</button><button data-do="key" data-v="0">0</button><button class="go" data-do="key" data-v="ok">Go</button></div><button class="plain" data-do="skip">Show me how</button>`}</div></div>`},
+done:()=>{const z=S.quiz,n=z.qs.length,tot=total(z),m=z.qs.filter((q,i)=>z.log[i].tries||z.log[i].shown),sh=z.log.filter(x=>x.shown).length,up=!z.redo&&z.lvl<2&&!sh,kind=z.id=='mix'?'Mixed quiz':by(z.id).name,gap=z.prev?tot-z.prev:0;
+return`<div class="red"><div class="w res"><h1>${z.isBest?'New best time':'Finished'}</h1><p>${z.redo?'Practice on missed questions':`${kind}, ${L[z.lvl].toLowerCase()}, ${n} questions`}</p>
+<div class="num" style="font-size:clamp(76px,22vw,120px);color:var(--gold);margin-top:14px">${tm(tot)}</div>
+<p>${z.redo?'Practice rounds do not count toward best times.':sh?`You asked for help on ${sh}, so this run does not count as a best time.`:!z.prev?'This is your first time to beat.':z.isBest?`${(-gap/1000).toFixed(1)} seconds faster than your old best of ${tm(z.prev)}.`:`${(gap/1000).toFixed(1)} seconds behind your best of ${tm(z.prev)}.`}</p>
+<div class="stats"><div><div class="num">${n-m.length}/${n}</div><span>right first try</span></div><div><div class="num">${(tot/n/1000).toFixed(1)}</div><span>seconds each</span></div><div><div class="num">${(Math.max(...z.log.map(x=>x.ms))/1000).toFixed(1)}</div><span>slowest</span></div></div>
+<div class="row" style="margin-top:22px">${z.redo?'':`<button class="go" data-do="start" data-v="${z.id}">Beat this time</button>`}${up?`<button data-do="up">Try ${L[z.lvl+1]}</button>`:''}${m.length?`<button data-do="redo">Practice ${m.length} missed</button>`:''}<button class="plain" data-do="${z.id=='mix'?'mix':'learn'}" data-v="${z.id}">${z.id=='mix'?'Quiz settings':'Back to lesson'}</button><button class="plain" data-do="times">Best times</button><button class="plain" data-do="home">All tricks</button></div></div></div>
+${m.length?`<section class="w" style="padding-top:28px"><h2 style="margin-bottom:16px">Ones you missed</h2>${m.map(q=>`<div class="miss"><h3>${q.q} = ${f(q.a)}</h3><p class="note">${by(q.t).name}</p>${steps(q.s)}</div>`).join('')}</section>`:''}${foot}`}};
+function show(v,keep){S.view=v;app.innerHTML=V[v]();if(!keep)scrollTo(0,0);if(v=='quiz'){typed();tick(0)}}
+function typed(){const o=$('#out');if(o)o.textContent=S.quiz.phase=='right'?'\u2713 '+f(S.quiz.qs[S.quiz.i].a):S.quiz.input}
+function begin(id,qs,redo){const z=S.set;if(!qs){qs=[];const ids=id=='mix'?z.on:[id];let bag=[];const seen={};
+  for(let i=0;i<z.n;i++){if(!bag.length)bag=[...ids].sort(()=>Math.random()-.5);const t=bag.pop(),l=z.lvl==3?Math.floor(i*3/z.n):z.lvl;let q,k=0;do q=by(t).make(l);while((k<40&&seen[q.q])||(qs.length&&qs[qs.length-1].q==q.q&&k<80)?++k:0);seen[q.q]=1;qs.push({...q,t,l})}}
+  S.quiz={id,qs,redo:!!redo,lvl:z.lvl,v:2,i:0,input:'',phase:'ask',ms:0,tries:0,log:[],isBest:false};show('quiz')}
+function grade(ok){const z=S.quiz;if(z.phase!='ask')return;lap();z.log[z.i]={ms:z.ms,tries:z.tries,shown:!ok};z.phase=ok?'right':'wrong';if(ok){typed();tick(0);setTimeout(()=>{if(S.quiz===z&&z.phase=='right'&&S.view=='quiz')next()},350)}else show('quiz')}
+function next(){const z=S.quiz;if(z.i+1<z.qs.length){z.i++;z.input='';z.ms=0;z.tries=0;z.phase='ask';show('quiz')}else finish()}
+function finish(){const z=S.quiz;z.phase='done';if(!z.redo){const k=bk(z.id,z.lvl,z.qs.length),t=total(z);z.prev=best[k]||0;if(!z.log.some(x=>x.shown)&&(!z.prev||t<z.prev)){best[k]=t;z.isBest=true;save('speedmath-times',best)}}show('done')}
+function key(k){const z=S.quiz,m=$('#msg');if(z.phase!='ask')return;if(k=='ok'){if(!z.input)return;z.tries++;if(m)m.textContent=`${f(+z.input)} is not it. Try again.`;z.input='';return typed()}
+  if(k=='del')z.input=z.input.slice(0,-1);else{if(z.input.length<7)z.input+=k;if(m)m.textContent=''}
+  if(z.input===String(z.qs[z.i].a))return grade(true);typed()}
+function tick(d){const z=S.quiz;if(S.view!='quiz'||!z)return;if(z.phase=='ask')z.ms+=d;const e=$('#secs');if(e)e.textContent=tm(total(z))}
+let last=performance.now();function lap(){const n=performance.now(),d=n-last;last=n;tick(d>1500?0:d)}
+setInterval(lap,100);
+const A={home:()=>show('home'),mix:()=>show('mix'),times:()=>show('times'),quit:()=>S.quiz.id=='mix'?show('mix'):learn(S.quiz.id),learn,
+ ex(v){S.exl=+v;const o=S.ex.q;do S.ex=by(S.trick).make(S.exl);while(S.ex.q==o);show('learn',1)},
+ set(v,k){S.set[k]=+v;save('speedmath-set',S.set);show(S.view,1);document.getElementById(k+'-'+v)?.focus({preventScroll:true})},
+ on(v){const o=S.set.on;if(o.includes(v)){if(o.length>1)S.set.on=o.filter(x=>x!=v)}else o.push(v);save('speedmath-set',S.set);show(S.view,1);document.getElementById('on-'+v)?.focus({preventScroll:true})},
+ start:v=>begin(v),key,next,skip:()=>grade(false),
+ up(){S.set.lvl=S.quiz.lvl+1;save('speedmath-set',S.set);begin(S.quiz.id)},
+ redo(){const z=S.quiz;begin(z.id,z.qs.filter((q,i)=>z.log[i].tries||z.log[i].shown),1)}};
+function learn(v){S.trick=v;S.exl=0;S.ex=by(v).make(0);show('learn')}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b)A[b.dataset.do](b.dataset.v,b.dataset.k)});
+addEventListener('keydown',e=>{if(S.view!='quiz'||e.ctrlKey||e.metaKey||e.altKey)return;const z=S.quiz,inPad=!e.target.closest?.('button')||e.target.closest('.pad');
+ if(z.phase=='ask'){if(/^\d$/.test(e.key))key(e.key);else if(e.key=='Backspace')key('del');else if(e.key=='Enter'&&inPad)key('ok');else return;e.preventDefault()}
+ else if(z.phase=='wrong'&&e.key=='Enter'&&!e.repeat&&inPad){e.preventDefault();next()}});
+const boot=d=>{if(d?.view&&(!d.quiz||d.quiz.v==2))S=d;show(S.view);if(S.view=='quiz'&&S.quiz.phase=='right')next()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+window.SM={T};
+}
+</script>
+</body>
+</html>
