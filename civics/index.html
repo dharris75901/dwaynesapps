@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>American Civics in a Nutshell</title>
+<meta name="claude:search" content="A learning app on American civics and U.S. government in 18 short chapters: the Constitution, three branches, Bill of Rights, elections, states and citizenship. Each chapter has a summary, key words, steps, why it matters and a quiz. It also has flash cards and a 20-question practice test modeled on the citizenship test. Navy, red and parchment look with a columned building whose pillars light up as you read.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f0e4,#0f1420);--ink:light-dark(#1c2233,#ebe6d9);--soft:light-dark(#575b6a,#a8acb8);
+--card:light-dark(#fff,#181f30);--line:light-dark(#ddd3bd,#2b3550);--navy:#1b2a4a;--red:#a8262f;--hot:light-dark(#a8262f,#e0bd4a);--brass:#d9b035;--good:#2f6b3a;
+--serif:"Libre Caslon Text",Georgia,serif;--pad:max(5vw,16px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:var(--serif);margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}h2:focus{outline:0}
+.btn{min-height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.main{background:var(--navy);color:#fff;border-color:light-dark(#1b2a4a,#5a6c97)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--navy);color:#f5f0e4;padding:26px var(--pad) 0;position:relative}
+.top::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(90deg,var(--red) 0 40px,#f5f0e4 40px 80px)}
+.top h1{font-size:clamp(30px,6.5vw,46px);line-height:1.08}
+.top p{margin:8px 0 14px;color:#cdd3e0;max-width:62ch}
+.prog{display:flex;align-items:center;gap:12px;font-size:15px;color:#e6e1cf}
+.prog span{flex:none}
+.bar{flex:1;max-width:260px;height:8px;background:#ffffff22;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brass);width:0;transition:width .4s}
+.hall{max-width:900px;margin:18px auto 0}
+.hall svg{display:block;width:100%;height:auto}
+.beam{height:16px;background:#e9e0c9;border-bottom:4px solid #cbbf9f;margin:0 1%}
+.cols{display:flex;justify-content:space-between;padding:0 2%;background:linear-gradient(#0c152b,#16223f)}
+.col{flex:1;border:0;background:none;padding:0;height:clamp(120px,22vw,176px);display:flex;flex-direction:column;align-items:center}
+.col::before,.col::after{content:"";width:86%;height:7px;background:#e9e0c9;flex:none}
+.col b{flex:1;width:58%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;color:#1b2a4a;font:700 clamp(10px,2.4vw,15px)/1 "Source Sans 3",sans-serif;background:repeating-linear-gradient(90deg,#f5f0e4 0 4px,#d8cdb0 4px 6px);transition:background .3s}
+.col.done b{background:repeating-linear-gradient(90deg,#edca5b 0 4px,#c69c22 4px 6px)}
+.col:hover b{filter:brightness(1.1)}
+.step{height:9px;background:#e9e0c9;border-top:2px solid #cbbf9f}
+.step+.step{margin:0 -2%;background:#d8cdb0}
+nav{background:var(--navy);color:#fff;position:sticky;top:0;z-index:3;border-top:3px solid var(--red)}
+nav div{max-width:1000px;margin:auto;display:flex;padding:0 6px}
+nav button{flex:1;min-height:52px;border:0;border-bottom:4px solid transparent;background:none;font-weight:600;padding:0 4px}
+nav button[aria-current=page]{border-color:var(--brass)}
+nav button:focus-visible{outline-offset:-4px}
+</style>
+<header class="top">
+  <h1>American Civics in a Nutshell</h1>
+  <p>How American government works, in 18 short chapters. Each column is a chapter. Finish it and it turns gold.</p>
+  <div class="prog"><span id="pcount">0 of 18 chapters read</span><div class="bar"><i id="pbar"></i></div></div>
+  <div class="hall">
+    <svg viewBox="0 0 900 118" aria-hidden="true"><path d="M450 0 900 110V118H0V110Z" fill="#e9e0c9"/><path d="M450 20 800 106H100Z" fill="#cbbf9f"/><path d="M450 34l8.200 18.700 20.300 2-15.300 13.500 4.500 19.900L450 77.700l-17.700 10.400 4.500-19.900-15.300-13.500 20.300-2z" fill="#a8262f"/><path d="M345 96h70M485 96h70" stroke="#a8262f" stroke-width="4"/></svg>
+    <div class="beam"></div>
+    <div class="cols" id="cols"></div>
+    <div class="step"></div><div class="step"></div>
+  </div>
+</header>
+<nav aria-label="Main"><div><button data-v="learn">Chapters</button><button data-v="cards">Flash cards</button><button data-v="test">Practice test</button></div></nav>
+<style>
+main{padding:22px var(--pad) 36px;max-width:1000px;margin:0 auto;min-height:55vh}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.tab[aria-pressed=true]{background:var(--navy);color:#fff;border-color:light-dark(#1b2a4a,#5a6c97)}
+#q{width:100%;min-height:46px;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);margin-bottom:16px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.item{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.num{flex:none;width:42px;height:56px;border-radius:3px;display:grid;place-items:center;color:#fff;font:700 18px var(--serif)}
+.item strong{display:block;font:700 18px/1.25 var(--serif)}
+.meta{font-size:15px;color:var(--soft);display:block}
+.chk{color:var(--hot);font-weight:600;font-size:15px;display:block}
+.more{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.more h2{font-size:23px;margin-bottom:6px}.more p{margin:0 0 8px}.more a{color:var(--hot);font-weight:600;display:block;padding:9px 0}.more ol{margin:0;padding-left:20px}.more li{margin-bottom:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,30px);max-width:720px;margin:0 auto}
+.box h2{font-size:clamp(26px,5vw,34px);line-height:1.1;margin-bottom:8px}.box p{margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.row .btn{flex:1 1 140px}
+.pick{display:block;font-weight:600;margin-bottom:14px}.pick select{display:block;width:100%;min-height:46px;margin-top:4px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:16px}
+.flash{width:100%;min-height:230px;border-radius:14px;border:0;border-top:8px solid var(--red);background:var(--navy);color:#f5f0e4;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}
+.flash strong{font:700 clamp(26px,6vw,36px)/1.15 var(--serif)}.flash em{font-style:normal;font-size:20px;line-height:1.4}.flash small{font-size:15px;color:#cdd3e0}
+.qn{font-size:15px;color:var(--soft)}
+.qq{font:400 20px/1.4 var(--serif);margin:6px 0 12px!important}
+.qz{display:grid;gap:8px}
+.opt{min-height:50px;text-align:left;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.opt:disabled{cursor:default}.opt.ok{background:var(--good);border-color:var(--good);color:#fff}.opt.no{background:var(--red);border-color:var(--red);color:#fff}
+.fb{min-height:28px;font-weight:600;margin-top:10px}
+.score{text-align:center}.score>b{display:block;font:700 50px/1.1 var(--serif);color:var(--hot);margin:8px 0}
+.miss{text-align:left;list-style:none;padding:0;margin:14px 0 0}.miss li{padding:12px 0;border-top:1px solid var(--line)}.miss b{display:block}
+.link{border:0;background:none;padding:8px 0;min-height:44px;color:var(--hot);font-weight:600;text-decoration:underline;text-align:left}
+footer{text-align:center;font-size:14px;color:var(--soft);padding:10px 16px 30px}
+</style>
+<main>
+<section id="v-learn">
+  <div class="tools" role="group" aria-label="Filter chapters" id="tools"></div>
+  <input type="search" id="q" placeholder="Search a word, amendment or case" aria-label="Search chapters">
+  <div class="list" id="list"></div>
+  <div class="more">
+    <div><h2>Who represents you?</h2><p>Officeholders change, so go to the source for today’s names.</p>
+      <a href="https://www.house.gov/representatives/find-your-representative">Find your U.S. representative</a><a href="https://www.senate.gov/senators/senators-contact.htm">Find your two senators</a><a href="https://www.usa.gov/elected-officials">Find state and local officials</a></div>
+    <div><h2>Add to your home screen</h2><ol><li><b>iPhone:</b> open the app’s link in Safari, tap Share, then Add to Home Screen.</li><li><b>Android:</b> open the link in Chrome, tap the three dots, then Add to Home screen.</li></ol></div>
+  </div>
+</section>
+<section id="v-cards" hidden><div class="box"><h2 tabindex="-1">Flash cards</h2><label class="pick" for="deck">Deck<select id="deck"></select></label><div id="fc"></div></div></section>
+<section id="v-test" hidden><div class="box" id="test"></div></section>
+</main>
+<style>
+.sheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.paper{background:var(--card);width:min(720px,100%);max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;padding-bottom:24px;animation:up .25s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.cover{padding:22px;color:#fff;position:relative}
+.cover h2{font-size:clamp(26px,6vw,36px);line-height:1.1;padding-right:48px;margin:4px 0 6px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#0005;color:#fff;font-size:24px}
+.stabs{display:flex;gap:6px;overflow-x:auto;padding:12px 16px;position:sticky;top:0;background:var(--card);z-index:2;border-bottom:1px solid var(--line)}
+.stab{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.stab[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.sec{padding:16px 22px 0}.sec h3{margin:0 0 6px;font:700 16px "Source Sans 3",sans-serif;color:var(--hot)}.sec p{margin:0 0 10px;max-width:65ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid var(--line);border-radius:14px;padding:3px 10px;font-size:15px}
+.take{margin:16px 22px 0;padding:14px 16px;background:light-dark(#f5ecd8,#26324f);border-radius:10px;font:400 18px/1.45 var(--serif)}
+.who div{border-bottom:1px solid var(--line);padding:10px 0}.who b{display:block;font:700 17px/1.4 var(--serif)}
+.tl{margin-left:8px;padding-left:22px;border-left:3px solid var(--line)}.tl div{position:relative;margin-bottom:14px}
+.tl div::before{content:"";position:absolute;left:-30px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--red);border:3px solid var(--card)}
+.tl b{display:block;font:700 17px/1.4 var(--serif)}.tl b span{color:var(--hot);margin-right:7px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;padding:20px 22px 0}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="paper" id="paper"></div></div>
+<footer>© 2026 Dwayne Harris · Created by Dwayne Harris</footer>
+<script>
+{
+// Each chapter: t title, s subtitle, g group, sum, big ideas, take, words [term, meaning], h heading for steps, how [label, name, text], why, q [question, right, wrong, wrong, wrong]
+const B=[
+{t:"Why We Have Government",s:"Big ideas behind it all",g:"found",sum:"Civics is the study of how citizens and their government work together. People form governments to keep order, protect rights, settle disputes and do things no one can do alone, such as defend the country or build highways. The United States is a constitutional republic: the people hold the power, they elect others to represent them, and a written constitution limits what those leaders may do. It is also called a representative democracy.",
+big:["Popular sovereignty","Rule of law","Limited government","Consent of the governed"],take:"In America the people are the boss, and the law applies to everyone, leaders included.",
+words:[["Republic","A government where citizens elect people to represent them."],["Popular sovereignty","The idea that a government’s power comes from the people."],["Rule of law","Everyone must follow the law, including leaders and the government itself."],["Limited government","Government may do only what the people and the Constitution allow."],["Social contract","The idea that people agree to be governed in return for protection of their rights."]],
+h:"Where the ideas came from",how:[["1215","Magna Carta","English nobles force King John to accept that even a king is under the law."],["1620","Mayflower Compact","Pilgrims agree to make laws together for the good of the colony."],["1689","English Bill of Rights","Limits the monarch and protects rights such as petitioning the king."],["1689","John Locke","Argues that people have natural rights to life, liberty and property, and may replace a government that tramples them."],["1748","Montesquieu","Argues for splitting power among separate branches."]],
+why:"Every argument about government comes back to these ideas. Who gave it this power? Does the law allow it? Does it protect people’s rights?",
+q:[["Where does the U.S. government’s power come from?","The people","The president","The military","The Supreme Court"],["What does “rule of law” mean?","Everyone must follow the law, even leaders","Judges are free to write any law they want","Only elected leaders have to follow the law","The police have the final say on the law"],["What kind of government does the United States have?","A constitutional republic","An absolute monarchy","A direct democracy","A military government"],["Which 1215 document said even the king was under the law?","Magna Carta","Mayflower Compact","Articles of Confederation","Federalist Papers"],["Which thinker argued for natural rights to life, liberty and property?","John Locke","King George III","Karl Marx","Niccolò Machiavelli"],["Who argued for dividing government power among separate branches?","Montesquieu","King John","William Bradford","Christopher Columbus"]]},
+{t:"The Declaration of Independence",s:"July 4, 1776",g:"found",sum:"By 1776 the colonies had been fighting Britain for over a year. The Second Continental Congress asked five men to write a statement explaining the break, and Thomas Jefferson wrote the first draft. The Declaration says all men are created equal and are “endowed by their Creator with certain unalienable Rights,” among them life, liberty and the pursuit of happiness. It then lists the king’s abuses and declares the colonies free and independent states.",
+big:["Natural rights","Equality","Consent of the governed","Right to change government"],take:"The Declaration says why America exists. The Constitution says how it runs.",
+words:[["Unalienable rights","Rights that cannot be taken away or given up."],["Grievances","The list of complaints against King George III."],["Consent of the governed","Government is just only when the people agree to it."],["Second Continental Congress","The colonies’ meeting in Philadelphia that adopted the Declaration."],["Committee of Five","Jefferson, Adams, Franklin, Sherman and Livingston, chosen to prepare the Declaration."]],
+h:"The four parts",how:[["Part 1","Introduction","Explains why the colonies owe the world their reasons."],["Part 2","Statement of beliefs","Equality, God-given rights, and government by consent."],["Part 3","The grievances","The king’s wrongs, including taxes without consent and keeping armies in peacetime."],["Part 4","The declaration","The colonies are free states. The signers pledge their lives, fortunes and sacred honor."]],
+why:"The Declaration isn’t a law, but Americans have used its words as a measuring stick. Abraham Lincoln, the women at Seneca Falls and Martin Luther King Jr. all called the country to live up to it.",
+q:[["Who wrote the first draft of the Declaration of Independence?","Thomas Jefferson","George Washington","James Madison","Patrick Henry"],["When was the Declaration adopted?","July 4, 1776","September 17, 1787","December 15, 1791","April 19, 1775"],["Which three rights does the Declaration name?","Life, liberty and the pursuit of happiness","Speech, religion and the press","Voting, property and a jury trial","Food, shelter and education"],["What does “unalienable” mean?","Cannot be taken away","Granted by the king","Not yet written down","Limited to citizens"],["Where does the Declaration say our rights come from?","Our Creator","The king","Congress","The courts"],["What are the “grievances” in the Declaration?","Complaints against the king","Rules for electing Congress","Promises made to France","Plans for a new army"]]},
+{t:"Writing the Constitution",s:"Philadelphia, 1787",g:"found",sum:"The first national plan, the Articles of Confederation, left Congress unable to tax or to regulate trade. After Shays’ Rebellion showed how weak it was, delegates met in Philadelphia in the summer of 1787. They set out to fix the Articles and wrote a new Constitution. Large and small states settled on a Congress with two houses. The delegates also compromised with slavery, counting three-fifths of enslaved people toward a state’s seats. Thirty-nine men signed on September 17, 1787.",
+big:["Compromise","Representation","Federalists and Anti-Federalists","Ratification"],take:"The Constitution was built on compromise. Some of its deals were wise, and the ones over slavery left a debt that later generations paid.",
+words:[["Articles of Confederation","The first U.S. plan of government, too weak to tax."],["Great Compromise","House seats by population, and two senators for every state."],["Three-Fifths Compromise","Counted three-fifths of enslaved people for House seats and taxes. Ended by the 14th Amendment."],["Federalist Papers","85 essays by Hamilton, Madison and Jay supporting the Constitution."],["Anti-Federalists","People who feared a strong national government and wanted a bill of rights."],["Ratify","To formally approve."]],
+h:"From idea to law",how:[["1781","Articles take effect","A loose league of states with a weak Congress."],["1786–87","Shays’ Rebellion","Massachusetts farmers in debt rise up, and Congress can do little."],["May 1787","The Convention opens","George Washington presides. Rhode Island stays home."],["Sept. 17, 1787","Signing day","Now marked as Constitution Day."],["June 1788","Ratified","New Hampshire becomes the ninth state to approve, which is enough to put it into effect."],["1789","Government begins","The first Congress meets and Washington takes office."]],
+why:"The delegates disagreed sharply and still finished the job. The two houses of Congress, the Electoral College and the balance between states and nation all come from bargains made that summer.",
+q:[["What was a main weakness of the Articles of Confederation?","Congress could not tax","The president had too much power","The courts were too strong","States had no governments"],["What did the Great Compromise create?","A Congress with two houses","A president with a six-year term","A single national bank","A court with nine justices"],["Who presided over the Constitutional Convention?","George Washington","Thomas Jefferson","John Adams","Samuel Adams"],["Who is called the “Father of the Constitution”?","James Madison","Patrick Henry","Paul Revere","John Hancock"],["Who wrote the Federalist Papers?","Hamilton, Madison and Jay","Jefferson, Adams and Franklin","Washington, Henry and Mason","Paine, Revere and Hancock"],["What did many Anti-Federalists insist on adding?","A bill of rights","A standing army","A state church","A longer term for presidents"]]},
+{t:"How the Constitution Is Built",s:"Preamble, 7 articles, 27 amendments",g:"found",sum:"The Constitution is the supreme law of the land. It opens with the Preamble, which begins “We the People” and lists the goals of the government. Seven articles follow. The first three create the three branches, and the rest cover the states, amendments, federal supremacy and ratification. The document can be changed, but that is hard on purpose. It has been amended only 27 times.",
+big:["Supreme law","We the People","Room for change","Written limits"],take:"The Constitution is short enough to read in under an hour, and it still runs the country.",
+words:[["Preamble","The opening of the Constitution, stating its goals."],["Article","One of the Constitution’s seven main sections."],["Amendment","A change or addition to the Constitution."],["Supremacy Clause","Article VI: the Constitution and federal laws made under it outrank state laws."],["Necessary and Proper Clause","Lets Congress pass laws needed to carry out its listed powers. Also called the Elastic Clause."]],
+h:"The seven articles",how:[["Article I","Congress","The legislative branch makes the laws."],["Article II","The president","The executive branch carries out the laws."],["Article III","The courts","The judicial branch explains the laws."],["Article IV","The states","States must respect each other’s acts, and new states may join."],["Article V","Amendments","Proposed by two-thirds of both houses, or by a convention called for by two-thirds of the states. Three-fourths of the states must ratify."],["Article VI","Supreme law","Federal law is supreme, and there is no religious test for office."],["Article VII","Ratification","Nine states were needed to start the new government."]],
+why:"When people say something is “unconstitutional,” this is the document they mean. Knowing which article covers what helps you check a claim for yourself.",
+q:[["What are the first three words of the Constitution?","We the People","When in the","In Congress assembled","Four score and"],["What is the supreme law of the land?","The Constitution","The Declaration of Independence","The president’s orders","The Federalist Papers"],["How many amendments does the Constitution have?","27","10","21","50"],["Which article sets up Congress?","Article I","Article II","Article III","Article VI"],["How many states must ratify an amendment?","Three-fourths of them","Two-thirds of them","A simple majority","All of them"],["What is the opening of the Constitution called?","The Preamble","The Prologue","The Compact","The Charter"]]},
+{t:"Checks and Balances",s:"Three branches share power",g:"found",sum:"The framers feared putting too much power in one place, so they split the government into three branches. Congress makes the laws, the president carries them out, and the courts explain them. Each branch can also check the other two. The president can veto a bill, Congress can override the veto, and the courts can strike a law down. As James Madison put it in Federalist No. 51, “Ambition must be made to counteract ambition.”",
+big:["Separation of powers","Vetoes and overrides","Judicial review","Impeachment"],take:"Government was designed to go slowly, so that no one person or group could take it all.",
+words:[["Separation of powers","Dividing government’s work among three branches."],["Checks and balances","Each branch can limit the other two."],["Veto","The president’s rejection of a bill."],["Override","Two-thirds of both houses can pass a bill over a veto."],["Impeachment","A formal charge against an official by the House. The Senate holds the trial."],["Judicial review","The courts’ power to decide whether a law or action follows the Constitution."]],
+h:"Who checks whom",how:[["President → Congress","Veto","Can reject a bill, and can call special sessions."],["President → Courts","Nominations","Chooses federal judges, and can grant pardons."],["Congress → President","Money and impeachment","Controls spending, overrides vetoes, and can impeach and remove."],["Congress → Courts","Confirmation","The Senate confirms judges. Congress sets the size of the Supreme Court."],["Courts → Congress","Judicial review","Can strike down laws that break the Constitution."],["Courts → President","Judicial review","Can strike down executive actions that break the law."]],
+why:"When Washington seems stuck, checks and balances are often the reason. They can be frustrating, and they are also what protects you when the other side is in charge.",
+q:[["What stops one branch of government from becoming too powerful?","Checks and balances","The Pledge of Allegiance","Political parties","The national anthem"],["Which branch makes federal laws?","Legislative","Executive","Judicial","Military"],["What vote is needed to override a veto?","Two-thirds of both houses","A majority of the Senate","Three-fourths of the states","All nine justices"],["Which part of Congress has the power to impeach?","The House","The Senate","The Cabinet","The Rules Committee"],["Who holds the trial after an impeachment?","The Senate","The House","The Supreme Court","The FBI"],["What is judicial review?","Deciding if a law follows the Constitution","Choosing new members of Congress","Checking a judge’s job performance","Reviewing the federal budget"]]},
+{t:"Congress",s:"Article I, the legislative branch",g:"branch",sum:"Congress makes federal laws and has two houses. The House of Representatives has 435 voting members, shared among the states by population, and they serve two-year terms. The Senate has 100 members, two from each state, who serve six-year terms. About a third of the Senate is up for election every two years. Congress also sets taxes, controls federal spending, declares war, and keeps an eye on the executive branch.",
+big:["Two houses","Power of the purse","Declaring war","Oversight"],take:"The House was built to move with the voters. The Senate was built to slow things down.",
+words:[["Bicameral","Having two houses, like Congress."],["Speaker of the House","Leader of the House, elected by its members, and second in line for the presidency."],["President of the Senate","The vice president, who votes only to break a tie."],["Census","The count of the population every 10 years, used to divide House seats."],["Enumerated powers","Powers the Constitution lists for Congress, such as coining money."],["Filibuster","Extended debate used to delay a Senate vote. Ending it on most bills takes 60 votes."]],
+h:"House and Senate compared",how:[["House","435 voting members","Two-year terms. Must be at least 25 and a citizen for 7 years."],["Senate","100 members","Six-year terms. Must be at least 30 and a citizen for 9 years."],["House only","Starts tax bills","Also impeaches officials, and picks the president if no one wins the Electoral College."],["Senate only","Confirms and ratifies","Approves judges and Cabinet members, ratifies treaties by two-thirds, and tries impeachments."]],
+why:"Your two senators and one representative are your voice in Washington. Their offices also help people with federal agencies such as Social Security and the VA.",
+q:[["How many U.S. senators are there?","100","50","435","538"],["How long is a U.S. representative’s term?","Two years","Four years","Six years","Eight years"],["How long is a U.S. senator’s term?","Six years","Two years","Four years","Ten years"],["Why do some states have more representatives than others?","They have more people","They have more land","They joined the Union first","They pay more taxes"],["Who breaks a tie vote in the Senate?","The vice president","The chief justice","The Speaker","The president"],["Which branch has the power to declare war?","Congress","The president","The Supreme Court","The Pentagon"]]},
+{t:"How a Bill Becomes a Law",s:"From idea to signature",g:"branch",sum:"Anyone can have an idea for a law, but only a member of Congress can introduce it as a bill. The bill goes to a committee, and most bills stop there. If the committee approves it, the full house debates and votes. Then the other house must pass it too. When both have passed the very same words, the bill goes to the president, who can sign it, veto it, or let it sit.",
+big:["Committees","Debate","Two houses, same words","The president’s choice"],take:"Most bills never become law, and the framers would have been fine with that.",
+words:[["Bill","A proposed law."],["Committee","A small group of members who study, change or stop a bill."],["Markup","A committee session where members edit a bill."],["Conference committee","Members of both houses who work out one final version of a bill."],["Pocket veto","A bill dies because Congress adjourned and the president did not sign it within 10 days."],["Cloture","A Senate vote to end debate, usually needing 60 votes."]],
+h:"The path of a bill",how:[["Step 1","Introduced","A member files the bill. Tax bills must begin in the House."],["Step 2","Committee","Hearings and edits. Most bills die here."],["Step 3","Floor vote","The full house debates it. A majority passes it."],["Step 4","The other house","It goes through the same process again."],["Step 5","Same words","Any differences are worked out, and both houses pass the final text."],["Step 6","President’s desk","Signed, it is law. Unsigned for 10 days, not counting Sundays, it becomes law if Congress is in session."],["If vetoed","Override vote","Two-thirds of both houses can still make it law."]],
+why:"If you care about a bill, timing matters. A call or letter counts most while the bill is in committee or just before a vote.",
+q:[["Who can introduce a bill in Congress?","A member of Congress","Any citizen","A federal judge","The vice president"],["Where do most bills die?","In committee","On the president’s desk","At the Supreme Court","In the states"],["Where must tax bills begin?","The House","The Senate","The White House","The Treasury"],["What must happen before a bill goes to the president?","Both houses pass the same text","The Supreme Court approves it","Three-fourths of states agree","The Cabinet votes on it"],["What is a veto?","The president rejects a bill","The Senate delays a vote","A court cancels a law","A state ignores a law"],["Congress is in session and the president does nothing for 10 days, not counting Sundays. What happens?","The bill becomes law","The bill dies","The bill goes to the states","The bill returns to committee"]]},
+{t:"The President",s:"Article II, the executive branch",g:"branch",sum:"The president leads the executive branch, which carries out the laws. The president is also head of state and commander in chief of the military. A president must be a natural-born citizen, at least 35 years old, and have lived in the U.S. for 14 years. The term is four years, and no one can be elected more than twice. The vice president and the Cabinet help with the work, along with millions of civilian and military workers.",
+big:["Commander in chief","Chief executive","Cabinet","Term limits"],take:"A president carries out laws and can push for new ones, but only Congress can pass them.",
+words:[["Commander in chief","The president’s role as head of the military."],["Cabinet","Heads of the executive departments, who advise the president."],["Executive order","A president’s written directive on how the executive branch will operate. It must rest on the Constitution or a law."],["Pardon","Forgiveness for a federal crime. It does not cover state crimes."],["Treaty","A formal agreement with another country, needing two-thirds of the Senate."],["State of the Union","The president’s report to Congress, usually given each year."]],
+h:"Who is next in line",how:[["1st","Vice president","Takes over if the president dies, resigns or is removed."],["2nd","Speaker of the House",""],["3rd","President pro tempore of the Senate","By custom, the longest-serving senator of the majority party."],["4th","Secretary of state","Then the rest of the Cabinet, in the order the departments were created."]],
+why:"The president is the only leader, with the vice president, chosen by the whole nation. Knowing the job’s real limits helps you judge campaign promises.",
+q:[["Who is commander in chief of the U.S. military?","The president","The secretary of defense","The Speaker","The highest-ranking general"],["How old must a president be?","At least 35","At least 25","At least 30","At least 40"],["How many times can a person be elected president?","Two","One","Three","No limit"],["Who becomes president if the president can no longer serve?","The vice president","The Speaker","The chief justice","The secretary of state"],["What does the Cabinet do?","Advises the president","Writes federal laws","Tries impeachment cases","Counts electoral votes"],["What kind of crime can a president pardon?","Federal","State","City","Foreign"]]},
+{t:"The Federal Courts",s:"Article III, the judicial branch",g:"branch",sum:"Federal courts explain the law and settle disputes under it. Cases usually start in one of 94 district courts, move to one of 13 courts of appeals, and may reach the Supreme Court. The Supreme Court has nine justices, a number set by Congress, and chooses nearly all the cases it hears. Federal judges are nominated by the president and confirmed by the Senate. They serve “during good behaviour,” which usually means for life, so they don’t have to please voters.",
+big:["Judicial review","Independence","Appeals","Precedent"],take:"Courts can’t go looking for problems to fix. They must wait for a real case to come to them.",
+words:[["Jurisdiction","A court’s authority to hear a case."],["Appeal","Asking a higher court to review a lower court’s decision."],["Precedent","An earlier decision that guides later cases."],["Majority opinion","The court’s official ruling and its reasons."],["Dissent","An opinion by a judge who disagrees with the result."],["Civil case","A dispute between people or groups, often over money or rights."],["Criminal case","The government charges someone with breaking the law."]],
+h:"How a case climbs",how:[["Level 1","District court","Trials happen here, with witnesses, evidence and often a jury."],["Level 2","Court of appeals","Usually three judges check whether the law was applied correctly. There is no new trial."],["Level 3","Supreme Court","At least four justices must agree to hear a case. Five of nine decide it."]],
+why:"The courts protect your rights even when your view is unpopular. A person with no votes and no money can still win there.",
+q:[["What is the highest court in the United States?","The Supreme Court","The Court of Appeals","The District Court","The Senate"],["How many justices are on the Supreme Court?","Nine","Seven","Twelve","Six"],["Who nominates Supreme Court justices?","The president","The House","The voters","The governors"],["Who confirms them?","The Senate","The House","The Cabinet","The states"],["Why do federal judges serve for life?","To keep them independent of politics","Because elections would cost too much","To give them time to write laws","Because the job takes long training"],["Where do most federal trials take place?","District courts","The Supreme Court","Courts of appeals","Congress"]]},
+{t:"The Bill of Rights",s:"Amendments 1–10, ratified 1791",g:"rights",sum:"Many Americans would not support the Constitution without a promise to protect their rights. James Madison drafted amendments, and ten were ratified on December 15, 1791. They protect freedoms such as speech and religion, guard people accused of crimes, and leave remaining powers to the states and the people. At first they limited only the federal government. Through the 14th Amendment, courts have since applied most of them to the states.",
+big:["Freedom","Fair trials","Privacy at home","Powers kept by the people"],take:"The Bill of Rights is mostly a list of things the government may not do to you.",
+words:[["Establishment Clause","Government may not set up an official religion."],["Free Exercise Clause","Government may not stop people from practicing their faith."],["Due process","Government must follow fair procedures before taking life, liberty or property."],["Probable cause","A good reason, based on facts, for a search or an arrest."],["Double jeopardy","Being tried twice for the same offense. The 5th Amendment forbids it."],["Eminent domain","Government may take private property for public use, but must pay for it."]],
+h:"The ten amendments",how:[["1st","Five freedoms","Religion, speech, press, assembly and petition."],["2nd","Arms","The right to keep and bear arms."],["3rd","Soldiers","No housing troops in private homes in peacetime without the owner’s consent."],["4th","Searches","No unreasonable searches. Warrants need probable cause."],["5th","Rights of the accused","No double jeopardy, no being forced to testify against yourself, and due process."],["6th","Fair trial","A speedy, public trial with a jury and a lawyer."],["7th","Civil juries","A jury trial in many federal civil cases."],["8th","Punishment","No excessive bail, and no cruel and unusual punishment."],["9th","Other rights","People have more rights than the ones listed."],["10th","States and people","Powers not given to the federal government stay with the states or the people."]],
+why:"You use these rights every day, at church, online, and at your own front door. They hold best when people know them well enough to claim them.",
+q:[["What are the first ten amendments called?","The Bill of Rights","The Preamble","The Federalist Papers","The Articles"],["Which amendment protects freedom of speech and religion?","The First","The Second","The Fourth","The Fifth"],["Which amendment protects the right to keep and bear arms?","The Second","The Third","The Sixth","The Tenth"],["Which amendment covers unreasonable searches?","The Fourth","The First","The Seventh","The Ninth"],["What does it mean to “plead the Fifth”?","Refuse to testify against yourself","Ask for a new lawyer","Request a jury trial","Appeal to a higher court"],["What does the Tenth Amendment do?","Leaves other powers to the states or the people","Gives women the right to vote","Ends slavery in the states","Limits the president to two terms"]]},
+{t:"The Later Amendments",s:"Amendments 11–27",g:"rights",sum:"The 17 amendments since 1791 tell the story of a country correcting itself. Three came after the Civil War: the 13th ended slavery, the 14th promised citizenship and equal protection, and the 15th barred denying the vote by race. Later ones let voters elect senators, gave women the vote, limited presidents to two elected terms, and lowered the voting age to 18. One of them, Prohibition, was repealed by another.",
+big:["Ending slavery","Equal protection","Wider voting rights","Fixing mistakes"],take:"Four different amendments widened the right to vote: the 15th, 19th, 24th and 26th.",
+words:[["Reconstruction Amendments","The 13th, 14th and 15th, passed after the Civil War."],["Equal protection","The 14th Amendment’s promise that states must treat people equally under the law."],["Suffrage","The right to vote."],["Poll tax","A fee to vote, once used to keep poor and Black citizens from voting."],["Prohibition","The ban on making and selling alcohol, from 1920 to 1933."],["Repeal","To cancel a law or amendment."]],
+h:"Amendments 11 to 27",how:[["11th · 1795","Suing states","Limits lawsuits against states in federal court."],["12th · 1804","Electors","Separate votes for president and vice president."],["13th · 1865","Slavery abolished",""],["14th · 1868","Citizenship","Citizenship, due process and equal protection."],["15th · 1870","Race and voting","The vote can’t be denied because of race."],["16th · 1913","Income tax","Allows a federal income tax."],["17th · 1913","Senators","Elected by the people, no longer by state legislatures."],["18th · 1919","Prohibition","Bans alcohol."],["19th · 1920","Women vote",""],["20th · 1933","Start of terms","Moves Inauguration Day to January 20."],["21st · 1933","Prohibition ends","Repeals the 18th."],["22nd · 1951","Two-term limit","No one may be elected president more than twice."],["23rd · 1961","Washington, D.C.","Its residents vote for president."],["24th · 1964","Poll taxes","Banned in federal elections."],["25th · 1967","Succession","What to do if a president can’t serve."],["26th · 1971","Voting age 18",""],["27th · 1992","Congress’s pay","A raise can’t start until after the next House election. First proposed in 1789."]],
+why:"Each amendment took years of work by ordinary people. They show that the Constitution can be changed peacefully when enough of the country agrees.",
+q:[["Which amendment ended slavery?","The 13th","The 10th","The 15th","The 19th"],["What did the 19th Amendment do?","Gave women the right to vote","Lowered the voting age to 18","Created the income tax","Ended Prohibition"],["Which amendment promises “equal protection of the laws”?","The 14th","The 5th","The 12th","The 21st"],["What is the voting age set by the 26th Amendment?","18","16","20","21"],["Which amendment was repealed?","The 18th, on Prohibition","The 16th, on income tax","The 22nd, on term limits","The 24th, on poll taxes"],["What did the 17th Amendment change?","Voters elect U.S. senators","Judges serve for life","D.C. votes for president","States can’t be sued"]]},
+{t:"Landmark Court Cases",s:"Rulings that shaped the country",g:"rights",sum:"A few Supreme Court cases changed daily life in America. In Marbury v. Madison (1803) the Court claimed the power to strike down laws. Brown v. Board of Education (1954) ended legal segregation in public schools. Other cases gave us the right to a lawyer and the familiar Miranda warning. The Court can also reverse itself, as Brown did to the “separate but equal” rule from Plessy v. Ferguson.",
+big:["Judicial review","Equal rights","Rights of the accused","Overturning precedent"],take:"One person with a case can change the law for the whole country.",
+words:[["Marbury v. Madison","1803 case that established judicial review."],["Brown v. Board of Education","1954 case that ended legal segregation in public schools."],["Gideon v. Wainwright","1963 case: states must provide a lawyer to people facing serious charges who can’t afford one."],["Miranda v. Arizona","1966 case: police must tell people in custody of their rights before questioning."],["Tinker v. Des Moines","1969 case: students keep free speech rights at school."]],
+h:"Cases to know",how:[["1803","Marbury v. Madison","Courts can strike down laws that break the Constitution."],["1819","McCulloch v. Maryland","A state can’t tax a federal bank, and Congress has implied powers."],["1857","Dred Scott v. Sandford","Held that Black Americans could not be citizens. Undone by the 13th and 14th Amendments."],["1896","Plessy v. Ferguson","Allowed “separate but equal” segregation."],["1954","Brown v. Board of Education","Separate schools are unequal. Rejects Plessy in public education."],["1962","Engel v. Vitale","Public schools may not sponsor official prayers. Students may still pray on their own."],["1963","Gideon v. Wainwright","A lawyer for those who can’t afford one."],["1966","Miranda v. Arizona","“You have the right to remain silent.”"],["1974","United States v. Nixon","A president must obey a court’s order for evidence."],["1989","Texas v. Johnson","Burning the flag in protest is protected speech."],["2008","D.C. v. Heller","The 2nd Amendment protects an individual’s right to have a gun at home."],["2022","Dobbs v. Jackson","Overturned Roe v. Wade (1973) and returned abortion law to elected lawmakers."]],
+why:"Some of these rulings are still argued over. Reading the majority and the dissent in a case is a good way to understand both sides.",
+q:[["Which case established judicial review?","Marbury v. Madison","Brown v. Board of Education","Miranda v. Arizona","Plessy v. Ferguson"],["What did Brown v. Board of Education end?","Legal segregation in public schools","Prayer led by school officials","Poll taxes in federal elections","Taxes on the national bank"],["Which case led to “You have the right to remain silent”?","Miranda v. Arizona","Gideon v. Wainwright","Texas v. Johnson","Tinker v. Des Moines"],["What did Gideon v. Wainwright guarantee?","A lawyer if you can’t afford one","A jury in every civil case","A trial within 30 days","The right to own a gun"],["Which ruling allowed “separate but equal”?","Plessy v. Ferguson","Marbury v. Madison","D.C. v. Heller","Engel v. Vitale"],["What did D.C. v. Heller decide?","Individuals may keep a gun at home for self-defense","States may not tax a federal bank","Students have free speech at school","A president must hand over evidence"]]},
+{t:"Federalism",s:"Sharing power with the states",g:"state",sum:"Federalism means power is shared between the national government and the states. Some powers belong to Washington, such as printing money and making treaties. Others belong mainly to the states, such as running schools and issuing driver’s licenses. Both can tax, build roads and run courts. When a valid federal law and a state law conflict, the federal law wins. Where the line falls has been argued over since 1787.",
+big:["Delegated powers","Reserved powers","Shared powers","Supremacy Clause"],take:"You live under two governments at once, and each has its own job.",
+words:[["Federalism","Power divided between national and state governments."],["Delegated powers","Powers given to the federal government."],["Reserved powers","Powers kept by the states or the people under the 10th Amendment."],["Concurrent powers","Powers both levels share, such as taxing."],["Full Faith and Credit","States must honor each other’s public records and court rulings."],["Interstate commerce","Trade between states, which Congress may regulate."]],
+h:"Who does what",how:[["Federal","The nation’s business","Print money, declare war, make treaties, run the post office, handle immigration."],["State","Closer to home","Schools, driver’s licenses, most criminal law, marriage licenses, professional licenses."],["Both","Shared work","Collect taxes, borrow money, build roads, run courts, protect public safety."],["Neither","Off limits","No titles of nobility, and no punishing an act that was legal when it was done."]],
+why:"Before you complain about a problem, it helps to know whose job it is. A pothole, a school rule and a passport delay each belong to a different level of government.",
+q:[["What is federalism?","Sharing power between nation and states","Rule by one political party","Dividing Congress into two houses","A strong central bank"],["Which power belongs only to the federal government?","Printing money","Running public schools","Issuing driver’s licenses","Collecting taxes"],["Which power belongs mainly to the states?","Providing schooling","Declaring war","Making treaties","Creating an army"],["Which power do both levels share?","Collecting taxes","Printing money","Declaring war","Making treaties"],["A valid federal law conflicts with a state law. Which one wins?","The federal law","The state law","The older law","The stricter law"],["Which amendment is the basis for reserved powers?","The 10th","The 1st","The 14th","The 26th"]]},
+{t:"State and Local Government",s:"The government closest to you",g:"state",sum:"Every state has its own constitution and three branches. A governor leads the state, a legislature makes its laws, and state courts hear most of the nation’s cases. Every state except Nebraska has a two-house legislature. Below the state are counties, cities, school districts and special districts. They run the police and fire departments, water, roads, parks and schools. Local rules differ a lot. Texas, for example, has 254 counties, the most of any state.",
+big:["Governors","Legislatures","Counties and cities","School boards"],take:"Local elections often draw the fewest voters, so your vote counts the most there.",
+words:[["Governor","The head of a state’s executive branch."],["Mayor","The leader of a city or town."],["City council","The elected group that makes a city’s laws."],["Ordinance","A law made by a city or county."],["School board","The local group that oversees public schools."],["Property tax","A tax on land and buildings that pays for much of local government."],["Special district","A local government with one job, such as water or a hospital."]],
+h:"Who to call",how:[["State","Governor and legislature","State highways, state police, universities, licenses."],["County","Commissioners and sheriff","Jail, county roads, property records, and often elections."],["City or town","Mayor and council","Police, water, trash, zoning, city streets."],["School district","School board","Budgets, hiring the superintendent, local school policy."]],
+why:"A few phone calls or a short talk at a council meeting can change a local decision. That is much harder to do in Washington.",
+q:[["Who leads a state’s executive branch?","The governor","The mayor","The senator","The sheriff"],["What is a city law called?","An ordinance","An amendment","A treaty","A veto"],["Which state has a one-house legislature?","Nebraska","Texas","Alaska","Ohio"],["Who usually oversees local public schools?","A school board","The county sheriff","The state supreme court","The U.S. Senate"],["Which tax pays for much of local government?","Property tax","Import tax","Federal income tax","Payroll tax"],["Who makes the laws for a city?","The city council","The county clerk","The governor","Congress"]]},
+{t:"Voting and Elections",s:"How leaders are chosen",g:"part",sum:"Americans vote for federal, state and local leaders. Federal elections fall on the Tuesday after the first Monday in November in even-numbered years. Parties usually choose their candidates first in primaries or caucuses. The president is chosen by the Electoral College. Each state gets as many electors as it has members of Congress, and a candidate needs 270 of the 538 to win. States run the elections, so the rules on registration, ID and early voting differ.",
+big:["Primaries","Electoral College","Redistricting","State-run elections"],take:"A president wins states, not just votes, so the popular vote winner can lose the election.",
+words:[["Primary","An election where voters choose a party’s candidate."],["Caucus","A local meeting where party members choose a candidate."],["General election","The final election that decides who takes office."],["Electoral College","The 538 electors who formally choose the president."],["Midterm","The federal election halfway through a president’s term."],["Gerrymandering","Drawing district lines to help one party or group."],["Incumbent","The person who holds the office now."]],
+h:"Choosing a president",how:[["Early in the year","Primaries and caucuses","Voters in each state choose delegates."],["Summer","Conventions","Each party formally names its ticket."],["November","Election Day","Voters choose their state’s electors. In 48 states and D.C., the winner takes them all. Maine and Nebraska split some by district."],["December","Electors vote","They meet in their own states."],["January 6","Congress counts","If no one has 270, the House decides, with one vote per state."],["January 20","Inauguration","The new president takes the oath at noon."]],
+why:"Plenty of local races have been decided by a few votes, and some by a coin toss after a tie. Check your state’s official election site for current dates and rules.",
+q:[["How many electoral votes are needed to win the presidency?","270","218","435","538"],["What decides a state’s number of electors?","Its members in Congress","Its land area","Its number of counties","Its voter turnout"],["In what month are federal general elections held?","November","January","June","September"],["What does a primary decide?","A party’s candidate","The final winner","A new amendment","The number of electors"],["What is gerrymandering?","Drawing districts to favor one side","Voting more than one time","Counting ballots by hand","Paying a fee to vote"],["Who decides if no one gets 270 electoral votes?","The House","The Supreme Court","The Senate","The governors"]]},
+{t:"Parties, Press and Public Opinion",s:"The voices around government",g:"part",sum:"The Constitution never mentions political parties, and George Washington warned against them. They formed anyway, within a few years. The two major parties today are the Democrats and the Republicans, and smaller parties run too. Interest groups, lobbyists and the news media also shape what government does. The First Amendment protects them all, which means citizens have to sort out who is telling the truth.",
+big:["Two-party system","Interest groups","Free press","Media literacy"],take:"A free press comes with a job for you: check who is speaking, and what they want.",
+words:[["Political party","A group that works to elect people who share its views."],["Platform","A party’s official list of positions."],["Interest group","An organization that tries to shape policy on certain issues."],["Lobbying","Trying to persuade lawmakers. It is protected as a form of petition."],["PAC","Political action committee, which raises and spends money on elections."],["Bias","A leaning that affects how a story is told or which facts are chosen."],["Propaganda","Messages built to push a view, often by leaving out the other side."]],
+h:"Check a claim in five steps",how:[["1","Find the source","Who said it first, and can you see the original?"],["2","News or opinion?","Reporting tells what happened. Opinion tells you what to think of it."],["3","Look for another source","Does an outlet with a different leaning report the same facts?"],["4","Check the date","Old stories and old photos get passed around as new."],["5","Notice your reaction","If it makes you furious right away, slow down before you share it."]],
+why:"A self-governing people needs good information. Reading one source you disagree with can do more for you than ten you already agree with.",
+q:[["What are the two major political parties today?","Democratic and Republican","Federalist and Whig","Whig and Republican","Democratic and Federalist"],["What does the Constitution say about political parties?","Nothing","There must be two","They are banned","They choose the judges"],["Which president warned about parties in his Farewell Address?","George Washington","Abraham Lincoln","Andrew Jackson","Theodore Roosevelt"],["What is lobbying?","Trying to persuade lawmakers","Counting votes in the lobby","Paying a fee to run for office","Drawing district lines"],["What is a party platform?","Its official list of positions","The stage at its convention","Its list of donors","Its share of the vote"],["Which amendment protects the press?","The First","The Second","The Eighth","The Tenth"]]},
+{t:"Citizenship",s:"Rights and responsibilities",g:"part",sum:"The 14th Amendment says that people born or naturalized in the United States, and subject to its jurisdiction, are citizens. Naturalization is the legal path for people from other countries. It usually takes years, and includes tests on English and civics and an oath of allegiance. Citizens can vote in federal elections, serve on juries and run for federal office. Some duties are required by law. Others, such as voting and serving your community, are left up to you.",
+big:["Naturalization","Jury duty","Community service","Staying informed"],take:"Rights are what the country owes you. Responsibilities are what keep the country going.",
+words:[["Naturalization","The legal process of becoming a citizen."],["Oath of Allegiance","The promise new citizens make to support the Constitution and give up loyalty to other countries."],["Lawful permanent resident","A noncitizen allowed to live and work in the U.S., often called a green card holder."],["Jury duty","Serving on a jury when called. It is required by law."],["Selective Service","The list of men 18 through 25 who could be called up if Congress brought back a draft."],["Civic duty","Something a good citizen should do, required or not."]],
+h:"Duties and choices",how:[["Required","Obey the law","At every level of government."],["Required","Pay taxes","Federal income taxes are usually due April 15."],["Required","Serve on a jury","When you are called and qualified."],["Your choice","Vote","A right that many Americans died to win."],["Your choice","Speak up","Write to officials, attend meetings, join a group, run for office."],["Your choice","Serve","Help a neighbor, a church, a school or a charity."]],
+why:"When a woman asked Benjamin Franklin what kind of government the Convention had made, he is said to have answered, “A republic, if you can keep it.” Keeping it is the citizen’s job.",
+q:[["What is naturalization?","The legal process of becoming a citizen","Registering to vote in a new state","Swearing in a new president","Being born in another country"],["Which amendment defines who is a citizen?","The 14th","The 2nd","The 10th","The 21st"],["Which of these is required by law?","Serving on a jury when called","Voting in every election","Joining a political party","Flying the flag at home"],["Which right belongs only to citizens?","Voting for president","Freedom of religion","Freedom of speech","The right to a lawyer"],["What do new citizens promise in the oath?","To support the Constitution","To join a political party","To serve in Congress","To vote in every election"],["When are federal income taxes usually due?","April 15","January 1","July 4","December 31"]]},
+{t:"Symbols and Holidays",s:"What we share",g:"part",sum:"Symbols remind a big country of what it shares. The flag’s 50 stars stand for the states, and its 13 stripes for the original colonies. “The Star-Spangled Banner” became the national anthem in 1931. “In God We Trust” became the national motto in 1956, while the Great Seal carries the older Latin motto E pluribus unum, “Out of many, one.” Federal holidays honor people, events and ideas from the nation’s story.",
+big:["The flag","National anthem","Mottos","Federal holidays"],take:"Out of many, one.",
+words:[["E pluribus unum","Latin for “Out of many, one.”"],["Great Seal","The official emblem of the United States, adopted in 1782."],["Francis Scott Key","Wrote the words of “The Star-Spangled Banner” in 1814."],["Statue of Liberty","A gift from the people of France, dedicated in New York Harbor in 1886."],["Pledge of Allegiance","A promise of loyalty to the flag and the republic, first written in 1892."],["Juneteenth","June 19, marking the day in 1865 when freedom was announced to enslaved people in Texas."]],
+h:"The federal holidays",how:[["January 1","New Year’s Day",""],["3rd Mon. in January","Martin Luther King Jr. Day","Honors the civil rights leader."],["3rd Mon. in February","Washington’s Birthday","Often called Presidents’ Day."],["Last Mon. in May","Memorial Day","Honors those who died in military service."],["June 19","Juneteenth","The end of slavery."],["July 4","Independence Day","The Declaration of Independence."],["1st Mon. in September","Labor Day","Honors American workers."],["2nd Mon. in October","Columbus Day","Some states also or instead mark Indigenous Peoples’ Day."],["November 11","Veterans Day","Honors all who have served."],["4th Thu. in November","Thanksgiving",""],["December 25","Christmas Day",""]],
+why:"Shared songs, days and symbols give people who disagree about plenty a reason to stand together.",
+q:[["Why does the flag have 13 stripes?","For the original colonies","For the first presidents","For the articles of the Constitution","For the Founding Fathers"],["What does E pluribus unum mean?","Out of many, one","In God we trust","Liberty and justice","Always faithful"],["What is the national anthem?","The Star-Spangled Banner","America the Beautiful","God Bless America","My Country, ’Tis of Thee"],["Which holiday honors those who died in military service?","Memorial Day","Veterans Day","Labor Day","Independence Day"],["Which country gave us the Statue of Liberty?","France","Great Britain","Spain","Italy"],["What does Juneteenth mark?","The end of slavery","The end of World War II","The signing of the Constitution","The first moon landing"]]}
+];
+const CL=['#1b2a4a','#a8262f','#2f4a73','#7a2a2f','#3d4f63','#6b4423'];
+const G=[['all','All 18'],['found','Foundations'],['branch','Three branches'],['rights','Rights'],['state','States'],['part','Taking part'],['unread','Not read yet']];
+const TABS=[['sum','Summary'],['words','Key words'],['how','How it works'],['why','Why it matters'],['quiz','Quiz']];
+const N=B.length,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const mix=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+// saved progress
+const KEY='uscivics-v1';let P={read:[],best:{},test:null};
+try{P={...P,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const has=i=>P.read.includes(i);
+// live state, kept through page updates
+let S={v:'learn',f:'all',q:'',cur:null,tab:'sum',quiz:null,deck:'all',cards:null,flip:false,test:null};
+const deal=(q,c)=>({q:q[0],a:q[1],o:mix(q.slice(1)),c});
+
+function top(){
+  const n=P.read.length;$('pcount').textContent=`${n} of ${N} chapters read`;$('pbar').style.width=n/N*100+'%';
+  $('cols').innerHTML=B.map((b,i)=>`<button class="col${has(i)?' done':''}" data-i="${i}" aria-label="Chapter ${i+1}: ${esc(b.t)}${has(i)?', read':''}"><b>${i+1}</b></button>`).join('');
+}
+const hay=b=>JSON.stringify([b.t,b.s,b.sum,b.big,b.words,b.how]).toLowerCase();
+function list(){
+  $('tools').innerHTML=G.map(([k,l])=>`<button class="tab" data-f="${k}" aria-pressed="${k===S.f}">${l}</button>`).join('');
+  const w=S.q.trim().toLowerCase();
+  const r=B.map((b,i)=>[b,i]).filter(([b,i])=>(S.f==='all'||(S.f==='unread'?!has(i):b.g===S.f))&&(!w||hay(b).includes(w)));
+  $('list').innerHTML=r.map(([b,i])=>`<button class="item" data-i="${i}"><span class="num" style="background:${CL[i%6]}">${i+1}</span><span><strong>${esc(b.t)}</strong><span class="meta">${esc(b.s)}</span>${has(i)?'<span class="chk">✓ Read</span>':''}${P.best[i]!=null?`<span class="chk">Quiz best: ${P.best[i]}/${b.q.length}</span>`:''}</span></button>`).join('')||'<p class="meta">No chapters match. Try another word or filter.</p>';
+}
+// one question, used by chapter quizzes and the practice test
+function ask(z,head,last){
+  const q=z.qs[z.n],a=z.ans;
+  return `<div class="qn">${head}</div><p class="qq">${esc(q.q)}</p><div class="qz">${q.o.map((o,k)=>`<button class="opt${a===null?'':o===q.a?' ok':k===a?' no':''}" data-k="${k}"${a===null?'':' disabled'}>${esc(o)}</button>`).join('')}</div>
+  <div class="fb" aria-live="polite">${a===null?'':q.o[a]===q.a?'✓ Correct!':'✗ The answer is: '+esc(q.a)}</div>${a===null?'':`<div class="row"><button class="btn main" data-go="next">${last?'See my score':'Next question ›'}</button></div>`}`;
+}
+function body(){
+  const b=B[S.cur];
+  if(S.tab==='words')return `<div class="sec who">${b.words.map(([w,x])=>`<div><b>${esc(w)}</b>${esc(x)}</div>`).join('')}</div>`;
+  if(S.tab==='how')return `<div class="sec"><h3>${esc(b.h)}</h3><div class="tl">${b.how.map(([l,n,x])=>`<div><b><span>${esc(l)}</span>${esc(n)}</b>${esc(x)}</div>`).join('')}</div></div>`;
+  if(S.tab==='why')return `<div class="sec"><p>${esc(b.why)}</p></div><div class="take">${esc(b.take)}</div>`;
+  if(S.tab==='quiz'){
+    if(!S.quiz)S.quiz={qs:mix(b.q).map(q=>deal(q,S.cur)),n:0,ok:0,ans:null};
+    const z=S.quiz,t=z.qs.length;
+    if(z.n>=t)return `<div class="sec score"><b>${z.ok} / ${t}</b><p style="margin-inline:auto">${z.ok===t?'Perfect score!':z.ok>=t-1?'Great job!':'Read the chapter again and try once more.'}</p><button class="btn main" data-go="retry">Try again</button></div>`;
+    return `<div class="sec">${ask(z,`Question ${z.n+1} of ${t} · ${z.ok} right so far`,z.n+1===t)}</div>`;
+  }
+  return `<div class="sec"><p>${esc(b.sum)}</p><h3>Big ideas</h3><div class="chips">${b.big.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div><div class="take">${esc(b.take)}</div>`;
+}
+function sheet(focus){
+  const i=S.cur,on=i!==null;$('sheet').classList.toggle('on',on);document.body.classList.toggle('lock',on);
+  if(!on){$('paper').innerHTML='';return}
+  $('paper').innerHTML=`<div class="cover" style="background:${CL[i%6]}"><button class="x" data-go="close" aria-label="Close">×</button><div>Chapter ${i+1} of ${N}</div><h2 id="stitle" tabindex="-1">${esc(B[i].t)}</h2><div>${esc(B[i].s)}</div></div>
+  <div class="stabs">${TABS.map(([k,l])=>`<button class="stab" data-t="${k}" aria-pressed="${k===S.tab}">${l}</button>`).join('')}</div><div id="tbody">${body()}</div>
+  <div class="acts"><button class="btn main" data-go="mark">${has(i)?'✓ Read · undo':'Mark as read'}</button><button class="btn" data-go="prev">‹ Previous</button><button class="btn" data-go="fwd">Next ›</button></div>`;
+  if(focus){$('paper').scrollTop=0;$('stitle').focus()}
+}
+let from=null;
+const hash=h=>{try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}};
+function open(i,tab){if(S.cur===null)from=document.activeElement;S.cur=(i+N)%N;S.tab=tab||'sum';S.quiz=null;sheet(true);hash('#chapter-'+(S.cur+1))}
+function close(){S.cur=null;S.quiz=null;sheet();hash(S.v==='learn'?'':'#'+S.v);if(from&&from.isConnected)from.focus({preventScroll:true})}
+// flash cards
+function cards(){
+  $('deck').innerHTML='<option value="all">All chapters</option>'+B.map((b,i)=>`<option value="${i}">${i+1}. ${esc(b.t)}</option>`).join('');$('deck').value=S.deck;
+  if(!S.cards){S.cards=mix(B.flatMap((b,i)=>S.deck==='all'||+S.deck===i?b.words.map(w=>[...w,i]):[]));S.total=S.cards.length;S.flip=false}
+  const c=S.cards[0];
+  $('fc').innerHTML=c?`<div class="qn">${S.cards.length} of ${S.total} cards left</div><button class="flash" data-go="flip" aria-live="polite">${S.flip?`<em>${esc(c[1])}</em><small>${esc(c[0])} · Chapter ${c[2]+1}</small>`:`<strong>${esc(c[0])}</strong><small>Tap to see the meaning</small>`}</button><div class="row"><button class="btn" data-go="again">Show me again</button><button class="btn main" data-go="got">I know it</button></div>`
+  :`<div class="score"><b>Done!</b><p>You know all ${S.total} cards in this deck.</p><button class="btn main" data-go="redeal">Shuffle and start over</button></div>`;
+}
+// practice test: ends at 12 right or 9 wrong, like the real one
+const over=z=>z.ok>=12||z.bad.length>=9;
+function test(){
+  const z=S.test;let h;
+  if(!z)h=`<h2 tabindex="-1">Practice test</h2><p>This works like the civics test for new citizens. You get up to 20 questions from all 18 chapters. Get 12 right and you pass. Miss 9 and the test ends.</p><p>The real test is spoken, with no choices to pick from, and draws on an official list of 128 questions. These questions are this app’s own.</p>${P.test?`<p class="chk">Tests passed: ${P.test.pass} of ${P.test.took}</p>`:''}<div class="row"><button class="btn main" data-go="start">Start the test</button></div><a class="link" style="display:inline-block;margin-top:10px" href="https://www.uscis.gov/citizenship/find-study-materials-and-resources/study-for-the-test">Official study guide from USCIS</a>`;
+  else if(z.done){const pass=z.ok>=12;h=`<div class="score"><h2 tabindex="-1">${pass?'You passed!':'Not yet'}</h2><b>${z.ok} right, ${z.bad.length} missed</b><p>${pass?'That would meet the mark for the civics test.':'Look over the ones you missed, then try again.'}</p><button class="btn main" data-go="start">Take another test</button>${z.bad.length?`<ul class="miss">${z.bad.map(q=>`<li>${esc(q.q)}<b>${esc(q.a)}</b><button class="link" data-i="${q.c}">Read chapter ${q.c+1}: ${esc(B[q.c].t)}</button></li>`).join('')}</ul>`:''}</div>`}
+  else h=ask(z,`Question ${z.n+1} of up to 20 · ${z.ok} right · ${z.bad.length} missed`,z.ans!==null&&over(z));
+  $('test').innerHTML=h;
+}
+function view(){
+  for(const v of ['learn','cards','test'])$('v-'+v).hidden=v!==S.v;
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===S.v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(S.v==='learn')list();if(S.v==='cards')cards();if(S.v==='test')test();
+}
+function answer(k){
+  const inSheet=S.cur!==null,z=inSheet?S.quiz:S.test;if(!z||z.ans!==null)return;
+  z.ans=k;const q=z.qs[z.n],ok=q.o[k]===q.a;if(ok)z.ok++;else if(!inSheet)z.bad.push(q);
+  paint(inSheet);
+}
+function paint(inSheet){const el=inSheet?$('tbody'):$('test');if(inSheet)el.innerHTML=body();else test();(el.querySelector('[data-go=next]')||el.querySelector('.opt')||el.querySelector('[data-go]'))?.focus({preventScroll:true})}
+const GO={
+  close,prev:()=>open(S.cur-1),fwd:()=>open(S.cur+1),
+  mark(){const i=S.cur;P.read=has(i)?P.read.filter(x=>x!==i):[...P.read,i];save();top();if(S.v==='learn')list();document.querySelector('[data-go=mark]').textContent=has(i)?'✓ Read · undo':'Mark as read'},
+  next(){
+    if(S.cur!==null){const z=S.quiz;z.n++;z.ans=null;if(z.n>=z.qs.length&&!(P.best[S.cur]>=z.ok)){P.best[S.cur]=z.ok;save();if(S.v==='learn')list()}paint(true)}
+    else{const z=S.test;if(over(z)){z.done=true;const t=P.test||{took:0,pass:0};P.test={took:t.took+1,pass:t.pass+(z.ok>=12?1:0)};save()}else{z.n++;z.ans=null}paint(false)}
+  },
+  retry(){S.quiz=null;paint(true)},
+  start(){S.test={qs:mix(B.flatMap((b,i)=>b.q.map(q=>[q,i]))).slice(0,20).map(([q,i])=>deal(q,i)),n:0,ok:0,bad:[],ans:null,done:false};paint(false)},
+  flip(){S.flip=!S.flip;cards();document.querySelector('.flash').focus()},
+  again(){S.cards.push(S.cards.shift());S.flip=false;cards()},
+  got(){S.cards.shift();S.flip=false;cards()},
+  redeal(){S.cards=null;cards()}
+};
+document.addEventListener('click',e=>{
+  if(e.target.id==='sheet')return close();
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.go)GO[d.go]();
+  else if(d.k)answer(+d.k);
+  else if(d.i)open(+d.i);
+  else if(d.t){S.tab=d.t;S.quiz=null;document.querySelectorAll('.stab').forEach(x=>x.setAttribute('aria-pressed',x===b));$('tbody').innerHTML=body()}
+  else if(d.f){S.f=d.f;list()}
+  else if(d.v){S.v=d.v;hash(S.v==='learn'?'':'#'+S.v);view();const n=document.querySelector('nav');if(n.getBoundingClientRect().top<1)n.nextElementSibling.nextElementSibling.scrollIntoView();}
+});
+document.addEventListener('keydown',e=>{
+  if(S.cur===null)return;
+  if(e.key==='Escape')close();
+  else if(e.key==='ArrowRight')GO.fwd();
+  else if(e.key==='ArrowLeft')GO.prev();
+  else if(e.key==='Tab'){const f=[...$('paper').querySelectorAll('button:not(:disabled)')],a=document.activeElement;if(e.shiftKey?a===f[0]||a.id==='stitle':a===f.at(-1)){e.preventDefault();(e.shiftKey?f.at(-1):f[0]).focus()}}
+});
+$('q').addEventListener('input',e=>{S.q=e.target.value;list()});
+$('deck').addEventListener('change',e=>{S.deck=e.target.value;S.cards=null;cards()});
+function route(){const h=location.hash.slice(1),m=h.match(/^chapter-(\d+)$/);if(m&&m[1]>=1&&m[1]<=N){if(S.cur!==m[1]-1)open(m[1]-1)}else if(h==='cards'||h==='test'){S.v=h;view()}}
+addEventListener('hashchange',route);
+function start(d){if(d&&d.v)S={...S,...d};$('q').value=S.q;top();view();if(S.cur!==null)sheet();else route()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
