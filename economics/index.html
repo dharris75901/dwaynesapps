@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic Economics in a Nutshell</title>
+<meta name="claude:search" content="A learning app on basic economics in 18 short chapters: scarcity, supply and demand, prices, competition, inflation, jobs, banks, the Fed, taxes, trade and personal money. Each chapter has a summary, key words, examples, why it matters and a quiz. It also has an egg market with sliders that move supply and demand, a savings growth calculator, flash cards and a 20-question test. Yolk yellow look with an egg carton that fills as you read.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17191c);--ink:light-dark(#22201a,#eeebe2);--soft:light-dark(#5d5a50,#b0ada3);
+--card:light-dark(#fff,#212429);--line:light-dark(#d9d6cc,#3b3f46);--yolk:light-dark(#f7c331,#dfaa22);--coal:#22201a;--red:#b92f18;--blue:#1d4f91;--hot:light-dark(#b92f18,#f7c331);--sup:light-dark(#b92f18,#ff8a70);--dem:light-dark(#1d4f91,#8bb8f5);--good:#2f6b3a;
+--slab:"Zilla Slab",Rockwell,Georgia,serif;--pad:max(5vw,16px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:var(--slab);margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--dem);outline-offset:2px}h2:focus{outline:0}
+.btn{min-height:46px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.main{background:var(--yolk);color:var(--coal);border-color:var(--yolk)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--yolk);color:var(--coal);padding:26px var(--pad) 28px}
+.top>*{max-width:1000px;margin-inline:auto}
+.top h1{font-size:clamp(34px,7.5vw,52px);line-height:1.02}
+.top p{margin-block:8px 16px}.top p span{display:block;max-width:58ch}
+.carton{background:#4f6a76;border-radius:18px;padding:10px;display:grid;grid-template-columns:repeat(9,1fr);gap:6px;box-shadow:0 8px 0 #3a505a}
+.cup{aspect-ratio:1/1.12;border:0;padding:0;border-radius:14px;background:radial-gradient(circle at 50% 58%,#2b3d45 0 52%,#5f7d8a 54%);display:grid;place-items:center;color:#fff;font:700 clamp(17px,2.4vw,24px)/1 var(--slab)}
+.cup b{display:grid;place-items:center;width:68%;height:82%}
+.cup.done b{background:radial-gradient(circle at 38% 30%,#fff 0,#fbeedd 35%,#e3bd92 100%);color:var(--coal);border-radius:50%/58% 58% 42% 42%;animation:lay .35s ease}
+.cup:hover{filter:brightness(1.12)}.cup:focus-visible{outline-color:var(--coal)}
+@keyframes lay{from{transform:translateY(-14px);opacity:0}}
+.top .cnt{font-weight:600;margin-top:20px}
+@media(max-width:640px){.carton{grid-template-columns:repeat(6,1fr)}}
+nav{background:var(--coal);color:#fff;position:sticky;top:0;z-index:3}
+nav div{max-width:1000px;margin:auto;display:flex;padding:0 4px}
+nav button{flex:1 1 auto;min-height:54px;border:0;border-bottom:4px solid transparent;background:none;font-weight:600;padding:0 4px}
+nav button[aria-current=page]{border-color:var(--yolk)}
+nav button:focus-visible{outline-offset:-4px;outline-color:var(--yolk)}
+</style>
+<header class="top">
+  <h1>Basic Economics in a Nutshell</h1>
+  <p><span>How money, prices, jobs and trade work, in 18 short chapters. Finish a chapter and an egg goes in the carton.</span></p>
+  <div class="carton" id="carton"></div>
+  <div class="cnt" id="pcount">0 of 18 chapters read</div>
+</header>
+<nav aria-label="Main"><div><button data-v="learn">Chapters</button><button data-v="lab">Try it</button><button data-v="cards">Flash cards</button><button data-v="test">Test</button></div></nav>
+<style>
+main{padding:22px var(--pad) 36px;max-width:1000px;margin:0 auto;min-height:60vh}
+[hidden]{display:none!important}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.tab[aria-pressed=true]{background:var(--yolk);color:var(--coal);border-color:var(--yolk)}
+#q{width:100%;min-height:46px;font-size:16px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);margin-bottom:16px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.item{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.num{flex:none;width:42px;height:52px;border-radius:50%/58% 58% 42% 42%;display:grid;place-items:center;color:#fff;font:700 19px var(--slab)}
+.item strong{display:block;font:700 20px/1.2 var(--slab)}
+.meta{font-size:15px;color:var(--soft);display:block}
+.chk{color:var(--hot);font-weight:600;font-size:15px;display:block}
+.more{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.more h2{font-size:25px;margin-bottom:6px}.more p{margin:0 0 8px}.more a{color:var(--hot);font-weight:600;display:block;padding:9px 0}.more ol{margin:0;padding-left:20px}.more li{margin-bottom:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,30px);max-width:760px;margin:0 auto 20px}
+.box h2{font-size:clamp(28px,5vw,36px);line-height:1.08;margin-bottom:8px}.box p{margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.row .btn{flex:1 1 140px}
+.pick{display:block;font-weight:600;margin-bottom:14px}.pick select{display:block;width:100%;min-height:46px;margin-top:4px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:16px}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.figs div{background:var(--yolk);color:var(--coal);border-radius:10px;padding:10px 14px;font-size:15px}
+.figs b{display:block;font:700 clamp(26px,7vw,38px)/1.1 var(--slab)}
+#graph{display:block;width:100%;height:auto;font:600 23px "Source Sans 3",sans-serif}
+.say{min-height:80px;font-size:18px}
+.sl{display:grid;grid-template-columns:1fr auto;font-weight:600;margin-top:12px}.sl output{font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:var(--blue)}.sl.s input{accent-color:var(--red)}
+.ck{display:flex;gap:10px;align-items:center;min-height:48px;font-weight:600}.ck input{width:22px;height:22px;accent-color:var(--blue)}
+.gb{margin:10px 0}.gb span{display:flex;justify-content:space-between;gap:10px}.gb i{display:block;height:20px;border-radius:4px;background:var(--blue);transition:width .2s}.gb.g i{background:var(--yolk)}.gb.r i{background:var(--red)}
+.flash{width:100%;min-height:230px;border-radius:14px;border:0;background:var(--yolk);color:var(--coal);padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}
+.flash strong{font:700 clamp(30px,7vw,42px)/1.1 var(--slab)}.flash em{font-style:normal;font-size:21px;line-height:1.4}.flash small{font-size:15px}
+.qn{font-size:15px;color:var(--soft)}
+.qq{font:600 23px/1.3 var(--slab);margin:6px 0 12px!important}
+.qz{display:grid;gap:8px}
+.opt{min-height:50px;text-align:left;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.opt:disabled{cursor:default}.opt.ok{background:var(--good);border-color:var(--good);color:#fff}.opt.no{background:var(--red);border-color:var(--red);color:#fff}
+.fb{min-height:28px;font-weight:600;margin-top:10px}
+.score{text-align:center}.score>b{display:block;font:700 54px/1.1 var(--slab);color:var(--hot);margin:8px 0}
+.miss{text-align:left;list-style:none;padding:0;margin:14px 0 0}.miss li{padding:12px 0;border-top:1px solid var(--line)}.miss b{display:block}
+.link{border:0;background:none;padding:8px 0;min-height:44px;color:var(--hot);font-weight:600;text-decoration:underline;text-align:left}
+footer{text-align:center;font-size:14px;color:var(--soft);padding:10px 16px 30px}
+</style>
+<main>
+<section id="v-learn">
+  <div class="tools" role="group" aria-label="Filter chapters" id="tools"></div>
+  <input type="search" id="q" placeholder="Search a word, such as tariff" aria-label="Search chapters">
+  <div class="list" id="list"></div>
+  <div class="more">
+    <div><h2>Today’s real numbers</h2><p>These change every month or so. Get them from the source.</p>
+      <a href="https://www.bls.gov/cpi/">Inflation (Bureau of Labor Statistics)</a><a href="https://www.bls.gov/cps/">Unemployment (Bureau of Labor Statistics)</a><a href="https://www.bea.gov/data/gdp/gross-domestic-product">GDP (Bureau of Economic Analysis)</a><a href="https://www.federalreserve.gov/monetarypolicy.htm">Interest rates (Federal Reserve)</a></div>
+    <div><h2>Add to your home screen</h2><ol><li><b>iPhone:</b> open the app’s link in Safari, tap Share, then Add to Home Screen.</li><li><b>Android:</b> open the link in Chrome, tap the three dots, then Add to Home screen.</li></ol></div>
+  </div>
+</section>
+<section id="v-lab" hidden>
+  <div class="box"><h2 tabindex="-1">The egg market</h2><p>Pick an event, or move the sliders, and watch the price of a dozen eggs find its new spot. The numbers are made up.</p>
+    <div class="tools" id="events" role="group" aria-label="Events"></div>
+    <svg id="graph" viewBox="0 0 640 400" role="img" aria-label="Supply and demand graph for eggs"></svg>
+    <div class="figs"><div><b id="mp"></b>price per dozen</div><div><b id="mq"></b>dozens sold a week</div></div>
+    <p class="say" id="msay" aria-live="polite"></p>
+    <label class="sl" for="sd">How much buyers want<output id="od"></output><input type="range" id="sd" min="-40" max="40" step="5"></label>
+    <label class="sl s" for="ss">How much farmers can supply<output id="os"></output><input type="range" id="ss" min="-40" max="40" step="5"></label>
+    <label class="ck" for="cap"><input type="checkbox" id="cap">Set the price by law instead</label>
+    <label class="sl" for="cp" id="cpl">Legal price<output id="oc"></output><input type="range" id="cp" min="1" max="5" step="0.25"></label>
+  </div>
+  <div class="box"><h2>Watch savings grow</h2><p>See what compound interest adds, and what inflation takes back.</p>
+    <div class="figs"><div><b id="gf"></b>balance at the end</div><div><b id="gr"></b>what it buys in today’s dollars</div></div>
+    <div id="gbars"></div>
+    <div id="gs"></div>
+    <p class="meta" style="margin-top:12px">This assumes the same rate every month. Real savings rates, investment returns and inflation go up and down, and investments can lose money.</p>
+  </div>
+</section>
+<section id="v-cards" hidden><div class="box"><h2 tabindex="-1">Flash cards</h2><label class="pick" for="deck">Deck<select id="deck"></select></label><div id="fc"></div></div></section>
+<section id="v-test" hidden><div class="box" id="test"></div></section>
+</main>
+<style>
+.sheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.paper{background:var(--card);width:min(720px,100%);max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;padding-bottom:24px;animation:up .25s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.cover{padding:22px;color:#fff;position:relative}
+.cover h2{font-size:clamp(29px,7vw,40px);line-height:1.05;padding-right:48px;margin:4px 0 6px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#0005;color:#fff;font-size:24px}
+.stabs{display:flex;gap:6px;overflow-x:auto;padding:12px 16px;position:sticky;top:0;background:var(--card);z-index:2;border-bottom:1px solid var(--line)}
+.stab{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.stab[aria-pressed=true]{background:var(--yolk);border-color:var(--yolk);color:var(--coal)}
+.sec{padding:16px 22px 0}.sec h3{margin:0 0 6px;font-size:20px;color:var(--hot)}.sec p{margin:0 0 10px;max-width:65ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid var(--line);border-radius:14px;padding:3px 10px;font-size:15px}
+.take{margin:16px 22px 0;padding:14px 16px;background:var(--yolk);color:var(--coal);border-radius:10px;font:600 20px/1.35 var(--slab)}
+.who div{border-bottom:1px solid var(--line);padding:10px 0}.who b{display:block;font:700 19px/1.4 var(--slab)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;padding:20px 22px 0}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="paper" id="paper"></div></div>
+<footer>© 2026 Dwayne Harris · Created by Dwayne Harris</footer>
+<script>
+{
+// Each chapter: t title, s subtitle, g group, sum, big ideas, take, words [term, meaning], h heading for examples, how [name, text], why, q [question, right, wrong, wrong, wrong]
+const B=[
+{t:"Scarcity and Choice",s:"What economics is about",g:"base",sum:"Economics is the study of how people use limited resources to meet unlimited wants. Time, money, land and materials all run out, so every person, business and government has to choose. That basic limit is called scarcity. Every society must answer three questions: what to make, how to make it, and who gets it.",
+big:["Scarcity","Needs and wants","Three basic questions","Incentives"],take:"You can have anything, but not everything.",
+words:[["Scarcity","There is never enough of everything to satisfy every want."],["Resources","The things used to make goods and services. Also called factors of production."],["Incentive","A reward or penalty that changes how people act."],["Goods","Things you can touch and buy, such as a truck or a loaf of bread."],["Services","Work done for you, such as a haircut or a brake job."],["Microeconomics","The study of single buyers, sellers and markets."],["Macroeconomics","The study of the whole economy: growth, jobs and inflation."]],
+h:"The four kinds of resources",how:[["Land","Everything from nature: soil, water, timber, oil."],["Labor","The work people do, with hands or mind."],["Capital","Tools, machines and buildings used to make other things. A welder’s torch is capital."],["Entrepreneurship","The person who takes the risk and puts the other three together."]],
+why:"Once you see that every choice uses up something limited, budgets, business plans and government debates all look like versions of the same problem.",
+q:[["What does scarcity mean?","Resources are limited but wants are not","Stores have run out of an item","Most people are living in poverty","Prices are rising every month"],["Which of these is capital, to an economist?","A tractor used on a farm","Rain that falls on a farm","A worker hired by a farm","The soil under a farm"],["What is an incentive?","Something that changes how people act","A tax paid on business property","A limit on how much you can buy","A loan made by the government"],["Which is a service?","An oil change","A motor","A wrench","A tire"],["What does macroeconomics study?","The whole economy","One family’s budget","A single company","The price of one good"]]},
+{t:"Opportunity Cost",s:"The price of the road not taken",g:"base",sum:"The real cost of any choice is what you give up to get it. Economists call the next best thing you passed up the opportunity cost. A free Saturday spent painting the house costs you a day of fishing. Wise choices compare the extra benefit of one more step with its extra cost, which is called thinking at the margin. Money already spent and gone should not decide what you do next.",
+big:["Trade-offs","Next best choice","Thinking at the margin","Sunk costs"],take:"Everything has a cost, even when nobody hands you a bill.",
+words:[["Trade-off","Giving up some of one thing to get more of another."],["Opportunity cost","The value of the next best choice you gave up."],["Marginal benefit","The extra gain from one more unit."],["Marginal cost","The extra cost of one more unit."],["Sunk cost","Money or time already spent that you can’t get back."]],
+h:"See it in real life",how:[["Going to college","The cost is tuition plus the pay you could have earned by working."],["Cash in a coffee can","It’s safe from the market, but you give up the interest it could earn."],["The old truck","The $2,000 you put in last year is sunk. Ask only whether the next repair is worth it."],["One more hour","Is the extra overtime pay worth more to you than supper with the family?"]],
+why:"Asking “What am I giving up?” before you say yes is one of the most useful habits in economics.",
+q:[["What is opportunity cost?","The next best choice you gave up","The sales tax on a purchase","The full price of an item","The cost of starting a business"],["You skip a $100 job to go fishing. What is the opportunity cost?","The $100 you didn’t earn","The fish you brought home","The gas you already bought","Nothing, since fishing is free"],["What is a sunk cost?","Money spent that you can’t get back","Money saved for an emergency","The cost of making one more unit","A price that has dropped"],["When should you do a little more of something?","When extra benefit beats extra cost","When you’ve already spent a lot on it","When everyone else is doing it","When the total cost is very low"],["Which is an opportunity cost of going to college full time?","Wages you could have earned","The groceries you’d buy anyway","The age of the college","A scholarship you received"]]},
+{t:"Economic Systems",s:"Who decides what gets made",g:"base",sum:"Societies answer the three basic questions in different ways. In a traditional economy, custom decides. In a command economy, the government decides. In a market economy, buyers and sellers decide through prices. Nearly every country today is a mix. The United States leans toward the market, with private property and free choice, plus government rules, public services and programs such as Social Security.",
+big:["Market economy","Command economy","Mixed economy","Private property"],take:"The big question is who decides: people trading freely, or officials planning for them.",
+words:[["Market economy","Buyers and sellers make most decisions through prices."],["Command economy","The government decides what is made and what it costs."],["Mixed economy","A blend of free markets and government action."],["Capitalism","A system where people privately own businesses and property and trade for profit."],["Socialism","A system where the public or the state owns or controls major industries."],["Invisible hand","Adam Smith’s idea that people seeking their own gain often end up helping others."]],
+h:"People to know",how:[["Adam Smith (1723–1790)","The Wealth of Nations, 1776. Argued that free trade and dividing up labor make nations rich."],["Karl Marx (1818–1883)","Argued that owners exploit workers and that capitalism would give way to common ownership."],["John Maynard Keynes (1883–1946)","Argued that government should spend more in deep slumps."],["Friedrich Hayek (1899–1992)","Argued that no planner can know as much as prices tell us."],["Milton Friedman (1912–2006)","Argued for free markets and steady growth in the money supply."]],
+why:"Many political arguments are really about where the line should sit between market and government. Knowing the terms helps you follow what each side is asking for.",
+q:[["Who makes most decisions in a market economy?","Buyers and sellers","Government planners","Village elders","The central bank"],["What kind of economy does the United States have?","Mixed, leaning toward the market","Pure command","Traditional","Pure market, with no rules"],["Who wrote The Wealth of Nations?","Adam Smith","Karl Marx","Milton Friedman","John Maynard Keynes"],["What is the “invisible hand”?","Self-interest often ends up helping others","Secret government control of prices","Theft that goes on inside a business","Taxes hidden in the price of goods"],["Who argued for more government spending in deep slumps?","John Maynard Keynes","Friedrich Hayek","Adam Smith","Milton Friedman"]]},
+{t:"Demand",s:"What buyers want",g:"market",sum:"Demand is how much of something people are willing and able to buy at each price. The law of demand says that when the price goes up, people buy less, and when it goes down, they buy more, if nothing else changes. Other things can shift demand at every price: income, tastes, the number of buyers, expectations, and the prices of related goods.",
+big:["Law of demand","Willing and able","Substitutes","Complements"],take:"When the price goes up, buyers buy less.",
+words:[["Demand","How much buyers will purchase at each price."],["Law of demand","As price rises, the quantity people buy falls, other things equal."],["Substitute","A good that can take another’s place, such as chicken for beef."],["Complement","A good used along with another, such as trucks and gasoline."],["Normal good","Something people buy more of as their income rises."],["Inferior good","Something people buy less of as their income rises, such as instant noodles."]],
+h:"What shifts demand",how:[["Income","A raise means more steak dinners and fewer cans of beans."],["Tastes","A food goes viral and everyone wants it."],["Related prices","Beef jumps in price, so more people buy chicken."],["Number of buyers","New families move into town and housing demand climbs."],["Expectations","A storm is coming, so shoppers clear out the bottled water."]],
+why:"Demand explains why stores run sales, why gas costs more in summer, and why a hot new product can sell out in hours.",
+q:[["What does the law of demand say?","Higher price, less bought","Higher price, more bought","Higher supply, higher price","Higher income, lower price"],["Beef gets expensive. What happens to demand for chicken?","It rises","It falls","It stays the same","It drops to zero"],["Which pair are complements?","Hot dogs and buns","Butter and margarine","Coffee and tea","Beef and chicken"],["Which would NOT shift the demand curve for eggs?","A change in the price of eggs","A rise in family income","A growing population","News that eggs are healthy"],["Demand means buyers are willing and also what?","Able to pay","Ready to wait","Asked to pay","Loyal to a brand"]]},
+{t:"Supply",s:"What sellers offer",g:"market",sum:"Supply is how much of something sellers are willing and able to sell at each price. The law of supply says that when the price goes up, sellers offer more, because there is more to earn. Other things can shift supply at every price: the cost of materials and labor, technology, weather, taxes and rules, and the number of sellers.",
+big:["Law of supply","Cost of production","Technology","Number of sellers"],take:"When the price goes up, sellers make more.",
+words:[["Supply","How much sellers will offer at each price."],["Law of supply","As price rises, the quantity sellers offer rises, other things equal."],["Input","Anything used to make a product, such as feed for hens or steel for trailers."],["Productivity","How much is made per hour of work."],["Subsidy","A government payment that lowers a producer’s cost."],["Supply shock","A sudden event that changes supply, such as a drought or a disease."]],
+h:"What shifts supply",how:[["Input costs","Feed gets cheaper, so farmers can afford more hens."],["Technology","A better machine cuts more parts in an hour."],["Nature","A freeze ruins the orange crop."],["Taxes and rules","A new fee raises costs, and a subsidy lowers them."],["Number of sellers","High profits draw in new businesses."]],
+why:"When you hear “supply chain problem” on the news, this is the chapter behind it. Less supply with the same demand means higher prices.",
+q:[["What does the law of supply say?","Higher price, more offered","Higher price, less offered","Lower cost, less offered","Lower price, more offered"],["A freeze ruins the orange crop. What happens?","Supply falls","Supply rises","Demand rises","Demand disappears"],["What does better technology usually do to supply?","Increases it","Decreases it","Leaves it the same","Makes it illegal"],["What is a subsidy?","A government payment to a producer","A tax on goods from other countries","A legal limit on prices","A loan between two banks"],["Which would cut the supply of bread?","Wheat gets more expensive","Bakers buy faster ovens","New bakeries open in town","Flour gets cheaper"]]},
+{t:"How Prices Are Set",s:"Supply meets demand",g:"market",sum:"Put buyers and sellers together and the price tends to settle where the amount people want equals the amount for sale. That point is called equilibrium. If the price is too high, goods pile up and sellers cut it. If it’s too low, shelves empty and the price climbs. Prices also carry news: a rising price tells buyers to use less and sellers to make more, with no one in charge.",
+big:["Equilibrium","Shortage","Surplus","Price signals"],take:"A price is a message. It tells everyone how scarce something is.",
+words:[["Equilibrium","The price where the amount wanted equals the amount for sale."],["Shortage","Buyers want more than sellers offer. The price is too low."],["Surplus","Sellers offer more than buyers want. The price is too high."],["Price ceiling","A legal maximum price, such as rent control."],["Price floor","A legal minimum price, such as the minimum wage."],["Market","Anywhere buyers and sellers meet, in person or online."]],
+h:"Four moves to know",how:[["Demand goes up","Price up, amount sold up. Think of flowers before Mother’s Day."],["Demand goes down","Price down, amount sold down. Think of Christmas trees on December 26."],["Supply goes up","Price down, amount sold up. Think of tomatoes in July."],["Supply goes down","Price up, amount sold down. Think of eggs when bird flu hits."]],
+why:"Tap “Try it” in the menu to move supply and demand yourself. Set a legal price below the market and watch a shortage appear.",
+q:[["What is equilibrium?","Where amount wanted equals amount for sale","Where sellers earn the most profit","Where the government sets the price","Where the price reaches zero"],["The price is set too low. What happens?","A shortage","A surplus","A recession","A monopoly"],["Demand rises and supply stays the same. What happens to price?","It goes up","It goes down","It stays the same","It becomes illegal"],["What is rent control an example of?","A price ceiling","A price floor","A subsidy","A tariff"],["Supply rises and demand stays the same. What happens?","Price falls and more is sold","Price rises and more is sold","Price falls and less is sold","Price rises and less is sold"]]},
+{t:"Elasticity",s:"How much people react",g:"market",sum:"Elasticity measures how strongly buyers or sellers react to a price change. If a small price change makes a big difference in how much people buy, demand is elastic. If people keep buying almost the same amount, demand is inelastic. Things you must have, with no good substitute, tend to be inelastic. Luxuries with many substitutes tend to be elastic.",
+big:["Elastic","Inelastic","Substitutes matter","Time matters"],take:"The more choices people have, the more a price increase drives them away.",
+words:[["Elastic demand","Buyers react a lot to a price change."],["Inelastic demand","Buyers react only a little to a price change."],["Necessity","Something people feel they must buy, so its demand tends to be inelastic."],["Luxury","Something people can easily skip, so its demand tends to be elastic."],["Total revenue","Price times the number sold."]],
+h:"Which is it?",how:[["Insulin: inelastic","Patients need it, and nothing else does the job."],["Gasoline: inelastic at first","You still have to get to work this week. Over years you can buy a car that uses less."],["One brand of cereal: elastic","A dozen others sit on the same shelf."],["Restaurant meals: elastic","You can always cook at home."]],
+why:"A business that raises prices on an elastic product can lose money. It’s also why governments often tax gas and tobacco: people keep buying, so the tax brings in steady money.",
+q:[["Demand is elastic when buyers do what?","React a lot to price changes","Ignore price changes","Always buy the same brand","Buy only on credit"],["Which has the most inelastic demand?","Insulin","Restaurant meals","Movie tickets","A brand of cereal"],["What makes demand more elastic?","Many close substitutes","Being a necessity","Having few sellers","Very little time to adjust"],["Demand is elastic and a store raises its price. What happens to total revenue?","It falls","It rises","It stays the same","It doubles"],["How does demand for gas change over a longer time?","It becomes more elastic","It becomes less elastic","It never changes","It drops to zero"]]},
+{t:"Business and Profit",s:"Why companies do what they do",g:"market",sum:"A business earns revenue by selling, and pays costs to make and sell its goods. What’s left is profit. Profit rewards people for taking risks and tells them where customers want more. A loss is a signal too: it says the resources could be better used somewhere else. Many costs stay the same however much you sell, so making more often lowers the cost of each unit.",
+big:["Revenue minus cost","Fixed and variable costs","Risk and reward","Division of labor"],take:"Profit is what’s left after everyone else has been paid.",
+words:[["Revenue","All the money a business takes in from sales."],["Profit","Revenue minus costs."],["Fixed cost","A cost that stays the same however much you make, such as rent."],["Variable cost","A cost that rises as you make more, such as materials."],["Economies of scale","The cost per unit falls as a business makes more."],["Entrepreneur","A person who starts a business and takes the risk."],["Break-even point","Where revenue exactly covers costs."]],
+h:"Example: a sign shop",how:[["Fixed costs: $600 a month","Shop rent and insurance, whether it sells signs or not."],["Variable cost: $20 a sign","Steel, gas and paint."],["Price: $50 a sign","Each one leaves $30 toward the fixed costs."],["Break-even: 20 signs","20 × $30 = $600. The 21st sign earns the first $30 of profit."]],
+why:"Whether you sell eggs at the gate or run a factory, the same arithmetic tells you if you’re making money or just staying busy.",
+q:[["What is profit?","Revenue minus costs","All the money from sales","Money borrowed to start up","The price of one unit"],["Which is a fixed cost?","Monthly shop rent","Steel for each sign","Paint for each sign","Shipping on each order"],["Fixed costs are $600 and each sale leaves $30. How many sales to break even?","20","18","30","60"],["What are economies of scale?","Cost per unit falls as you make more","Prices rise as you sell more","Small shops always win","Wages rise as profits fall"],["What does a loss tell a business?","Its resources may be better used elsewhere","It should always raise its prices","Its customers have no money","The government will step in"]]},
+{t:"Competition and Monopoly",s:"How many sellers are there?",g:"market",sum:"When many sellers compete, they have to keep prices down and quality up or lose customers. When only one seller exists, it’s a monopoly, and it can charge more and offer less. Most real markets fall somewhere between. Antitrust laws such as the Sherman Act of 1890 are meant to stop companies from fixing prices or crushing competition unfairly.",
+big:["Perfect competition","Monopoly","Oligopoly","Antitrust law"],take:"Competition does more for customers than good intentions do.",
+words:[["Competition","Sellers trying to win the same customers."],["Monopoly","One seller with no close substitute."],["Oligopoly","A few big sellers control most of the market."],["Monopolistic competition","Many sellers with slightly different products, such as restaurants."],["Barrier to entry","Anything that keeps new sellers out, such as huge startup costs or patents."],["Cartel","Sellers who agree to act together to raise prices. OPEC is the best known."],["Antitrust","Laws that protect competition."]],
+h:"Four market types",how:[["Perfect competition","Many sellers, same product. Wheat comes close."],["Monopolistic competition","Many sellers, each a bit different. Hair salons and restaurants."],["Oligopoly","A few large sellers. Airlines and cell phone carriers."],["Monopoly","One seller. Your local water utility, which is why it’s regulated."]],
+why:"When you wonder why one bill keeps climbing and another stays low, count the sellers. The answer is often right there.",
+q:[["What is a monopoly?","One seller with no close substitute","A few sellers sharing a market","Many sellers of the same product","A store that sells everything"],["What does competition usually do to prices?","Pushes them down","Pushes them up","Keeps them frozen","Makes them illegal"],["U.S. airlines are an example of what?","An oligopoly","A monopoly","Perfect competition","A command economy"],["What is the Sherman Act of 1890 about?","Protecting competition","Setting the minimum wage","Creating the income tax","Starting the Federal Reserve"],["Which is a barrier to entry?","Huge startup costs","Low prices on supplies","Plenty of customers","Easy-to-get licenses"]]},
+{t:"When Markets Fall Short",s:"Side effects and shared goods",g:"market",sum:"Free markets do many things well, but not everything. Sometimes a deal between two people hurts or helps a third, which is called an externality. Some goods, such as national defense, can’t be sold only to those who pay, so markets make too little of them. Sometimes one side knows far more than the other. Government can step in, though it can also get things wrong or make them worse.",
+big:["Externalities","Public goods","Unequal information","Government failure"],take:"Markets can fail, and so can governments. The fair question is which one does better on this problem.",
+words:[["Externality","A cost or benefit that lands on someone outside the deal."],["Public good","Something no one can be shut out of, and one person’s use doesn’t reduce another’s, such as national defense."],["Free rider","Someone who benefits without paying."],["Market failure","When a market on its own uses resources poorly."],["Government failure","When government action makes the result worse or costs more than it’s worth."],["Tragedy of the commons","A shared resource gets overused because no one owns it."]],
+h:"Examples",how:[["Harmful side effect","A factory dumps waste, and the town downstream pays for it."],["Helpful side effect","A beekeeper’s bees pollinate the neighbor’s orchard."],["Public good","A tornado siren warns everyone, whether they paid or not."],["Unequal information","A used car seller knows about the bad transmission and you don’t."],["Overused commons","With no limits, everyone keeps too many fish and the lake runs out."]],
+why:"This is where most arguments over regulation begin. Good answers weigh the size of the problem against the cost of the fix.",
+q:[["What is an externality?","A side effect on someone outside the deal","A price set in another country","A tax on foreign goods","A cost only the buyer pays"],["Which is a public good?","National defense","A movie ticket","A hamburger","A private school"],["What is a free rider?","Someone who benefits without paying","Someone who works without pay","A seller who gives samples","A shopper who uses coupons"],["Why might a shared lake be overfished?","No one owns it or limits the catch","The price of fish is too low","Fishing licenses cost too much","There are too many boat dealers"],["What is government failure?","When its action makes results worse","When an election ends in a tie","When a government runs out of cash","When a law is struck down in court"]]},
+{t:"GDP and the Business Cycle",s:"Measuring the whole economy",g:"nation",sum:"Gross domestic product, or GDP, is the total value of all final goods and services made in a country in a year. Real GDP takes out inflation so years can be compared fairly. The economy doesn’t grow in a straight line. It expands, peaks, shrinks and recovers, and a significant, broad drop that lasts more than a few months is a recession.",
+big:["Real GDP","Expansion","Recession","Growth"],take:"GDP tells you how much a country makes. It doesn’t tell you how well its people live.",
+words:[["GDP","The value of all final goods and services made in a country in a period."],["Real GDP","GDP adjusted for inflation."],["GDP per capita","GDP divided by the number of people."],["Recession","A significant drop in activity across the economy that lasts more than a few months."],["Depression","A very deep, long recession."],["Expansion","A period when the economy is growing."]],
+h:"What goes into GDP",how:[["Consumer spending","Groceries, haircuts, cars. By far the biggest part in the U.S., about two-thirds."],["Investment","Business equipment, buildings and new homes."],["Government purchases","Roads, schools, the military. Social Security checks don’t count, since nothing is made."],["Net exports","What we sell abroad minus what we buy from abroad."]],
+why:"In the Great Depression, real U.S. output fell by more than a quarter from 1929 to 1933. Numbers like GDP were developed soon after, so leaders could see what was happening.",
+q:[["What does GDP measure?","The value of final goods and services made","The total debt of the government","The money held by all the banks","The average pay of all workers"],["Why use real GDP?","It takes out inflation","It leaves out services","It counts only cash","It includes used goods"],["Which is the biggest part of U.S. GDP?","Consumer spending","Government purchases","Business investment","Net exports"],["What is a recession?","A broad drop that lasts months","A single bad day for stocks","A year of high inflation","A cut in the tax rate"],["Which counts in this year’s GDP?","A new house built this year","A used car sold this year","A Social Security check","Shares of stock you bought"]]},
+{t:"Jobs and Wages",s:"The market for work",g:"nation",sum:"Wages are a price too, set largely by the supply of workers and the demand for their skills. The unemployment rate counts people who have no job and are actively looking, as a share of the labor force. Some unemployment is normal, since people are always changing jobs. In the U.S. it reached about 25 percent in 1933, the worst on record.",
+big:["Labor force","Unemployment rate","Human capital","Minimum wage"],take:"Pay follows how much your work is worth to others and how many people can do it.",
+words:[["Labor force","Everyone who is working or actively looking for work."],["Unemployment rate","The share of the labor force without a job and looking."],["Human capital","The skills, training and experience a person has."],["Frictional unemployment","People between jobs or just starting to look."],["Structural unemployment","Workers’ skills or location no longer match the jobs available."],["Cyclical unemployment","Jobs lost because of a recession."],["Labor union","Workers who bargain together over pay and conditions."]],
+h:"The minimum wage debate",how:[["The case for raising it","It lifts pay for low-wage workers, who may have little bargaining power. It can also cut turnover and reliance on public aid."],["The case against","It’s a price floor on labor. Set too high, it can cost jobs or hours, especially for young and new workers, and raise prices."],["What studies find","Results vary. Much depends on how large the increase is and on local wages."]],
+why:"A skill that is hard to learn and in demand is the surest route to better pay. That’s why a good welder can out-earn many people with a degree.",
+q:[["Who counts as unemployed?","People without a job who are looking","Everyone who isn’t working","Retired people under 70","Full-time students"],["What is human capital?","Skills, training and experience","Money saved in the bank","The number of employees","Tools a worker owns"],["A robot replaces a factory job for good. What kind of unemployment is that?","Structural","Frictional","Cyclical","Seasonal"],["Jobs lost in a recession are what kind?","Cyclical","Structural","Frictional","Voluntary"],["Few people have a skill that many employers need. What happens to pay?","It tends to rise","It tends to fall","It stays the same","It is set by law"]]},
+{t:"Inflation",s:"Why a dollar buys less",g:"nation",sum:"Inflation is a general rise in prices over time, which means each dollar buys less. The best-known measure is the Consumer Price Index, which tracks the cost of a basket of things families buy. Too much money chasing too few goods is one cause, and rising costs are another. A little inflation is normal, and the Federal Reserve aims for 2 percent a year. In June 2022 it hit 9.1 percent, the highest in about 40 years.",
+big:["Purchasing power","Consumer Price Index","Causes of inflation","Real and nominal"],take:"What matters isn’t how many dollars you have. It’s what they’ll buy.",
+words:[["Inflation","A general rise in prices over time."],["Deflation","A general fall in prices."],["Purchasing power","How much your money can buy."],["Consumer Price Index","A measure of the cost of a basket of goods and services families buy."],["Nominal","In plain dollars, not adjusted for inflation."],["Real","Adjusted for inflation."],["Stagflation","High inflation and high unemployment at once, as in the 1970s."],["Hyperinflation","Inflation out of control, as in Germany in 1923."]],
+h:"Who gains, who loses",how:[["Savers lose","If inflation is above the interest you earn, your savings shrink in value."],["People on fixed incomes lose","The check stays the same while the grocery bill climbs. Social Security has a yearly adjustment to help."],["Borrowers with fixed rates can gain","They pay back the loan with dollars worth less."],["The rule of 72","Divide 72 by the rate. At 3 percent inflation, prices double in about 24 years."]],
+why:"A 3 percent raise in a year of 5 percent inflation is really a pay cut. Always compare the two.",
+q:[["What is inflation?","A general rise in prices","A rise in the price of one item","A drop in unemployment","A gain in the stock market"],["What does the CPI track?","The cost of a basket of consumer goods","The profits of the biggest companies","The number of new jobs each month","The value of the dollar in gold"],["You get a 3% raise and inflation is 5%. What happened to your buying power?","It fell","It rose","It stayed the same","It doubled"],["Prices double in about how many years at 3% inflation?","24","12","36","72"],["What yearly inflation rate does the Federal Reserve aim for?","2 percent","0 percent","5 percent","10 percent"]]},
+{t:"Money and Banks",s:"What money is and how it moves",g:"nation",sum:"Money does three jobs: it lets us trade without swapping goods, it measures value, and it stores value for later. Today’s dollar is fiat money, backed by law and trust, no longer by gold. Banks take in deposits and lend much of the money out, charging more interest than they pay. When a bank makes a loan, it adds to the money in the economy.",
+big:["Three jobs of money","Fiat money","Interest","Lending"],take:"Money works because we all trust that the next person will take it.",
+words:[["Barter","Trading goods directly, without money."],["Medium of exchange","Money’s job as the thing everyone accepts in trade."],["Fiat money","Money with value because of law and trust, with no gold behind it."],["Interest","The price of borrowing money, or the reward for lending it."],["Principal","The amount borrowed or saved, before interest."],["FDIC","The federal agency that insures bank deposits up to a set limit."],["Liquidity","How quickly something can be turned into cash."]],
+h:"A short history",how:[["Barter","A chicken for a sack of corn. It fails if the corn farmer doesn’t want a chicken."],["Coins","Gold and silver, valued almost everywhere and easy to carry."],["Paper","At first, a claim on gold held in a vault."],["1933 and 1971","The U.S. stopped exchanging dollars for gold, first for its own citizens, then for foreign governments."],["Today","Most money is numbers in bank computers, not cash."]],
+why:"Your bank isn’t just holding your money. It’s lending it to a neighbor for a house or a truck, which is why deposit insurance matters.",
+q:[["Which is NOT one of the three jobs of money?","Creating jobs","Storing value","Measuring value","Being used in trade"],["What is fiat money?","Money backed by law and trust","Money made of solid gold","Money printed by a private bank","Money used only in Europe"],["What is the main problem with barter?","Each side must want what the other has","Goods are always worth too much","It is against the law everywhere","It causes high inflation"],["How do banks earn much of their money?","Charging more interest than they pay","Printing new dollar bills","Selling government land","Collecting income tax"],["What does the FDIC do?","Insures bank deposits","Sets the minimum wage","Prints paper money","Collects tariffs"]]},
+{t:"The Federal Reserve",s:"The nation’s central bank",g:"nation",sum:"Congress created the Federal Reserve in 1913 after a string of bank panics. It has 12 regional banks and a Board of Governors in Washington. Congress gave it two main goals: stable prices and maximum employment. Its main tool is a short-term interest rate. Raising rates slows borrowing and cools inflation. Lowering them encourages borrowing and helps jobs, but can feed inflation.",
+big:["Monetary policy","Interest rates","Dual mandate","Lender of last resort"],take:"The Fed taps the brakes when prices run hot and the gas when jobs are scarce.",
+words:[["Federal Reserve","The central bank of the United States, called the Fed."],["Monetary policy","Steering the economy through interest rates and the money supply."],["Federal funds rate","The rate banks charge each other for overnight loans. The Fed sets a target for it."],["Dual mandate","The Fed’s two goals: stable prices and maximum employment."],["FOMC","The Fed committee that votes on interest rates, usually eight times a year."],["Lender of last resort","The Fed’s role of lending to sound banks in a panic."]],
+h:"How a rate increase reaches you",how:[["The Fed raises its rate","Banks pay more to borrow overnight."],["Banks raise theirs","Car loans, credit cards and business loans cost more. Mortgages often follow."],["People borrow less","Fewer houses, trucks and factories get bought or built."],["Demand cools","Sellers can’t raise prices as fast, and inflation slows. Some jobs may be lost along the way."]],
+why:"People disagree about the Fed. Supporters say independence keeps politics out of money. Critics say it has too much power and too little oversight, or that it has fueled inflation and bubbles.",
+q:[["When was the Federal Reserve created?","1913","1776","1933","1971"],["What are the Fed’s two main goals?","Stable prices and maximum employment","Low taxes and a balanced budget","A high stock market and cheap gas","Free trade and a strong military"],["Inflation is high. What does the Fed usually do?","Raise interest rates","Lower interest rates","Raise the income tax","Close the banks"],["What do lower interest rates encourage?","Borrowing and spending","Saving and waiting","Paying more in taxes","Importing less oil"],["Who sets the Fed’s target interest rate?","The FOMC","Congress","The president","The Supreme Court"]]},
+{t:"Taxes, Spending and Debt",s:"The government’s budget",g:"nation",sum:"Government raises money mainly through taxes and borrows the rest. In a year when it spends more than it takes in, it runs a deficit. The national debt is all the borrowing that hasn’t been paid back. Using taxes and spending to steer the economy is called fiscal policy, and it’s decided by Congress and the president, not the Fed.",
+big:["Fiscal policy","Deficit and debt","Types of taxes","Who bears the burden"],take:"A deficit is one year’s shortfall. The debt is the pile of all of them.",
+words:[["Fiscal policy","Using government taxes and spending to affect the economy."],["Deficit","When spending is more than revenue in a year."],["National debt","The total the federal government owes."],["Progressive tax","The rate rises with income, like the federal income tax."],["Regressive tax","It takes a larger share from people with less, as sales taxes often do."],["Marginal tax rate","The rate on your last dollar of income, not on all of it."],["Treasury bond","An IOU the government sells to borrow money."]],
+h:"Two ways to see it",how:[["Lower taxes, less spending","People and businesses use their own money better than government does. Lower rates reward work and investment, and debt burdens our grandchildren."],["More public spending","Roads, schools and safety nets help the whole economy, and people with more can pay more. Spending can soften a recession."],["Common ground","Most economists agree that debt can’t grow faster than the economy forever."],["Where the money goes","The largest federal costs include Social Security, health programs, defense and interest on the debt."]],
+why:"Here’s a common mix-up: moving into a higher tax bracket raises the rate only on the dollars above the line. By itself it won’t shrink your paycheck.",
+q:[["What is a budget deficit?","Spending more than revenue in a year","All the money the government owes","A tax on imported goods","A drop in the stock market"],["What is the national debt?","All past borrowing not yet paid back","This year’s shortfall alone","What families owe on credit cards","Taxes that people failed to pay"],["Who decides fiscal policy?","Congress and the president","The Federal Reserve","The Supreme Court","The biggest banks"],["You move into a higher tax bracket. What pays the higher rate?","Only the dollars above the line","Every dollar you earned","Only your savings","Your house and car"],["What kind of tax is the federal income tax?","Progressive","Regressive","Flat","Hidden"]]},
+{t:"Trade Between Nations",s:"Why countries buy and sell",g:"you",sum:"People and countries trade because both sides expect to gain. A nation does best by making what it gives up the least to make, and trading for the rest. That is comparative advantage, explained by David Ricardo in 1817. Trade lowers prices and widens choice, but the gains aren’t shared evenly, and some workers and towns lose out. A tariff is a tax on imports.",
+big:["Comparative advantage","Imports and exports","Tariffs","Winners and losers"],take:"Trade makes a country richer overall, but not every person in it.",
+words:[["Import","A good or service bought from another country."],["Export","A good or service sold to another country."],["Comparative advantage","Being able to make something at a lower opportunity cost than others."],["Tariff","A tax on imported goods, paid to the government by the importer."],["Quota","A limit on how much of a good may be imported."],["Trade deficit","Importing more than you export."],["Exchange rate","The price of one country’s money in another’s."]],
+h:"The tariff debate",how:[["The case for","They can protect jobs and key industries, guard national security, raise revenue and give leverage in trade talks."],["The case against","They raise prices for buyers and for companies that use imported parts, and other countries often strike back."],["What most economists say","Broad tariffs usually cost a country more than it gains. Many still see a case for some, such as for defense."],["Example: 1930","The Smoot-Hawley tariffs drew retaliation, and world trade shrank further in the Depression."]],
+why:"Look at the labels on your tools, shirts and phone. Trade is in nearly everything you own.",
+q:[["What is a tariff?","A tax on imports","A limit on exports","A foreign bank loan","A shipping company"],["What is comparative advantage?","A lower opportunity cost than others","Having more land than others","Selling at the highest price","Exporting more than you import"],["Who pays a tariff to the U.S. government?","The company importing the goods","The government of the other country","The ship’s captain and crew","The factory’s workers overseas"],["What is a trade deficit?","Importing more than you export","Exporting more than you import","Owing taxes on foreign income","Running out of foreign money"],["Why do people and nations trade?","Both sides expect to gain","The law requires it","One side always loses","It keeps prices high"]]},
+{t:"Your Own Money",s:"Economics at the kitchen table",g:"you",sum:"The same ideas run your household. You have limited income, so you make trade-offs, and a budget is how you choose on purpose. Compound interest pays you interest on your interest, which is a friend when you save and an enemy when you owe. Higher possible return nearly always comes with higher risk, and spreading your money around lowers it.",
+big:["Budgeting","Compound interest","Risk and return","Diversification"],take:"Compound interest works for savers and against borrowers. Try to be on the right side of it.",
+words:[["Budget","A plan for what comes in and what goes out."],["Compound interest","Interest earned on both your money and its past interest."],["APR","Annual percentage rate, the yearly cost of a loan."],["Stock","A share of ownership in a company."],["Bond","A loan you make to a company or government that pays you interest."],["Diversification","Spreading money over many investments to lower risk."],["Emergency fund","Savings kept handy for surprises. Three to six months of expenses is a common goal."],["Credit score","A number lenders use to judge how likely you are to repay."]],
+h:"Rules of thumb",how:[["Pay yourself first","Set savings aside before you spend."],["The rule of 72","72 divided by the rate gives the years to double. At 6 percent, that’s about 12 years."],["Watch high-rate debt","At 24 percent, an unpaid credit card balance doubles in about 3 years."],["If it sounds too good","A promise of high returns with no risk is a classic sign of a scam."]],
+why:"Proverbs 21:20 speaks of the wise storing up while the foolish spend all they have. Try the savings calculator under “Try it.” This chapter is general education, not advice for your own situation.",
+q:[["What is compound interest?","Interest earned on past interest too","Interest paid only one time","A fee for closing an account","A tax on your savings"],["At 6% a year, money doubles in about how long?","12 years","6 years","24 years","72 years"],["What is a stock?","A share of ownership in a company","A loan to the government","A type of savings account","An insurance policy"],["Why diversify?","To lower risk","To avoid all taxes","To guarantee a profit","To raise your APR"],["Someone promises high returns with no risk. What should you think?","It may be a scam","It’s a normal savings bond","It’s insured by the FDIC","It’s how stocks work"]]}
+];
+const CL=['#1d4f91','#b92f18','#4f6a76','#8a5a12','#5b3a6b','#22201a'];
+const G=[['all','All 18'],['base','The basics'],['market','Markets'],['nation','The nation'],['you','The world and you'],['unread','Not read yet']];
+const TABS=[['sum','Summary'],['words','Key words'],['how','Examples'],['why','Why it matters'],['quiz','Quiz']];
+const VIEWS=['learn','lab','cards','test'];
+const N=B.length,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const mix=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+// saved progress
+const KEY='economics-v1';let P={read:[],best:{},test:null};
+try{P={...P,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const has=i=>P.read.includes(i);
+// live state, kept through page updates
+let S={v:'learn',f:'all',q:'',cur:null,tab:'sum',quiz:null,deck:'all',cards:null,flip:false,test:null,
+  m:{d:0,s:0,cap:false,p:2,ev:''},g:{start:1000,add:100,rate:5,years:20,inf:3}};
+const deal=(q,c)=>({q:q[0],a:q[1],o:mix(q.slice(1)),c});
+
+function top(){
+  $('pcount').textContent=P.read.length===N?'All 18 chapters read. The carton is full!':`${P.read.length} of ${N} chapters read`;
+  $('carton').innerHTML=B.map((b,i)=>`<button class="cup${has(i)?' done':''}" data-i="${i}" aria-label="Chapter ${i+1}: ${esc(b.t)}${has(i)?', read':''}"><b>${i+1}</b></button>`).join('');
+}
+const hay=b=>JSON.stringify([b.t,b.s,b.sum,b.big,b.words,b.how]).toLowerCase();
+function list(){
+  $('tools').innerHTML=G.map(([k,l])=>`<button class="tab" data-f="${k}" aria-pressed="${k===S.f}">${l}</button>`).join('');
+  const w=S.q.trim().toLowerCase();
+  const r=B.map((b,i)=>[b,i]).filter(([b,i])=>(S.f==='all'||(S.f==='unread'?!has(i):b.g===S.f))&&(!w||hay(b).includes(w)));
+  $('list').innerHTML=r.map(([b,i])=>`<button class="item" data-i="${i}"><span class="num" style="background:${CL[i%6]}">${i+1}</span><span><strong>${esc(b.t)}</strong><span class="meta">${esc(b.s)}</span>${has(i)?'<span class="chk">✓ Read</span>':''}${P.best[i]!=null?`<span class="chk">Quiz best: ${P.best[i]}/${b.q.length}</span>`:''}</span></button>`).join('')||'<p class="meta">No chapters match. Try another word or filter.</p>';
+}
+// egg market: wanted = 100+d-20(p-3), offered = 100+s+20(p-3), in thousands of dozens
+const EV=[['flu','Bird flu hits',0,-30,'Many hens are lost, so farmers have fewer eggs to sell. Supply falls, the price climbs, and fewer eggs are sold.'],
+['feed','Feed gets cheaper',0,25,'Hens cost less to keep, so farmers raise more. Supply rises, the price drops, and more eggs are sold.'],
+['bake','Holiday baking',30,0,'Everyone wants eggs for pies and cookies. Demand rises, so both the price and the number sold go up.'],
+['fad','Egg-free diet fad',-25,0,'Shoppers lose interest in eggs. Demand falls, so both the price and the number sold go down.'],
+['','Back to normal',0,0,'The market is in balance. At $3.00, shoppers want exactly as many eggs as farmers bring.']];
+const usd=(n,c)=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:c,maximumFractionDigits:c});
+const word=n=>n===0?'Normal':n>0?'Up '+n+'%':'Down '+-n+'%';
+function market(){
+  const m=S.m,eq=3+(m.d-m.s)/40,p=m.cap?m.p:eq,want=100+m.d-20*(p-3),offer=100+m.s+20*(p-3),sold=Math.min(want,offer),gap=Math.round(want-offer);
+  const X=q=>50+q*2.85,Y=c=>360-c*56;
+  const dl=[[X(160+m.d),Y(0)],[X(40+m.d),Y(6)]],sl=[[X(40+m.s),Y(0)],[X(160+m.s),Y(6)]],ln=(a,c,w)=>`<path d="M${a[0]}L${a[1]}" stroke="${c}" stroke-width="${w||5}" stroke-linecap="round" fill="none"/>`;
+  const at=(a,t)=>[a[0][0]+(a[1][0]-a[0][0])*t,a[0][1]+(a[1][1]-a[0][1])*t],D=at(dl,.12),U=at(sl,.9);
+  let h=[0,1,2,3,4,5,6].map(c=>`<path d="M50 ${Y(c)}H620" stroke="var(--line)"/><text x="42" y="${Y(c)+8}" text-anchor="end" fill="var(--soft)">$${c}</text>`).join('');
+  h+=[50,100,150,200].map(q=>`<text x="${X(q)}" y="388" text-anchor="${q===200?'end':'middle'}" fill="var(--soft)">${q}k</text>`).join('');
+  if(m.d)h+=`<path d="M${X(160)} ${Y(0)}L${X(40)} ${Y(6)}" stroke="var(--dem)" stroke-width="2" stroke-dasharray="5 6" opacity=".6"/>`;
+  if(m.s)h+=`<path d="M${X(40)} ${Y(0)}L${X(160)} ${Y(6)}" stroke="var(--sup)" stroke-width="2" stroke-dasharray="5 6" opacity=".6"/>`;
+  h+=ln(dl,'var(--dem)')+ln(sl,'var(--sup)');
+  const lab=(x,y,t,c)=>`<text x="${Math.min(x+14,530)}" y="${y}" fill="${c}" font-size="28" font-weight="700" stroke="var(--card)" stroke-width="5" paint-order="stroke">${t}</text>`;
+  h+=lab(D[0],D[1]-6,'Demand','var(--dem)')+lab(U[0],U[1]+34,'Supply','var(--sup)');
+  if(m.cap){h+=`<path d="M50 ${Y(p)}H620" stroke="var(--ink)" stroke-width="2" stroke-dasharray="8 5"/>`;if(gap)h+=`<path d="M${X(want)} ${Y(p)}H${X(offer)}" stroke="var(--ink)" stroke-width="7"/>`}
+  else h+=`<path d="M50 ${Y(p)}H${X(sold)}V360" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 5" fill="none"/>`;
+  h+=`<ellipse cx="${X(sold)}" cy="${Y(p)}" rx="11" ry="14" fill="#f7c331" stroke="var(--ink)" stroke-width="3"/>`;
+  $('graph').innerHTML=h;
+  $('mp').textContent=usd(p,2);$('mq').textContent=Math.round(sold*1000).toLocaleString('en-US');
+  const ev=EV.find(e=>e[0]===m.ev&&e[2]===m.d&&e[3]===m.s);
+  let say;
+  if(m.cap)say=gap>0?`Shortage: shoppers want ${gap},000 more dozens than farmers bring. The legal price is below the market price of ${usd(eq,2)}, so shelves empty out.`:gap<0?`Surplus: farmers bring ${-gap},000 more dozens than shoppers want. The legal price is above the market price of ${usd(eq,2)}, so eggs pile up.`:'The legal price matches the market price, so nothing changes.';
+  else if(ev)say=ev[4];
+  else{const dp=eq-3,dq=(m.d+m.s)/2;say=`Compared with normal, the price is ${dp>0?'up '+usd(dp,2):dp<0?'down '+usd(-dp,2):'the same'} and the number sold is ${dq>0?'higher':dq<0?'lower':'the same'}.`}
+  $('msay').textContent=say;
+  $('events').innerHTML=EV.map(e=>`<button class="tab" data-e="${e[0]}" aria-pressed="${e===ev}">${e[1]}</button>`).join('');
+  $('sd').value=m.d;$('ss').value=m.s;$('cap').checked=m.cap;$('cp').value=m.p;$('od').textContent=word(m.d);$('os').textContent=word(m.s);$('oc').textContent=usd(m.p,2);$('cpl').hidden=!m.cap;
+}
+// savings growth, compounded monthly
+const GS=[['start','Starting amount',0,50000,500,v=>usd(v,0)],['add','Added each month',0,1000,25,v=>usd(v,0)],['rate','Yearly rate',0,12,.5,v=>v+'%'],['years','Years',1,40,1,v=>v],['inf','Yearly inflation',0,10,.5,v=>v+'%']];
+function growth(){
+  const g=S.g,r=g.rate/1200;let bal=g.start;for(let k=0;k<g.years*12;k++)bal=bal*(1+r)+g.add;
+  const put=g.start+g.add*12*g.years,real=bal/(1+g.inf/100)**g.years,w=v=>bal?v/bal*100:0;
+  $('gf').textContent=usd(bal,0);$('gr').textContent=usd(real,0);
+  $('gbars').innerHTML=[['','You put in',put],['g','Interest added',bal-put],['r','Buying power lost to inflation',bal-real]].map(([c,l,v])=>`<div class="gb ${c}"><span>${l}<b>${usd(Math.abs(v),0)}</b></span><i style="width:${w(v)}%"></i></div>`).join('');
+  GS.forEach(([k,,,,,f])=>{$('g-'+k).value=g[k];$('go-'+k).textContent=f(g[k])});
+}
+$('gs').innerHTML=GS.map(([k,l,a,b,s])=>`<label class="sl" for="g-${k}">${l}<output id="go-${k}"></output><input type="range" id="g-${k}" min="${a}" max="${b}" step="${s}"></label>`).join('');
+GS.forEach(([k])=>$('g-'+k).addEventListener('input',e=>{S.g[k]=+e.target.value;growth()}));
+$('sd').addEventListener('input',e=>{S.m.d=+e.target.value;market()});
+$('ss').addEventListener('input',e=>{S.m.s=+e.target.value;market()});
+$('cp').addEventListener('input',e=>{S.m.p=+e.target.value;market()});
+$('cap').addEventListener('change',e=>{S.m.cap=e.target.checked;market()});
+// one question, used by chapter quizzes and the test
+function ask(z,head,last){
+  const q=z.qs[z.n],a=z.ans;
+  return `<div class="qn">${head}</div><p class="qq">${esc(q.q)}</p><div class="qz">${q.o.map((o,k)=>`<button class="opt${a===null?'':o===q.a?' ok':k===a?' no':''}" data-k="${k}"${a===null?'':' disabled'}>${esc(o)}</button>`).join('')}</div>
+  <div class="fb" aria-live="polite">${a===null?'':q.o[a]===q.a?'✓ Correct!':'✗ The answer is: '+esc(q.a)}</div>${a===null?'':`<div class="row"><button class="btn main" data-go="next">${last?'See my score':'Next question ›'}</button></div>`}`;
+}
+const pairs=a=>`<div class="who">${a.map(([w,x])=>`<div><b>${esc(w)}</b>${esc(x)}</div>`).join('')}</div>`;
+function body(){
+  const b=B[S.cur];
+  if(S.tab==='words')return `<div class="sec">${pairs(b.words)}</div>`;
+  if(S.tab==='how')return `<div class="sec"><h3>${esc(b.h)}</h3>${pairs(b.how)}</div>`;
+  if(S.tab==='why')return `<div class="sec"><p>${esc(b.why)}</p></div><div class="take">${esc(b.take)}</div>`;
+  if(S.tab==='quiz'){
+    if(!S.quiz)S.quiz={qs:mix(b.q).map(q=>deal(q,S.cur)),n:0,ok:0,ans:null};
+    const z=S.quiz,t=z.qs.length;
+    if(z.n>=t)return `<div class="sec score"><b>${z.ok} / ${t}</b><p style="margin-inline:auto">${z.ok===t?'Perfect score!':z.ok>=t-1?'Great job!':'Read the chapter again and try once more.'}</p><button class="btn main" data-go="retry">Try again</button></div>`;
+    return `<div class="sec">${ask(z,`Question ${z.n+1} of ${t} · ${z.ok} right so far`,z.n+1===t)}</div>`;
+  }
+  return `<div class="sec"><p>${esc(b.sum)}</p><h3>Big ideas</h3><div class="chips">${b.big.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div><div class="take">${esc(b.take)}</div>`;
+}
+function sheet(focus){
+  const i=S.cur,on=i!==null;$('sheet').classList.toggle('on',on);document.body.classList.toggle('lock',on);
+  if(!on){$('paper').innerHTML='';return}
+  $('paper').innerHTML=`<div class="cover" style="background:${CL[i%6]}"><button class="x" data-go="close" aria-label="Close">×</button><div>Chapter ${i+1} of ${N}</div><h2 id="stitle" tabindex="-1">${esc(B[i].t)}</h2><div>${esc(B[i].s)}</div></div>
+  <div class="stabs">${TABS.map(([k,l])=>`<button class="stab" data-t="${k}" aria-pressed="${k===S.tab}">${l}</button>`).join('')}</div><div id="tbody">${body()}</div>
+  <div class="acts"><button class="btn main" data-go="mark">${has(i)?'✓ Read · undo':'Mark as read'}</button><button class="btn" data-go="prev">‹ Previous</button><button class="btn" data-go="fwd">Next ›</button></div>`;
+  if(focus){$('paper').scrollTop=0;$('stitle').focus()}
+}
+let from=null;
+const hash=h=>{try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}};
+function open(i){if(S.cur===null)from=document.activeElement;S.cur=(i+N)%N;S.tab='sum';S.quiz=null;sheet(true);hash('#chapter-'+(S.cur+1))}
+function close(){S.cur=null;S.quiz=null;sheet();hash(S.v==='learn'?'':'#'+S.v);if(from&&from.isConnected)from.focus({preventScroll:true})}
+function cards(){
+  $('deck').innerHTML='<option value="all">All chapters</option>'+B.map((b,i)=>`<option value="${i}">${i+1}. ${esc(b.t)}</option>`).join('');$('deck').value=S.deck;
+  if(!S.cards){S.cards=mix(B.flatMap((b,i)=>S.deck==='all'||+S.deck===i?b.words.map(w=>[...w,i]):[]));S.total=S.cards.length;S.flip=false}
+  const c=S.cards[0];
+  $('fc').innerHTML=c?`<div class="qn">${S.cards.length} of ${S.total} cards left</div><button class="flash" data-go="flip" aria-live="polite">${S.flip?`<em>${esc(c[1])}</em><small>${esc(c[0])} · Chapter ${c[2]+1}</small>`:`<strong>${esc(c[0])}</strong><small>Tap to see the meaning</small>`}</button><div class="row"><button class="btn" data-go="again">Show me again</button><button class="btn main" data-go="got">I know it</button></div>`
+  :`<div class="score"><b>Done!</b><p>You know all ${S.total} cards in this deck.</p><button class="btn main" data-go="redeal">Shuffle and start over</button></div>`;
+}
+function test(){
+  const z=S.test;let h;
+  if(!z)h=`<h2 tabindex="-1">20-question test</h2><p>Questions come from all 18 chapters and change each time. When you finish, you’ll see which chapters to go back to.</p>${P.test!=null?`<p class="chk">Your best: ${P.test} of 20</p>`:''}<div class="row"><button class="btn main" data-go="start">Start the test</button></div>`;
+  else if(z.done)h=`<div class="score"><h2 tabindex="-1">${z.ok>=18?'Outstanding!':z.ok>=14?'Well done!':'Keep at it'}</h2><b>${z.ok} of 20</b><p>${z.bad.length?'Here are the ones you missed.':'You didn’t miss a single one.'}</p><button class="btn main" data-go="start">Take another test</button>${z.bad.length?`<ul class="miss">${z.bad.map(q=>`<li>${esc(q.q)}<b>${esc(q.a)}</b><button class="link" data-i="${q.c}">Read chapter ${q.c+1}: ${esc(B[q.c].t)}</button></li>`).join('')}</ul>`:''}</div>`;
+  else h=ask(z,`Question ${z.n+1} of 20 · ${z.ok} right so far`,z.n===19);
+  $('test').innerHTML=h;
+}
+function view(){
+  for(const v of VIEWS)$('v-'+v).hidden=v!==S.v;
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===S.v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  ({learn:list,lab(){market();growth()},cards,test})[S.v]();
+}
+function paint(inSheet){const el=inSheet?$('tbody'):$('test');if(inSheet)el.innerHTML=body();else test();(el.querySelector('[data-go=next]')||el.querySelector('.opt')||el.querySelector('[data-go]'))?.focus({preventScroll:true})}
+function answer(k){
+  const inSheet=S.cur!==null,z=inSheet?S.quiz:S.test;if(!z||z.ans!==null)return;
+  z.ans=k;const q=z.qs[z.n];if(q.o[k]===q.a)z.ok++;else if(!inSheet)z.bad.push(q);
+  paint(inSheet);
+}
+const GO={
+  close,prev:()=>open(S.cur-1),fwd:()=>open(S.cur+1),
+  mark(){const i=S.cur;P.read=has(i)?P.read.filter(x=>x!==i):[...P.read,i];save();top();if(S.v==='learn')list();document.querySelector('[data-go=mark]').textContent=has(i)?'✓ Read · undo':'Mark as read'},
+  next(){
+    if(S.cur!==null){const z=S.quiz;z.n++;z.ans=null;if(z.n>=z.qs.length&&!(P.best[S.cur]>=z.ok)){P.best[S.cur]=z.ok;save();if(S.v==='learn')list()}paint(true)}
+    else{const z=S.test;if(z.n===19){z.done=true;P.test=Math.max(P.test||0,z.ok);save()}else{z.n++;z.ans=null}paint(false)}
+  },
+  retry(){S.quiz=null;paint(true)},
+  start(){S.test={qs:mix(B.flatMap((b,i)=>b.q.map(q=>[q,i]))).slice(0,20).map(([q,i])=>deal(q,i)),n:0,ok:0,bad:[],ans:null,done:false};paint(false)},
+  flip(){S.flip=!S.flip;cards();document.querySelector('.flash').focus()},
+  again(){S.cards.push(S.cards.shift());S.flip=false;cards()},
+  got(){S.cards.shift();S.flip=false;cards()},
+  redeal(){S.cards=null;cards()}
+};
+document.addEventListener('click',e=>{
+  if(e.target.id==='sheet')return close();
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.go)GO[d.go]();
+  else if(d.k)answer(+d.k);
+  else if(d.i)open(+d.i);
+  else if(d.e!==undefined){const v=EV.find(x=>x[0]===d.e);Object.assign(S.m,{d:v[2],s:v[3],ev:v[0],cap:false});market();document.querySelector(`[data-e="${d.e}"]`).focus()}
+  else if(d.t){S.tab=d.t;S.quiz=null;document.querySelectorAll('.stab').forEach(x=>x.setAttribute('aria-pressed',x===b));$('tbody').innerHTML=body()}
+  else if(d.f){S.f=d.f;list()}
+  else if(d.v){S.v=d.v;hash(S.v==='learn'?'':'#'+S.v);view();document.querySelector('.top').nextElementSibling.scrollIntoView();scrollTo(0,document.querySelector('.top').offsetHeight)}
+});
+document.addEventListener('keydown',e=>{
+  if(S.cur===null)return;
+  if(e.key==='Escape')close();
+  else if(e.key==='ArrowRight')GO.fwd();
+  else if(e.key==='ArrowLeft')GO.prev();
+  else if(e.key==='Tab'){const f=[...$('paper').querySelectorAll('button:not(:disabled)')],a=document.activeElement;if(e.shiftKey?a===f[0]||a.id==='stitle':a===f.at(-1)){e.preventDefault();(e.shiftKey?f.at(-1):f[0]).focus()}}
+});
+$('q').addEventListener('input',e=>{S.q=e.target.value;list()});
+$('deck').addEventListener('change',e=>{S.deck=e.target.value;S.cards=null;cards()});
+function route(){const h=location.hash.slice(1),m=h.match(/^chapter-(\d+)$/);if(m&&m[1]>=1&&m[1]<=N){if(S.cur!==m[1]-1)open(m[1]-1)}else if(VIEWS.includes(h)){S.v=h;view()}}
+addEventListener('hashchange',route);
+function start(d){if(d&&d.v)S={...S,...d};$('q').value=S.q;top();view();if(S.cur!==null)sheet();else route()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
