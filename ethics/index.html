@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethics in a Nutshell</title>
+<meta name="claude:search" content="A learning app on ethics in 18 short chapters: right and wrong, conscience, virtue, duty, results, natural law, Christian ethics, rights, honesty, work, medicine, war and technology. Each chapter has a summary, key words, examples, why it matters and a quiz. It also has eight classic dilemmas to answer, a checklist for a decision, flash cards and a 20-question test. Chalk blue look with a brick wall and plumb line that builds as you read.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14191f);--ink:light-dark(#1c2229,#e9edf1);--soft:light-dark(#56606b,#a9b3be);
+--card:light-dark(#fff,#1d242c);--line:light-dark(#cfd6dd,#39434e);--chalk:#1f5c99;--brick:#b0402a;--brass:#e8b84a;--hot:light-dark(#b0402a,#ff9d85);--good:#2b6b40;
+--head:"Archivo Narrow","Arial Narrow",Arial,sans-serif;--pad:max(5vw,16px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:var(--head);margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid light-dark(#1f5c99,#8fc2f5);outline-offset:2px}h2:focus{outline:0}
+.btn{min-height:46px;padding:0 18px;border-radius:5px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.main{background:var(--brick);color:#fff;border-color:var(--brick)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--chalk);color:#fff;padding:0 var(--pad)}
+.in{max-width:1000px;margin:auto;display:grid;grid-template-columns:1fr 54px;gap:14px}
+.txt{padding:26px 0 24px}
+.top h1{font-size:clamp(36px,8vw,52px);line-height:1.02}
+.top p{margin:8px 0 18px;max-width:56ch}
+.course{display:flex;gap:5px;margin-top:5px}
+.wall{display:flex;flex-direction:column-reverse}
+.bk{flex:2 1 0;height:46px;border:2px dashed #ffffff8c;border-radius:3px;background:none;color:#fff;font:700 19px/1 var(--head);padding:0}
+.bk.half{flex:1 1 0;border-color:#ffffff40}
+.bk.done{background:var(--brick);border:2px solid #cf6a52;animation:set .35s ease}
+.bk:hover{background-color:#ffffff24}.bk.done:hover{background:#c04c34}.bk:focus-visible{outline-color:#fff}
+@keyframes set{from{transform:translateY(-16px);opacity:0}}
+.cnt{font-weight:600;margin-top:12px}
+.plumb{position:relative;transform-origin:50% 0;padding-bottom:26px;display:flex;flex-direction:column;align-items:center}
+.plumb i{flex:1;width:2px;background:#fff}.plumb svg{width:38px;height:78px;flex:none}
+.plumb.sway{animation:sway 2.2s ease-out}
+@keyframes sway{0%{transform:rotate(0)}15%{transform:rotate(3deg)}35%{transform:rotate(-2.2deg)}55%{transform:rotate(1.4deg)}75%{transform:rotate(-.7deg)}100%{transform:rotate(0)}}
+nav{background:#1c2229;color:#fff;position:sticky;top:0;z-index:3}
+nav div{max-width:1000px;margin:auto;display:flex;padding:0 4px}
+nav button{flex:1 1 auto;min-height:54px;border:0;border-bottom:4px solid transparent;background:none;font-weight:600;padding:0 4px;font-size:16px}
+nav button[aria-current=page]{border-color:var(--brass)}
+nav button:focus-visible{outline-offset:-4px;outline-color:#fff}
+</style>
+<header class="top"><div class="in">
+  <div class="txt"><h1>Ethics in a Nutshell</h1>
+  <p>How to tell right from wrong, and what great thinkers said about it, in 18 short chapters. Finish a chapter and lay a brick.</p>
+  <div class="wall" id="wall"></div><div class="cnt" id="pcount">0 of 18 chapters read</div></div>
+  <div class="plumb" id="plumb" aria-hidden="true"><i></i><svg viewBox="0 0 38 78"><path d="M14 0h10v10H14z" fill="#b98a22"/><path d="M8 10h22l5 14v18L19 78 3 42V24z" fill="#e8b84a"/><path d="M8 10h7l-3 14v20l7 34L3 42V24z" fill="#f7d98c"/><path d="M3 24h32v5H3z" fill="#b98a22"/></svg></div>
+</div></header>
+<nav aria-label="Main"><div><button data-v="learn">Chapters</button><button data-v="lab">Dilemmas</button><button data-v="cards">Flash cards</button><button data-v="test">Test</button></div></nav>
+<style>
+main{padding:22px var(--pad) 36px;max-width:1000px;margin:0 auto;min-height:60vh}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{min-height:44px;padding:0 15px;border-radius:5px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.tab[aria-pressed=true]{background:var(--chalk);color:#fff;border-color:var(--chalk)}
+#q,#what{width:100%;min-height:46px;font-size:16px;padding:0 14px;border-radius:5px;border:1px solid var(--line);background:var(--card);margin-bottom:16px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.item{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px}
+.num{flex:none;width:52px;height:34px;border-radius:3px;display:grid;place-items:center;color:#fff;background:var(--chalk);font:700 19px var(--head)}
+.item.rd .num{background:var(--brick)}
+.item strong{display:block;font:700 21px/1.2 var(--head)}
+.meta{font-size:15px;color:var(--soft);display:block}
+.chk{color:var(--hot);font-weight:600;font-size:15px;display:block}
+.more{margin-top:34px;max-width:620px}.more h2{font-size:25px;margin-bottom:6px}.more ol{margin:0;padding-left:20px}.more li{margin-bottom:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:clamp(18px,4vw,30px);max-width:760px;margin:0 auto 20px}
+.box h2{font-size:clamp(28px,5vw,36px);line-height:1.08;margin-bottom:8px}.box h3{font-size:21px;margin:18px 0 4px}.box p{margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.row .btn{flex:1 1 140px}
+.pick{display:block;font-weight:600;margin-bottom:14px}.pick select{display:block;width:100%;min-height:46px;margin-top:4px;padding:0 10px;border-radius:5px;border:1px solid var(--line);background:var(--card);font-size:16px}
+.story{font-size:19px;line-height:1.5}
+.lens{border-top:1px solid var(--line);padding:12px 0}.lens b{font:700 20px/1.3 var(--head);display:block}.lens span{color:var(--hot);font-weight:600;font-size:15px;display:block}
+.twist{background:var(--chalk);color:#fff;border-radius:6px;padding:14px 16px;margin-top:8px}.twist b{font:700 20px/1.3 var(--head);display:block}
+.gb{margin:10px 0}.gb span{display:flex;justify-content:space-between;gap:10px}.gb i{display:block;height:18px;border-radius:3px;background:var(--brick);transition:width .2s}
+.ckq{border:0;border-top:1px solid var(--line);padding:12px 0;margin:0}.ckq legend{float:left;width:100%;font-weight:600;margin-bottom:8px}.ckq .tools{clear:both;margin:0}
+.flash{width:100%;min-height:230px;border-radius:6px;border:0;background:var(--chalk);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}
+.flash strong{font:700 clamp(30px,7vw,42px)/1.1 var(--head)}.flash em{font-style:normal;font-size:21px;line-height:1.4}.flash small{font-size:15px}
+.qn{font-size:15px;color:var(--soft)}
+.qq{font:600 24px/1.25 var(--head);margin:6px 0 12px!important}
+.qz{display:grid;gap:8px}
+.opt{min-height:50px;text-align:left;padding:10px 14px;border-radius:5px;border:1px solid var(--line);background:var(--card)}
+.opt:disabled{cursor:default}.opt.ok{background:var(--good);border-color:var(--good);color:#fff}.opt.no{background:var(--brick);border-color:var(--brick);color:#fff}.opt.mine{background:var(--chalk);border-color:var(--chalk);color:#fff}
+.fb{min-height:28px;font-weight:600;margin-top:10px}
+.score{text-align:center}.score>b{display:block;font:700 54px/1.1 var(--head);color:var(--hot);margin:8px 0}
+.miss{text-align:left;list-style:none;padding:0;margin:14px 0 0}.miss li{padding:12px 0;border-top:1px solid var(--line)}.miss b{display:block}
+.link{border:0;background:none;padding:8px 0;min-height:44px;color:var(--hot);font-weight:600;text-decoration:underline;text-align:left}
+footer{text-align:center;font-size:14px;color:var(--soft);padding:10px 16px 30px}
+</style>
+<main>
+<section id="v-learn">
+  <div class="tools" role="group" aria-label="Filter chapters" id="tools"></div>
+  <input type="search" id="q" placeholder="Search a word, such as conscience" aria-label="Search chapters">
+  <div class="list" id="list"></div>
+  <div class="more"><h2>Add to your home screen</h2><ol><li><b>iPhone:</b> open the app’s link in Safari, tap Share, then Add to Home Screen.</li><li><b>Android:</b> open the link in Chrome, tap the three dots, then Add to Home screen.</li></ol></div>
+</section>
+<section id="v-lab" hidden>
+  <div class="box"><h2 tabindex="-1">What would you do?</h2><p>Pick an answer first. Then see how four ways of thinking would weigh it.</p><label class="pick" for="dsel">Dilemma<select id="dsel"></select></label><div id="dil"></div></div>
+  <div class="box" id="lean"></div>
+  <div class="box"><h2>Check a decision of your own</h2><p>Eight questions to ask before you act. Nothing you type or tap here is saved.</p>
+    <label class="pick" for="what" style="margin:0 0 4px">What are you thinking of doing?</label><input type="text" id="what" autocomplete="off" placeholder="Such as: sell the truck as is">
+    <div id="checks"></div><div id="verdict" class="twist" aria-live="polite"></div><div class="row"><button class="btn" data-go="clear">Start over</button></div></div>
+</section>
+<section id="v-cards" hidden><div class="box"><h2 tabindex="-1">Flash cards</h2><label class="pick" for="deck">Deck<select id="deck"></select></label><div id="fc"></div></div></section>
+<section id="v-test" hidden><div class="box" id="test"></div></section>
+</main>
+<style>
+.sheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.paper{background:var(--card);width:min(720px,100%);max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:10px 10px 0 0;padding-bottom:24px;animation:up .25s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.cover{padding:22px;color:#fff;background:var(--chalk);position:relative}
+.cover h2{font-size:clamp(30px,7vw,40px);line-height:1.05;padding-right:48px;margin:4px 0 6px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:5px;border:0;background:#0005;color:#fff;font-size:24px}
+.stabs{display:flex;gap:6px;overflow-x:auto;padding:12px 16px;position:sticky;top:0;background:var(--card);z-index:2;border-bottom:1px solid var(--line)}
+.stabs .tab{flex:none}
+.sec{padding:16px 22px 0}.sec h3{margin:0 0 6px;font-size:21px;color:var(--hot)}.sec p{margin:0 0 10px;max-width:65ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid var(--line);border-radius:4px;padding:3px 10px;font-size:15px}
+.take{margin:16px 22px 0;padding:14px 16px;background:var(--brick);color:#fff;border-radius:5px;font:600 21px/1.3 var(--head)}
+.who div{border-bottom:1px solid var(--line);padding:10px 0}.who b{display:block;font:700 20px/1.4 var(--head)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;padding:20px 22px 0}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="paper" id="paper"></div></div>
+<footer>© 2026 Dwayne Harris · Created by Dwayne Harris</footer>
+<script>
+{
+// Each chapter: t title, s subtitle, g group, sum, big ideas, take, words [term, meaning], h heading for examples, how [name, text], why, q [question, right, wrong, wrong, wrong]
+const B=[
+{t:"What Is Ethics?",s:"The study of right and wrong",g:"base",sum:"Ethics is the careful study of how we ought to live: what is right, what is good, and what kind of people we should be. Science tells us what is. Ethics asks what ought to be. It isn’t the same as law, custom or feelings, though it touches all three. Something can be legal and still wrong, or popular and still wrong.",
+big:["Is and ought","Law and morality","Three branches","Giving reasons"],take:"Ethics starts when you ask “Should I?” and not just “Can I?”",
+words:[["Ethics","The careful study of right and wrong and how we ought to live."],["Morals","The beliefs about right and wrong that a person or group actually holds."],["Normative ethics","Asks which rules, results or traits make actions right."],["Applied ethics","Uses ethics on real questions, such as medicine or business."],["Metaethics","Asks what right and wrong are and whether they are real."],["Etiquette","Rules of good manners. Breaking them is rude but not always wrong."]],
+h:"Not the same as ethics",how:[["Law","Slavery was once legal in much of the United States. Legal did not make it right."],["Custom","“We’ve always done it this way” explains a habit but doesn’t justify it."],["Feelings","You can feel guilty over nothing, or feel fine after doing wrong."],["Success","A cheat who wins has still cheated."]],
+why:"We make moral choices every day, usually in a hurry. Thinking them through ahead of time means you aren’t starting from scratch when the pressure is on.",
+q:[["What does ethics study?","How we ought to live","How laws get passed","How people behave in groups","How customs spread"],["Which question is an ethical one?","Should I tell her the truth?","How fast does the truck go?","How many people voted?","When was the law passed?"],["What does metaethics ask?","Whether right and wrong are real","How doctors should treat patients","Which fork to use at dinner","What the law allows"],["Which is an example of applied ethics?","Whether a doctor may lie to a patient","Whether moral truth exists at all","What the word “good” means","How moral words are used in speech"],["Something is legal. What does that prove about its morality?","Nothing by itself","That it is right","That it is wrong","That most people do it"]]},
+{t:"Is Right and Wrong Real?",s:"Truth, culture or opinion",g:"base",sum:"Some say moral truths are real, the same for everyone, like the truths of math. Others say morality depends on each culture, or is only personal feeling. Relativists point to how much customs differ. Critics answer that disagreement doesn’t prove there’s no truth, and that if culture decides, no one could ever say a culture was wrong. Many believers ground moral truth in the character of God.",
+big:["Objectivism","Cultural relativism","Subjectivism","Divine command"],take:"People disagreeing about an answer doesn’t prove there isn’t one.",
+words:[["Moral objectivism","The view that some moral truths hold for everyone, whatever they think."],["Cultural relativism","The view that right and wrong depend on the culture."],["Subjectivism","The view that moral claims only express personal attitudes."],["Moral nihilism","The view that nothing is really right or wrong."],["Divine command theory","The view that right and wrong come from God’s commands."],["Moral absolutism","The view that some acts are always wrong, with no exceptions."]],
+h:"Arguments to know",how:[["The reformer problem","If culture decides what’s right, then those who fought slavery were wrong by definition. Few people can accept that."],["The case for relativism","It warns us not to mistake our own habits for eternal law, and to be humble about other ways of life."],["Plato’s question","In the Euthyphro, Socrates asks whether a thing is good because the gods love it, or loved because it is good."],["A common Christian reply","Neither. Goodness is God’s own nature, so His commands are not random and there is no standard above Him."],["C.S. Lewis","In Mere Christianity he argued that when we quarrel, we all appeal to a standard we expect the other person to know."]],
+why:"Every argument about justice rests on this one. If there’s no real right and wrong, “that’s unfair” means little more than “I don’t like it.”",
+q:[["What does cultural relativism say?","Right and wrong depend on the culture","Right and wrong are the same everywhere","Nothing is ever right or wrong","God decides what is right"],["What does a moral objectivist believe?","Some moral truths hold for everyone","Every culture is equally right","Morals are personal taste","Only laws can be true"],["What is the “reformer problem” for relativism?","It makes reformers wrong by definition","It says reformers are always right","It has no word for reform","It makes every law fair"],["Which dialogue asks whether things are good because the gods love them?","The Euthyphro","The Republic","The Leviathan","The Confessions"],["Two people disagree about a moral question. What does that prove?","Not that there is no answer","That both are right","That neither is thinking","That morals are only feelings"]]},
+{t:"Conscience and Motives",s:"The voice inside, and how to train it",g:"base",sum:"Conscience is the inner sense that tells you when you’ve done wrong or are about to. Most traditions say to listen to it, but also that it can be mistaken, dulled or overactive. So it has to be trained, by truth, good company and practice. Motives matter too. Two people can do the same good deed, one from love and one for applause.",
+big:["A trained conscience","Guilt and shame","Motive","Moral growth"],take:"Follow your conscience, but keep checking it against something truer than itself.",
+words:[["Conscience","The inner sense that judges your own actions right or wrong."],["Motive","The reason someone does something."],["Guilt","The sense that you did something wrong."],["Shame","The sense that something is wrong with you, or that others see you that way."],["Empathy","Feeling or understanding what another person feels."],["Moral development","How a person’s moral reasoning grows with age."],["Altruism","Acting for another’s good without looking for gain."]],
+h:"Ideas about conscience",how:[["Paul in Romans 2:15","He describes God’s law written on the heart, with conscience bearing witness."],["Thomas Aquinas","Taught that you should follow conscience, and that you have a duty to inform it well."],["Lawrence Kohlberg","A psychologist who said children start with avoiding punishment, move to pleasing others and keeping rules, and may grow into acting on principle."],["Huckleberry Finn","His conscience says to turn in Jim, a runaway slave. He helps him anyway. The conscience he’d been taught was wrong."]],
+why:"A smoke alarm that never goes off and one that never stops are both broken. So is a conscience like that, and both can be repaired.",
+q:[["What is conscience?","An inner sense that judges your actions","A list of laws you must obey","The fear of being caught","The opinion of your neighbors"],["Can a conscience be mistaken?","Yes, so it needs training","No, it is always right","Only in children","Only when the law disagrees"],["What does Huckleberry Finn show about conscience?","It can be taught wrongly","It always follows the law","It only bothers adults","It is the same as courage"],["What did Lawrence Kohlberg study?","How moral reasoning grows","How laws are written","How crowds behave","How markets set prices"],["What is a motive?","The reason behind an action","The result of an action","The rule against an action","The cost of an action"]]},
+{t:"Freedom and Responsibility",s:"When are we to blame?",g:"base",sum:"We praise and blame people because we think they could have chosen otherwise. Aristotle said we are responsible for what we do willingly and knowingly, and less so when forced or honestly unaware. Philosophers debate whether choice is truly free if every event has a cause. In daily life we still hold one another responsible, and weigh what a person knew, meant and could control.",
+big:["Free will","Determinism","Excuses and justifications","Omissions"],take:"You are responsible for what you choose, and often for what you choose to ignore.",
+words:[["Free will","The power to make real choices."],["Determinism","The view that every event, even a choice, is fixed by earlier causes."],["Compatibilism","The view that free will and determinism can both be true."],["Culpable","Deserving blame."],["Negligence","Failing to take the care a reasonable person would."],["Omission","A failure to act."],["Coercion","Forcing someone by threat or power."]],
+h:"Weighing blame",how:[["Forced","A teller who hands over cash at gunpoint isn’t to blame."],["Honestly unaware","You serve a dish with nuts, and the guest never mentioned an allergy."],["Should have known","You never asked, though the invitation said she had allergies. That’s negligence."],["Did nothing","You watched a child wander toward the road and said nothing."],["Moral luck","Two men drive drunk. One gets home and one kills someone. The choice was the same, so is the guilt?"]],
+why:"This is the difference between an excuse and an explanation. A hard childhood may explain a choice and soften our judgment without making the choice right.",
+q:[["When did Aristotle say we are most responsible?","When we act willingly and knowingly","When we act and get caught","When others tell us to act","When the result turns out badly"],["What does determinism claim?","Every event is fixed by earlier causes","Every choice is random","Only good choices are free","People never do wrong"],["Free will and determinism can both be true. What is that view called?","Compatibilism","Relativism","Nihilism","Absolutism"],["What is an omission?","A failure to act","A forced act","A broken promise","An unlucky result"],["You harm someone because you didn’t take reasonable care. What is that?","Negligence","Coercion","Altruism","Determinism"]]},
+{t:"Virtue Ethics",s:"Aristotle: be a good person",g:"theory",sum:"Virtue ethics asks first what kind of person to be, and only then what to do. Aristotle taught that virtues are good habits, built by practice the way a craftsman learns a trade. Each virtue sits between two vices, one of too much and one of too little. Courage lies between cowardice and recklessness. The goal is a full and flourishing human life.",
+big:["Character","Habit","The golden mean","Flourishing"],take:"You become honest by telling the truth, one time after another.",
+words:[["Virtue","A steady habit of acting and feeling well, such as courage or patience."],["Vice","A bad habit of character, such as greed."],["Golden mean","The right point between too much and too little."],["Eudaimonia","Aristotle’s word for flourishing or living well."],["Practical wisdom","Knowing the right thing to do in a particular case."],["Cardinal virtues","Prudence, justice, courage and temperance."],["Temperance","Self-control over desires."]],
+h:"Between two vices",how:[["Courage","Between cowardice and recklessness."],["Generosity","Between stinginess and wasting it all."],["Proper pride","Between putting yourself down and arrogance."],["Good temper","Between never caring and flying off the handle."],["The weak spot","Critics say it’s less clear about what to do when good people disagree, or when two virtues pull apart."]],
+why:"Nobody rises to an occasion they never practiced for. Small daily choices set the character that shows up in a big one.",
+q:[["What does virtue ethics ask first?","What kind of person should I be?","What rule applies here?","What brings the most pleasure?","What does the law say?"],["How did Aristotle say we gain virtue?","By practice and habit","By being born with it","By reading about it","By avoiding other people"],["Courage lies between cowardice and what?","Recklessness","Honesty","Patience","Pride"],["Which list is the cardinal virtues?","Prudence, justice, courage, temperance","Faith, hope, love, joy","Honesty, thrift, loyalty, charm","Wealth, health, honor, power"],["What does eudaimonia mean?","Flourishing","Duty","Punishment","Pleasure"]]},
+{t:"Duty and Rules",s:"Kant: do what’s right, whatever the cost",g:"theory",sum:"Immanuel Kant (1724–1804) said an act is right when it’s done from duty, following a rule you could want everyone to follow. If everyone lied when it suited them, no one would believe anyone, so lying fails the test. He also said never to treat people merely as tools for your own ends. Good results can’t make a wrong act right.",
+big:["Categorical imperative","Universal rules","Respect for persons","Duty over results"],take:"Before you act, ask: what if everybody did this?",
+words:[["Deontology","Ethics based on duties and rules, not results."],["Categorical imperative","Kant’s supreme rule, binding on everyone, no matter what they want."],["Universalizable","Able to be a rule for everyone without defeating itself."],["Good will","The will to do right because it is right. Kant called it the only thing good without limit."],["Dignity","A worth beyond price that every person has."],["Prima facie duty","W.D. Ross’s term for a duty that holds unless a stronger one outweighs it."]],
+h:"The two tests",how:[["Could everyone do it?","I borrow money, planning never to repay. If everyone did that, no one would lend. It fails."],["Am I using someone?","Tricking a buyer about a cracked frame treats him as a wallet, not a person."],["The hard case","Kant argued you shouldn’t lie even to a murderer asking where your friend is. Many people think that shows rules need room."],["Ross’s fix","W.D. Ross, in 1930, said we have several real duties, such as keeping promises and preventing harm, and must judge which weighs more."]],
+why:"Duty protects the one against the many. It says there are things you may not do to a person even if the crowd would be better off.",
+q:[["What makes an act right, according to Kant?","It follows a rule everyone could follow","It makes the most people happy","It is what the ruler commands","It pays off in the long run"],["What does deontology focus on?","Duties and rules","Results","Feelings","Customs"],["Kant said never to treat people merely as what?","A means to an end","A member of a group","A danger to others","A friend or an enemy"],["Why does a lying promise fail Kant’s test?","If all did it, promises would mean nothing","It usually gets discovered in the end","It makes the liar feel unhappy","It breaks a law in most countries"],["Who said we have several duties and must weigh them?","W.D. Ross","Jeremy Bentham","Thomas Hobbes","Aristotle"]]},
+{t:"Results and Happiness",s:"Bentham and Mill: the greatest good",g:"theory",sum:"Utilitarianism says the right act is the one that brings the most happiness and the least suffering, with everyone counted equally. Jeremy Bentham (1748–1832) wanted to add up pleasures and pains. John Stuart Mill (1806–1873) said some pleasures are higher than others. It’s practical and fair-minded, but critics say it could excuse hurting a few to please many.",
+big:["Greatest happiness","Everyone counts equally","Act and rule versions","Ends and means"],take:"Good intentions aren’t enough. Look at what your choice does to people.",
+words:[["Consequentialism","The view that results alone make acts right or wrong."],["Utilitarianism","The right act brings the most well-being for everyone affected."],["Utility","Happiness or well-being."],["Act utilitarianism","Judge each act by its own results."],["Rule utilitarianism","Follow the rules that bring the best results over time."],["Impartiality","Counting each person’s good the same, your own included."],["Hedonism","The view that pleasure is the only thing good in itself."]],
+h:"Strengths and trouble",how:[["Where it shines","Deciding where to put one ambulance, or which road repair saves the most lives."],["The scapegoat problem","If jailing an innocent man would calm a riot, simple utilitarianism seems to say do it. Most of us say never."],["The rule reply","A rule of jailing the innocent would destroy trust in the courts, so it brings bad results in the long run."],["The prediction problem","We often can’t know how things will turn out."],["How much is enough?","Peter Singer argued in 1972 that we should give far more to the poor than nearly any of us do."]],
+why:"Budgets, safety rules and public health all use this kind of thinking. It helps to know both its power and where it needs a fence.",
+q:[["What makes an act right, to a utilitarian?","It brings the most well-being overall","It follows God’s command","It shows good character","It keeps a contract"],["Who said some pleasures are higher than others?","John Stuart Mill","Jeremy Bentham","Immanuel Kant","Thomas Aquinas"],["What is the scapegoat problem?","It might excuse punishing the innocent","It can’t explain why pain is bad","It favors the rich over the poor","It never lets anyone be punished"],["What does rule utilitarianism follow?","Rules with the best results over time","Rules handed down by tradition","Rules that have no purpose","Rules chosen by the strongest"],["How does a utilitarian count your own happiness?","The same as anyone else’s","More than a stranger’s","Not at all","Only after your family’s"]]},
+{t:"Natural Law",s:"Aquinas: morality built into our nature",g:"theory",sum:"Natural law says right and wrong are built into human nature and can be known by reason, even by those who never read Scripture. Thomas Aquinas (1225–1274) joined Aristotle’s thought with Christian faith. He taught that we naturally seek goods such as life, family, knowledge, friendship and God, and that acting against them is wrong. A law that goes against natural law is not a just law.",
+big:["Reason","Basic human goods","Just and unjust laws","Double effect"],take:"Do good and avoid evil. Aquinas said everything else in morality grows from that.",
+words:[["Natural law","Moral truth built into human nature and known by reason."],["Eternal law","In Aquinas, God’s wise plan for all creation."],["Human law","Laws people make, which should fit natural law."],["Double effect","The rule for when an act with a good and a bad effect may be allowed."],["Intention","What you are aiming at in an act."],["Proportionality","The good must be weighty enough to justify the harm."]],
+h:"Double effect, step by step",how:[["The act itself is not wrong","Giving strong medicine for pain is a good act."],["You intend only the good","You aim to ease the pain. You don’t aim at the side effect."],["The bad isn’t the means","The relief comes from the medicine, not from the harm."],["The reason is serious enough","You wouldn’t run a grave risk for a small ache."],["A famous use","In his Letter from Birmingham Jail in 1963, Martin Luther King Jr. cited Augustine and Aquinas to say that an unjust law is no real law."]],
+why:"The Declaration of Independence speaks of “the Laws of Nature and of Nature’s God.” Natural law thinking stands behind much of our talk of rights.",
+q:[["How is natural law known?","By human reason","Only by reading Scripture","By majority vote","By strong feelings"],["Who is most tied to natural law?","Thomas Aquinas","Jeremy Bentham","Immanuel Kant","John Rawls"],["What did Aquinas say is the first rule?","Do good and avoid evil","Seek the most pleasure","Obey every ruler","Harm no animal"],["In double effect, the harm may be what?","Foreseen but not intended","Intended but kept small","Used as the means to the good","Hidden from others"],["Who cited Aquinas on unjust laws in 1963?","Martin Luther King Jr.","John F. Kennedy","C.S. Lewis","Peter Singer"]]},
+{t:"Christian Ethics",s:"Love God, love your neighbor",g:"theory",sum:"Christian ethics begins with God’s character and His commands. Jesus summed up the law as loving God with all you have and loving your neighbor as yourself (Matthew 22:37–40). The Ten Commandments give duties, the Sermon on the Mount goes deeper to the heart, and the fruit of the Spirit describes character. Obedience is seen as a response to grace, not a way to earn it.",
+big:["Two great commands","Heart and action","Image of God","Grace and forgiveness"],take:"The question isn’t only “Who is my neighbor?” It’s “Am I being one?”",
+words:[["Agape","The New Testament’s Greek word for self-giving love."],["Golden Rule","Treat others as you want to be treated (Matthew 7:12)."],["Ten Commandments","God’s commands through Moses, in Exodus 20 and Deuteronomy 5."],["Sermon on the Mount","Jesus’ teaching in Matthew 5 to 7."],["Image of God","The belief that every person bears God’s likeness and so has great worth (Genesis 1:27)."],["Theological virtues","Faith, hope and love (1 Corinthians 13:13)."],["Repentance","Turning away from sin and back to God."]],
+h:"Passages to know",how:[["Micah 6:8","What God requires: do justice, love mercy, and walk humbly with Him."],["Luke 10:25–37","The Good Samaritan. The neighbor turns out to be the one who shows mercy."],["Matthew 5:43–48","Love your enemies and pray for those who persecute you."],["Galatians 5:22–23","The fruit of the Spirit: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness and self-control."],["Where Christians differ","They share these roots but reach different answers on war, wealth, and how the Old Testament law applies today."]],
+why:"Christian teaching shaped hospitals, charity and the idea that every person has equal worth. It joins the other approaches here: it has duties, it cares about outcomes for the neighbor, and it aims at character.",
+q:[["What two commands did Jesus say sum up the law?","Love God and love your neighbor","Keep the Sabbath and pay the tithe","Fast often and pray in private","Honor parents and obey rulers"],["Where is the Sermon on the Mount?","Matthew 5 to 7","Exodus 20","Romans 8 to 10","Luke 1 to 3"],["What does agape mean?","Self-giving love","Strict obedience","Deep wisdom","Holy fear"],["In the Good Samaritan, who proves to be the neighbor?","The one who shows mercy","The one who lives closest","The priest on the road","The keeper of the inn"],["What does Micah 6:8 call for?","Justice, mercy and humility","Faith, hope and love","Prayer, fasting and giving","Courage, wisdom and strength"]]},
+{t:"Rights and Fairness",s:"The social contract",g:"theory",sum:"Social contract thinkers say moral and political rules are ones reasonable people would agree to live under. Thomas Hobbes said that without them life would be a war of all against all. John Locke said we have natural rights to life, liberty and property that governments must protect. John Rawls asked what rules we’d choose if we didn’t know who we would turn out to be.",
+big:["Social contract","Natural rights","Veil of ignorance","Kinds of justice"],take:"A fair rule is one you’d accept before you knew which side of it you’d land on.",
+words:[["Social contract","The idea that rules rest on an agreement among people."],["Natural rights","Rights people have by nature, not as a gift from government."],["Negative right","A right to be left alone, such as free speech."],["Positive right","A right to be given something, such as a lawyer at trial."],["Veil of ignorance","Rawls’s test: choose rules without knowing your own place in society."],["Distributive justice","Fairness in how goods and burdens are shared."],["Procedural justice","Fairness in how decisions are made."]],
+h:"Thinkers to know",how:[["Thomas Hobbes, Leviathan (1651)","People give up some freedom to a strong ruler in exchange for safety."],["John Locke, Two Treatises (1689)","Government exists to protect rights, and people may replace one that doesn’t."],["John Rawls, A Theory of Justice (1971)","Inequalities are fair only if they also help those who have least."],["Robert Nozick, a reply (1974)","If people got what they have fairly, taking it to even things out is unjust."],["The cake rule","One child cuts and the other picks first."]],
+why:"Much of our politics is an argument between ideas like Rawls’s and Nozick’s. Knowing both helps you state the other side fairly.",
+q:[["What is the veil of ignorance?","Choosing rules without knowing your place","Hiding the rules from the public","Letting the least informed decide","Keeping a secret for a friend"],["Who said we have natural rights to life, liberty and property?","John Locke","Thomas Hobbes","John Rawls","Jeremy Bentham"],["What did Hobbes think life would be without government?","A war of all against all","A peaceful garden","A fair marketplace","Much like life today"],["Which is a negative right?","Free speech","A lawyer at trial","A free education","A pension"],["Who argued against taking fairly earned wealth to even things out?","Robert Nozick","John Rawls","Aristotle","Peter Singer"]]},
+{t:"Other Voices",s:"Care ethics and world traditions",g:"theory",sum:"People everywhere have thought hard about how to live. Confucius taught respect, humaneness and right conduct in family and society. Judaism and Islam ground ethics in God’s law, justice and mercy. Buddhism aims to end suffering through compassion. Hindu teaching speaks of dharma, or duty. Modern care ethics says morality begins in relationships, not abstract rules. They differ deeply, yet versions of the Golden Rule appear in most.",
+big:["Care ethics","Confucian duty","Dharma","The Golden Rule"],take:"Learning how others reason about right and wrong sharpens your own thinking.",
+words:[["Care ethics","The view that morality grows from caring relationships and real needs."],["Ren","Confucius’s word for humaneness or goodness toward others."],["Filial piety","Respect and care for parents and elders."],["Dharma","In Hindu thought, one’s duty and the right order of things. Buddhists use it for the Buddha’s teaching."],["Karma","The belief that deeds bring matching results, in this life or a later one."],["Zakat","Required giving to the needy, one of the Five Pillars of Islam."],["Tzedakah","The Jewish duty of giving, tied to the word for justice."]],
+h:"Versions of the Golden Rule",how:[["Jesus (Matthew 7:12)","Do to others what you would have them do to you."],["Leviticus 19:18","Love your neighbor as yourself. It’s part of the Torah and is quoted by Jesus."],["Hillel, Jewish teacher","What is hateful to you, don’t do to another."],["Confucius","Don’t put on others what you don’t want for yourself."],["Islam","A saying of Muhammad: none of you truly believes until he wants for his brother what he wants for himself."],["Carol Gilligan (1982)","In a Different Voice, she argued that moral theory had overlooked care and relationships."]],
+why:"You’ll work beside and live near people shaped by these traditions. Knowing where they start makes for better conversations, and better disagreements.",
+q:[["Where does care ethics say morality begins?","In relationships and real needs","In abstract universal rules","In adding up pleasures","In a contract among strangers"],["What is ren, in Confucius’s teaching?","Humaneness toward others","Obedience to the army","Freedom from desire","The law of the state"],["What is zakat?","Required giving to the needy in Islam","A Jewish day of rest","A Hindu word for duty","A Buddhist form of prayer"],["Who wrote In a Different Voice?","Carol Gilligan","Philippa Foot","Hannah Arendt","Lawrence Kohlberg"],["What does filial piety mean?","Respect for parents and elders","Loyalty to a business","Love of learning","Giving to strangers"]]},
+{t:"Truth, Promises and Loyalty",s:"Being someone others can count on",g:"life",sum:"Trust is what lets families, friendships and business work, and lies spend it. A lie is saying what you believe is false in order to deceive. You can also deceive with true words, by leaving out what matters. Promises create a duty that wasn’t there before. Loyalty is a virtue too, but not when it means covering up a wrong.",
+big:["Lying and deceiving","White lies","Keeping promises","Loyalty and its limits"],take:"If you’d be upset to have it left out, don’t leave it out.",
+words:[["Lie","A statement you believe is false, made to deceive."],["Deception","Causing someone to believe what’s false, with or without words."],["White lie","A small lie told to be kind or to avoid awkwardness."],["Lie of omission","Deceiving by leaving out something important."],["Integrity","Being the same person in private as in public."],["Confidentiality","Keeping private what was shared in trust."],["Gossip","Passing along private or unkind talk about someone who isn’t there."]],
+h:"Everyday cases",how:[["The dress","“Do you like it?” Some say a kind fib is harmless. Others say find something true and kind to say."],["The used truck","It’s true that “it runs great today.” It’s deceptive if you know the transmission is slipping."],["The secret","A friend tells you something in confidence. Keep it, unless someone is in danger."],["The hard promise","You promised to help your brother move, and then a fishing invitation comes. You help him move."],["The loyal friend","A real friend tells you when you’re wrong, and won’t lie to the police for you."]],
+why:"Trust is built slowly and lost in an afternoon. People who tell the truth in small things get believed in big ones.",
+q:[["What makes a statement a lie?","You believe it’s false and mean to deceive","It turns out later to be mistaken","It hurts someone’s feelings","It leaves out a small detail"],["You sell a truck and hide a known bad transmission. What is that?","A lie of omission","A white lie","An honest mistake","A kept confidence"],["What does integrity mean?","Being the same in private and public","Never changing your opinion","Keeping every secret you hear","Winning the trust of a crowd"],["When is it right to break a confidence?","When someone is in danger","When the story is interesting","When you’re angry with them","When enough time has passed"],["What does a promise create?","A new duty","A legal contract","A secret","A debt of money"]]},
+{t:"Work and Money",s:"Honest dealing on the job",g:"life",sum:"Work is full of moral choices: an honest day’s work, fair prices, safe products, credit where it’s due. Some hold that a company’s job is to make a profit within the law and basic honesty. Others say it also owes something to workers, customers and the town. A conflict of interest arises when your own gain could sway a duty you owe someone else.",
+big:["Shareholders and stakeholders","Conflict of interest","Whistleblowing","Stewardship"],take:"Reputation is what the customer sees. Character is how you build the part he’ll never see.",
+words:[["Conflict of interest","When private gain could sway your duty to someone else."],["Stakeholder","Anyone affected by what a business does."],["Shareholder","A part owner of a company."],["Whistleblower","Someone who reports wrongdoing inside an organization."],["Embezzlement","Stealing money you were trusted to handle."],["Bribe","A gift meant to buy an unfair favor."],["Fiduciary duty","A duty to act in someone else’s best interest, as a trustee must."],["Stewardship","Caring well for what has been entrusted to you."]],
+h:"Cases and ideas",how:[["The Challenger, 1986","Engineer Roger Boisjoly and others warned that cold could make the O-ring seals fail. They were overruled, and seven astronauts died."],["The Tylenol recall, 1982","After someone poisoned bottles in stores, Johnson & Johnson pulled about 31 million of them off the shelves."],["Two views of business","Milton Friedman argued in 1970 that a company’s duty is to its owners, within the rules. R. Edward Freeman argued in 1984 for weighing all stakeholders."],["Hidden welds","Nobody will see the back side. Do you do it right anyway?"],["Small thefts","Padding hours, taking supplies, loafing on the clock."]],
+why:"Proverbs 11:1 says dishonest scales disgust the Lord and an accurate weight pleases Him. People have been tempted to shave the measure for as long as there have been scales.",
+q:[["What is a conflict of interest?","When private gain could sway a duty","When two workers can’t get along","When a customer wants a refund","When two companies compete"],["Who is a stakeholder?","Anyone affected by the business","Only the people who own stock","Only the top managers","Only the paying customers"],["What did Roger Boisjoly warn about?","Seals failing in the cold","Poisoned medicine bottles","Unsafe car gas tanks","False financial reports"],["What did Milton Friedman say a company’s duty is?","Serve its owners within the rules","Put the town ahead of profit","Pay everyone the same wage","Give half its profit away"],["What is a whistleblower?","Someone who reports wrongdoing inside","Someone who leaves for better pay","A boss who runs a strict shop","A buyer who files a lawsuit"]]},
+{t:"Why Good People Do Wrong",s:"Pressure, excuses and drift",g:"life",sum:"Most wrongdoing isn’t done by monsters. Ordinary people go along with authority, follow the crowd, act in a hurry, or slide a little at a time. Then we explain it to ourselves. Paul described the struggle in Romans 7: doing the very thing he hates. Knowing these patterns is a defense, because the pressure is weaker once you can name it.",
+big:["Obedience","The bystander effect","Rationalizing","The slippery slope"],take:"Decide where the line is before you’re standing on it.",
+words:[["Rationalization","A false but good-sounding excuse for what we wanted to do."],["Bystander effect","People are less likely to help when others are around."],["Conformity","Going along with the group."],["Akrasia","The Greek word for weakness of will: knowing better and doing it anyway."],["Hypocrisy","Claiming standards you don’t keep."],["Moral disengagement","Switching off your conscience, such as by blaming orders."],["Banality of evil","Hannah Arendt’s phrase for terrible evil done by ordinary, unthinking people."]],
+h:"What studies found",how:[["Obedience, 1961","In Stanley Milgram’s best-known version, 65 percent of people gave what they thought were the strongest electric shocks because a man in a lab coat said to go on."],["Hurry, 1973","Seminary students on their way to give a talk passed a slumped man. Of those told they were late, only about 1 in 10 stopped to help."],["Familiar excuses","“Everybody does it.” “Nobody got hurt.” “I was told to.” “Just this once.” “They had it coming.”"],["What helps","Slow down, name it out loud, find one ally, and ask someone who will tell you the truth."]],
+why:"In an emergency, don’t shout “Somebody help!” Point to one person: “You in the red shirt, call 911.” That breaks the bystander effect.",
+q:[["What is the bystander effect?","We help less when others are around","We help more when others are watching","We blame the person who was hurt","We copy whoever is in charge"],["What did Stanley Milgram study?","Obedience to authority","How children learn to share","Lying in business deals","The effect of being in a hurry"],["What is a rationalization?","A good-sounding excuse for a wrong","A careful argument for the truth","A plan to divide things fairly","A public apology"],["In the seminary study, what kept students from helping?","Being in a hurry","Being afraid of the man","Not knowing first aid","Being paid not to stop"],["Whose phrase is “the banality of evil”?","Hannah Arendt","Immanuel Kant","Stanley Milgram","Augustine"]]},
+{t:"Medicine and Life",s:"Hard choices at the bedside",g:"hard",sum:"Medical ethics often uses four principles: respect the patient’s choices, do good, do no harm, and be fair. They were laid out by Tom Beauchamp and James Childress in 1979. Usually they agree. They pull apart when a patient refuses care, when there isn’t enough to go around, or at the beginning and end of life.",
+big:["Four principles","Informed consent","Beginning of life","End of life"],take:"Before anyone decides for a patient, they should ask what the patient wants.",
+words:[["Autonomy","A person’s right to make choices about his or her own life."],["Beneficence","Doing good for the patient."],["Nonmaleficence","Doing no harm."],["Informed consent","Agreeing to care after being told the facts and risks."],["Triage","Deciding who gets treated first when not everyone can be."],["Advance directive","A document that states your wishes for care if you can’t speak."],["Sanctity of life","The belief that human life is sacred and has worth at every stage."]],
+h:"Cases and debates",how:[["Tuskegee, 1932–1972","The U.S. Public Health Service studied Black men with syphilis without telling them the truth or giving them the known cure. It led to strict rules on consent."],["Refusing care","An adult who understands the risks may refuse treatment, even if the doctor disagrees."],["Abortion: one side","Human life begins at conception and has the same right to be protected as any other."],["Abortion: the other side","A woman has the right to decide about her own body, and the moral standing of the unborn grows over time or begins later."],["Ending treatment","Many traditions, Christian ones included, separate stopping burdensome treatment and allowing a natural death from causing one."]],
+why:"Nearly every family faces some of this in a hospital hallway. Talking about wishes early is a kindness to those who may have to decide.",
+q:[["Which is one of the four principles?","Do no harm","Obey the doctor","Save the most money","Keep the family happy"],["What is informed consent?","Agreeing after hearing facts and risks","Signing a form without reading it","A doctor’s decision made for you","A family vote on treatment"],["What went wrong at Tuskegee?","Men were deceived and denied a cure","Patients were charged too much","Doctors refused to do research","The hospital ran out of beds"],["What does an advance directive do?","States your wishes if you can’t speak","Names who inherits your house","Pays your hospital bill","Orders a second opinion"],["What is triage?","Deciding who gets treated first","Giving three kinds of medicine","A test for new drugs","Telling a patient bad news"]]},
+{t:"War and Punishment",s:"When may force be used?",g:"hard",sum:"Can it be right to use force against another person? Pacifists say no, or nearly never. Just war thinkers, from Augustine and Aquinas on, say war can be justified under strict limits, both on starting it and on fighting it. Punishment raises similar questions. Is it to give people what they deserve, to prevent more crime, to reform, or to restore what was broken?",
+big:["Just war","Pacifism","Reasons to punish","Self-defense"],take:"Even in a just cause, not every weapon or every act is just.",
+words:[["Just war theory","Rules for when war is right and how it must be fought."],["Pacifism","The belief that war or violence is wrong."],["Last resort","War only after other reasonable means have failed."],["Noncombatant immunity","The rule against targeting civilians."],["Retribution","Punishment because it is deserved."],["Deterrence","Punishment to discourage future crimes."],["Rehabilitation","Punishment aimed at changing the offender."],["Restorative justice","Repairing the harm between offender, victim and community."]],
+h:"Rules and debates",how:[["Before war","A just cause, lawful authority, right intention, last resort, a real chance of success, and good that outweighs the harm."],["During war","Don’t target civilians, use no more force than needed, and treat prisoners humanely."],["“I was following orders”","The Nuremberg trials after World War II rejected this as a full defense."],["For the death penalty","Some murders deserve it, it honors the worth of the victim, and it may prevent more killing."],["Against the death penalty","Innocent people have been sentenced, it can be applied unevenly, and studies haven’t settled whether it deters."]],
+why:"Soldiers, police, jurors and voters all carry some of this weight. The rules exist so force stays a servant of justice and not of revenge.",
+q:[["Which is a rule for starting a just war?","It must be a last resort","It must be over quickly","It must gain new land","It must be popular"],["What is noncombatant immunity?","Civilians may not be targeted","Soldiers can’t be put on trial","Medics may refuse to serve","Leaders are safe from attack"],["What is retribution?","Punishment because it is deserved","Punishment to reform someone","Payment made to the victim","Mercy shown to an offender"],["What did the Nuremberg trials reject as a full defense?","Following orders","Not speaking German","Being too young","Losing the war"],["Which two thinkers helped start just war theory?","Augustine and Aquinas","Bentham and Mill","Hobbes and Locke","Kant and Rawls"]]},
+{t:"Technology, Animals and Nature",s:"How far does our duty reach?",g:"hard",sum:"Who and what do we owe something to? Most agree cruelty to animals is wrong. They disagree on whether animals have rights or whether we have duties of care. The Bible gives people dominion (Genesis 1) and also the charge to tend the garden (Genesis 2). New machines raise fresh questions about privacy, truth, fairness, and who answers for what a computer does.",
+big:["Animal welfare","Stewardship of nature","Privacy","AI and responsibility"],take:"A new tool doesn’t change what’s right. It changes how far a wrong can travel.",
+words:[["Animal welfare","The view that we may use animals but must treat them humanely."],["Animal rights","The view that animals have rights that using them would violate."],["Sentience","The ability to feel pain or pleasure."],["Moral standing","Counting, for your own sake, in moral decisions."],["Conservation","Using nature wisely so it lasts."],["Algorithmic bias","When a computer system treats groups unfairly, often because of its data."],["Deepfake","A fake image, voice or video that looks real."],["Privacy","Control over what others know about you."]],
+h:"Questions to argue over",how:[["Eating meat","Some say it’s natural and fine with humane care. Others say the suffering isn’t worth the taste."],["Fair chase","Many hunters and anglers follow a code: a clean kill, no waste, respect for limits."],["Our grandchildren","Do we owe people not yet born clean water and good soil?"],["Self-driving cars","If one hurts somebody, who is responsible: the owner, the maker or the programmer?"],["Sharing before checking","Passing on a false story does harm even if you didn’t make it up."]],
+why:"Proverbs 12:10 says the righteous care for the needs of their animals. How we treat those who can’t speak up says a lot about us.",
+q:[["What does the animal welfare view say?","Use animals, but humanely","Never use animals at all","Animals can’t feel pain","Animals should vote"],["What is sentience?","The ability to feel pain or pleasure","The ability to speak","The right to own property","The skill of using tools"],["What is a deepfake?","A fake image or video that looks real","A stolen password","A secret government file","A story with a surprise ending"],["Why might a computer system be biased?","It learned from unfair data","It runs too slowly","It was built overseas","It has feelings"],["What does conservation mean?","Using nature wisely so it lasts","Leaving all land untouched","Selling land to the state","Raising animals in cages"]]},
+{t:"Making a Hard Choice",s:"Putting it all to work",g:"hard",sum:"The hardest choices aren’t right against wrong but right against right: truth against loyalty, justice against mercy, one person against many. No single theory settles them all. A good method is to get the facts, see who is affected, look through each lens, seek wise counsel, then choose, act, and own the result. When you get it wrong, admit it and make it right.",
+big:["Right against right","Get the facts","Use every lens","Make amends"],take:"Think it through, choose, act, and then own it.",
+words:[["Moral dilemma","A choice where every option seems to break some duty."],["Moral courage","Doing right when it will cost you."],["Publicity test","Would I be all right with everyone knowing I did this?"],["Reversibility","Would I accept this if I were on the other side?"],["Amends","Actions to repair a harm you caused."],["Counsel","Advice from wise people you trust."]],
+h:"Seven steps",how:[["1. Get the facts","Many arguments about right and wrong are really about what happened."],["2. List who’s affected","Include the ones who aren’t in the room."],["3. Look at duty","What promises, rules or rights are in play?"],["4. Look at results","Who is helped, who is hurt, and for how long?"],["5. Look at character","What would a person I respect do? What will this make me?"],["6. Get counsel and pray","Proverbs 15:22 says plans fail for lack of counsel."],["7. Act, then review","Do it, own it, and fix what you got wrong."]],
+why:"Try the eight dilemmas and the decision checklist under “Dilemmas” in the menu. Practice there is cheaper than practice in real life.",
+q:[["What are the hardest moral choices usually between?","Right and right","Right and wrong","Rich and poor","Old and new"],["What should you do first?","Get the facts","Ask who’s to blame","Pick a side","Announce your decision"],["What does the publicity test ask?","Would I be all right with people knowing?","Would this make me well known?","Would most people do the same?","Would the news cover this?"],["What is moral courage?","Doing right when it costs you","Winning every argument","Never feeling afraid","Taking big risks for fun"],["You made a wrong choice that hurt someone. What are amends?","Actions to repair the harm","Reasons it wasn’t your fault","Punishment from a court","Promises to feel sorry"]]}
+];
+// Dilemmas: t title, x story, o options, l four lenses [which option it leans to or -1 for split, reasoning], w twist
+const L=['Results','Duty','Character','Christian teaching'];
+const D=[
+{t:"The runaway trolley",x:"A runaway trolley is about to kill five workers. You’re beside a switch that would send it down a side track, where it will kill one worker instead. There’s no time to warn anyone.",o:["Pull the switch","Leave it alone"],
+l:[[0,"One death is less terrible than five."],[-1,"You mustn’t kill, but you aren’t using the one man as a tool. Thinkers in this camp disagree."],[-1,"A good person would act with a heavy heart either way. The question is what courage and care call for."],[-1,"Some use double effect: you aim to save five and only foresee the one death. Others say you may not take a life to do it."]],
+w:"Philippa Foot wrote the first version in 1967. Now suppose there’s no switch, and the only way to stop it is to push a large man off a bridge. The numbers are the same. Most people change their answer. Why?"},
+{t:"The lie at the door",x:"It’s 1943. You’re hiding a Jewish family in your attic. Soldiers knock and ask whether anyone else is in the house.",o:["Lie to protect them","Refuse to lie"],
+l:[[0,"The lie costs little and saves lives."],[-1,"Kant said lying is always wrong. Ross would say the duty to protect the innocent weighs more here."],[0,"Courage and compassion lead. An honest person isn’t one who hands over the innocent."],[-1,"Rahab and the Hebrew midwives protected lives by deceiving and were blessed. Augustine still held that every lie is a sin."]],
+w:"Corrie ten Boom’s family hid people in the Netherlands, and she wrote about family members who disagreed on this very question. Could you stay silent, or mislead without lying? Is that really different?"},
+{t:"The stolen medicine",x:"Your wife is dying. One drug could save her, but the seller wants ten times what it costs to make. You’ve begged, borrowed and offered to pay later. He says no.",o:["Break in and take it","Don’t steal it"],
+l:[[0,"A life outweighs one lost sale, though widespread theft would do harm."],[-1,"Stealing can’t be a rule for everyone. But there’s also a duty to save a life, and to your wife."],[-1,"Love and courage pull one way, and respect for law pulls the other."],[-1,"“You shall not steal” stands. Yet Aquinas taught that taking what you need in urgent, extreme need isn’t truly theft."]],
+w:"Lawrence Kohlberg used this story to study moral growth. He cared less about the answer than the reason given. What’s yours? If you took it, should you turn yourself in?"},
+{t:"The boss’s report",x:"You find out your company has been faking safety tests on a part. Your boss says to keep quiet. You need this job, and nobody has been hurt so far.",o:["Report it","Keep quiet"],
+l:[[0,"One failure could cost lives, and that outweighs your paycheck."],[0,"You owe the truth to the people who trust that part."],[0,"Honesty and courage point the same way. Practical wisdom says to keep records and go about it carefully."],[0,"Love of neighbor covers the stranger who will use the part. Ephesians 5:11 says to expose deeds of darkness."]],
+w:"All four agree, and people still stay silent. What would make it hard for you, and what would help?"},
+{t:"The child in the pond",x:"You walk past a shallow pond where a child is drowning. You could easily wade in, but you’d ruin a $300 pair of boots.",o:["Wade in","Walk on"],
+l:[[0,"A pair of boots is nothing beside a life."],[0,"We have a duty to help when we can do so at small cost."],[0,"No decent person would stop to think about the boots."],[0,"This is the Good Samaritan’s road. The neighbor is whoever needs you."]],
+w:"Peter Singer asks: if you’d give up $300 for that child, why not for a child far away who will die without it? Does distance matter? Does it matter that others could help too?"},
+{t:"The friend’s secret",x:"You see your best friend’s husband having dinner and holding hands with another woman. He begs you to say nothing and swears it’s over.",o:["Tell your friend","Stay out of it"],
+l:[[-1,"The truth may spare her worse pain later, or it may break up a marriage that could heal."],[0,"She’s owed honesty, and you never promised him silence."],[0,"A true friend is honest, and also gentle and careful about the facts."],[-1,"Matthew 18:15 suggests going to him first and urging him to confess to her himself."]],
+w:"What if you give him one week to tell her himself? What if you aren’t sure what you saw?"},
+{t:"The deathbed promise",x:"You promised your dying uncle you’d give his savings to his old hunting club. Nobody else knows. The club is well off, and the local children’s hospital is short of money.",o:["Give it to the club","Give it to the hospital"],
+l:[[-1,"The hospital would do more good this time. But if deathbed promises can’t be trusted, everyone loses."],[0,"A promise is a promise, and it was his money."],[0,"Faithfulness means keeping your word when nobody would ever know."],[0,"Let your yes be yes (Matthew 5:37). Give the hospital your own money."]],
+w:"Does it matter that he’ll never find out? What if he had been confused when he asked?"},
+{t:"The last lifeboat",x:"A lifeboat holds 20 and there are 26 people aboard. A storm is coming, and unless six leave the boat, everyone will drown.",o:["Choose who leaves","Refuse to choose"],
+l:[[0,"Saving 20 is better than losing 26."],[1,"No one may be thrown away for others. Volunteers or a fair drawing would be different."],[-1,"Courage might mean volunteering, not choosing somebody else."],[1,"Every person bears God’s image. John 15:13 praises laying down your own life, not another’s."]],
+w:"This echoes a real case. In 1841 sailors from the ship William Brown forced people out of an overloaded lifeboat, and one, Alexander Holmes, was convicted of manslaughter. If you had to choose, would drawing lots be fair?"}
+];
+const C=[["Do I have the facts?","Find out more before you act."],["Is it legal, and does it keep my promises?","Look at the law or the promise you’d be breaking."],["Would I want it done to me?","Put yourself on the other side of it."],["Would it be all right if everyone did this?","Ask why you’d be the exception."],["Are the people affected better off, or at least not harmed?","Name who gets hurt and see if you can prevent it."],["Would I be comfortable with my family knowing?","If you’d hide it, ask why."],["Does it fit the person I want to be?","Picture someone you respect doing it."],["Have I prayed or talked it over with someone wise?","Get counsel first."]];
+const G=[['all','All 18'],['base','Foundations'],['theory','Big ideas'],['life','Daily life'],['hard','Hard questions'],['unread','Not read yet']];
+const TABS=[['sum','Summary'],['words','Key words'],['how','Examples'],['why','Why it matters'],['quiz','Quiz']];
+const VIEWS=['learn','lab','cards','test'];
+const N=B.length,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const mix=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+// saved progress
+const KEY='ethics-v1';let P={read:[],best:{},test:null,dil:{}};
+try{P={...P,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const has=i=>P.read.includes(i);
+// live state, kept through page updates
+let S={v:'learn',f:'all',q:'',cur:null,tab:'sum',quiz:null,deck:'all',cards:null,flip:false,test:null,d:0,ck:{},what:''};
+const deal=(q,c)=>({q:q[0],a:q[1],o:mix(q.slice(1)),c});
+// brick wall, laid from the bottom up in running bond
+const wide=matchMedia('(min-width:641px)');
+function top(){
+  $('pcount').textContent=P.read.length===N?'All 18 chapters read. The wall is finished, and it’s plumb!':`${P.read.length} of ${N} chapters read`;
+  const n=wide.matches?6:3,half='<span class="bk half"></span>';let h='';
+  for(let r=0;r<N/n;r++)h+=`<div class="course">${r%2?half:''}${B.slice(r*n,r*n+n).map((b,k)=>{const i=r*n+k;return `<button class="bk${has(i)?' done':''}" data-i="${i}" aria-label="Chapter ${i+1}: ${esc(b.t)}${has(i)?', read':''}">${i+1}</button>`}).join('')}${r%2?'':half}</div>`;
+  $('wall').innerHTML=h;
+}
+wide.addEventListener('change',top);
+const hay=b=>JSON.stringify([b.t,b.s,b.sum,b.big,b.words,b.how]).toLowerCase();
+function list(){
+  $('tools').innerHTML=G.map(([k,l])=>`<button class="tab" data-f="${k}" aria-pressed="${k===S.f}">${l}</button>`).join('');
+  const w=S.q.trim().toLowerCase();
+  const r=B.map((b,i)=>[b,i]).filter(([b,i])=>(S.f==='all'||(S.f==='unread'?!has(i):b.g===S.f))&&(!w||hay(b).includes(w)));
+  $('list').innerHTML=r.map(([b,i])=>`<button class="item${has(i)?' rd':''}" data-i="${i}"><span class="num">${i+1}</span><span><strong>${esc(b.t)}</strong><span class="meta">${esc(b.s)}</span>${has(i)?'<span class="chk">✓ Read</span>':''}${P.best[i]!=null?`<span class="chk">Quiz best: ${P.best[i]}/${b.q.length}</span>`:''}</span></button>`).join('')||'<p class="meta">No chapters match. Try another word or filter.</p>';
+}
+function dilemma(){
+  const d=D[S.d],a=P.dil[S.d],on=a!=null;
+  $('dsel').innerHTML=D.map((x,i)=>`<option value="${i}">${i+1}. ${esc(x.t)}${P.dil[i]!=null?' ✓':''}</option>`).join('');$('dsel').value=S.d;
+  $('dil').innerHTML=`<p class="story">${esc(d.x)}</p><div class="qz">${d.o.map((o,k)=>`<button class="opt${a===k?' mine':''}" data-p="${k}" aria-pressed="${a===k}">${esc(o)}</button>`).join('')}</div>`+(on?`<h3>How each would weigh it</h3>${d.l.map(([k,t],i)=>`<div class="lens"><b>${L[i]}</b><span>${k<0?'Could go either way':'Leans toward: '+esc(d.o[k])}</span>${esc(t)}</div>`).join('')}<div class="twist"><b>Now push on it</b>${esc(d.w)}</div>`:'')+`<div class="row"><button class="btn${on?' main':''}" data-go="nextd">Next dilemma ›</button></div>`;
+  const done=Object.keys(P.dil).filter(i=>D[i]);
+  $('lean').innerHTML=`<h2>Where you lean</h2>`+(done.length?`<p>How often your ${done.length} answer${done.length>1?'s':''} matched each way of thinking, not counting the ones it leaves open. This is a rough picture, not a score.</p>${L.map((l,i)=>{const r=done.filter(k=>D[k].l[i][0]>=0),m=r.filter(k=>D[k].l[i][0]===P.dil[k]).length;return `<div class="gb"><span>${l}<b>${r.length?m+' of '+r.length:'None yet'}</b></span><i style="width:${r.length?m/r.length*100:0}%"></i></div>`}).join('')}<div class="row"><button class="btn" data-go="cleard">Clear my answers</button></div>`:'<p>Answer a dilemma and this will show which way of thinking your choices match most.</p>');
+}
+function checks(){
+  $('checks').innerHTML=C.map(([q],i)=>`<fieldset class="ckq"><legend>${esc(q)}</legend><div class="tools">${['Yes','No','Not sure'].map(a=>`<button class="tab" data-c="${i}" data-a="${a}" aria-pressed="${S.ck[i]===a}">${a}</button>`).join('')}</div></fieldset>`).join('');
+  const n=Object.keys(S.ck).length,bad=C.filter((c,i)=>S.ck[i]&&S.ck[i]!=='Yes'),w=S.what.trim();
+  $('verdict').innerHTML=(w?`<b>${esc(w)}</b>`:'')+(!n?'Answer the questions above and your list will show here.':(bad.length?`Before you go ahead:<ul style="margin:6px 0;padding-left:20px">${bad.map(c=>`<li>${esc(c[1])}</li>`).join('')}</ul>`:'No warning signs so far. ')+(n<C.length?`${C.length-n} question${C.length-n>1?'s':''} left.`:bad.length?'':'That’s a good sign, though the choice is still yours to own.'));
+}
+// one question, used by chapter quizzes and the test
+function ask(z,head,last){
+  const q=z.qs[z.n],a=z.ans;
+  return `<div class="qn">${head}</div><p class="qq">${esc(q.q)}</p><div class="qz">${q.o.map((o,k)=>`<button class="opt${a===null?'':o===q.a?' ok':k===a?' no':''}" data-k="${k}"${a===null?'':' disabled'}>${esc(o)}</button>`).join('')}</div>
+  <div class="fb" aria-live="polite">${a===null?'':q.o[a]===q.a?'✓ Correct!':'✗ The answer is: '+esc(q.a)}</div>${a===null?'':`<div class="row"><button class="btn main" data-go="next">${last?'See my score':'Next question ›'}</button></div>`}`;
+}
+const pairs=a=>`<div class="who">${a.map(([w,x])=>`<div><b>${esc(w)}</b>${esc(x)}</div>`).join('')}</div>`;
+function body(){
+  const b=B[S.cur];
+  if(S.tab==='words')return `<div class="sec">${pairs(b.words)}</div>`;
+  if(S.tab==='how')return `<div class="sec"><h3>${esc(b.h)}</h3>${pairs(b.how)}</div>`;
+  if(S.tab==='why')return `<div class="sec"><p>${esc(b.why)}</p></div><div class="take">${esc(b.take)}</div>`;
+  if(S.tab==='quiz'){
+    if(!S.quiz)S.quiz={qs:mix(b.q).map(q=>deal(q,S.cur)),n:0,ok:0,ans:null};
+    const z=S.quiz,t=z.qs.length;
+    if(z.n>=t)return `<div class="sec score"><b>${z.ok} / ${t}</b><p style="margin-inline:auto">${z.ok===t?'Perfect score!':z.ok>=t-1?'Great job!':'Read the chapter again and try once more.'}</p><button class="btn main" data-go="retry">Try again</button></div>`;
+    return `<div class="sec">${ask(z,`Question ${z.n+1} of ${t} · ${z.ok} right so far`,z.n+1===t)}</div>`;
+  }
+  return `<div class="sec"><p>${esc(b.sum)}</p><h3>Big ideas</h3><div class="chips">${b.big.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div><div class="take">${esc(b.take)}</div>`;
+}
+function sheet(focus){
+  const i=S.cur,on=i!==null;$('sheet').classList.toggle('on',on);document.body.classList.toggle('lock',on);
+  if(!on){$('paper').innerHTML='';return}
+  $('paper').innerHTML=`<div class="cover"><button class="x" data-go="close" aria-label="Close">×</button><div>Chapter ${i+1} of ${N}</div><h2 id="stitle" tabindex="-1">${esc(B[i].t)}</h2><div>${esc(B[i].s)}</div></div>
+  <div class="stabs">${TABS.map(([k,l])=>`<button class="tab" data-t="${k}" aria-pressed="${k===S.tab}">${l}</button>`).join('')}</div><div id="tbody">${body()}</div>
+  <div class="acts"><button class="btn main" data-go="mark">${has(i)?'✓ Read · undo':'Mark as read'}</button><button class="btn" data-go="prev">‹ Previous</button><button class="btn" data-go="fwd">Next ›</button></div>`;
+  if(focus){$('paper').scrollTop=0;$('stitle').focus()}
+}
+let from=null,laid=false;
+const hash=h=>{try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}};
+function open(i){if(S.cur===null)from=document.activeElement;S.cur=(i+N)%N;S.tab='sum';S.quiz=null;sheet(true);hash('#chapter-'+(S.cur+1))}
+function close(){S.cur=null;S.quiz=null;sheet();hash(S.v==='learn'?'':'#'+S.v);if(from&&from.isConnected)from.focus({preventScroll:true});if(laid){laid=false;const p=$('plumb');p.classList.remove('sway');void p.offsetWidth;p.classList.add('sway')}}
+function cards(){
+  $('deck').innerHTML='<option value="all">All chapters</option>'+B.map((b,i)=>`<option value="${i}">${i+1}. ${esc(b.t)}</option>`).join('');$('deck').value=S.deck;
+  if(!S.cards){S.cards=mix(B.flatMap((b,i)=>S.deck==='all'||+S.deck===i?b.words.map(w=>[...w,i]):[]));S.total=S.cards.length;S.flip=false}
+  const c=S.cards[0];
+  $('fc').innerHTML=c?`<div class="qn">${S.cards.length} of ${S.total} cards left</div><button class="flash" data-go="flip" aria-live="polite">${S.flip?`<em>${esc(c[1])}</em><small>${esc(c[0])} · Chapter ${c[2]+1}</small>`:`<strong>${esc(c[0])}</strong><small>Tap to see the meaning</small>`}</button><div class="row"><button class="btn" data-go="again">Show me again</button><button class="btn main" data-go="got">I know it</button></div>`
+  :`<div class="score"><b>Done!</b><p>You know all ${S.total} cards in this deck.</p><button class="btn main" data-go="redeal">Shuffle and start over</button></div>`;
+}
+function test(){
+  const z=S.test;let h;
+  if(!z)h=`<h2 tabindex="-1">20-question test</h2><p>Questions come from all 18 chapters and change each time. When you finish, you’ll see which chapters to go back to.</p>${P.test!=null?`<p class="chk">Your best: ${P.test} of 20</p>`:''}<div class="row"><button class="btn main" data-go="start">Start the test</button></div>`;
+  else if(z.done)h=`<div class="score"><h2 tabindex="-1">${z.ok>=18?'Outstanding!':z.ok>=14?'Well done!':'Keep at it'}</h2><b>${z.ok} of 20</b><p>${z.bad.length?'Here are the ones you missed.':'You didn’t miss a single one.'}</p><button class="btn main" data-go="start">Take another test</button>${z.bad.length?`<ul class="miss">${z.bad.map(q=>`<li>${esc(q.q)}<b>${esc(q.a)}</b><button class="link" data-i="${q.c}">Read chapter ${q.c+1}: ${esc(B[q.c].t)}</button></li>`).join('')}</ul>`:''}</div>`;
+  else h=ask(z,`Question ${z.n+1} of 20 · ${z.ok} right so far`,z.n===19);
+  $('test').innerHTML=h;
+}
+function view(){
+  for(const v of VIEWS)$('v-'+v).hidden=v!==S.v;
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===S.v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  ({learn:list,lab(){dilemma();checks()},cards,test})[S.v]();
+}
+function paint(inSheet){const el=inSheet?$('tbody'):$('test');if(inSheet)el.innerHTML=body();else test();(el.querySelector('[data-go=next]')||el.querySelector('.opt')||el.querySelector('[data-go]'))?.focus({preventScroll:true})}
+function answer(k){
+  const inSheet=S.cur!==null,z=inSheet?S.quiz:S.test;if(!z||z.ans!==null)return;
+  z.ans=k;const q=z.qs[z.n];if(q.o[k]===q.a)z.ok++;else if(!inSheet)z.bad.push(q);
+  paint(inSheet);
+}
+const GO={
+  close,prev:()=>open(S.cur-1),fwd:()=>open(S.cur+1),
+  mark(){const i=S.cur;laid=!has(i);P.read=has(i)?P.read.filter(x=>x!==i):[...P.read,i];save();top();if(S.v==='learn')list();document.querySelector('[data-go=mark]').textContent=has(i)?'✓ Read · undo':'Mark as read'},
+  next(){
+    if(S.cur!==null){const z=S.quiz;z.n++;z.ans=null;if(z.n>=z.qs.length&&!(P.best[S.cur]>=z.ok)){P.best[S.cur]=z.ok;save();if(S.v==='learn')list()}paint(true)}
+    else{const z=S.test;if(z.n===19){z.done=true;P.test=Math.max(P.test||0,z.ok);save()}else{z.n++;z.ans=null}paint(false)}
+  },
+  retry(){S.quiz=null;paint(true)},
+  start(){S.test={qs:mix(B.flatMap((b,i)=>b.q.map(q=>[q,i]))).slice(0,20).map(([q,i])=>deal(q,i)),n:0,ok:0,bad:[],ans:null,done:false};paint(false)},
+  flip(){S.flip=!S.flip;cards();document.querySelector('.flash').focus()},
+  again(){S.cards.push(S.cards.shift());S.flip=false;cards()},
+  got(){S.cards.shift();S.flip=false;cards()},
+  redeal(){S.cards=null;cards()},
+  nextd(){S.d=(S.d+1)%D.length;dilemma();$('v-lab').scrollIntoView();scrollBy(0,-64);$('v-lab').querySelector('h2').focus({preventScroll:true})},
+  cleard(){P.dil={};save();dilemma()},
+  clear(){S.ck={};S.what='';$('what').value='';checks();$('what').focus()}
+};
+document.addEventListener('click',e=>{
+  if(e.target.id==='sheet')return close();
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.go)GO[d.go]();
+  else if(d.k)answer(+d.k);
+  else if(d.i)open(+d.i);
+  else if(d.p){P.dil[S.d]=+d.p;save();dilemma();document.querySelector(`[data-p="${d.p}"]`).focus({preventScroll:true})}
+  else if(d.c){S.ck[d.c]=d.a;checks();document.querySelector(`[data-c="${d.c}"][data-a="${d.a}"]`).focus({preventScroll:true})}
+  else if(d.t){S.tab=d.t;S.quiz=null;document.querySelectorAll('.stabs .tab').forEach(x=>x.setAttribute('aria-pressed',x===b));$('tbody').innerHTML=body()}
+  else if(d.f){S.f=d.f;list()}
+  else if(d.v){S.v=d.v;hash(S.v==='learn'?'':'#'+S.v);view();scrollTo(0,document.querySelector('.top').offsetHeight)}
+});
+document.addEventListener('keydown',e=>{
+  if(S.cur===null)return;
+  if(e.key==='Escape')close();
+  else if(e.key==='ArrowRight')GO.fwd();
+  else if(e.key==='ArrowLeft')GO.prev();
+  else if(e.key==='Tab'){const f=[...$('paper').querySelectorAll('button:not(:disabled)')],a=document.activeElement;if(e.shiftKey?a===f[0]||a.id==='stitle':a===f.at(-1)){e.preventDefault();(e.shiftKey?f.at(-1):f[0]).focus()}}
+});
+$('q').addEventListener('input',e=>{S.q=e.target.value;list()});
+$('what').addEventListener('input',e=>{S.what=e.target.value;checks()});
+$('dsel').addEventListener('change',e=>{S.d=+e.target.value;dilemma()});
+$('deck').addEventListener('change',e=>{S.deck=e.target.value;S.cards=null;cards()});
+function route(){const h=location.hash.slice(1),m=h.match(/^chapter-(\d+)$/);if(m&&m[1]>=1&&m[1]<=N){if(S.cur!==m[1]-1)open(m[1]-1)}else if(VIEWS.includes(h)){S.v=h;view()}}
+addEventListener('hashchange',route);
+function start(d){if(d&&d.v)S={...S,...d};$('q').value=S.q;$('what').value=S.what;top();view();if(S.cur!==null)sheet();else route()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
