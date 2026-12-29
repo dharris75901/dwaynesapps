@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemistry in a Nutshell</title>
+<meta name="claude:search" content="A chemistry 101 learning app with 16 short lessons and quizzes, a periodic table of all 118 elements you can tap, element and ion flash cards, memory phrases, a find-the-spot table game, step-by-step equation balancing with practice at three levels, a tool that balances any equation you type, and tests. Permanganate purple look with a periodic table that fills with color as you learn each element.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#190d1a);--ink:light-dark(#24101f,#f4e9f3);--soft:light-dark(#66525f,#bfaabc);
+--card:light-dark(#fff,#27162a);--line:light-dark(#dccfd9,#4c3450);--perm:#5a1050;--pink:#ff9cc6;--coal:#24101f;--hot:light-dark(#a01568,#ff9cc6);--good:#1f6b45;--bad:#b0243a;
+--head:"Barlow Condensed","Arial Narrow",sans-serif;--pad:max(5vw,16px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1.08;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}sub,sup{font-size:.68em;line-height:0}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}h2:focus,p:focus{outline:0}
+.btn{min-height:46px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.main{background:var(--pink);color:var(--coal);border-color:var(--pink)}.btn:disabled{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--perm);color:#fff;padding:24px var(--pad) 26px}
+.top>*{max-width:1040px;margin-inline:auto}
+.top h1{font-size:clamp(38px,8vw,60px);line-height:1}
+.top p{margin-block:6px 18px;max-width:1040px}
+.mini{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:clamp(2px,.4vw,4px);width:100%;border:0;background:none;padding:0;color:inherit}
+.mini i{aspect-ratio:1;border:1.5px solid var(--c);color:var(--c);border-radius:clamp(2px,.4vw,5px);display:grid;place-items:center;font:700 clamp(9.5px,1.9vw,19px)/1 var(--head)}
+.mini i.on{background:var(--c);color:var(--coal)}
+.cnts{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:16px;font-weight:600}.cnts b{font:700 26px/1 var(--head);margin-right:4px}
+nav{background:var(--coal);color:#fff;position:sticky;top:0;z-index:3}
+nav div{max-width:1040px;margin:auto;display:flex;padding:0 2px}
+nav button{flex:1 1 auto;min-height:54px;border:0;border-bottom:4px solid transparent;background:none;font-weight:600;padding:0 2px}
+nav button[aria-current=page]{border-color:var(--pink)}nav button:focus-visible{outline-offset:-4px;outline-color:var(--pink)}
+@media(max-width:420px){nav button{font-size:15px}}
+</style>
+<header class="top">
+  <h1>Chemistry in a Nutshell</h1>
+  <p>Chemistry 101 in 16 short lessons. Each element you learn fills in on the table.</p>
+  <button class="mini" id="mini" aria-label="Open the periodic table"></button>
+  <div class="cnts"><span><b id="c1">0</b>of 118 elements learned</span><span><b id="c2">0</b>of 16 lessons read</span><span><b id="c3">0</b><span id="c3t"></span></span></div>
+</header>
+<nav aria-label="Main"><div><button data-v="lessons">Lessons</button><button data-v="table">Table</button><button data-v="cards">Cards</button><button data-v="balance">Balance</button><button data-v="test">Test</button></div></nav>
+<style>
+main{padding:22px var(--pad) 36px;max-width:calc(1040px + 10vw);margin:0 auto;min-height:60vh}
+section>h2{font-size:clamp(30px,6vw,40px);margin-bottom:6px}section>p{margin:0 0 14px;max-width:66ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{min-height:44px;padding:0 15px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.tab[aria-pressed=true]{background:var(--pink);color:var(--coal);border-color:var(--pink)}
+.field{width:100%;min-height:46px;font-size:16px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--card)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:14px}
+.item{display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.num{flex:none;width:52px;height:56px;border-radius:5px;display:grid;place-items:center;background:var(--c);color:var(--coal);font:700 27px/1 var(--head)}
+.item strong{display:block;font:700 22px/1.1 var(--head)}.meta{font-size:15px;color:var(--soft);display:block}.chk{color:var(--hot);font-weight:600;font-size:15px;display:block}
+.scroll{overflow-x:auto;padding:3px 3px 10px}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(46px,1fr));gap:3px;min-width:880px}
+.el{border:0;border-radius:4px;background:var(--c);color:var(--coal);min-height:52px;padding:3px 2px;display:grid;align-content:center;justify-items:center;font-size:13px;line-height:1.1}
+.el b{font:700 23px/1 var(--head)}.el.dim{opacity:.2}.el.sel{outline:3px solid var(--ink);outline-offset:1px}
+.el.blank{background:var(--card);border:1.5px solid var(--c);color:var(--ink)}.el.hit{background:var(--good);color:#fff}.el.miss{background:var(--bad);color:#fff}
+.hd{display:grid;place-items:center;font-size:13px;color:var(--soft)}
+.det{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card);margin-block:6px 26px;align-items:center}
+.big{background:var(--c);color:var(--coal);border-radius:8px;padding:14px 18px}.big b{display:block;font:700 84px/.95 var(--head)}.big strong{font:700 30px/1.1 var(--head);display:block}
+.facts{margin:0;display:grid;gap:2px}.facts div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:5px 0}.facts dt{color:var(--soft)}.facts dd{margin:0;font-weight:600;text-align:right}
+.bohr{display:block;width:100%;max-width:230px;margin:auto}
+.phr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.phr>div{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--card)}.phr h3{font-size:22px;margin-bottom:10px}
+.phr span{display:inline-grid;justify-items:center;margin:0 8px 8px 0;font-size:16px}.phr span b{font:700 21px/1.3 var(--head);background:var(--c);color:var(--coal);border-radius:4px;padding:1px 7px;min-width:34px;text-align:center}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,4vw,28px);max-width:780px;margin:0 auto 20px}
+.box h2{font-size:clamp(29px,5vw,36px);margin-bottom:8px}.box p{margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.row .btn{flex:1 1 130px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-bottom:14px}
+.pick{font-weight:600}.pick select{display:block;width:100%;min-height:46px;margin-top:4px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);font-size:16px}
+.flash{width:100%;min-height:250px;border-radius:12px;border:0;background:var(--c,var(--pink));color:var(--coal);padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center}
+.flash strong{font:700 clamp(34px,9vw,52px)/1.05 var(--head)}.flash strong.sy{font-size:112px;line-height:.95}.flash em{font-style:normal;font-size:19px;line-height:1.4;max-width:46ch}
+.qn{font-size:15px;color:var(--soft)}.qq{font:600 26px/1.2 var(--head);margin:6px 0 12px!important}
+.qz{display:grid;gap:8px}.opt{min-height:50px;text-align:left;padding:9px 14px;border-radius:6px;border:1px solid var(--line);background:var(--card)}
+.opt:disabled{cursor:default}.opt.ok{background:var(--good);border-color:var(--good);color:#fff}.opt.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{min-height:28px;font-weight:600;margin-top:10px}
+.score{text-align:center}.score>b{display:block;font:700 64px/1.1 var(--head);color:var(--hot)}
+.misses{text-align:left;list-style:none;padding:0;margin:14px 0 0}.misses li{padding:10px 0;border-top:1px solid var(--line)}.misses b{display:block}
+.eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:16px 0}
+.sp{display:grid;justify-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.sp>span{font:700 29px/1.2 var(--head);padding:8px 14px;white-space:nowrap}
+.st{display:flex;align-items:center;background:var(--perm);color:#fff;width:100%;justify-content:space-between}.st button{width:44px;height:46px;border:0;background:none;font-size:26px;line-height:1}.st button:focus-visible{outline-color:var(--pink);outline-offset:-4px}.st output{font:700 28px/1 var(--head);min-width:32px;text-align:center}
+.op{font:700 30px/1 var(--head)}
+.tally{display:grid;gap:6px;max-width:460px;margin:0 auto 12px}.tally div{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;border-radius:6px;background:var(--bad);color:#fff;font:700 24px/1 var(--head);min-height:42px;text-align:center}.tally div.ok{background:var(--good)}.tally .h{background:none!important;color:var(--soft);font:600 15px/1 Barlow,sans-serif;min-height:20px}.tally small{font:600 14px Barlow,sans-serif;display:block}
+.say{min-height:54px;text-align:center}.res{font:700 clamp(25px,6vw,34px)/1.3 var(--head);text-align:center;margin:12px 0!important}
+.ph{display:grid;grid-template-columns:repeat(15,1fr);color:#fff;font:700 15px/1 var(--head);text-align:center}.ph span{padding:12px 0}.phl{display:flex;justify-content:space-between;font-size:15px;color:var(--soft)}
+.how-to{margin:0 0 14px;padding-left:22px}.how-to li{margin-bottom:6px}
+.pickq{display:grid;gap:12px}.pickq>div{border-top:1px solid var(--line);padding-top:14px}.pickq h3{font-size:25px}.pickq p{margin:2px 0 10px}
+.link{border:0;background:none;padding:8px 0;min-height:44px;color:var(--hot);font-weight:600;text-decoration:underline;text-align:left}
+footer{text-align:center;font-size:14px;color:var(--soft);padding:10px 16px 30px}
+</style>
+<main>
+<section id="v-lessons">
+  <input type="search" id="q" class="field" placeholder="Search a word, such as isotope" aria-label="Search lessons">
+  <div class="list" id="list"></div>
+</section>
+<section id="v-table" hidden>
+  <h2 tabindex="-1">Periodic table</h2>
+  <div class="tools" id="tmode" role="group" aria-label="Table mode"></div>
+  <div id="texp">
+    <input type="search" id="tq" class="field" placeholder="Find an element: gold, Fe or 26" aria-label="Find an element" style="margin-bottom:10px">
+    <div class="tools" id="fams" role="group" aria-label="Highlight a family"></div>
+  </div>
+  <div id="tgame" hidden></div>
+  <div class="scroll" id="tscroll"><div class="pt" id="pt"></div></div>
+  <p class="meta" id="tnote" style="margin-bottom:10px">Tap any element. On a phone, swipe the table sideways.</p>
+  <div id="det"></div>
+  <h2 style="font-size:32px;margin:0 0 10px">Phrases to memorize it by</h2>
+  <p style="margin:0 0 14px">Each word starts with a clue to the symbol above it. Learn the first two and you know the first 18 in order.</p>
+  <div class="phr" id="phr"></div>
+</section>
+<section id="v-cards" hidden><div class="box"><h2 tabindex="-1">Flash cards</h2>
+  <div class="two"><label class="pick" for="deck">Deck<select id="deck"></select></label><label class="pick" for="side">Show first<select id="side"><option value="s">Symbol</option><option value="n">Name</option><option value="z">Atomic number</option></select></label></div>
+  <div id="fc"></div></div></section>
+<section id="v-balance" hidden>
+  <div class="box"><h2 tabindex="-1">How to balance an equation</h2>
+    <p>Atoms are never made or destroyed in a reaction. So each side must have the same number of every kind of atom.</p>
+    <ol class="how-to"><li>Count each kind of atom on both sides.</li><li>Change only the big numbers in front. Never touch the small ones: that would make a different substance.</li><li>Start with an element that appears in just one formula on each side.</li><li>Leave hydrogen, oxygen and any element standing alone for last.</li><li>If you need half of something, double every number.</li><li>Reduce to the smallest whole numbers, then count again.</li></ol>
+    <div class="tools" id="wtabs" role="group" aria-label="Worked examples"></div><div id="work"></div></div>
+  <div class="box"><h2>Practice</h2><div class="tools" id="lv" role="group" aria-label="Level"></div><div id="prac"></div></div>
+  <div class="box"><h2>Balance any equation</h2><p>Type one from your homework or a book. Use capital letters as they appear on the table.</p>
+    <label class="pick" for="own">Equation</label><input id="own" class="field" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Fe + O2 = Fe2O3" style="margin-top:4px">
+    <div class="row"><button class="btn main" id="ownb">Balance it</button></div><div id="ownr" aria-live="polite"></div></div>
+</section>
+<section id="v-test" hidden><div class="box" id="test"></div></section>
+</main>
+<style>
+.sheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:9}.sheet.on{display:flex}
+.paper{background:var(--card);width:min(740px,100%);max-height:93vh;max-height:93dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:16px 16px 0 0;padding-bottom:24px}
+.cover{padding:22px;background:var(--c);color:var(--coal);position:relative}.cover h2{font-size:clamp(34px,8vw,46px);padding-right:50px;margin-bottom:4px}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--coal);color:#fff;font-size:24px;line-height:1}
+.sec{padding:18px 22px 0}.sec h3{font-size:25px;margin-bottom:6px;color:var(--hot)}.sec p{margin:0 0 10px;max-width:66ch}
+.who div{border-bottom:1px solid var(--line);padding:9px 0}.who b{display:block;font:700 21px/1.3 var(--head)}
+.take{margin:18px 22px 0;padding:14px 16px;background:var(--pink);color:var(--coal);border-radius:8px;font:600 23px/1.25 var(--head)}
+.atoms{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.atoms figure{margin:0;flex:1 1 150px;text-align:center;font-size:15px}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="paper" id="paper"></div></div>
+<footer>© 2026 Dwayne Harris · Created by Dwayne Harris</footer>
+<script>
+{
+// ---------- Elements: symbol|name|atomic weight|fact ----------
+const RAW=`H|Hydrogen|1.008|The lightest element, and most of the Sun.
+He|Helium|4.003|Lifts balloons and never burns.
+Li|Lithium|6.94|Powers phone, tool and car batteries.
+Be|Beryllium|9.012|Light, stiff metal used in spacecraft mirrors.
+B|Boron|10.81|Found in borax laundry powder and heat-proof glass.
+C|Carbon|12.011|The backbone of all living things. Pencil lead and diamond are both carbon.
+N|Nitrogen|14.007|About 78% of the air you breathe.
+O|Oxygen|15.999|About 21% of air, and needed for most fires to burn.
+F|Fluorine|18.998|The most reactive nonmetal. Its compounds protect teeth.
+Ne|Neon|20.180|Glows orange-red in signs.
+Na|Sodium|22.990|Half of table salt. Symbol from the Latin natrium.
+Mg|Magnesium|24.305|Burns with a blinding white light.
+Al|Aluminum|26.982|Light, and the most common metal in Earth’s crust.
+Si|Silicon|28.085|In sand, glass and computer chips.
+P|Phosphorus|30.974|In your bones, in DNA and in fertilizer.
+S|Sulfur|32.06|Yellow solid. Its compounds give rotten eggs their smell.
+Cl|Chlorine|35.45|Half of table salt, and used to keep water clean.
+Ar|Argon|39.95|Shields hot metal from air during welding.
+K|Potassium|39.098|In bananas and potatoes. Symbol from the Latin kalium.
+Ca|Calcium|40.078|In bones, milk, eggshells and limestone.
+Sc|Scandium|44.956|Makes strong, light alloys for bikes and aircraft.
+Ti|Titanium|47.867|Strong as steel but much lighter. Used in joint implants.
+V|Vanadium|50.942|Toughens steel for wrenches and springs.
+Cr|Chromium|51.996|Makes steel stainless and bumpers shiny.
+Mn|Manganese|54.938|Hardens steel for railroad tracks.
+Fe|Iron|55.845|Main metal in steel, and in your blood. From the Latin ferrum.
+Co|Cobalt|58.933|Makes deep blue glass and strong magnets.
+Ni|Nickel|58.693|In coins and stainless steel.
+Cu|Copper|63.546|Carries electricity in house wiring. From the Latin cuprum.
+Zn|Zinc|65.38|Coats galvanized steel to stop rust.
+Ga|Gallium|69.723|Melts in your hand.
+Ge|Germanium|72.630|Used in fiber optics and night vision lenses.
+As|Arsenic|74.922|A famous poison, also used in electronics.
+Se|Selenium|78.971|A trace nutrient found in Brazil nuts.
+Br|Bromine|79.904|One of only two elements liquid at room temperature.
+Kr|Krypton|83.798|A gas used in some bright flash lamps.
+Rb|Rubidium|85.468|Used in some atomic clocks.
+Sr|Strontium|87.62|Makes fireworks red.
+Y|Yttrium|88.906|Helps make LEDs and lasers.
+Zr|Zirconium|91.22|Holds the fuel in nuclear reactors.
+Nb|Niobium|92.906|In the superconducting magnets of MRI scanners.
+Mo|Molybdenum|95.95|Puts the “moly” in chromoly steel.
+Tc|Technetium|[97]|The first element made artificially. Used in medical scans.
+Ru|Ruthenium|101.07|Hardens platinum and electrical contacts.
+Rh|Rhodium|102.91|Rare metal that cleans car exhaust.
+Pd|Palladium|106.42|In catalytic converters and white gold.
+Ag|Silver|107.87|The best conductor of electricity. From the Latin argentum.
+Cd|Cadmium|112.41|Used in nickel-cadmium batteries. Toxic.
+In|Indium|114.82|In the clear coating on touch screens.
+Sn|Tin|118.71|Coats steel cans and goes in solder. From the Latin stannum.
+Sb|Antimony|121.76|Makes materials resist fire. From the Latin stibium.
+Te|Tellurium|127.60|Used in some solar panels.
+I|Iodine|126.90|Your thyroid needs it, so it’s added to salt.
+Xe|Xenon|131.29|In bright headlights and spacecraft engines.
+Cs|Cesium|132.91|Its atoms define the length of a second.
+Ba|Barium|137.33|Makes fireworks green.
+La|Lanthanum|138.91|In camera lenses and hybrid car batteries.
+Ce|Cerium|140.12|Makes the sparks in a lighter flint.
+Pr|Praseodymium|140.91|Tints welders’ and glassblowers’ goggles.
+Nd|Neodymium|144.24|Makes the strongest common magnets.
+Pm|Promethium|[145]|Radioactive, and almost none exists in nature.
+Sm|Samarium|150.36|Makes magnets that work at high heat.
+Eu|Europium|151.96|Gives a red glow in screens and lamps.
+Gd|Gadolinium|157.25|Improves contrast in MRI scans.
+Tb|Terbium|158.93|Gives a green glow in screens and lamps.
+Dy|Dysprosium|162.50|Helps magnets in electric motors stay strong when hot.
+Ho|Holmium|164.93|Used in some surgical lasers.
+Er|Erbium|167.26|Boosts signals in fiber optic cables.
+Tm|Thulium|168.93|One of the rarest of the rare earth metals.
+Yb|Ytterbium|173.05|One of four elements named for Ytterby, Sweden.
+Lu|Lutetium|174.97|The last and densest rare earth metal in its row.
+Hf|Hafnium|178.49|Used in nuclear control rods and computer chips.
+Ta|Tantalum|180.95|In the tiny capacitors inside phones.
+W|Tungsten|183.84|Highest melting point of any metal. Symbol from wolfram.
+Re|Rhenium|186.21|In jet engine blades.
+Os|Osmium|190.23|The densest natural element.
+Ir|Iridium|192.22|Resists corrosion better than any other metal. In spark plugs.
+Pt|Platinum|195.08|In jewelry and catalytic converters.
+Au|Gold|196.97|Never rusts or tarnishes. From the Latin aurum.
+Hg|Mercury|200.59|The only metal liquid at room temperature. Toxic.
+Tl|Thallium|204.38|Very toxic. Once used in rat poison.
+Pb|Lead|207.2|Heavy and soft, in car batteries. Toxic. From the Latin plumbum.
+Bi|Bismuth|208.98|In pink stomach medicine and nontoxic shot.
+Po|Polonium|[209]|Found by Marie Curie and named for Poland.
+At|Astatine|[210]|The rarest natural element in Earth’s crust.
+Rn|Radon|[222]|Radioactive gas that can seep into basements.
+Fr|Francium|[223]|So unstable that it lasts only minutes.
+Ra|Radium|[226]|Once painted on watch dials to make them glow.
+Ac|Actinium|[227]|Glows pale blue in the dark.
+Th|Thorium|232.04|Once used in lantern mantles.
+Pa|Protactinium|231.04|Rare, radioactive and toxic.
+U|Uranium|238.03|Fuel for nuclear power plants.
+Np|Neptunium|[237]|Named for Neptune, the planet after Uranus.
+Pu|Plutonium|[244]|Powers space probes far from the Sun.
+Am|Americium|[243]|A tiny speck is in many smoke detectors.
+Cm|Curium|[247]|Named for Marie and Pierre Curie.
+Bk|Berkelium|[247]|Named for Berkeley, California.
+Cf|Californium|[251]|Strong neutron source used to find metals and oil.
+Es|Einsteinium|[252]|Named for Albert Einstein.
+Fm|Fermium|[257]|Named for Enrico Fermi, who built the first reactor.
+Md|Mendelevium|[258]|Named for Mendeleev, father of the periodic table.
+No|Nobelium|[259]|Named for Alfred Nobel.
+Lr|Lawrencium|[266]|Named for Ernest Lawrence, inventor of the cyclotron.
+Rf|Rutherfordium|[267]|Named for Ernest Rutherford, who found the nucleus.
+Db|Dubnium|[268]|Named for Dubna, Russia.
+Sg|Seaborgium|[269]|Named for Glenn Seaborg while he was still living.
+Bh|Bohrium|[270]|Named for Niels Bohr.
+Hs|Hassium|[269]|Named for the German state of Hesse.
+Mt|Meitnerium|[278]|Named for Lise Meitner, who helped explain fission.
+Ds|Darmstadtium|[281]|Named for Darmstadt, Germany.
+Rg|Roentgenium|[282]|Named for Wilhelm Röntgen, who discovered X-rays.
+Cn|Copernicium|[285]|Named for Nicolaus Copernicus.
+Nh|Nihonium|[286]|Named for Japan (Nihon).
+Fl|Flerovium|[289]|Named for the Flerov laboratory in Russia.
+Mc|Moscovium|[290]|Named for the Moscow region.
+Lv|Livermorium|[293]|Named for Livermore, California.
+Ts|Tennessine|[294]|Named for Tennessee.
+Og|Oganesson|[294]|The heaviest element made so far.`;
+const FAM={alk:["Alkali metals","#ff9e8c","Soft, very reactive metals with one outer electron."],ae:["Alkaline earth metals","#ffc56e","Reactive metals with two outer electrons."],tm:["Transition metals","#f1df84","Strong, familiar metals: iron, copper, gold."],pm:["Other metals","#bddb9c","Softer metals such as aluminum, tin and lead."],md:["Metalloids","#86d6b4","Part metal, part nonmetal. Many are semiconductors."],nm:["Nonmetals","#8bcdf2","The elements of life: carbon, oxygen, nitrogen."],ha:["Halogens","#b3bbff","Very reactive nonmetals, one electron short of full."],ng:["Noble gases","#e4aef0","Full outer shells, so they hardly react."],la:["Lanthanides","#f8bcd2","Rare earth metals, used in magnets and lights."],ac:["Actinides","#dcbda6","All radioactive. Includes uranium and plutonium."]};
+const famOf=z=>[3,11,19,37,55,87].includes(z)?'alk':[4,12,20,38,56,88].includes(z)?'ae':z>56&&z<72?'la':z>88&&z<104?'ac':[5,14,32,33,51,52].includes(z)?'md':[1,6,7,8,15,16,34].includes(z)?'nm':[9,17,35,53,85,117].includes(z)?'ha':[2,10,18,36,54,86,118].includes(z)?'ng':[13,31,49,50,81,82,83,84,113,114,115,116].includes(z)?'pm':'tm';
+const pos=z=>{ // [period, group or 0]
+  if(z<3)return[1,z==1?1:18];if(z<11)return[2,z<5?z-2:z+8];if(z<19)return[3,z<13?z-10:z];if(z<37)return[4,z-18];if(z<55)return[5,z-36];
+  const b=z<87?54:86,p=z<87?6:7,k=z-b;return[p,k<3?k:k<18?0:k-14]};
+const EX={24:"2,8,13,1",29:"2,8,18,1",41:"2,8,18,12,1",42:"2,8,18,13,1",44:"2,8,18,15,1",45:"2,8,18,16,1",46:"2,8,18,18",47:"2,8,18,18,1",57:"2,8,18,18,9,2",58:"2,8,18,19,9,2",64:"2,8,18,25,9,2",78:"2,8,18,32,17,1",79:"2,8,18,32,18,1",89:"2,8,18,32,18,9,2",90:"2,8,18,32,18,10,2",91:"2,8,18,32,20,9,2",92:"2,8,18,32,21,9,2",93:"2,8,18,32,22,9,2",96:"2,8,18,32,25,9,2",103:"2,8,18,32,32,8,3"};
+const shells=z=>{if(EX[z])return EX[z].split(',').map(Number);const o=[[1,2],[2,2],[2,6],[3,2],[3,6],[4,2],[3,10],[4,6],[5,2],[4,10],[5,6],[6,2],[4,14],[5,10],[6,6],[7,2],[5,14],[6,10],[7,6]],r=[];let n=z;for(const[s,c]of o){if(!n)break;const t=Math.min(n,c);r[s-1]=(r[s-1]||0)+t;n-=t}return r};
+const E=RAW.split('\n').map((l,i)=>{const[s,n,m,f]=l.split('|'),z=i+1,[p,g]=pos(z);return{z,s,n,m,f,fam:famOf(z),p,g,
+  row:g?p:p+3,col:g||z-(p==6?57:89)+3}}); // row 9 and 10: the two lower strips
+const BY=Object.fromEntries(E.map(e=>[e.s,e]));
+const state=z=>z>99?'Not known':[1,2,7,8,9,10,17,18,36,54,86].includes(z)?'Gas':[35,80].includes(z)?'Liquid':'Solid';
+const IONS=[["Ammonium","NH4","+"],["Hydroxide","OH","−"],["Nitrate","NO3","−"],["Nitrite","NO2","−"],["Hydrogen carbonate (bicarbonate)","HCO3","−"],["Carbonate","CO3","2−"],["Sulfate","SO4","2−"],["Sulfite","SO3","2−"],["Phosphate","PO4","3−"],["Acetate","C2H3O2","−"],["Permanganate","MnO4","−"],["Chlorate","ClO3","−"],["Hypochlorite","ClO","−"],["Cyanide","CN","−"],["Chromate","CrO4","2−"],["Dichromate","Cr2O7","2−"],["Peroxide","O2","2−"]];
+const PHR=[["Elements 1 to 10","H Happy He Henry Li Likes Be Beans B But C Can N Not O Open F Five Ne New","cans."],["Elements 11 to 18","Na Nathan Mg Might Al Also Si Sit P Patiently S Sorting Cl Clean Ar Arrowheads",""],["Elements 19 to 26","K Kind Ca Carpenters Sc Screw Ti Timbers V Very Cr Carefully, Mn Making Fe Fences",""],["Elements 27 to 36","Co Cousins Ni Nick, Cu Curt, Zn Zane Ga Gather Ge Gear As As Se Seth Br Brings Kr Kraut",""],["Group 1, alkali metals","Li Little Na Nate K Kicks Rb Rubber Cs Cans Fr Freely",""],["Group 2, alkaline earths","Be Betty Mg Might Ca Catch Sr Striped Ba Bass Ra Rapidly",""],["Group 14, under carbon","C Cats Si Sit Ge Gently, Sn Snoring, Pb Purring, Fl Flopping",""],["Group 16, under oxygen","O Old S Sailors Se Seldom Te Tell Po Polite Lv Lies",""],["Group 17, halogens","F Fishermen Cl Clean Br Bream I Indoors At At Ts Tournaments",""],["Group 18, noble gases","He He Ne Never Ar Argues; Kr Kris Xe Expects Rn Reasonable Og Outcomes",""],["The 7 that travel in pairs","H Have N No F Fear O Of I Ice Cl Cold Br Broth","These are H₂, N₂, F₂, O₂, I₂, Cl₂ and Br₂."]];
+// ---------- Equations: level, equation, note ----------
+const EQ=[[1,"H2+O2=H2O","Hydrogen burning, as in some rocket engines."],[1,"N2+H2=NH3","Making ammonia for fertilizer."],[1,"Na+Cl2=NaCl","A soft metal and a green gas make table salt."],[1,"Mg+O2=MgO","The bright white light of burning magnesium."],[1,"H2+Cl2=HCl","Makes hydrogen chloride gas."],[1,"K+Br2=KBr","A metal joining a halogen."],[1,"H2O2=H2O+O2","Why peroxide fizzes on a cut."],[1,"Cu+O2=CuO","Copper turning black when heated."],[1,"Na+O2=Na2O","Fresh sodium going dull in air."],[1,"P4+Cl2=PCl3","Watch the 4 in phosphorus."],[1,"CO+O2=CO2","Carbon monoxide burning."],[1,"SO2+O2=SO3","A step in making sulfuric acid."],[1,"Li+N2=Li3N","Lithium is the one alkali metal that reacts with nitrogen gas."],[1,"H2O=H2+O2","Splitting water with electricity."],
+[2,"CH4+O2=CO2+H2O","Natural gas burning on a stove."],[2,"C3H8+O2=CO2+H2O","Propane burning in a grill."],[2,"Fe+O2=Fe2O3","Iron rusting, in simple form."],[2,"Al+O2=Al2O3","The thin coat that protects aluminum."],[2,"KClO3=KCl+O2","A classic lab way to make oxygen."],[2,"Na+H2O=NaOH+H2","Why sodium is kept away from water."],[2,"Zn+HCl=ZnCl2+H2","Metal in acid bubbles off hydrogen."],[2,"NaOH+H2SO4=Na2SO4+H2O","An acid and a base cancel out."],[2,"Ca(OH)2+HCl=CaCl2+H2O","Lime neutralizing acid."],[2,"AgNO3+Cu=Cu(NO3)2+Ag","Silver crystals growing on copper wire."],[2,"NaHCO3=Na2CO3+H2O+CO2","Baking soda releasing gas in a hot oven."],[2,"Fe2O3+CO=Fe+CO2","Turning ore into iron in a blast furnace."],[2,"Pb(NO3)2+KI=PbI2+KNO3","Two clear liquids make a bright yellow solid."],[2,"BaCl2+Na2SO4=BaSO4+NaCl","Double replacement that drops out a solid."],[2,"CO2+H2O=C6H12O6+O2","Photosynthesis: plants making sugar."],[2,"C6H12O6=C2H5OH+CO2","Yeast fermenting sugar."],
+[3,"C2H6+O2=CO2+H2O","Ethane burning. Expect to double."],[3,"C4H10+O2=CO2+H2O","Butane burning in a lighter."],[3,"C2H2+O2=CO2+H2O","Acetylene burning in a cutting torch."],[3,"C8H18+O2=CO2+H2O","Gasoline (octane) burning in an engine."],[3,"NH3+O2=NO+H2O","First step in making nitric acid."],[3,"Al+HCl=AlCl3+H2","Aluminum in acid."],[3,"Al+H2SO4=Al2(SO4)3+H2","Treat sulfate as one unit."],[3,"Al2(SO4)3+Ca(OH)2=Al(OH)3+CaSO4","Used to clear cloudy water."],[3,"H3PO4+Ca(OH)2=Ca3(PO4)2+H2O","Treat phosphate as one unit."],[3,"Na3PO4+MgCl2=Mg3(PO4)2+NaCl","Three of one, two of the other."],[3,"FeS2+O2=Fe2O3+SO2","Roasting fool’s gold."],[3,"Cu+HNO3=Cu(NO3)2+NO+H2O","Copper dissolving in dilute nitric acid."],[3,"KMnO4+HCl=KCl+MnCl2+Cl2+H2O","A tough one. Balance K and Mn first."],[3,"H2S+O2=SO2+H2O","Burning off sour gas."]];
+const WORK=[["Propane","C3H8+O2=CO2+H2O",[[[1,1,1,1],"Count first. Carbon is 3 to 1, hydrogen 8 to 2 and oxygen 2 to 3. Nothing matches yet."],[[1,1,3,1],"Carbon is in one formula on each side, so start there. Three carbons on the left need 3 CO₂."],[[1,1,3,4],"Now hydrogen. Eight on the left need 4 H₂O, since each water holds 2."],[[1,5,3,4],"Oxygen last. The right side has 6 + 4 = 10, so the left needs 5 O₂. Every row matches: done."]]],
+["Ethane (doubling)","C2H6+O2=CO2+H2O",[[[1,1,1,1],"Count first. Carbon is 2 to 1 and hydrogen 6 to 2."],[[1,1,2,3],"Two carbons need 2 CO₂. Six hydrogens need 3 H₂O."],[[1,1,2,3],"The right side now has 4 + 3 = 7 oxygens. That would take 3½ O₂, and you can’t have half a molecule."],[[2,1,4,6],"So double everything except the O₂, which is still open: 2 C₂H₆, 4 CO₂, 6 H₂O."],[[2,7,4,6],"The right side has 8 + 6 = 14 oxygens, so 7 O₂. Every row matches."]]],
+["Groups in brackets","Ca(OH)2+HCl=CaCl2+H2O",[[[1,1,1,1],"The 2 outside the bracket multiplies everything inside: Ca(OH)₂ holds 2 oxygens and 2 hydrogens."],[[1,2,1,1],"Calcium already matches. Chlorine is 1 to 2, so use 2 HCl."],[[1,2,1,2],"Oxygen is 2 to 1, so use 2 H₂O. That fixes hydrogen too, at 4 and 4. Done."]]]];
+// ---------- Lessons ----------
+const L=[
+{t:"What Chemistry Is",s:"Matter and its changes",e:"H",sum:"Chemistry is the study of matter: what it’s made of, how it behaves and how it changes. Matter is anything that has mass and takes up space. A pure substance is either an element, which can’t be broken into anything simpler by chemical means, or a compound, which is two or more elements joined in a fixed ratio. A mixture is substances blended together that you can separate again.",
+take:"Everything you can touch is made from about 90 natural elements, combined in different ways.",
+words:[["Matter","Anything that has mass and takes up space."],["Element","A substance made of only one kind of atom."],["Compound","Two or more elements chemically joined in a fixed ratio."],["Mixture","Substances blended but not chemically joined."],["Physical change","A change in form only, such as melting."],["Chemical change","A change that makes a new substance, such as burning."]],
+h:"Which is it?",how:[["Ice melting: physical","It’s still H₂O."],["Wood burning: chemical","Ash, water vapor and carbon dioxide are new substances."],["Salt water: mixture","Boil off the water and the salt is still there."],["Signs of a chemical change","Bubbles, a new color, heat or light, a new smell, or a solid forming in a liquid."]],
+q:[["Which is a chemical change?","Iron rusting","Ice melting","Glass breaking","Sugar dissolving"],["What is a compound?","Elements joined in a fixed ratio","Substances stirred together","A single kind of atom","Any liquid that is clear"],["Air is an example of what?","A mixture","An element","A compound","A pure substance"],["What is matter?","Anything with mass and volume","Anything that gives off energy","Only solids and liquids","Only things you can see"],["Which is an element?","Gold","Water","Salt","Steel"]]},
+{t:"Inside the Atom",s:"Protons, neutrons and electrons",e:"C",fig:["C"],sum:"An atom is the smallest piece of an element. At its center is a tiny, heavy nucleus made of protons (positive) and neutrons (neutral). Electrons (negative) move around it. The number of protons is the atomic number, and it decides which element the atom is. A neutral atom has the same number of electrons as protons.",
+take:"Change the protons and you change the element.",
+words:[["Proton","Positive particle in the nucleus."],["Neutron","Neutral particle in the nucleus."],["Electron","Tiny negative particle outside the nucleus."],["Atomic number","The number of protons."],["Mass number","Protons plus neutrons."],["Isotopes","Atoms of one element with different numbers of neutrons."],["Atomic weight","The average mass of an element’s atoms, in atomic mass units."]],
+h:"Do the counting",how:[["Carbon-12","6 protons, 6 electrons, 12 − 6 = 6 neutrons."],["Carbon-14","Still 6 protons, but 8 neutrons. It’s radioactive and used to date old wood and bone."],["Sodium-23","11 protons, 11 electrons, 23 − 11 = 12 neutrons."]],
+q:[["What decides which element an atom is?","Number of protons","Number of neutrons","Number of electrons","Its total mass"],["An atom has 17 protons and 18 neutrons. What is its mass number?","35","17","18","1"],["What charge does an electron have?","Negative","Positive","Neutral","It varies"],["Isotopes of an element differ in what?","Neutrons","Protons","Atomic number","Chemical symbol"],["How many electrons are in a neutral oxygen atom (atomic number 8)?","8","16","6","2"]]},
+{t:"Reading the Periodic Table",s:"The map of chemistry",e:"Fe",sum:"The periodic table lists the elements in order of atomic number. Rows are called periods, and columns are called groups. Elements in the same group act alike because they have the same number of outer electrons. Metals fill the left and middle, nonmetals sit at the upper right, and metalloids run along the stair-step between them.",
+take:"Know the column and you know how the element behaves.",
+words:[["Period","A row across the table."],["Group","A column down the table. Also called a family."],["Metal","Shiny, bends without breaking, and conducts heat and electricity."],["Nonmetal","Usually a gas or a brittle solid, and a poor conductor."],["Metalloid","An element with some traits of each, such as silicon."],["Electronegativity","How strongly an atom pulls on shared electrons. Fluorine is highest."]],
+h:"Patterns to know",how:[["Atoms get bigger going down","Each row adds a new shell of electrons."],["Atoms get smaller going right","More protons pull the electrons in tighter."],["Reactive metals: lower left","Francium and cesium give up electrons most easily."],["Reactive nonmetals: upper right","Fluorine grabs electrons hardest."],["Noble gases: far right","Full shells, so they hardly react."]],
+q:[["What is a column on the periodic table called?","A group","A period","A shell","A series"],["How is the table ordered?","By atomic number","By date of discovery","By the alphabet","By melting point"],["Why do elements in a group act alike?","Same number of outer electrons","Same number of neutrons","Same atomic weight","Same number of shells"],["Which family hardly reacts at all?","Noble gases","Halogens","Alkali metals","Transition metals"],["Going down a group, atoms get what?","Bigger","Smaller","Lighter","More positive"]]},
+{t:"Electron Shells",s:"Why atoms react",e:"Na",fig:["Na","Cl","Ar"],sum:"Electrons fill energy levels, or shells, from the inside out. The first holds 2, and for the light elements the next two fill to 8 each. The ones in the outermost shell are valence electrons, and they do nearly all of chemistry’s work. Atoms are most stable with a full outer shell, usually 8 electrons. That’s the octet rule. They react to get there.",
+take:"Atoms gain, lose or share electrons to fill the outer shell.",
+words:[["Shell","An energy level where electrons are found."],["Valence electrons","Electrons in the outermost shell."],["Octet rule","Atoms tend to react until they have 8 outer electrons."],["Electron configuration","A code for where the electrons are, such as 1s² 2s² 2p⁶ 3s¹ for sodium."],["Lewis dot structure","A symbol with dots showing its valence electrons."]],
+h:"Read it off the table",how:[["Group 1: 1 valence electron","Ready to give one away."],["Group 2: 2 valence electrons","Gives away two."],["Groups 13 to 18","Subtract 10. Oxygen is in group 16, so it has 6."],["Helium is the exception","Its only shell is full with 2."]],
+q:[["What are valence electrons?","Electrons in the outer shell","Electrons in the first shell","Electrons in the nucleus","Electrons lost for good"],["How many valence electrons does chlorine have (group 17)?","7","17","1","8"],["What does the octet rule say atoms want?","8 outer electrons","8 protons","8 neutrons","8 shells"],["How many electrons fill the first shell?","2","8","18","1"],["Sodium has 1 valence electron. What does it tend to do?","Lose one electron","Gain seven electrons","Share four electrons","Do nothing at all"]]},
+{t:"Ions and Ionic Bonds",s:"Give and take",e:"Cl",sum:"An atom that gains or loses electrons becomes an ion. Metals lose electrons and turn positive (cations). Nonmetals gain electrons and turn negative (anions). Opposite charges attract, and that pull is an ionic bond. Table salt is sodium ions and chloride ions locked in a crystal. The charges in a formula must add up to zero.",
+take:"Metal plus nonmetal: electrons are handed over.",
+words:[["Ion","An atom or group of atoms with a charge."],["Cation","A positive ion."],["Anion","A negative ion."],["Ionic bond","The attraction between opposite charges."],["Polyatomic ion","A charged group that stays together, such as sulfate, SO₄²⁻."],["Formula unit","The simplest ratio of ions in an ionic compound."]],
+h:"Common charges",how:[["Group 1: 1+","Na⁺, K⁺"],["Group 2: 2+","Mg²⁺, Ca²⁺"],["Group 16: 2−","O²⁻, S²⁻"],["Group 17: 1−","F⁻, Cl⁻"],["Writing a formula: criss-cross","Al³⁺ and O²⁻ swap numbers to give Al₂O₃. Check: 2 × 3 = 3 × 2."]],
+q:[["What happens when an atom loses an electron?","It becomes a positive ion","It becomes a negative ion","It becomes a new element","It becomes an isotope"],["An ionic bond forms between what?","A metal and a nonmetal","Two nonmetals","Two noble gases","Two metals"],["What is the formula for calcium chloride (Ca²⁺ and Cl⁻)?","CaCl₂","CaCl","Ca₂Cl","Ca₂Cl₂"],["What charge does oxygen usually take?","2−","2+","1−","6+"],["What is a cation?","A positive ion","A negative ion","A neutral atom","A shared electron"]]},
+{t:"Covalent Bonds",s:"Sharing electrons",e:"O",sum:"When two nonmetals bond, neither gives up its electrons, so they share them. One shared pair is a single bond, two pairs a double bond, and three a triple bond. Atoms joined this way make a molecule. If one atom pulls harder on the shared electrons, the bond is polar, with a slightly negative end and a slightly positive end. Water is the best-known example.",
+take:"Two nonmetals: electrons are shared.",
+words:[["Covalent bond","A bond made by sharing electrons."],["Molecule","Two or more atoms joined by covalent bonds."],["Double bond","Two shared pairs of electrons."],["Polar molecule","A molecule with a slightly positive end and a slightly negative end."],["Hydrogen bond","A strong attraction between polar molecules with H joined to N, O or F."],["Diatomic element","An element that travels in pairs, such as O₂."]],
+h:"Shapes and strength",how:[["Water, H₂O","Bent, and polar. Molecules cling together, so it boils at a high temperature for its size."],["Carbon dioxide, CO₂","A straight line. The two pulls cancel, so it’s nonpolar."],["Nitrogen, N₂","A triple bond, one of the strongest there is."],["Metals bond a third way","They share a loose sea of electrons. That’s why they conduct and bend."]],
+q:[["What happens in a covalent bond?","Electrons are shared","Electrons are handed over","Protons are shared","Neutrons are swapped"],["Which has covalent bonds?","CO₂","NaCl","MgO","KBr"],["Why is water polar?","Oxygen pulls electrons harder","Hydrogen is heavier","It has a triple bond","It contains a metal"],["How many electrons are shared in a double bond?","4","2","6","8"],["Which element is found as a pair of atoms?","Oxygen","Helium","Iron","Carbon"]]},
+{t:"Naming Compounds",s:"From formula to name",e:"S",sum:"Ionic compounds are named metal first, then the nonmetal ending in -ide: NaCl is sodium chloride. If the metal can have more than one charge, a Roman numeral tells you which: FeCl₃ is iron(III) chloride. Two nonmetals use Greek prefixes to count the atoms: CO₂ is carbon dioxide. Polyatomic ions keep their own names.",
+take:"With a metal, name the ions. Without one, count with prefixes.",
+words:[["-ide","Ending for a single nonmetal ion, such as oxide or chloride."],["-ate and -ite","Endings for ions with oxygen. -ate has one more oxygen than -ite."],["Roman numeral","Shows the charge on a metal that has more than one."],["Prefixes","mono 1, di 2, tri 3, tetra 4, penta 5, hexa 6, hepta 7, octa 8, nona 9, deca 10."],["Binary compound","A compound of just two elements."]],
+h:"Practice names",how:[["MgCl₂","Magnesium chloride. No prefix, since it’s ionic."],["Fe₂O₃","Iron(III) oxide. Two irons balance three O²⁻, so each is 3+."],["N₂O₄","Dinitrogen tetroxide."],["CaCO₃","Calcium carbonate: limestone, chalk and eggshell."],["HCl in water","Hydrochloric acid."]],
+q:[["What is the name of MgO?","Magnesium oxide","Magnesium dioxide","Manganese oxide","Magnesium oxygen"],["What is the name of CO?","Carbon monoxide","Carbon dioxide","Cobalt","Carbon oxygenate"],["What does the (III) in iron(III) oxide mean?","Iron has a 3+ charge","There are three irons","There are three oxygens","It’s the third iron oxide found"],["What is the formula for sulfur trioxide?","SO₃","S₃O","SO₂","S₂O₃"],["Which ion is sulfate?","SO₄²⁻","SO₃²⁻","S²⁻","HS⁻"]]},
+{t:"Balancing Equations",s:"Atoms in, atoms out",e:"Mg",go:["balance","Open the Balance tab"],sum:"A chemical equation shows what goes in (reactants) and what comes out (products), with an arrow between. The law of conservation of mass says atoms are only rearranged, never made or lost. So the count of each element must match on both sides. You fix that by adding big numbers, called coefficients, in front of the formulas. The small numbers, called subscripts, never change.",
+take:"Change the big numbers, never the small ones.",
+words:[["Reactant","A substance you start with, on the left."],["Product","A substance that is made, on the right."],["Coefficient","The big number in front that says how many."],["Subscript","The small number inside a formula that counts atoms."],["Conservation of mass","Matter is neither made nor destroyed in a chemical reaction."],["(s) (l) (g) (aq)","Solid, liquid, gas, and dissolved in water."]],
+h:"One worked through",how:[["Start: H₂ + O₂ → H₂O","Oxygen is 2 on the left and 1 on the right."],["Fix oxygen","2 H₂O gives 2 oxygens. But now there are 4 hydrogens on the right."],["Fix hydrogen","2 H₂ gives 4 on the left."],["Done: 2 H₂ + O₂ → 2 H₂O","4 hydrogens and 2 oxygens on each side."]],
+q:[["What may you change to balance an equation?","Coefficients","Subscripts","Symbols","Charges"],["Balance: __N₂ + __H₂ → __NH₃","1, 3, 2","1, 1, 2","2, 3, 1","1, 2, 3"],["How many oxygen atoms are in 3 H₂SO₄?","12","4","7","3"],["What law says each side must match?","Conservation of mass","The octet rule","The ideal gas law","Avogadro’s law"],["What is on the right side of the arrow?","Products","Reactants","Catalysts","Coefficients"]]},
+{t:"Types of Reactions",s:"Five patterns",e:"Cu",sum:"Most basic reactions fit one of five patterns. Spot the pattern and you can often predict the products. In single replacement, a more reactive metal pushes out a less reactive one. In double replacement, two compounds swap partners, often forming a solid that drops out, called a precipitate.",
+take:"Look at how many things go in and how many come out.",
+words:[["Synthesis","Two or more things join to make one."],["Decomposition","One thing breaks into two or more."],["Single replacement","One element takes another’s place in a compound."],["Double replacement","Two compounds swap partners."],["Combustion","A fuel burns in oxygen."],["Redox","Any reaction in which electrons move from one substance to another."],["Precipitate","A solid that forms from two liquids."]],
+h:"The five patterns",how:[["Synthesis: A + B → AB","2 Mg + O₂ → 2 MgO"],["Decomposition: AB → A + B","2 H₂O₂ → 2 H₂O + O₂"],["Single replacement: A + BC → AC + B","Zn + 2 HCl → ZnCl₂ + H₂"],["Double replacement: AB + CD → AD + CB","NaCl + AgNO₃ → AgCl + NaNO₃"],["Combustion: fuel + O₂ → CO₂ + H₂O","CH₄ + 2 O₂ → CO₂ + 2 H₂O"],["Remember redox: OIL RIG","Oxidation Is Loss, Reduction Is Gain, of electrons."]],
+q:[["2 Na + Cl₂ → 2 NaCl is what type?","Synthesis","Decomposition","Combustion","Double replacement"],["What does burning a hydrocarbon fully make?","CO₂ and H₂O","CO and H₂","C and O₂","CH₄ and O₂"],["One compound breaking apart is what?","Decomposition","Synthesis","Single replacement","Combustion"],["In redox, oxidation means what?","Losing electrons","Gaining electrons","Losing protons","Gaining neutrons"],["Zn + CuSO₄ → ZnSO₄ + Cu is what type?","Single replacement","Double replacement","Synthesis","Decomposition"]]},
+{t:"The Mole and Molar Mass",s:"Counting by weighing",e:"Au",sum:"Atoms are too small to count one by one, so chemists count by the mole. A mole is 6.022 × 10²³ of anything, just as a dozen is 12. The handy part: one mole of an element weighs its atomic weight in grams. Carbon is 12.01, so a mole of carbon weighs 12.01 grams. For a compound, add up all its atoms.",
+take:"Atomic weight on the table equals grams in one mole.",
+words:[["Mole","6.022 × 10²³ particles."],["Avogadro’s number","6.022 × 10²³, the number in a mole."],["Molar mass","The mass of one mole, in grams per mole."],["Percent composition","The share of a compound’s mass from each element."],["Empirical formula","The simplest whole-number ratio of atoms in a compound."]],
+h:"Work it out",how:[["Molar mass of water","2 × 1.008 + 16.00 = 18.02 g/mol."],["Grams to moles: divide","36.04 g of water ÷ 18.02 = 2 moles."],["Moles to grams: multiply","3 moles × 18.02 = 54.06 g."],["Percent oxygen in water","16.00 ÷ 18.02 = 88.8%."]],
+q:[["How many particles are in a mole?","6.022 × 10²³","3.14 × 10⁸","1.008 × 10²³","9.81 × 10²"],["What is the molar mass of CO₂ (C 12.01, O 16.00)?","44.01 g/mol","28.01 g/mol","60.01 g/mol","22.01 g/mol"],["How many moles are in 36 g of water (18 g/mol)?","2","18","0.5","648"],["How do you turn moles into grams?","Multiply by molar mass","Divide by molar mass","Add the molar mass","Multiply by 6.022"],["Which has the most mass, one mole of each?","Gold","Carbon","Helium","Iron"]]},
+{t:"Reaction Math",s:"Stoichiometry, the recipe",e:"N",sum:"A balanced equation is a recipe. The coefficients give the ratio of moles. To find how much product you’ll get, turn grams into moles, use the ratio, then turn moles back into grams. The reactant that runs out first is the limiting reactant, and it sets how much you can make, as eggs do when you have flour for ten cakes and eggs for two.",
+take:"Grams to moles, moles to moles, moles to grams.",
+words:[["Stoichiometry","Using a balanced equation to work out amounts."],["Mole ratio","The ratio of coefficients."],["Limiting reactant","The one that runs out first."],["Excess reactant","The one left over."],["Theoretical yield","The most product you could make."],["Percent yield","What you got ÷ what you could have got × 100."]],
+h:"Example: burning 32 g of methane",how:[["The recipe","CH₄ + 2 O₂ → CO₂ + 2 H₂O"],["Grams to moles","32 g ÷ 16 g/mol = 2 moles of CH₄."],["Use the ratio","1 CH₄ makes 2 H₂O, so 2 moles make 4 moles of water."],["Moles to grams","4 × 18 g/mol = 72 g of water."]],
+q:[["In N₂ + 3 H₂ → 2 NH₃, 1 mole of N₂ makes how many moles of NH₃?","2","1","3","6"],["What is the limiting reactant?","The one that runs out first","The one you have the most of","The heaviest one","The one that is a gas"],["Before using the mole ratio, turn grams into what?","Moles","Liters","Atoms","Degrees"],["You could make 50 g but got 40 g. What is the percent yield?","80%","40%","125%","90%"],["In 2 H₂ + O₂ → 2 H₂O, how much O₂ do 4 moles of H₂ need?","2 moles","4 moles","1 mole","8 moles"]]},
+{t:"Solids, Liquids and Gases",s:"How particles move",e:"He",sum:"In a solid, particles are packed tight and only vibrate. In a liquid they slide past each other. In a gas they fly freely and fill any container. Heat makes them move faster. For gases, pressure, volume, temperature and amount are tied together by one equation, the ideal gas law: PV = nRT. Always use kelvin for temperature.",
+take:"Squeeze a gas and pressure goes up. Heat it and it wants to expand.",
+words:[["Kelvin","Celsius plus 273.15. Zero kelvin is the coldest possible."],["Boyle’s law","At steady temperature, less volume means more pressure."],["Charles’s law","At steady pressure, a hotter gas takes more room."],["Ideal gas law","PV = nRT."],["Sublimation","A solid turning straight into gas, as dry ice does."],["Condensation","A gas turning to liquid, as on a cold glass."],["STP","Standard temperature and pressure: 0 °C and 1 bar (older books use 1 atm)."]],
+h:"Around the house",how:[["Tires on a cold morning","Cooler air pushes less, so the pressure light comes on."],["Spray can near a fire","Pressure climbs with heat until the can may burst."],["Pressure cooker","Higher pressure raises water’s boiling point, so food cooks faster."],["One mole of gas at 0 °C and 1 atm","Takes up about 22.4 liters."]],
+q:[["In which state are particles farthest apart?","Gas","Liquid","Solid","All the same"],["You halve a gas’s volume at the same temperature. What happens to pressure?","It doubles","It halves","It stays the same","It drops to zero"],["What is 27 °C in kelvin, rounded?","300","246","27","327"],["What is a solid turning straight to gas called?","Sublimation","Condensation","Evaporation","Freezing"],["What does the n stand for in PV = nRT?","Number of moles","Number of neutrons","Net pressure","Normal volume"]]},
+{t:"Solutions",s:"What dissolves and how much",e:"Ca",sum:"A solution is an even mixture: a solute dissolved in a solvent. Water dissolves so many things because it’s polar. The rule of thumb is like dissolves like, so water mixes with salt and sugar but not oil. Strength is measured in molarity: moles of solute per liter of solution. Most solids dissolve better in hot water. Gases dissolve better in cold.",
+take:"Like dissolves like.",
+words:[["Solute","The thing that gets dissolved."],["Solvent","The thing that does the dissolving."],["Molarity (M)","Moles of solute per liter of solution."],["Saturated","Holding all the solute it can at that temperature."],["Electrolyte","A substance that conducts electricity in water because it forms ions."],["Dilution","Adding solvent to make it weaker: M₁V₁ = M₂V₂."]],
+h:"Real examples",how:[["Salt on icy roads","Dissolved particles lower water’s freezing point."],["Flat warm soda","Warm liquid holds less carbon dioxide."],["Fish in hot summer water","Warm water holds less oxygen, so fish seek deeper or moving water."],["Molarity","2 moles of salt in 4 liters is 0.5 M."]],
+q:[["In salt water, what is the solute?","Salt","Water","Both","Neither"],["What is the molarity of 3 moles in 1.5 liters?","2 M","4.5 M","0.5 M","1.5 M"],["Why don’t oil and water mix?","Water is polar and oil isn’t","Oil is too heavy","Water is too cold","Oil has no molecules"],["Which holds the most dissolved oxygen?","Cold water","Warm water","Hot water","Boiling water"],["What is a saturated solution?","It can’t dissolve any more","It has no solute","It is always hot","It is pure solvent"]]},
+{t:"Acids and Bases",s:"The pH scale",e:"F",ph:1,sum:"Acids give away hydrogen ions (H⁺). Bases take them, or put hydroxide (OH⁻) in the water. The pH scale usually runs from 0 to 14: below 7 is acid, 7 is neutral, above 7 is base. Each step is ten times stronger than the next. An acid and a base cancel each other to make water and a salt, which is called neutralization.",
+take:"Low pH is acid, high pH is base, and each step is ten times.",
+words:[["Acid","Gives H⁺ ions. Tastes sour, turns litmus red."],["Base","Accepts H⁺ or gives OH⁻. Feels slippery, turns litmus blue."],["pH","A scale of how acidic a solution is."],["Neutralization","Acid plus base makes salt plus water."],["Indicator","A dye that changes color with pH."],["Buffer","A solution that resists pH change, as blood does."],["Strong acid","One that splits up completely in water, such as HCl."]],
+h:"Rough pH of everyday things",how:[["Lemon juice, about 2","Vinegar is close behind, about 2.5 to 3."],["Rain, about 5.6","Carbon dioxide from the air makes it slightly acid."],["Blood, about 7.4","Your body holds it very steady."],["Baking soda in water, about 8.3","A mild base."],["Bleach, about 11 to 13","Never mix it with ammonia, vinegar or other acids. That makes poison gas."]],
+q:[["What is the pH of a neutral solution?","7","0","14","1"],["pH 3 is how many times more acidic than pH 5?","100","2","10","20"],["What do acids give away?","H⁺ ions","OH⁻ ions","Electron pairs only","Neutrons"],["HCl + NaOH makes what?","NaCl and water","NaH and ClOH","Na and Cl₂","Only water"],["Which is a base?","Drain cleaner (lye)","Lemon juice","Vinegar","Soda pop"]]},
+{t:"Energy and Speed",s:"Heat, rates and balance",e:"P",sum:"Breaking bonds takes energy, and making bonds releases it. If more comes out than goes in, the reaction gives off heat: it’s exothermic. If less comes out, it soaks up heat: it’s endothermic. Every reaction needs a push to start, called activation energy. Heat, more surface area, higher concentration and a catalyst all speed things up.",
+take:"A match supplies the push. The new bonds supply the fire.",
+words:[["Exothermic","Gives off heat."],["Endothermic","Takes in heat."],["Activation energy","The energy needed to get a reaction started."],["Catalyst","Speeds a reaction without being used up."],["Enzyme","A catalyst made by living things."],["Equilibrium","Forward and reverse reactions run at the same speed."],["Le Châtelier’s principle","Disturb a balanced reaction and it shifts to offset the change."]],
+h:"See it in real life",how:[["Hand warmer: exothermic","Iron powder rusts fast and gives off heat."],["Instant cold pack: endothermic","A salt dissolves and pulls heat from its surroundings."],["Kindling before logs","More surface area burns faster."],["Refrigerator","Cold slows the reactions that spoil food."],["Catalytic converter","Platinum and other metals help clean up exhaust."]],
+q:[["A reaction that gives off heat is what?","Exothermic","Endothermic","Neutral","Catalytic"],["What does a catalyst do?","Lowers the activation energy","Adds heat to the reaction","Gets used up first","Makes more product possible"],["Why does sawdust burn faster than a log?","More surface area","More carbon","Lower mass","Less oxygen"],["What is activation energy?","Energy needed to start","Energy given off at the end","Energy stored in a battery","Energy lost to friction"],["At equilibrium, what is equal?","Forward and reverse rates","Reactant and product amounts","Mass and volume","Heat and pressure"]]},
+{t:"Nuclear and Carbon Chemistry",s:"Two big branches",e:"U",sum:"Most chemistry only moves electrons. Nuclear reactions change the nucleus itself, so one element can turn into another, and they release far more energy. Organic chemistry is the study of carbon compounds. Carbon makes four bonds and links into chains and rings, so it builds fuels, plastics, medicines and every living thing.",
+take:"Nuclear reactions change the element. Chemical reactions never do.",
+words:[["Alpha particle","2 protons and 2 neutrons. Stopped by paper."],["Beta particle","A fast electron. Stopped by thin metal."],["Gamma ray","High-energy light. Takes thick lead or concrete to block."],["Half-life","The time for half of a radioactive sample to decay."],["Fission","A heavy nucleus splits, as in a power plant."],["Fusion","Light nuclei join, as in the Sun."],["Hydrocarbon","A compound of only carbon and hydrogen."],["Polymer","A long chain of repeating units, such as plastic or DNA."]],
+h:"Examples",how:[["Half-life","Start with 80 g. After one half-life 40 g is left, after two 20 g, after three 10 g."],["Carbon-14","Half-life about 5,730 years, so it can date things up to about 50,000 years old."],["Simple hydrocarbons","Methane CH₄, ethane C₂H₆, propane C₃H₈, butane C₄H₁₀."],["Counting carbons","meth 1, eth 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8."]],
+q:[["What powers the Sun?","Fusion","Fission","Combustion","Oxidation"],["After 2 half-lives, how much of a sample is left?","One quarter","One half","None","One eighth"],["How many bonds does carbon usually make?","4","2","1","6"],["What is a hydrocarbon made of?","Hydrogen and carbon only","Water and carbon","Hydrogen and oxygen","Carbon and oxygen only"],["Which is hardest to block?","Gamma rays","Alpha particles","Beta particles","Visible light"]]}];
+
+// ---------- Helpers and saved progress ----------
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='chemNutshell1';let S={read:{},quiz:{},el:{},ion:{},word:{},bal:{},best:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in S)if(o[k]&&typeof o[k]=='object')S[k]=o[k]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}heads()};
+const col=f=>FAM[f][1],fm=f=>esc(f).replace(/\d+/g,'<sub>$&</sub>');
+function heads(){$('mini').innerHTML=E.map(e=>`<i class="${S.el[e.z]?'on':''}" style="--c:${col(e.fam)};grid-area:${e.row>8?e.row-1:e.row}/${e.col}">${e.s}</i>`).join('');
+  $('c1').textContent=Object.keys(S.el).length;$('c2').textContent=Object.keys(S.read).length;$('c3').textContent=Object.keys(S.bal).length;$('c3t').textContent=`of ${EQ.length} equations balanced`}
+function bohr(e){const r=shells(e.z),n=r.length,R=i=>24+(i+1)*(84/Math.max(n,3));return`<svg class="bohr" viewBox="-112 -112 224 224" role="img" aria-label="${e.n} electron shells: ${r.join(', ')}">${r.map((c,i)=>`<circle r="${R(i)}" fill="none" stroke="var(--line)" stroke-width="1.5"/>`+Array.from({length:c},(_,k)=>{const a=k/c*2*Math.PI-Math.PI/2;return`<circle cx="${(R(i)*Math.cos(a)).toFixed(1)}" cy="${(R(i)*Math.sin(a)).toFixed(1)}" r="${c>18?2.6:4}" fill="${i==n-1?'var(--hot)':'var(--soft)'}"/>`}).join('')).join('')}<circle r="22" fill="${col(e.fam)}"/><text text-anchor="middle" y="8" font-size="23" font-weight="700" fill="#24101f" font-family="Barlow Condensed,sans-serif">${e.s}</text></svg>`}
+
+// ---------- Balancing engine ----------
+function parse(f){let i=0;const out={};const add=(o,k,n)=>o[k]=(o[k]||0)+n;
+  const num=()=>{const m=/^\d+/.exec(f.slice(i));if(m){i+=m[0].length;return+m[0]}return 1};
+  const grp=end=>{const o={};while(i<f.length&&f[i]!=end){if(f[i]=='('||f[i]=='['){const c=f[i]=='('?')':']';i++;const g=grp(c);if(f[i]!=c)throw'A bracket is missing in '+f+'.';i++;const n=num();for(const k in g)add(o,k,g[k]*n)}
+    else{const m=/^[A-Z][a-z]?/.exec(f.slice(i));if(!m)throw'I can’t read “'+f+'”. Check the capital letters.';let s=m[0];if(!BY[s])throw'“'+s+'” isn’t an element symbol.';i+=s.length;add(o,s,num())}}return o};
+  const r=grp('');if(!Object.keys(r).length)throw'A formula is missing.';return Object.assign(out,r)}
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function split(eq){const h=eq.replace(/[₀-₉]/g,c=>c.charCodeAt(0)-0x2080).replace(/-+>|=+>|→|⟶/g,'=').split(/=+/);if(h.length!=2)throw'Put one = or -> between the two sides.';
+  const s=h.map(x=>x.split('+').map(y=>y.replace(/\s/g,'').replace(/\((s|l|g|aq)\)$/,'').replace(/^\d+/,'')));if(s.flat().some(x=>!x))throw'A formula is missing on one side.';return s}
+function solve(eq){const[l,r]=split(eq),all=[...l,...r],P=all.map(parse),els=[...new Set(P.flatMap(p=>Object.keys(p)))];
+  for(const e of els)if(!l.some((_,i)=>P[i][e])||!r.some((_,i)=>P[l.length+i][e]))throw BY[e].n+' is on only one side, so this can’t balance. Check for a missing substance.';
+  const M=els.map(e=>P.map((p,i)=>(p[e]||0)*(i<l.length?1:-1))),n=all.length,piv=[];let row=0;
+  for(let c=0;c<n&&row<M.length;c++){const p=M.findIndex((x,i)=>i>=row&&x[c]);if(p<0)continue;[M[row],M[p]]=[M[p],M[row]];
+    for(let i=0;i<M.length;i++)if(i!=row&&M[i][c]){const a=M[row][c],b=M[i][c];M[i]=M[i].map((v,j)=>v*a-M[row][j]*b);const g=M[i].reduce(gcd,0);if(g)M[i]=M[i].map(v=>v/g)}piv.push(c);row++}
+  const free=[...Array(n).keys()].filter(c=>!piv.includes(c));if(!free.length)throw'There’s no way to balance this one. Check the formulas.';if(free.length>1)throw'This has more than one possible answer, so it’s probably two reactions in one.';
+  const f=free[0];let k=1;piv.forEach((c,i)=>{const d=Math.abs(M[i][c]/gcd(M[i][c],M[i][f]));k=k*d/gcd(k,d)});
+  let v=Array(n).fill(0);v[f]=k;piv.forEach((c,i)=>v[c]=-M[i][f]*k/M[i][c]);const g=v.reduce(gcd,0);v=v.map(x=>x/g);
+  if(v.some(x=>x<=0))throw'There’s no way to balance this one. Check the formulas.';return{l,r,all,P,els,v}}
+const count=(X,c)=>X.els.map(e=>[e,...[0,1].map(sd=>X.P.reduce((t,p,i)=>t+((i<X.l.length)==(sd==0)?(p[e]||0)*c[i]:0),0))]);
+const eqHTML=(X,c)=>{const f=(a,o)=>a.map((s,i)=>(c[i+o]>1?c[i+o]+' ':'')+fm(s)).join(' + ');return f(X.l,0)+' → '+f(X.r,X.l.length)};
+const tally=(X,c)=>`<div class="tally"><div class="h"><span>Left</span><span></span><span>Right</span></div>${count(X,c).map(([e,a,b])=>`<div class="${a==b?'ok':''}" aria-label="${BY[e].n}: ${a} left, ${b} right"><span>${a}</span><span>${e} ${a==b?'=':'≠'}</span><span>${b}</span></div>`).join('')}</div>`;
+const steps=(X,c)=>`<div class="eq">${X.all.map((s,i)=>(i==X.l.length?'<span class="op">→</span>':i?'<span class="op">+</span>':'')+`<div class="sp"><div class="st"><button data-i="${i}" data-d="-1" aria-label="Fewer ${s}">−</button><output>${c[i]}</output><button data-i="${i}" data-d="1" aria-label="More ${s}">+</button></div><span>${fm(s)}</span></div>`).join('')}</div>`;
+function step(host,c,done){host.querySelectorAll('.st button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,d=+b.dataset.d;c[i]=Math.min(40,Math.max(1,c[i]+d));done();host.querySelector(`.st button[data-i="${i}"][data-d="${d}"]`)?.focus()})}
+const balanced=(X,c)=>count(X,c).every(x=>x[1]==x[2]),lowest=c=>c.reduce(gcd,0)==1;
+
+// ---------- Quiz engine ----------
+// questions: {q (html), o:[right, ...wrong] (html), why}
+function quiz(host,qs,o){let i=0,ok=0;const miss=[];
+  const ask=()=>{if(i>=qs.length)return end();const q=qs[i],opts=sh(q.o.map((t,k)=>[t,!k]));
+    host.innerHTML=`<div class="qn">${i+1} of ${qs.length} · ${ok} right</div><p class="qq" tabindex="-1">${q.q}</p><div class="qz">${opts.map((x,k)=>`<button class="opt" data-k="${k}">${x[0]}</button>`).join('')}</div><div class="fb" aria-live="polite"></div><div class="row"></div>`;
+    if(i)host.querySelector('.qq').focus({preventScroll:true});
+    host.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const good=opts[b.dataset.k][1];if(good)ok++;else{miss.push(q);b.classList.add('no')}
+      host.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(opts[k][1])x.classList.add('ok')});q.on?.(good);
+      host.querySelector('.fb').innerHTML=(good?'Right.':'The answer is '+q.o[0]+'.')+(q.why?' '+q.why:'');
+      const n=document.createElement('button');n.className='btn main';n.textContent=i+1<qs.length?'Next question':'See my score';n.onclick=()=>{i++;ask()};host.querySelector('.row').append(n);n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})})};
+  const end=()=>{const p=Math.round(ok/qs.length*100);if(o.key)S.best[o.key]=Math.max(S.best[o.key]||0,p);o.end?.(p);save();
+    host.innerHTML=`<div class="score"><h2 tabindex="-1">${p>=90?'Excellent':p>=70?'Good work':'Keep at it'}</h2><b>${p}%</b><p>${ok} of ${qs.length} right${o.key?`. Your best is ${S.best[o.key]}%.`:'.'}</p>${miss.length?`<ul class="misses">${miss.map(m=>`<li>${m.q}<b>${m.o[0]}</b></li>`).join('')}</ul>`:''}</div><div class="row">${miss.length?'<button class="btn" data-a="m">Retry the ones I missed</button>':''}<button class="btn main" data-a="g">${o.again?'New questions':'Take it again'}</button>${o.back?'<button class="btn" data-a="b">Back to tests</button>':''}</div>`;
+    host.querySelector('h2').focus({preventScroll:true});
+    host.onclick=e=>{const a=e.target.dataset?.a;if(!a)return;host.onclick=null;a=='m'?quiz(host,sh(miss),{back:o.back,again:o.again}):a=='g'?(o.again?o.again():quiz(host,sh(qs),o)):o.back()}};
+  host.onclick=null;ask()}
+const lq=x=>({q:x[0],o:x.slice(1)});
+
+// ---------- Lessons ----------
+function list(){const q=$('q').value.trim().toLowerCase();const hit=L.map((l,i)=>[l,i]).filter(([l])=>!q||JSON.stringify([l.t,l.s,l.sum,l.words,l.how]).toLowerCase().includes(q));
+  $('list').innerHTML=hit.map(([l,i])=>`<button class="item" data-i="${i}"><span class="num" style="--c:${col(BY[l.e].fam)}">${l.e}</span><span><strong>${l.t}</strong><span class="meta">${l.s}</span>${S.read[i]?`<span class="chk">Read${S.quiz[i]!=null?' · quiz '+S.quiz[i]+'%':''}</span>`:''}</span></button>`).join('')||'<p>No lesson mentions that. Try a shorter word.</p>'}
+$('q').oninput=list;let from=null,cur=0;
+$('list').onclick=e=>{const b=e.target.closest('.item');if(b)open(+b.dataset.i)};
+function open(i){if(!$('sheet').classList.contains('on'))from=document.activeElement;cur=i;const l=L[i];
+  const ph=['#c2182b','#d4371f','#c65102','#a86400','#8a6d00','#6f7200','#4a7a1c','#1f7a3a','#0f7a5c','#0d7480','#176a9c','#2a5cb0','#4149ad','#5a3a9e','#5e2380'];
+  $('paper').innerHTML=`<div class="cover" style="--c:${col(BY[l.e].fam)}"><button class="x" aria-label="Close">×</button><h2 id="stitle" tabindex="-1">${l.t}</h2><div>Lesson ${i+1} of ${L.length} · ${l.s}</div></div>
+  <div class="sec"><p>${l.sum}</p>${l.fig?`<div class="atoms">${l.fig.map(s=>`<figure>${bohr(BY[s])}${BY[s].n}: ${shells(BY[s].z).join(', ')}</figure>`).join('')}</div><p class="meta" style="margin-top:8px">Each ring is a shell. Outer electrons are pink. Real electrons form fuzzy clouds, not neat rings.</p>`:''}${l.ph?`<div class="ph">${ph.map((c,k)=>`<span style="background:${c}">${k}</span>`).join('')}</div><div class="phl"><span>Strong acid</span><span>Neutral</span><span>Strong base</span></div>`:''}${l.go?`<div class="row"><button class="btn main" id="lgo">${l.go[1]}</button></div>`:''}</div>
+  <div class="take">${l.take}</div>
+  <div class="sec who"><h3>Key words</h3>${l.words.map(w=>`<div><b>${w[0]}</b>${w[1]}</div>`).join('')}</div>
+  <div class="sec who"><h3>${l.h}</h3>${l.how.map(w=>`<div><b>${w[0]}</b>${w[1]}</div>`).join('')}</div>
+  <div class="sec"><h3>Quick quiz</h3><div id="lq"></div></div>
+  <div class="sec row">${i?'<button class="btn" id="lp">Previous</button>':''}${i<L.length-1?'<button class="btn" id="ln">Next lesson</button>':''}<button class="btn" id="lx">Done</button></div>`;
+  $('sheet').classList.add('on');document.body.classList.add('lock');$('paper').scrollTop=0;$('stitle').focus({preventScroll:true});
+  $('paper').querySelector('.x').onclick=$('lx').onclick=()=>{mark();shut()};if($('lp'))$('lp').onclick=()=>open(i-1);if($('ln'))$('ln').onclick=()=>{mark();open(i+1)};if($('lgo'))$('lgo').onclick=()=>{mark();shut();location.hash=l.go[0]};
+  quiz($('lq'),sh(l.q.map(lq)),{end:p=>{S.quiz[i]=Math.max(S.quiz[i]||0,p);S.read[i]=1}})}
+const mark=()=>{const p=$('paper');if(p.scrollTop>p.clientHeight*.5||S.read[cur]){S.read[cur]=1;save()}};
+const shut=()=>{$('sheet').classList.remove('on');document.body.classList.remove('lock');list();const f=from&&from.dataset?.i!=null?$('list').querySelector(`[data-i="${from.dataset.i}"]`):null;f?.focus({preventScroll:true})};
+$('sheet').onclick=e=>{if(e.target==$('sheet')){mark();shut()}};
+addEventListener('keydown',e=>{if(!$('sheet').classList.contains('on'))return;if(e.key=='Escape'){mark();shut()}if(e.key=='Tab'){const f=[...$('paper').querySelectorAll('button:not(:disabled)')],a=f[0],z=f.at(-1);if(e.shiftKey&&document.activeElement==a){z.focus();e.preventDefault()}else if(!e.shiftKey&&document.activeElement==z){a.focus();e.preventDefault()}}});
+
+// ---------- Periodic table ----------
+let sel=1,fam='',game=null;
+function cells(f){return Array.from({length:18},(_,i)=>`<span class="hd" style="grid-area:1/${i+1}">${i+1}</span>`).join('')+E.map(e=>f(e)).join('')+`<span class="hd" style="grid-area:7/3;text-align:center">57 to 71</span><span class="hd" style="grid-area:8/3;text-align:center">89 to 103</span>`}
+const at=e=>`--c:${col(e.fam)};grid-area:${e.row+1}/${e.col}`;
+function table(){$('pt').innerHTML=game?cells(e=>{const g=game.got[e.z];return`<button class="el ${g?'':'blank'}" data-z="${e.z}" style="${at(e)}" aria-label="${g?e.n:`Period ${e.p}, ${e.g?'group '+e.g:'lower strip'}, spot ${e.z}`}">${g?`<b>${e.s}</b>`:''}</button>`})
+  :cells(e=>`<button class="el ${fam&&e.fam!=fam?'dim':''} ${e.z==sel?'sel':''}" data-z="${e.z}" style="${at(e)}" aria-label="${e.n}, number ${e.z}"><span>${e.z}</span><b>${e.s}</b></button>`)}
+function detail(scroll){const e=E[sel-1];$('det').innerHTML=`<div class="det" style="--c:${col(e.fam)}"><div class="big">${e.z}<b>${e.s}</b><strong>${e.n}</strong>${FAM[e.fam][0]}</div><div><p style="margin:0 0 8px">${e.f}</p><dl class="facts"><div><dt>Atomic weight</dt><dd>${e.m}</dd></div><div><dt>Protons and electrons</dt><dd>${e.z}</dd></div><div><dt>Period, group</dt><dd>${e.p}, ${e.g||'none'}</dd></div><div><dt>At room temperature</dt><dd>${state(e.z)}</dd></div><div><dt>Shells</dt><dd>${shells(e.z).join(', ')}${e.z>103?' (predicted)':''}</dd></div></dl><div class="row"><button class="btn ${S.el[e.z]?'':'main'}" id="dk">${S.el[e.z]?'Learned. Tap to undo':'Mark as learned'}</button></div></div><div>${bohr(e)}</div></div>`;
+  $('dk').onclick=()=>{S.el[e.z]?delete S.el[e.z]:S.el[e.z]=1;save();detail();$('dk').focus({preventScroll:true})};
+  if(scroll){const c=$('pt').querySelector('.sel'),b=$('tscroll');if(c)b.scrollLeft=c.offsetLeft-b.clientWidth/2+30}}
+function fams(){$('fams').innerHTML=Object.entries(FAM).map(([k,v])=>`<button class="tab" data-f="${k}" aria-pressed="${fam==k}" style="${fam==k?'':`border-color:${v[1]};border-width:2px`}">${v[0]}</button>`).join('')+(fam?`<span style="flex-basis:100%">${FAM[fam][2]}</span>`:'')}
+$('fams').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;fam=fam==b.dataset.f?'':b.dataset.f;fams();if(fam){sel=E.find(x=>x.fam==fam).z}table();detail(1)};
+$('tq').oninput=()=>{const q=$('tq').value.trim().toLowerCase();if(!q)return;const e=E.find(x=>x.s.toLowerCase()==q||x.z==q)||E.find(x=>x.n.toLowerCase().startsWith(q));if(e){fam='';fams();sel=e.z;table();detail(1)}};
+$('pt').onclick=e=>{const b=e.target.closest('.el');if(!b)return;const z=+b.dataset.z;if(!game){sel=z;$('pt').querySelector('.sel')?.classList.remove('sel');b.classList.add('sel');detail();return}
+  if(game.lock||game.got[z]||!game.todo.length)return;const w=game.todo[0];
+  if(z==w){game.got[z]=1;game.todo.shift();if(!game.tries)game.ok++;game.tries=0;game.msg='Right.';table();gameUI()}
+  else{game.tries++;b.classList.add('miss');const t=E[w-1];if(game.tries>1){game.lock=1;game.msg=`It’s number ${w}: period ${t.p}, ${t.g?'group '+t.g:'the lower strip'}.`;const c=$('pt').querySelector(`[data-z="${w}"]`);c.classList.add('hit');c.scrollIntoView({block:'nearest',inline:'center'});game.todo.push(game.todo.shift());gameUI(1);setTimeout(()=>{if(!game)return;game.lock=0;game.tries=0;table();gameUI()},2200)}
+    else{game.msg=`Not there. That’s ${E[z-1].n}. Hint: look in period ${t.p}, ${t.g?'group '+t.g:'the lower strip'}.`;gameUI()}}};
+function gameUI(hold){if(!game.todo.length){$('tgame').innerHTML=`<div class="box score"><h2>Table filled</h2><b>${game.ok} of ${game.n}</b><p>placed on the first tap.</p><button class="btn main" id="gr">Play again</button></div>`;$('gr').onclick=()=>play(game.n);return}
+  const e=E[game.todo[0]-1];$('tgame').innerHTML=`<div class="tools" role="group" aria-label="How many">${[20,36,54,118].map(n=>`<button class="tab" data-n="${n}" aria-pressed="${n==game.n}">First ${n}</button>`).join('')}</div>${hold?'':`<p class="qq">Tap the spot for ${e.n} (${e.s})</p>`}<p aria-live="polite" style="min-height:52px;margin:0 0 8px">${game.msg} ${game.n-game.todo.length} of ${game.n} placed.</p>`;
+  $('tgame').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>play(+b.dataset.n))}
+function play(n){const got={};for(const e of E)if(e.z>n)got[e.z]=1;game={n,got,todo:sh(E.slice(0,n).map(e=>e.z)),ok:0,tries:0,msg:''};table();gameUI()}
+function tmode(g){$('tmode').innerHTML=[['Explore',0],['Find the spot game',1]].map(([t,v])=>`<button class="tab" data-g="${v}" aria-pressed="${v==g}">${t}</button>`).join('');$('texp').hidden=$('det').hidden=!!g;$('tgame').hidden=!g;$('tnote').textContent=g?'On a phone, swipe the table sideways.':'Tap any element. On a phone, swipe the table sideways.';if(g)play(20);else{game=null;table();detail(1)}}
+$('tmode').onclick=e=>{const b=e.target.closest('[data-g]');if(b)tmode(+b.dataset.g)};
+$('mini').onclick=()=>{location.hash='table'};
+$('phr').innerHTML=PHR.map(([t,p,x])=>{const w=p.split(' ');let h='';for(let i=0;i<w.length;i+=2)h+=`<span><b style="--c:${col(BY[w[i]].fam)}">${w[i]}</b>${w[i+1]}</span>`;return`<div><h3>${t}</h3>${h}${x?(x.length>9?`<div class="meta">${x}</div>`:x):''}</div>`}).join('');
+
+// ---------- Flash cards ----------
+const R=(a,b)=>E.slice(a-1,b),LAT=[11,19,26,29,47,50,51,74,79,80,82],COM=[1,2,3,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,24,25,26,27,28,29,30,35,36,47,48,50,53,56,74,78,79,80,82,86,92];
+const DECKS=[["First 10 elements",()=>R(1,10)],["First 20 elements",()=>R(1,20)],["Elements 21 to 36",()=>R(21,36)],["40 most useful elements",()=>COM.map(z=>E[z-1])],["Odd symbols (Latin names)",()=>LAT.map(z=>E[z-1])],...Object.entries(FAM).map(([k,v])=>[v[0],()=>E.filter(e=>e.fam==k)]),["All 118 elements",()=>E],["Elements I haven’t learned",()=>E.filter(e=>!S.el[e.z])],["Common ions",()=>IONS.map((x,i)=>({ion:i}))],["Key words, all lessons",()=>L.flatMap(l=>l.words.map(w=>({w})))]];
+$('deck').innerHTML=DECKS.map((d,i)=>`<option value="${i}">${d[0]}</option>`).join('');$('deck').value=1;
+const ionF=x=>fm(x[1])+`<sup>${x[2]}</sup>`;let D=[],flip=0,dn=0,dk=0;
+function deck(only){D=sh(only||DECKS[$('deck').value][1]());dn=D.length;dk=0;flip=0;$('side').closest('label').hidden=!!(D[0]&&!D[0].z);card()}
+let again=[];
+function card(){const c=D[0],h=$('fc');if(!c){h.innerHTML=dn?`<div class="score"><b>${dk} of ${dn}</b><p>known on this pass.</p></div><div class="row">${again.length?'<button class="btn main" id="fa">Go over the ones I missed</button>':''}<button class="btn" id="fr">Shuffle and start over</button></div>`:'<p>You’ve learned every element. Pick another deck to review.</p>';if($('fa'))$('fa').onclick=()=>{const a=again;again=[];deck(a)};if($('fr'))$('fr').onclick=()=>{again=[];deck()};return}
+  let f,b,cl='var(--pink)';
+  if(c.z){cl=col(c.fam);const v=$('side').value;f=v=='s'?`<strong class="sy">${c.s}</strong><em>What element is this?</em>`:v=='n'?`<strong>${c.n}</strong><em>What is its symbol?</em>`:`<strong class="sy">${c.z}</strong><em>Which element has this number?</em>`;b=`<span>${c.z}</span><strong class="sy">${c.s}</strong><strong>${c.n}</strong><em>${c.f}</em>`}
+  else if(c.w){f=`<strong>${c.w[0]}</strong>`;b=`<em>${c.w[1]}</em>`}else{const x=IONS[c.ion];f=`<strong>${x[0]}</strong><em>What is its formula and charge?</em>`;b=`<strong class="sy" style="font-size:72px">${ionF(x)}</strong><em>${x[0]}</em>`}
+  h.innerHTML=`<div class="qn">${dn-D.length+1} of ${dn} · ${dk} known</div><button class="flash" id="fl" style="--c:${cl}">${flip?b:f}${flip?'':'<small>Tap to turn over</small>'}</button><div class="row"><button class="btn" id="fn">Not yet</button><button class="btn main" id="fy">I know it</button></div>`;
+  $('fl').onclick=()=>{flip^=1;card();$('fl').focus({preventScroll:true})};
+  $('fy').onclick=()=>{if(c.z){S.el[c.z]=1;save()}dk++;next()};$('fn').onclick=()=>{if(c.z&&S.el[c.z]){delete S.el[c.z];save()}if(!flip){flip=1;again.push(c);card();$('fn').textContent='Next card';$('fy').disabled=true;$('fn').onclick=next;return}again.push(c);next()}}
+const next=()=>{D.shift();flip=0;card();$('fl')?.focus({preventScroll:true})};
+$('deck').onchange=()=>{again=[];deck()};$('side').onchange=()=>{flip=0;card()};
+
+// ---------- Balance tab ----------
+let wi=0,ws=0;
+function work(){const[n,eq,st]=WORK[wi],X=solve(eq),[c,t]=st[ws];$('wtabs').innerHTML=WORK.map((w,i)=>`<button class="tab" data-w="${i}" aria-pressed="${i==wi}">${w[0]}</button>`).join('');
+  $('work').innerHTML=`<p class="res">${eqHTML(X,c)}</p>${tally(X,c)}<p class="say" aria-live="polite">Step ${ws+1} of ${st.length}. ${t}</p><div class="row"><button class="btn" id="wb" ${ws?'':'disabled'}>Back</button><button class="btn main" id="wn">${ws<st.length-1?'Next step':'Start over'}</button></div>`;
+  $('wb').onclick=()=>{ws--;work()};$('wn').onclick=()=>{ws=ws<st.length-1?ws+1:0;work();$('wn').focus({preventScroll:true})}}
+$('wtabs').onclick=e=>{const b=e.target.closest('[data-w]');if(b){wi=+b.dataset.w;ws=0;work()}};
+let lv=1,pi=0,pc=[],pm='';
+const pool=()=>EQ.map((e,i)=>[...e,i]).filter(e=>e[0]==lv);
+function setP(i){pi=i;pc=solve(EQ[i][1]).all.map(()=>1);pm='';prac()}
+function nextP(){const p=pool(),left=p.filter(e=>!S.bal[e[3]]&&e[3]!=pi),k=p.findIndex(e=>e[3]==pi);setP((left.find(e=>e[3]>pi)||left[0]||p[(k+1)%p.length])[3])}
+function prac(){const X=solve(EQ[pi][1]),ok=balanced(X,pc),low=lowest(pc),win=ok&&low;if(win&&!S.bal[pi]&&pm!='shown'){S.bal[pi]=1;save()}
+  const p=pool();$('lv').innerHTML=['Easy','Medium','Hard'].map((t,i)=>{const q=EQ.map((e,k)=>[e,k]).filter(([e])=>e[0]==i+1);return`<button class="tab" data-l="${i+1}" aria-pressed="${lv==i+1}">${t} ${q.filter(([,k])=>S.bal[k]).length}/${q.length}</button>`}).join('');
+  $('prac').innerHTML=`<div class="qn">Equation ${p.findIndex(e=>e[3]==pi)+1} of ${p.length}</div><p>${EQ[pi][2]}</p>${steps(X,pc)}${tally(X,pc)}<p class="say" aria-live="polite">${win?(pm=='shown'?'That’s the answer. Study it, then try the next one.':'<b>Balanced.</b> '+eqHTML(X,pc)):ok?'Every row matches, but the numbers can be made smaller. Divide them all by '+pc.reduce(gcd,0)+'.':pm||'Tap + and − until every row turns green.'}</p><div class="row"><button class="btn" id="ph">Hint</button><button class="btn" id="ps">Show answer</button><button class="btn ${win?'main':''}" id="pn">Next equation</button></div>`;
+  step($('prac'),pc,()=>{pm='';prac()});
+  $('ph').disabled=win;$('ph').onclick=()=>{const one=X.els.filter(e=>[X.l,X.r].every((_,sd)=>X.P.filter((p,i)=>p[e]&&(i<X.l.length)==!sd).length==1)),bad=count(X,pc).filter(x=>x[1]!=x[2]).map(x=>x[0]);
+    const i=pc.findIndex((v,k)=>v!=X.v[k]),e=one.find(e=>bad.includes(e)&&e!='O'&&e!='H');
+    pm=e&&!pm?`Work on ${BY[e].n.toLowerCase()} (${e}) next. It’s in just one formula on each side.`:`The number in front of ${fm(X.all[i])} should be ${X.v[i]}.`;prac()};
+  $('ps').onclick=()=>{pc=[...X.v];pm='shown';prac()};$('pn').onclick=nextP}
+$('lv').onclick=e=>{const b=e.target.closest('[data-l]');if(b){lv=+b.dataset.l;const p=pool();setP((p.find(e=>!S.bal[e[3]])||p[0])[3])}};
+const own=()=>{try{const X=solve($('own').value);$('ownr').innerHTML=`<p class="res">${eqHTML(X,X.v)}</p>${tally(X,X.v)}`}catch(e){$('ownr').innerHTML=`<p style="margin-top:12px">${esc(typeof e=='string'?e:'I couldn’t read that. Try something like Fe + O2 = Fe2O3.')}</p>`}};
+$('ownb').onclick=own;$('own').onkeydown=e=>{if(e.key=='Enter')own()};
+
+// ---------- Tests ----------
+const near=(e,P,k,n=3)=>{const o=sh(P.filter(x=>x!=e&&x.s[0]==e.s[0])),r=sh(P.filter(x=>x!=e&&x.s[0]!=e.s[0]));return[...o,...r].slice(0,n).map(x=>x[k])};
+let rng=36;const mass=f=>{const p=parse(f);let t=0;for(const k in p)t+=p[k]*parseFloat(BY[k].m);return t};
+const MM=["H2O","CO2","NaCl","NH3","CH4","CaCO3","H2SO4","NaOH","C3H8","MgO","Fe2O3","KCl","HNO3","NaHCO3","C6H12O6","Ca(OH)2","H2O2","CuSO4","AgNO3","SO3"];
+const T={
+ chem:["Chemistry 101 test","20 questions from all 16 lessons.",()=>{const q=L.map(l=>sh(l.q));return sh([...q.map(x=>x[0]),...sh(q.flatMap(x=>x.slice(1))).slice(0,4)]).map(lq)}],
+ el:["Element quiz","20 questions on symbols, names and numbers.",()=>{const P=E.slice(0,rng);return sh(P).slice(0,20).map((e,i)=>i%5==4?{q:`Which element is number ${e.z}?`,o:[e.n,...sh(P.filter(x=>x!=e&&Math.abs(x.z-e.z)<7)).slice(0,3).map(x=>x.n)]}:i%2?{q:`What is the symbol for ${e.n}?`,o:[e.s,...near(e,P,'s')]}:{q:`What element is ${e.s}?`,o:[e.n,...near(e,P,'n')],why:e.f})}],
+ fam:["Families quiz","15 questions on which family an element belongs to.",()=>sh(E.slice(0,rng).filter(e=>e.z>1)).slice(0,15).map(e=>({q:`Which family is ${e.n} (${e.s}) in?`,o:[FAM[e.fam][0],...sh(Object.keys(FAM).filter(k=>k!=e.fam)).slice(0,3).map(k=>FAM[k][0])]}))],
+ ion:["Ion quiz","10 questions on common ions and their charges.",()=>sh(IONS).slice(0,10).map((x,i)=>{const w=sh(IONS.filter(y=>y!=x)).slice(0,3);return i%2?{q:`What ion is ${ionF(x)}?`,o:[x[0],...w.map(y=>y[0])]}:{q:`What is the formula for ${x[0].toLowerCase()}?`,o:[ionF(x),...w.map(ionF)]}})],
+ mm:["Molar mass quiz","10 to work out. Keep a calculator and the table handy.",()=>sh(MM).slice(0,10).map(f=>{const m=mass(f),p=parse(f),k=Object.keys(p),d=[m+parseFloat(BY[k[0]].m),m-parseFloat(BY[k.at(-1)].m)*.5,m+16.5,m*1.5];const o=[m.toFixed(1)];for(const x of d)if(o.length<4&&!o.includes(x.toFixed(1)))o.push(x.toFixed(1));return{q:`What is the molar mass of ${fm(f)}?`,o:o.map(x=>x+' g/mol'),why:k.map(s=>`${s}: ${p[s]} × ${BY[s].m}`).join(', ')+'.'}})]};
+function menu(){$('test').onclick=null;$('test').innerHTML=`<h2 tabindex="-1">Test yourself</h2><div class="pickq">${Object.entries(T).map(([k,t])=>`<div><h3>${t[0]}</h3><p>${t[1]}${S.best[k]!=null?` <b>Best: ${S.best[k]}%</b>`:''}</p>${k=='el'?`<label class="pick" for="rng" style="display:block;margin-bottom:10px">Elements to cover (also used by the families quiz)<select id="rng">${[20,36,54,118].map(n=>`<option ${n==rng?'selected':''} value="${n}">First ${n}</option>`).join('')}</select></label>`:''}<button class="btn main" data-t="${k}">Start</button></div>${k=='chem'?`<div><h3>Balancing test</h3><p>10 equations, easy to hard. The atom counts stay hidden until you check.${S.best.bal!=null?` <b>Best: ${S.best.bal}%</b>`:''}</p><button class="btn main" data-t="bal">Start</button></div>`:''}`).join('')}</div>`;
+  $('rng').onchange=()=>rng=+$('rng').value;$('test').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{b.dataset.t=='bal'?balT():run(b.dataset.t);scrollTo(0,$('test').getBoundingClientRect().top+scrollY-70)})}
+const run=k=>quiz($('test'),T[k][2](),{key:k,back:menu,again:()=>run(k)});
+function balT(){const g=(l,n)=>sh(EQ.filter(e=>e[0]==l)).slice(0,n),Q=[...g(1,3),...g(2,4),...g(3,3)],h=$('test');h.onclick=null;let i=0,ok=0,c,done;const miss=[];
+  const go=()=>{if(i>=Q.length){const p=ok*10;S.best.bal=Math.max(S.best.bal||0,p);save();h.innerHTML=`<div class="score"><h2>${p>=90?'Excellent':p>=70?'Good work':'Keep at it'}</h2><b>${p}%</b><p>${ok} of 10 balanced. Your best is ${S.best.bal}%.</p>${miss.length?`<ul class="misses">${miss.map(q=>{const X=solve(q[1]);return`<li><b>${eqHTML(X,X.v)}</b></li>`}).join('')}</ul>`:''}</div><div class="row"><button class="btn main" id="ba">New equations</button><button class="btn" id="bb">Back to tests</button></div>`;$('ba').onclick=balT;$('bb').onclick=menu;return}
+    c=solve(Q[i][1]).all.map(()=>1);done=0;draw()};
+  const draw=()=>{const X=solve(Q[i][1]);h.innerHTML=`<div class="qn">${i+1} of 10 · ${ok} right</div><p>${Q[i][2]}</p>${steps(X,c)}<div id="br" aria-live="polite"></div><div class="row"><button class="btn main" id="bc">Check it</button></div>`;step(h,c,draw);
+    $('bc').onclick=()=>{if(done){i++;go();return}done=1;const b=balanced(X,c),l=lowest(c);if(b&&l)ok++;else miss.push(Q[i]);$('br').innerHTML=tally(X,c)+`<p class="say">${b&&l?'<b>Balanced.</b>':(b?'It balances, but not in the smallest numbers. ':'Not balanced. ')+'Answer: '+eqHTML(X,X.v)}</p>`;h.querySelectorAll('.st button').forEach(x=>x.disabled=true);$('bc').textContent=i<9?'Next equation':'See my score'}};go()}
+
+// ---------- Navigation ----------
+const V=['lessons','table','cards','balance','test'];
+function show(){let v=location.hash.slice(1);if(!V.includes(v))v='lessons';V.forEach(x=>$('v-'+x).hidden=x!=v);document.querySelectorAll('nav button').forEach(b=>b.dataset.v==v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v=='table'&&!game)detail(1)}
+document.querySelector('nav').onclick=e=>{const v=e.target.dataset?.v;if(v){if(location.hash.slice(1)!=v)location.hash=v;else show()}};
+addEventListener('hashchange',()=>{show();const n=document.querySelector('nav'),y=document.querySelector('.top').offsetHeight;if(scrollY>y||location.hash!='#lessons')scrollTo(0,y)});
+const boot=d=>{heads();list();fams();tmode(0);deck();work();const s=d&&d.p;lv=s?s[0]:1;setP(s?s[1]:(pool().find(e=>!S.bal[e[3]])||pool()[0])[3]);if(s){pc=s[2];prac();$('own').value=d.o||'';$('q').value=d.q||'';list()}menu();show()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({p:[lv,pi,pc],o:$('own').value,q:$('q').value}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
