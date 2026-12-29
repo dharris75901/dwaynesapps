@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics in a Nutshell</title>
+<meta name="claude:search" content="A learning app on physics in 20 short chapters, from motion, Newton's laws, energy, heat, sound, light and electricity to relativity, quantum physics and the universe. It has pages on 39 physicists and 18 theories, seven hands-on labs with sliders, a formula sheet, flash cards, side-by-side answers, memory aids, notes and quizzes with worked number problems. Sky blue look with Newton's cannonball, which flies farther with each chapter read until it goes into orbit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a30);--ink:light-dark(#10213f,#eaf2fb);--soft:light-dark(#4d5d78,#aebfd6);
+--card:light-dark(#fff,#182744);--line:light-dark(#cbd7e6,#35496d);--sky:#9ed8f4;--deep:#12306b;--red:#c8281c;--hot:light-dark(#b52318,#ff9d8c);--good:#1f6b46;
+--head:Jost,Futura,"Century Gothic",system-ui,sans-serif;--pad:max(5vw,16px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:var(--head);font-weight:600;margin:0;text-wrap:balance}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}h2:focus{outline:0}
+.btn{min-height:46px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.main{background:var(--red);color:#fff;border-color:var(--red)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--sky);color:#10213f}
+.hd{max-width:1000px;margin:auto;padding:24px var(--pad) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 28px;align-items:center}
+.top h1{font-size:clamp(38px,8.6vw,52px);line-height:1.04}
+.top p{margin:10px 0 0;max-width:46ch}
+.scene{display:block;width:100%;max-width:440px;margin:auto}
+.cnt{background:var(--deep);color:#fff;font-weight:600;padding:10px var(--pad)}
+.cnt span{display:block;max-width:1000px;margin:auto}
+nav{background:var(--deep);color:#fff;position:sticky;top:0;z-index:3;border-top:1px solid #ffffff30}
+nav div{max-width:1000px;margin:auto;display:flex;padding:0 2px}
+nav button{flex:1 1 auto;min-height:54px;border:0;border-bottom:4px solid transparent;background:none;font-weight:600;padding:0 3px}
+nav button[aria-current=page]{border-color:var(--sky);color:var(--sky)}
+nav button:focus-visible{outline-offset:-4px;outline-color:#fff}
+@media(max-width:420px){nav button{font-size:15px}}
+</style>
+<header class="top">
+<div class="hd"><div><h1>Physics in a Nutshell</h1>
+<p>How the world works, who figured it out, and the theories that changed everything. Each chapter you finish fires Newton’s cannonball farther. Read all 20 and it goes into orbit.</p></div>
+<svg class="scene" viewBox="0 0 360 282" role="img" aria-label="A cannon on a mountaintop firing a cannonball around the Earth">
+<circle cx="180" cy="152" r="95" fill="#1f5fc4"/>
+<path d="M112 118c14-26 40-34 58-28 10 10-6 20-2 32-12 10-26 6-32 20-14 2-26-8-24-24zM196 100c18-8 40 2 52 20 8 18 4 34-8 40-16-2-14-20-28-24-14-8-24-20-16-36zM150 170c16-8 38 0 40 16 0 18-16 24-22 40-14-6-26-32-18-56zM222 196c12-4 22 0 24 6-6 12-16 20-26 22-6-8-6-20 2-28z" fill="#3f9a5c"/>
+<path d="M160 64L176 30h8L200 64z" fill="#6b4f3f"/><path d="M171 41L176 30h8l5 11-6-3-4 4-4-4z" fill="#fff"/>
+<g id="old" fill="none" stroke="#12306b" stroke-opacity=".28" stroke-width="1.5"></g>
+<path id="path" fill="none" stroke="#c8281c" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+<path d="M172 21l20-1v9l-20 1a5 5 0 010-9z" fill="#10213f"/><circle cx="178" cy="31" r="5" fill="#10213f"/><circle cx="178" cy="31" r="2" fill="#9ed8f4"/>
+<circle id="ball" r="6" fill="#c8281c" stroke="#fff" stroke-width="1.5"/>
+</svg></div>
+<div class="cnt"><span id="pcount">0 of 20 chapters read</span></div>
+</header>
+<nav aria-label="Main"><div><button data-v="learn">Chapters</button><button data-v="people">Physicists</button><button data-v="theories">Theories</button><button data-v="study">Study</button><button data-v="quiz">Quizzes</button></div></nav>
+<style>
+main{padding:22px var(--pad) 36px;max-width:1000px;margin:0 auto;min-height:60vh}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:16px}
+.tab[aria-pressed=true]{background:var(--sky);color:#10213f;border-color:var(--sky)}
+.find,.pick select,#note{width:100%;min-height:46px;font-size:16px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);margin-bottom:16px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.item{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.num{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--deep);font:600 19px var(--head)}
+.rd .num{background:var(--red)}
+.item strong{display:block;font:600 20px/1.2 var(--head)}
+.meta{font-size:16px;color:var(--soft);display:block}
+.chk{color:var(--hot);font-weight:600;font-size:15px;display:block}
+.more{margin-top:34px;max-width:620px}.more h2{font-size:25px;margin-bottom:6px}.more ol{margin:0;padding-left:20px}.more li{margin-bottom:6px}
+.era{font-size:26px;margin:26px 0 4px}.era:first-child{margin-top:0}
+.tp{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:13px 0}
+.tp time{font-weight:600;font-size:15px;color:var(--hot);padding-top:3px}.tp strong{display:block;font:600 21px/1.25 var(--head)}
+@media(max-width:480px){.tp{grid-template-columns:84px minmax(0,1fr)}}
+.th{border-top:1px solid var(--line);padding:18px 0;max-width:760px}.th h2{font-size:24px;line-height:1.15}.th p{margin:6px 0 0}
+.stat{display:inline-block;font-weight:600;font-size:15px;border-radius:6px;padding:1px 10px;margin:6px 8px 0 0;color:#fff;background:var(--good)}.stat.part{background:#1f5fc4}.stat.old{background:#5f6675}.stat.open{background:var(--red)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,4vw,30px);max-width:760px;margin:0 auto 20px}
+.box h2{font-size:clamp(28px,5vw,36px);line-height:1.1;margin-bottom:8px}.box p{margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.row .btn{flex:1 1 140px}
+.pick{display:block;font-weight:600}.pick select{display:block;margin-top:4px;padding:0 10px}
+.pick output{float:right;color:var(--hot)}.pick input{display:block;width:100%;height:44px;accent-color:var(--red);margin:0 0 4px}
+#lab{display:block;width:100%;background:var(--sky);border-radius:10px;margin:4px 0 14px}#lab text{font:600 17px var(--head);fill:#10213f}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}.res b{display:block;font:600 26px/1.2 var(--head);color:var(--hot)}
+.fx{border-top:1px solid var(--line);padding:13px 0}.fx b{display:block;font:600 24px/1.3 var(--head)}.fx i{font-style:normal;color:var(--soft);display:block}
+.flash{width:100%;min-height:230px;border-radius:12px;border:0;background:var(--deep);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}
+.flash strong{font:600 clamp(29px,7vw,40px)/1.15 var(--head)}.flash em{font-style:normal;font-size:21px;line-height:1.4}.flash small{font-size:15px;color:var(--sky)}
+.who>div,.who>button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 0}.who b{display:block;font:600 20px/1.35 var(--head)}
+.vs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding:14px 0}.vs>div+div{border-left:1px solid var(--line);padding-left:14px}.vs>div:first-child{padding-right:14px}.vs b{display:block;font:600 20px/1.25 var(--head);margin-bottom:4px;overflow-wrap:break-word}.vs p{grid-column:1/-1;margin:10px 0 0;color:var(--hot);font-weight:600}
+.qn{font-size:16px;color:var(--soft)}
+.qq{font:600 23px/1.28 var(--head);margin:6px 0 12px!important}
+.qz{display:grid;gap:8px}
+.opt{min-height:50px;text-align:left;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.opt:disabled{cursor:default}.opt.ok{background:var(--good);border-color:var(--good);color:#fff}.opt.no{background:var(--red);border-color:var(--red);color:#fff}
+.fb{min-height:28px;font-weight:600;margin-top:10px}
+.score{text-align:center}.score>b{display:block;font:600 54px/1.1 var(--head);color:var(--hot);margin:8px 0}
+.miss{text-align:left;list-style:none;padding:0;margin:14px 0 0}.miss li{padding:12px 0;border-top:1px solid var(--line)}.miss b{display:block}
+.link{border:0;background:none;padding:8px 0;min-height:44px;color:var(--hot);font-weight:600;text-decoration:underline;text-align:left}
+footer{text-align:center;font-size:14px;color:var(--soft);padding:10px 16px 30px}
+</style>
+<main>
+<section id="v-learn">
+  <div class="tools" role="group" aria-label="Filter chapters" id="tools"></div>
+  <input type="search" class="find" id="q" placeholder="Search a word, such as gravity" aria-label="Search chapters">
+  <div class="list" id="list"></div>
+  <div class="more"><h2>Add to your home screen</h2><ol><li><b>iPhone:</b> open the app’s link in Safari, tap Share, then Add to Home Screen.</li><li><b>Android:</b> open the link in Chrome, tap the three dots, then Add to Home screen.</li></ol></div>
+</section>
+<section id="v-people" hidden><div id="people"></div></section>
+<section id="v-theories" hidden><div class="tools" role="group" aria-label="Filter theories" id="ttools"></div><div id="theories"></div></section>
+<section id="v-study" hidden><div class="tools" role="group" aria-label="Study helps" id="stools"></div><div class="box" id="study"></div></section>
+<section id="v-quiz" hidden><div class="box" id="quiz"></div></section>
+</main>
+<style>
+.sheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.paper{background:var(--card);width:min(720px,100%);max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:14px 14px 0 0;padding-bottom:24px;animation:up .25s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.cover{padding:22px;color:#10213f;background:var(--sky);position:relative}
+.cover h2{font-size:clamp(30px,7vw,40px);line-height:1.08;padding-right:48px;margin:4px 0 6px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:24px}
+.stabs{display:flex;gap:6px;overflow-x:auto;padding:12px 16px;position:sticky;top:0;background:var(--card);z-index:2;border-bottom:1px solid var(--line)}
+.stabs .tab{flex:none}
+.sec{padding:16px 22px 0}.sec h3{margin:0 0 6px;font-size:22px;color:var(--hot)}.sec p{margin:0 0 12px;max-width:65ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid var(--line);border-radius:6px;padding:3px 12px;font-size:16px}
+.take{margin:16px 22px 0;padding:14px 18px;background:var(--deep);color:#fff;border-radius:10px;font:500 21px/1.3 var(--head)}
+#note{min-height:120px;padding:12px 14px;margin:4px 0 6px;resize:vertical;display:block}
+.acts{display:flex;flex-wrap:wrap;gap:8px;padding:20px 22px 0}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="paper" id="paper"></div></div>
+<footer>© 2026 Dwayne Harris · Created by Dwayne Harris</footer>
+<script>
+{
+// Chapter: t title, s subtitle, g group, sum, big ideas, take, mem memory aid, words, h heading, how, f formulas [formula, meaning, example], lab index, think, q [question, right, wrong x3]
+const B=[
+{t:"What Is Physics?",s:"Measuring how nature works",g:"move",sum:"Physics studies matter, energy, space and time, and the rules that tie them together. It works by making a careful guess, turning it into a prediction, and checking that against measurement. If nature disagrees, the guess has to go, however clever it was. The rules that survive are few, and they cover everything from a falling apple to a galaxy.",
+big:["Observe and measure","Predict and test","Units","Laws and theories"],take:"In physics, nature gets the last word.",mem:"“King Henry Died By Drinking Chocolate Milk” gives the metric steps: Kilo, Hecto, Deka, Base, Deci, Centi, Milli.",
+words:[["Hypothesis","A testable guess about how something works."],["Theory","A well-tested explanation that ties many facts together."],["Law","A short statement, often a formula, of what nature always does."],["SI units","The world’s standard units, such as the meter, kilogram and second."],["Scalar","A quantity with size only, such as 5 kilograms."],["Vector","A quantity with size and direction, such as 5 meters north."]],
+h:"Get a feel for the units",how:[["1 meter","A little over a yard: about 39 inches."],["1 kilogram","About 2.2 pounds on Earth."],["1 newton","The unit of force. It’s roughly the weight of a small apple."],["1 joule","The unit of energy. Lift that apple one meter and you’ve used about one."],["Why units matter","NASA’s Mars Climate Orbiter was lost in 1999 because one team used pound units where another expected metric."]],
+f:[["density = mass ÷ volume","How much stuff is packed into a space.","A 20 kg block that fills 0.01 m³ has a density of 2,000 kg/m³."]],
+think:"People say “it’s just a theory.” How is that different from the way a scientist uses the word?",
+q:[["What decides whether an idea in physics survives?","Whether tests agree with it","Whether it is simple to explain","Whether famous scientists like it","Whether it has a formula"],["Which of these is a vector?","10 miles per hour, north","10 kilograms","10 seconds","10 degrees"],["What is the SI unit of force?","Newton","Joule","Watt","Kilogram"],["What is a scientific theory?","A well-tested explanation","A guess with no evidence yet","A rule voted on by scientists","A law that failed"],["About how many pounds does a 1-kilogram mass weigh on Earth?","2.2","1","5","10"]]},
+{t:"Motion",s:"Speed, velocity and acceleration",g:"move",sum:"To describe motion you need three things: where something is, how fast that’s changing, and how fast the change is changing. Velocity is speed with a direction. Acceleration is any change in velocity: speeding up, slowing down or turning. Galileo showed that, without air in the way, everything falls with the same acceleration, heavy or light.",
+big:["Speed and velocity","Acceleration","Free fall","Projectiles"],take:"Turning a corner at a steady speed is still acceleration.",mem:"DST triangle: cover the one you want. D over S and T: distance = speed × time, speed = D ÷ T, time = D ÷ S.",
+words:[["Speed","How fast something moves: distance divided by time."],["Velocity","Speed in a certain direction."],["Acceleration","How quickly velocity changes."],["Free fall","Falling with gravity as the only force."],["g","The acceleration of gravity near Earth’s surface, about 9.8 m/s²."],["Terminal velocity","The steady top speed of a fall, when air drag balances weight."],["Projectile","Something thrown or launched that then moves under gravity."]],
+h:"See it in life",how:[["Dropped and fired","A bullet fired level and one dropped from the same height hit the ground at about the same time, ignoring air and the Earth’s curve. Sideways motion doesn’t change the fall."],["The Moon test","In 1971 astronaut David Scott dropped a hammer and a feather on the Moon. They landed together."],["Stopping your truck","Double your speed and the braking distance is about four times longer."],["Skydiving","A belly-down skydiver levels off at about 120 mph."]],
+f:[["speed = distance ÷ time","Average speed for a trip.","150 miles in 3 hours is 50 mph."],["a = change in velocity ÷ time","How fast velocity changes.","From 0 to 20 m/s in 5 s is 4 m/s²."],["d = ½ g t²","How far something falls from rest.","In 2 s it falls about 19.6 m."]],lab:0,
+think:"In a car on cruise control, going around a curve, what tells your body you’re accelerating?",
+q:[["What does velocity have that speed doesn’t?","Direction","Units","Size","Time"],["With no air, which falls faster?","They fall together","A bowling ball","A feather","Whichever is larger"],["Which one is NOT acceleration?","Steady speed in a straight line","Slowing down for a red light","Turning a corner at a steady speed","Speeding up on a ramp"],["About how fast does gravity speed up a falling object each second?","9.8 m/s","1 m/s","98 m/s","3 m/s"],["You drive 180 miles in 3 hours. What’s your average speed?","60 mph","540 mph","45 mph","90 mph"]]},
+{t:"Newton’s Three Laws",s:"Why things move, or don’t",g:"move",sum:"In 1687 Isaac Newton published three laws that explain nearly all everyday motion. First, things keep doing what they’re doing unless a net force acts. Second, force equals mass times acceleration. Third, forces come in pairs: push on something and it pushes back just as hard. Engineers still use these laws for bridges, trucks and rockets.",
+big:["Inertia","F = ma","Action and reaction","Friction"],take:"Force isn’t needed to keep things moving. It’s needed to change how they move.",mem:"1 is Lazy (it stays as it is), 2 is Math (F = ma), 3 is Pairs (push and push back).",
+words:[["Force","A push or a pull, measured in newtons."],["Inertia","The tendency of matter to resist a change in its motion."],["Net force","What’s left after all the forces are added up."],["Mass","How much matter something has. It sets how hard it is to speed up."],["Weight","The pull of gravity on a mass."],["Friction","A force between surfaces that resists sliding."],["Normal force","The push of a surface back against what rests on it."]],
+h:"The laws at work",how:[["First law","The truck stops short and your coffee keeps going."],["Second law","The same engine speeds up an empty trailer much faster than a loaded one."],["Third law","The outboard throws water back, and the water pushes the boat forward."],["Why the pairs don’t cancel","The two forces act on different things: one on the water, one on the boat."]],
+f:[["F = m × a","Net force is mass times acceleration.","To speed up 1,000 kg at 2 m/s² takes 2,000 N."],["W = m × g","Weight is mass times gravity.","A 10 kg bag weighs about 98 N on Earth."]],lab:5,
+think:"When you walk, what exactly pushes you forward? Why is that harder on ice?",
+q:[["Which law explains why seat belts matter?","The first, inertia","The second, F = ma","The third, action and reaction","The law of gravity"],["What does Newton’s second law say?","F = ma","E = mc²","V = IR","p = mv"],["A rocket pushes gas down. What pushes the rocket up?","The gas pushing back","The air beneath it","The launch pad","Earth’s magnetism"],["If the net force on a moving object is zero, what does it do?","Keeps going at the same velocity","Slows down and comes to a stop","Speeds up","Falls"],["What force is needed to accelerate 5 kg at 3 m/s²?","15 N","8 N","2 N","1.7 N"]]},
+{t:"Gravity",s:"From apples to orbits",g:"move",sum:"Newton’s great leap was seeing that the pull on an apple is the same pull that holds the Moon. Every mass attracts every other. More mass means more pull, and more distance means much less: go twice as far away and it’s a quarter as strong. Orbiting is falling, but moving sideways so fast that the ground keeps curving away beneath you.",
+big:["Universal gravitation","Inverse square","Orbits","Tides"],take:"The Moon is falling. It just keeps missing.",mem:"Twice as far, a fourth of the pull. Three times as far, a ninth. Square the distance and flip it.",
+words:[["Universal gravitation","Newton’s law that every mass attracts every other mass."],["Inverse square law","The strength drops with the square of the distance."],["Orbit","A path of constant falling around another body."],["Escape velocity","The speed needed to leave without falling back: about 11.2 km/s from Earth."],["Weightlessness","The floating feeling of free fall, when nothing pushes back on you."],["Ellipse","A stretched circle. Kepler found that planets move in ellipses."]],
+h:"See it in life",how:[["Newton’s cannon","Fire a cannonball level from a mountaintop. Faster shots land farther. Fast enough, and it never lands. That’s the picture at the top of this app."],["The space station","Gravity up there is still almost 90% as strong as on the ground. Astronauts float because they and the station are falling together."],["Tides","The Moon pulls harder on Earth’s near side than on its far side. That stretches the oceans into two bulges."],["Your weight on the Moon","About one-sixth of your weight here."]],
+f:[["F = G m₁ m₂ ÷ r²","The pull between two masses a distance r apart.","Double the distance and the force drops to one-fourth."]],lab:1,
+think:"If Earth’s gravity reaches the Moon and beyond, is there anywhere with truly no gravity?",
+q:[["If two objects move twice as far apart, their gravity becomes what?","One-fourth as strong","Half as strong","Twice as strong","Zero"],["Why do astronauts float on the space station?","They’re falling around the Earth","There is no gravity up there","The Moon cancels Earth’s pull","The air there is thin"],["What shape are the planets’ orbits?","Ellipses","Perfect circles","Spirals","Ovals with one flat side"],["What mostly causes ocean tides?","The Moon’s gravity","Wind","Earth’s heat","Magnetism"],["What was Newton’s big insight about gravity?","The same force acts on apples and the Moon","Heavier things always fall faster","Only the Earth has gravity","Gravity is a kind of magnetism"]]},
+{t:"Work, Energy and Power",s:"It never disappears",g:"move",sum:"Energy is the ability to make something happen. It can be motion, height, heat, light, food or fuel, and it can change from one form to another. But the total never changes. That rule, conservation of energy, has never been seen to fail. Work is energy moved by a force. Power is how fast you do it.",
+big:["Kinetic and potential","Conservation","Work","Simple machines"],take:"You can’t make energy or destroy it. You can only move it and change it.",mem:"Work = force × distance. Machines are a trade: Less force, Longer distance.",
+words:[["Kinetic energy","Energy of motion."],["Potential energy","Stored energy, such as in a raised weight or a stretched spring."],["Work","Force times the distance moved in the direction of the force."],["Power","How fast work is done, measured in watts."],["Joule","The unit of energy and work."],["Mechanical advantage","How many times a machine multiplies your force."],["Conservation of energy","The total amount of energy never changes."]],
+h:"See it in life",how:[["Roller coaster","Height turns into speed, then speed into height. Friction turns some of it to heat, so each hill must be lower."],["Holding a heavy box","If it doesn’t move, you do no work on it, in the physics sense. Your muscles still burn energy."],["The six simple machines","Lever, wheel and axle, pulley, ramp, wedge and screw."],["One horsepower","About 746 watts."],["Your power bill","You pay by the kilowatt-hour: 1,000 watts used for one hour."]],
+f:[["W = F × d","Work done by a force.","Push 50 N for 4 m: 200 J."],["KE = ½ m v²","Energy of motion.","2 kg at 3 m/s has 9 J."],["PE = m g h","Energy of height near Earth.","10 kg raised 2 m gains about 196 J."],["P = W ÷ t","Power is work divided by time.","600 J in 10 s is 60 W."]],
+think:"Trace the energy in your breakfast back as far as you can. Where did it start?",
+q:[["What does conservation of energy say?","The total never changes","Energy is slowly running out","We should use less energy","Machines create energy"],["Double a truck’s speed and its kinetic energy is multiplied by what?","4","2","8","16"],["What is power?","How fast work is done","The total work that is done","How strong a force is","Stored energy"],["You push a wall that doesn’t move. How much work do you do on it?","None","A lot","It depends on your weight","It depends how long you push"],["What does a ramp let you trade?","Less force for more distance","Less distance for less force","Less work for the same result","Less height for more speed"]]},
+{t:"Momentum and Collisions",s:"Mass on the move",g:"move",sum:"Momentum is mass times velocity: how hard something is to stop. When things collide, the total momentum before equals the total after, as long as nothing outside interferes. To change momentum you need a force acting over time. Stretch out the time and the force gets smaller. That’s the whole idea behind airbags.",
+big:["p = mv","Conservation","Impulse","Crumple zones"],take:"You can’t change how much a crash must stop, but you can change how long it takes.",mem:"Airbags add time. More Time, less Trauma.",
+words:[["Momentum","Mass times velocity. It has a direction."],["Impulse","Force times the time it acts. It equals the change in momentum."],["Elastic collision","One where no kinetic energy is lost, nearly true of billiard balls."],["Inelastic collision","One where some kinetic energy turns to heat, sound or damage."],["Recoil","The kick back when something is thrown forward."],["Isolated system","A group of objects with no net force from outside."]],
+h:"See it in life",how:[["Rifle kick","The bullet goes forward light and fast. The rifle goes back heavy and slow. Their momentum is equal and opposite."],["Catching an egg","Move your hand back as you catch it. More time, less force, no mess."],["Stepping off a boat","Step toward the dock and the boat slides away from it."],["Newton’s cradle","One steel ball in, one ball out. Momentum and energy both pass through."]],
+f:[["p = m × v","Momentum.","1,000 kg at 20 m/s: 20,000 kg·m/s."],["F × t = change in p","Impulse.","To take away 100 kg·m/s in 0.5 s needs 200 N."]],
+think:"Which has more momentum: a parked semi or a rolling baseball?",
+q:[["What is momentum?","Mass times velocity","Mass times gravity","Force times distance","Force divided by mass"],["How does an airbag protect you?","It makes the stop take longer","It takes away all your momentum","It reduces your mass","It pushes the car back"],["A rifle kicks because momentum is what?","Conserved","Lost","Doubled","Turned to heat"],["In a crash where two cars crumple and stick, what is conserved?","Momentum, but not kinetic energy","Kinetic energy, but not momentum","Neither momentum nor total energy","Only the speed"],["What is the momentum of a 4 kg ball at 5 m/s?","20 kg·m/s","9 kg·m/s","1.25 kg·m/s","50 kg·m/s"]]},
+{t:"Spin and Balance",s:"Circles, torque and tops",g:"move",sum:"Anything moving in a circle is always being pulled toward the center, or it would fly off straight. Torque is a twisting force: the longer the wrench, the more twist you get. And spinning things like to keep spinning. A skater who pulls in her arms speeds up, because angular momentum stays the same.",
+big:["Centripetal force","Torque","Center of mass","Angular momentum"],take:"A long handle beats a strong arm.",mem:"CentriPETal: like a pet, it comes toward you. CentriFugal: it Flees.",
+words:[["Centripetal force","The inward force that keeps something moving in a circle."],["Centrifugal force","The outward push you feel in a turn. It’s really your own inertia."],["Torque","Twisting force: force times distance from the pivot."],["Fulcrum","The pivot point of a lever."],["Center of mass","The balance point of an object."],["Angular momentum","The amount of spin, which stays the same unless a torque acts."],["Gyroscope","A spinning wheel that resists being tipped."]],
+h:"See it in life",how:[["A stuck lug nut","Slide a pipe over the wrench handle. Double the length and you double the torque."],["Seesaw","A 40-pound child 6 feet out balances an 80-pound child 3 feet out."],["Why doors have knobs at the edge","Push near the hinge and see how hard it is."],["Rifling","Grooves in a barrel spin the bullet so it stays pointed forward."],["Tipping over","A thing falls when its center of mass moves past the edge of its base."]],
+f:[["torque = force × distance","Distance is measured from the pivot, with the push at a right angle.","20 N on a 0.5 m wrench gives 10 N·m."],["F = m v² ÷ r","The inward force needed for a circle.","1 kg at 4 m/s on a 2 m string needs 8 N."]],
+think:"Why does a tightrope walker carry a long pole?",
+q:[["If you’re whirling a ball and the string breaks, where does the ball go?","Straight ahead, along its path","Straight out from the center","Around in a wider circle","In toward your hand"],["How do you get more torque from the same push?","Use a longer wrench","Use a heavier wrench","Push closer to the nut","Push toward the nut"],["Why does a skater spin faster with her arms in?","Angular momentum is conserved","She pushes harder on the ice","Her weight goes down","The air helps to turn her"],["Which way does centripetal force point?","Toward the center","Away from the center","Straight ahead","Down"],["When does an object tip over?","When its center of mass passes its base","When it weighs too much for its size","When its base is made of metal","When it spins slowly"]]},
+{t:"Fluids and Pressure",s:"Why boats float",g:"ener",sum:"Fluids are things that flow: liquids and gases. Pressure is force spread over an area, and in water it grows with depth. Because the pressure is greater underneath than on top, water pushes up on whatever is in it. Archimedes found that this push equals the weight of the water moved aside. If that beats the object’s weight, it floats.",
+big:["Pressure","Buoyancy","Pascal’s principle","Bernoulli"],take:"A steel ship floats because it’s mostly air.",mem:"Density decides: less dense than water floats, more dense sinks.",
+words:[["Pressure","Force divided by area."],["Buoyancy","The upward push of a fluid."],["Archimedes’ principle","The upward push equals the weight of fluid moved aside."],["Pascal’s principle","Pressure on a closed fluid spreads equally in every direction."],["Bernoulli’s principle","In a smooth flow, where the fluid speeds up its pressure drops."],["Viscosity","A fluid’s resistance to flowing. Honey has a lot."]],
+h:"See it in life",how:[["Snowshoes and nails","Snowshoes spread your weight out. A nail’s point squeezes it into almost nothing."],["Truck brakes","A small push on the pedal makes pressure that hydraulic lines carry to every wheel."],["Your ears in the deep end","About every 33 feet of water adds another whole atmosphere of pressure."],["A bass’s swim bladder","The fish adjusts the gas inside to hover without swimming."],["Airplane wings","Wings turn air downward, and the air pushes the wing up. Bernoulli and Newton are two ways to describe the same lift."]],
+f:[["P = F ÷ A","Pressure is force over area.","100 N on 2 m² is 50 Pa."],["P = density × g × depth","Extra pressure at a depth.","10 m down in water adds about 98,000 Pa."]],
+think:"A boat floating in a pond has an anchor on board. If you drop the anchor in, does the pond level go up, down or stay the same? (It drops a little. Can you say why?)",
+q:[["What does buoyant force equal?","The weight of fluid moved aside","The weight of the object","The depth of the water","The volume of the boat"],["Why does pressure increase as you dive?","There’s more water above you","The water is colder","Gravity is stronger there","The water moves faster"],["Which device uses Pascal’s principle?","Hydraulic brakes","A thermometer","A compass","A light bulb"],["Why does a steel ship float?","Its average density is less than water’s","Steel is lighter than water when wet","Its engines hold it up","Salt repels steel"],["What happens to pressure where a fluid speeds up?","It drops","It rises","It stays the same","It becomes zero"]]},
+{t:"Heat and Thermodynamics",s:"Why everything winds down",g:"ener",sum:"Temperature measures how fast atoms are jiggling on average. Heat is energy moving from hot to cold. The laws of thermodynamics set limits on every engine ever built: you can’t get out more energy than you put in, and you can’t turn all heat into work. Left alone, things spread out and run down. That spreading is called entropy.",
+big:["Temperature","Three ways heat moves","Entropy","Absolute zero"],take:"Cold doesn’t come in. Heat goes out.",mem:"The laws as a card game: you can’t win (first), you can’t break even (second), you can’t get to absolute zero (third).",
+words:[["Temperature","A measure of the average energy of moving atoms."],["Heat","Energy that flows from hot to cold."],["Conduction","Heat moving by touch, like a pan handle warming up."],["Convection","Heat carried by moving liquid or gas."],["Radiation","Heat carried by light, including infrared, even through empty space."],["Entropy","A measure of how spread out or disordered energy is."],["Absolute zero","The coldest limit: 0 K, or about −459.67 °F."]],
+h:"See it in life",how:[["Metal feels colder than wood","They’re the same temperature. Metal just pulls heat from your hand faster."],["Your refrigerator","It doesn’t make cold. It moves heat from inside to the back, so the kitchen gets warmer."],["A coffee thermos","The vacuum stops conduction and convection. The shiny lining cuts radiation."],["Welding","An arc runs thousands of degrees hotter than steel’s melting point, about 2,700 °F."],["You can’t unscramble an egg","That’s entropy. There are far more ways to be scrambled than sorted."]],
+f:[["Q = m c ΔT","Heat needed to warm something. c is how much heat the material holds.","Warming 1 kg of water by 10 °C takes about 41,900 J."],["°F = °C × 1.8 + 32","Celsius to Fahrenheit.","20 °C is 68 °F."],["K = °C + 273.15","Celsius to kelvin.","Water freezes at 273.15 K."]],
+think:"If entropy always grows overall, how can a seed become an orderly tree? (Hint: what does the tree take in from the Sun, and what does it give off?)",
+q:[["Which way does heat flow by itself?","From hot to cold","From cold to hot","From large to small","Upward only"],["How does the Sun’s heat reach us?","Radiation","Conduction","Convection","Friction"],["What does the second law tell us?","Entropy tends to increase","Energy can be created","Heat is a fluid","Hot things weigh more"],["What is absolute zero?","The lowest possible temperature","The point where water freezes","The temperature on the Moon at night","The center of the Celsius scale"],["Why does metal feel colder than wood in the same room?","It draws heat from your hand faster","It is at a lower temperature","It has no heat inside","It gives off cold"]]},
+{t:"Waves and Sound",s:"Ripples that carry energy",g:"ener",sum:"A wave carries energy from place to place without carrying the material along. A cork on a pond bobs as ripples pass, but doesn’t travel with them. Sound is a squeezing and stretching of air. Its frequency is what we hear as pitch, and its size as loudness. With nothing to squeeze, there’s no sound, so space is silent.",
+big:["Frequency and wavelength","Pitch and loudness","Resonance","Doppler effect"],take:"The wave moves on. The water mostly stays.",mem:"High frequency, short wavelength. They sit on a seesaw: when one goes up, the other goes down.",
+words:[["Frequency","Waves per second, measured in hertz."],["Wavelength","The distance from one crest to the next."],["Amplitude","The height of a wave from its resting level."],["Transverse wave","One that shakes sideways to its travel, like a wave on a rope."],["Longitudinal wave","One that squeezes along its travel, like sound."],["Resonance","A big response when you push at a thing’s natural frequency."],["Doppler effect","The change in pitch when the source or the listener is moving."]],
+h:"See it in life",how:[["How far is the lightning?","Count the seconds until the thunder and divide by five. That’s about how many miles."],["A passing siren","Higher as it comes, lower as it goes."],["Your fish finder","Sonar sends out a ping and times the echo to get the depth."],["A child on a swing","Small pushes at the right moment build a big swing. That’s resonance."],["A whip crack","The tip moves faster than sound. The crack is a tiny sonic boom."]],
+f:[["v = f × λ","Wave speed is frequency times wavelength (λ).","A 170 Hz sound 2 m long travels at 340 m/s."],["T = 1 ÷ f","The time for one wave.","At 5 Hz each wave takes 0.2 s."]],lab:3,
+think:"If a tree falls in a vacuum chamber, does it make a sound?",
+q:[["What does a wave carry?","Energy","Matter","Mass","Air"],["What do we hear as pitch?","Frequency","Amplitude","Speed","Distance"],["Why is there no sound in space?","There’s nothing to carry it","It’s too cold for sound","Light drowns it out","Sound moves too slowly"],["You hear thunder 10 seconds after the flash. How far away was it?","About 2 miles","About 10 miles","About half a mile","About 5 miles"],["What does the Doppler effect explain?","A siren’s pitch dropping as it passes","An echo coming back from a canyon wall","A guitar string breaking","Thunder following lightning"]]},
+{t:"Light and Color",s:"The fastest thing there is",g:"ener",sum:"Light is a wave of electric and magnetic fields, and it needs no material to travel in. In empty space it moves at about 186,000 miles per second. What we see is a thin slice of a spectrum that runs from radio waves to gamma rays. Light bounces, bends and spreads, and those three habits explain mirrors, lenses and rainbows.",
+big:["Spectrum","Reflection","Refraction","Speed of light"],take:"When you look at the stars, you’re looking at the past.",mem:"ROY G. BIV: Red, Orange, Yellow, Green, Blue, Indigo, Violet. Red is longest, violet is shortest.",
+words:[["Electromagnetic spectrum","All kinds of light: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma."],["Reflection","Light bouncing off a surface."],["Refraction","Light bending as it passes from one material to another."],["Diffraction","Waves spreading as they pass an edge or a gap."],["Interference","Waves adding together or canceling out."],["Prism","A block of glass that spreads white light into its colors."],["Light-year","The distance light travels in a year: about 6 trillion miles."]],
+h:"See it in life",how:[["Why the sky is blue","Air scatters short blue waves much more than long red ones."],["Why sunsets are red","Low sunlight crosses more air. Most of the blue is scattered out before it reaches you."],["Aiming at a fish","Water bends the light, so the fish is deeper than it looks. Aim low."],["A red barn","The paint absorbs most colors and sends red back to your eye."],["Sunlight’s age","It left the Sun about 8 minutes and 20 seconds ago."]],
+f:[["c = f × λ","For light, wave speed is c, about 300,000,000 m/s.","A 100 MHz FM station has waves about 3 m long."],["n = c ÷ v","Refractive index: how much a material slows light.","Glass at 1.5 slows light to about 200,000 km/s."]],
+think:"If the Sun went dark this second, when would you know?",
+q:[["What is refraction?","Light bending as it changes material","Light bouncing off a smooth surface","Light being absorbed","Light being created"],["Which has the longest wavelength?","Radio waves","X-rays","Visible light","Gamma rays"],["Why is the sky blue?","Air scatters blue light the most","It reflects the blue oceans","Blue light travels faster than red","Space itself is blue"],["What does a light-year measure?","Distance","Time","Brightness","Speed"],["What does light need to travel through?","Nothing at all","Air","Water","Glass"]]},
+{t:"Electricity",s:"Charges on the move",g:"ener",sum:"Electric charge comes in two kinds. Like charges repel and opposites attract. When charges flow, that’s a current. Voltage is the push, current is the flow, and resistance is what holds it back. Ohm’s law ties the three together. In a wire the electrons themselves only creep along, but the push travels at close to the speed of light.",
+big:["Charge","Voltage and current","Resistance","Circuits"],take:"Voltage pushes, current flows, resistance resists.",mem:"Think of a water hose: voltage is the pressure, amps are the flow, ohms are the kink.",
+words:[["Charge","The property, positive or negative, behind electric forces."],["Voltage","The electrical push, in volts."],["Current","The flow of charge, in amps."],["Resistance","How much a material holds back current, in ohms."],["Conductor","A material that lets charge flow easily, such as copper."],["Insulator","A material that blocks charge, such as rubber."],["Series and parallel","One path for all the current, or several side-by-side paths."]],
+h:"See it in life",how:[["Shock from a doorknob","Shuffling on carpet moves charge onto you. The spark is it jumping off."],["Old Christmas lights","Wired in series: one bulb out, all of them out. Your house is wired in parallel."],["AC and DC","A battery gives direct current. The wall gives alternating current, 60 cycles a second in the U.S."],["What a breaker does","Too much current overheats wires, so the breaker opens the circuit first."],["Franklin","He showed that lightning is electricity, and invented the lightning rod."]],
+f:[["V = I × R","Ohm’s law: volts are amps times ohms.","12 V across 4 Ω drives 3 A."],["P = V × I","Power in watts.","A 120 V heater drawing 12.5 A uses 1,500 W."]],lab:4,
+think:"A bird sits safely on a high-voltage line. Why isn’t it shocked? (Hint: what does current need?)",
+q:[["What does Ohm’s law say?","V = I × R","F = m × a","P = F ÷ A","E = m × c²"],["In the water-hose picture, what is voltage?","The pressure","The flow","The kink","The hose length"],["What happens in a series circuit if one bulb burns out?","They all go out","The others get brighter","Nothing changes","Only the next one goes out"],["How much current does 12 volts push through 6 ohms?","2 amps","72 amps","18 amps","0.5 amps"],["Which is a good insulator?","Rubber","Copper","Aluminum","Salt water"]]},
+{t:"Magnets and Electromagnetism",s:"Two forces that are one",g:"ener",sum:"In 1820 Hans Christian Ørsted saw a compass needle jump near a live wire: electricity makes magnetism. In 1831 Michael Faraday showed the reverse: a moving magnet makes electricity. James Clerk Maxwell then wrote it all as one set of equations, and out fell a surprise. Light itself is an electromagnetic wave.",
+big:["Poles and fields","Motors","Generators","Maxwell’s equations"],take:"Move a magnet past a wire and you can light a city.",mem:"Motor: electricity in, Motion out. Generator is the same machine run backward.",
+words:[["Magnetic field","The region around a magnet or current where its force can be felt."],["Electromagnet","A magnet made by running current through a coil."],["Induction","Making a voltage by changing a magnetic field."],["Motor","A machine that turns electricity into motion."],["Generator","A machine that turns motion into electricity."],["Transformer","Two coils that raise or lower AC voltage."],["Maxwell’s equations","The four equations that describe all of classical electricity and magnetism."]],
+h:"See it in life",how:[["The Earth is a magnet","Moving molten iron in its outer core makes the field that turns a compass."],["You can’t get one pole alone","Cut a magnet in half and you get two smaller magnets, each with north and south."],["Power plants","Coal, gas, nuclear, wind and hydro all mostly do one thing: spin a generator."],["Wireless charging","One coil’s changing field drives current in the coil inside your phone."],["Your trolling motor","Battery current in coils pushes against magnets and turns the prop."]],
+f:[["voltage = −N × (change in flux ÷ time)","Faraday’s law. More turns (N) or a faster change means more voltage.","Spin a generator twice as fast and its voltage doubles."],["V₂ ÷ V₁ = N₂ ÷ N₁","Transformer voltages follow the number of turns.","120 V in with a tenth of the turns out gives 12 V."]],
+think:"How would your day be different if nobody had discovered induction?",
+q:[["What did Ørsted discover?","Electric current makes magnetism","Light bends in water","Magnets lose their strength when heated","Atoms have a nucleus"],["What does a generator do?","Turns motion into electricity","Turns electricity into motion","Stores electric charge","Raises the voltage"],["What happens when you cut a bar magnet in half?","You get two complete magnets","You get one north and one south piece","Both pieces lose their magnetism","The pieces repel at every end"],["What did Maxwell’s equations reveal about light?","It is an electromagnetic wave","It is made of tiny magnets","It travels at any speed you like","It can’t cross empty space"],["Who discovered electromagnetic induction in 1831?","Michael Faraday","Isaac Newton","Niels Bohr","Benjamin Franklin"]]},
+{t:"Special Relativity",s:"Time isn’t the same for everyone",g:"mod",sum:"In 1905 Albert Einstein, then a patent clerk, started from two ideas: the laws of physics are the same for everyone moving steadily, and so is the speed of light. For both to be true, time and distance have to give way. Moving clocks run slow. Moving objects shorten. And mass turns out to be a form of energy: E = mc².",
+big:["Speed of light is fixed","Time dilation","Length contraction","E = mc²"],take:"Everyone agrees on the speed of light, so they can’t all agree on time.",mem:"Special is for Steady motion. General adds Gravity.",
+words:[["Frame of reference","The point of view you measure from."],["Time dilation","The slowing of a moving clock, as seen by someone who isn’t moving with it."],["Length contraction","The shortening of a moving object along its direction of travel."],["Spacetime","Space and time joined as one four-dimensional whole."],["Simultaneity","Happening at the same time. Observers in motion can disagree about it."],["Rest energy","The energy an object has just by having mass."]],
+h:"How we know",how:[["The missing ether","In 1887 Michelson and Morley looked for the stuff light was thought to travel through. They found no sign of it."],["Flying clocks","In 1971 atomic clocks were flown around the world. They came back off by billionths of a second, as relativity predicted."],["Muons","These particles are made high in the air and should decay before they land. They reach the ground because their clocks run slow."],["The twins","One twin flies out near light speed and returns. She comes home younger than her brother."]],
+f:[["E = m c²","Mass is energy. c² is an enormous number.","One gram holds about 90 trillion joules, roughly the energy of the Nagasaki bomb."],["t = t₀ ÷ √(1 − v²/c²)","Time on Earth (t) for a traveler’s time (t₀).","At 87% of light speed, 1 year aboard is about 2 years on Earth."]],lab:6,
+think:"If time runs at different rates for different people, what does “right now” mean?",
+q:[["What stays the same for every observer?","The speed of light","The flow of time","The length of objects","The order of all events"],["What happens to a fast-moving clock, seen from the ground?","It runs slow","It runs fast","It stops at once","It runs normally"],["What does E = mc² say?","Mass is a form of energy","Energy equals speed times mass","Light has a great deal of mass","Everything moves at c"],["What did the Michelson–Morley experiment fail to find?","The ether","The electron","The speed of light","Gravity"],["What year did Einstein publish special relativity?","1905","1687","1945","1859"]]},
+{t:"General Relativity",s:"Gravity as bent spacetime",g:"mod",sum:"Einstein called it his happiest thought: a person falling freely doesn’t feel their own weight. Ten years later, in 1915, that became general relativity. Gravity, he said, isn’t a pull across space. Mass and energy curve spacetime, and things follow the straightest path they can through it. It has passed every test so far.",
+big:["Equivalence principle","Curved spacetime","Bending light","Gravitational waves"],take:"Mass tells spacetime how to bend. Spacetime tells mass how to move.",mem:"Picture a bowling ball on a trampoline. It’s only a rough picture, but it shows the idea.",
+words:[["Equivalence principle","Gravity and acceleration feel the same from inside a closed box."],["Curved spacetime","The bending of space and time by mass and energy."],["Gravitational lensing","The bending of light by a mass, which can magnify what’s behind it."],["Gravitational time dilation","Clocks run slower where gravity is stronger."],["Gravitational waves","Ripples in spacetime from violent events, such as black holes merging."],["Event horizon","The boundary of a black hole. Past it, nothing gets out."]],
+h:"How we know",how:[["Mercury’s orbit","It drifts a little more than Newton’s law allows. Einstein’s theory gave the exact amount."],["The 1919 eclipse","Arthur Eddington’s teams saw starlight bent by the Sun. It made Einstein famous overnight."],["GPS","Satellite clocks gain about 38 microseconds a day on ours. Without a correction, your position would drift by miles a day."],["LIGO, 2015","Detectors felt a gravitational wave from two black holes that merged over a billion years ago."],["Black hole photo, 2019","The Event Horizon Telescope showed the shadow of the one in galaxy M87."]],
+f:[["Gμν = (8πG ÷ c⁴) Tμν","Einstein’s field equations. Left side: the curve of spacetime. Right side: the matter and energy. (He later added a term, Λ, for the energy of empty space.)","You don’t need to solve it. Just know what each side means."]],
+think:"In a sealed elevator, could you tell whether you’re on Earth or in a rocket speeding up at 1 g?",
+q:[["What did Einstein say gravity is?","The curving of spacetime","A stream of tiny particles","A kind of magnetism","A push from the ether"],["What did the 1919 eclipse show?","The Sun bends starlight","The Moon has gravity","Light has different speeds","The Sun is made of gas"],["Where do clocks run slower?","Where gravity is stronger","Where gravity is weaker","Where it is colder","Where it is darker"],["What did LIGO detect in 2015?","Gravitational waves","The Higgs boson","Dark matter","A new planet"],["Which everyday tool has to correct for relativity?","GPS","A microwave oven","A compass","A bathroom scale"]]},
+{t:"Quantum Physics",s:"The strange rules of the very small",g:"mod",sum:"In 1900 Max Planck found that hot objects give off energy only in tiny packets, or quanta. That crack in the old physics opened up a new world. Light acts as both wave and particle, and so do electrons. We can’t know exactly where a particle is and how it’s moving at once. Quantum physics gives odds, not certainties, and those odds have matched experiment remarkably well.",
+big:["Quanta","Wave and particle","Uncertainty","Entanglement"],take:"At the smallest scale, nature deals in odds, not certainties.",mem:"PEBSH, in rough order: Planck (packets), Einstein (photons), Bohr (atom), Schrödinger (waves), Heisenberg (uncertainty).",
+words:[["Quantum","The smallest possible packet of something, such as energy."],["Photon","A particle of light."],["Wave–particle duality","The fact that matter and light act as both waves and particles."],["Uncertainty principle","The better you know a particle’s position, the less you can know its momentum."],["Superposition","Being in a combination of states until measured."],["Entanglement","A link between particles, so that their results match up however far apart they are."],["Wave function","The mathematical wave that gives the odds of each result."]],
+h:"Ideas and experiments",how:[["Photoelectric effect","Blue light can knock electrons off some metals when even bright red light can’t. Einstein explained it with photons, and that won his Nobel Prize."],["The double slit","Send electrons one at a time through two slits. The hits still build up a wave pattern. Check which slit each one uses, and the pattern vanishes."],["Schrödinger’s cat","A cat in a box, alive and dead at once? He meant it to show how odd the theory sounds when applied to big things."],["Where you use it","Transistors, lasers, LEDs, solar panels and MRI machines all depend on it."],["What does it mean?","Physicists agree on the math but still debate what it says about reality."]],
+f:[["E = h × f","The energy of a photon is Planck’s constant times its frequency.","Violet photons carry more energy than red ones."],["Δx × Δp ≥ h ÷ 4π","Heisenberg’s limit on knowing position and momentum together.","The smaller Δx is, the bigger Δp must be."]],
+think:"Einstein didn’t like chance at the bottom of things. Does it bother you?",
+q:[["What did Planck discover about energy?","It comes in packets","It is unlimited","It has weight","It moves in circles"],["What does the uncertainty principle limit?","Knowing position and momentum together","How many particles there can be","How fast light can travel","How small an atom can get"],["What is a photon?","A particle of light","A kind of atom","A heavy electron","A unit of heat"],["What pattern appears in the double-slit experiment?","A wave interference pattern","Two plain stripes","One bright dot","No pattern"],["What did Einstein win his Nobel Prize for?","The photoelectric effect","General relativity","E = mc²","The atomic bomb"]]},
+{t:"Inside the Atom",s:"Nuclei, radiation and nuclear power",g:"mod",sum:"Atoms are mostly empty space. In 1911 Ernest Rutherford concluded that nearly all of an atom’s mass sits in a tiny core, the nucleus. Some nuclei are unstable and throw off particles or rays: that’s radioactivity. Split a heavy nucleus, or join light ones, and a bit of mass becomes a lot of energy. The first runs reactors. The second runs the Sun.",
+big:["Nucleus","Radioactivity","Fission","Fusion"],take:"The Sun shines by joining the smallest atoms there are.",mem:"Fission is a fissure: it splits. Fusion fuses: it joins.",
+words:[["Nucleus","The tiny, heavy center of an atom, made of protons and neutrons."],["Isotope","A form of an element with a different number of neutrons."],["Radioactivity","The giving off of particles or rays by an unstable nucleus."],["Half-life","The time for half of a radioactive sample to decay."],["Fission","Splitting a heavy nucleus into lighter ones."],["Fusion","Joining light nuclei into a heavier one."],["Chain reaction","Each fission sets off more fissions."]],
+h:"See it in life",how:[["How empty is an atom?","If the nucleus were a marble, the atom would be about the size of a large stadium."],["Three kinds of radiation","Alpha is stopped by paper, beta by a thin sheet of metal, gamma only by thick lead or concrete."],["Smoke detectors","Many use a speck of americium-241, an alpha source."],["Marie Curie","She won Nobel Prizes in both physics and chemistry. Her notebooks are still radioactive."],["Fusion power","In 2022 a U.S. lab got more energy out of a fusion target than its lasers put in. Working power plants are still a goal."]],
+f:[["amount left = start × (½)ⁿ","n is the number of half-lives that have passed.","After 3 half-lives, one-eighth is left."],["E = m c²","The missing mass becomes energy.","The Sun turns about 4 million tons of mass into energy every second."]],
+think:"Nuclear power, nuclear medicine and nuclear weapons share the same physics. Who should decide how it’s used?",
+q:[["Where is most of an atom’s mass?","In the nucleus","In the electrons","Spread evenly throughout","In the empty space"],["What powers the Sun?","Fusion","Fission","Burning gas","Friction"],["After two half-lives, how much of a sample is left?","One-fourth","One-half","None","One-eighth"],["Which kind of radiation can paper stop?","Alpha","Gamma","X-rays","Beta"],["What does a nuclear reactor do?","Splits heavy nuclei","Joins light nuclei","Burns uranium with oxygen","Collects cosmic rays"]]},
+{t:"Particles and Forces",s:"The Standard Model",g:"mod",sum:"Protons and neutrons are made of smaller things called quarks. Together with electrons, neutrinos and a few others, they make up the Standard Model, our best list of nature’s building blocks. Four forces run everything: gravity, electromagnetism, the strong force and the weak force. The model explains three of them. Gravity is the one left out.",
+big:["Quarks","Leptons","Four forces","Higgs boson"],take:"Everything you’ve ever touched is made of just three things: up quarks, down quarks and electrons.",mem:"Quarks come in three pairs: Up and Down, Charm and Strange, Top and Bottom.",
+words:[["Quark","A building block of protons and neutrons."],["Lepton","A family that includes the electron and the neutrinos."],["Boson","A force carrier, such as the photon, or the Higgs."],["Strong force","The force that holds nuclei together. It’s the strongest."],["Weak force","The force behind some radioactive decay."],["Neutrino","A nearly massless particle that hardly touches anything."],["Antimatter","Matter’s mirror twin, with opposite charge. When they meet, both turn to energy."],["Higgs field","A field filling space that gives many particles their mass."]],
+h:"People and discoveries",how:[["J.J. Thomson, 1897","Found the electron, the first known particle smaller than an atom."],["James Chadwick, 1932","Found the neutron."],["Paul Dirac","His equation pointed to antimatter. The positron was seen in 1932."],["Murray Gell-Mann, 1964","Proposed quarks, as did George Zweig on his own."],["CERN, 2012","The Large Hadron Collider found the Higgs boson, predicted in 1964."],["Neutrinos and you","Trillions from the Sun pass through your body every second."]],
+f:[["proton = up + up + down","Charges: +⅔ +⅔ −⅓ = +1.","That’s why a proton has a charge of +1."],["neutron = up + down + down","Charges: +⅔ −⅓ −⅓ = 0.","That’s why a neutron has no charge."]],
+think:"Gravity feels strong, but a small magnet can lift a paper clip against the whole Earth. What does that tell you?",
+q:[["What are protons and neutrons made of?","Quarks","Electrons","Photons","Neutrinos"],["Which force does the Standard Model leave out?","Gravity","Electromagnetism","The strong force","The weak force"],["What holds the nucleus together?","The strong force","Gravity","The weak force","Magnetism"],["What was discovered at CERN in 2012?","The Higgs boson","The electron","The neutron","Gravitational waves"],["What happens when matter meets antimatter?","Both turn into energy","They pass through each other","They form a black hole","They repel each other"]]},
+{t:"The Universe",s:"Stars, black holes and the Big Bang",g:"mod",sum:"In the 1920s Edwin Hubble showed that ours is one galaxy among many, and that the farther away galaxies are, the faster they recede. Run that backward and everything was once packed close and very hot. Georges Lemaître, a priest and physicist, proposed the idea now called the Big Bang. By this account the universe has been expanding for about 13.8 billion years.",
+big:["Expanding space","Big Bang","Life of stars","Black holes"],take:"Physics can trace the universe back to a hot beginning. Why there is a universe at all is a bigger question.",mem:"The planets: “My Very Excellent Mother Just Served Us Nachos.”",
+words:[["Galaxy","A huge group of stars held by gravity. Ours is the Milky Way."],["Redshift","The stretching of light toward red as space expands."],["Big Bang","The hot, dense early state from which the universe expanded."],["Cosmic microwave background","Faint leftover glow from the early universe, seen in every direction."],["Supernova","The explosion of a star."],["Neutron star","A crushed star core. A teaspoon would weigh billions of tons."],["Black hole","A region where gravity is so strong that not even light escapes."]],
+h:"How we know",how:[["Redshift","Light from distant galaxies is stretched, and more so the farther out they are."],["The afterglow","In 1964 Arno Penzias and Robert Wilson heard a hiss in their antenna. They even cleaned out the pigeon droppings. It was the microwave background."],["The recipe","The amounts of hydrogen and helium we see match what a hot early universe should have made."],["The Sun’s future","It’s expected to swell into a red giant in about 5 billion years, then shrink to a white dwarf."],["Making the elements","Most of the elements heavier than helium were made in stars and stellar explosions."]],
+f:[["v = H₀ × d","Hubble’s law: a galaxy’s speed away from us grows with its distance.","Twice as far away, twice the speed."]],
+think:"Lemaître was careful to keep his physics and his faith from being used to prove each other. Do you think he was right?",
+q:[["What did Hubble find about distant galaxies?","They’re moving away from us","They’re all the same size","They’re coming toward us","They have no stars"],["Who first proposed what we call the Big Bang?","Georges Lemaître","Isaac Newton","Stephen Hawking","Galileo Galilei"],["What is the cosmic microwave background?","Leftover glow from the early universe","Radio noise from satellites","Heat from the center of the Milky Way","Light from the first planets"],["About how old is the universe, by current measurements?","13.8 billion years","4.5 billion years","100 billion years","1 million years"],["What can escape from inside a black hole’s event horizon?","Nothing","Light","Radio waves","Neutrinos"]]},
+{t:"Unsolved Mysteries",s:"What we still don’t know",g:"mod",sum:"Physics isn’t finished. Everything we can see makes up only about 5% of the universe. The rest is called dark matter and dark energy, names for things we can measure but can’t explain. And our two best theories, general relativity and quantum physics, don’t fit together where both should apply, such as inside a black hole.",
+big:["Dark matter","Dark energy","Quantum gravity","Missing antimatter"],take:"The more we learn, the more we see how much is left.",mem:"The cosmic pie: 5 – 27 – 68. Ordinary matter, dark matter, dark energy.",
+words:[["Dark matter","Unseen stuff whose gravity holds galaxies together."],["Dark energy","Whatever is making the universe’s expansion speed up."],["Quantum gravity","A hoped-for theory joining quantum physics and gravity."],["String theory","The idea that particles are tiny vibrating strings. It’s unproven."],["Theory of everything","One theory that would cover all forces and particles."],["Singularity","A point where the equations give infinity, a sign the theory has broken down."]],
+h:"The open questions",how:[["Galaxies spin too fast","Vera Rubin showed that the outer stars move so fast they should fly off. Something unseen is holding them."],["The speeding universe","In 1998 two teams found that the expansion is speeding up. Recent surveys hint that dark energy may be changing, but it isn’t settled."],["Where’s the antimatter?","The early universe should have made equal amounts. Why is any matter left?"],["The Hubble tension","Two good ways of measuring the expansion give different answers."],["Why these numbers?","The constants of nature seem set just right for life. Some see design, some a multiverse, and some a question we can’t yet answer."]],
+f:[["5% + 27% + 68% = 100%","Ordinary matter, dark matter and dark energy, in round numbers.","All the stars and planets are in the 5%."]],
+think:"Which of these mysteries would you most like to see solved in your lifetime?",
+q:[["About how much of the universe is ordinary matter?","5%","27%","68%","95%"],["What is dark energy thought to be doing?","Speeding up the expansion","Holding galaxies together","Making stars burn out","Creating black holes"],["What was Vera Rubin’s evidence for dark matter?","How fast galaxies spin","The color of the sky","The orbit of Mercury","The tides on Earth"],["Which two theories don’t fit together?","General relativity and quantum physics","Newton’s laws and Kepler’s laws","Electricity and magnetism","Heat and motion"],["What is the status of string theory?","An unproven idea","A tested law of nature","It has been disproved","It replaced quantum physics"]]}
+];
+// Physicists: name, dates, chapter index, known for (never names the person)
+const E=[["Before 1700",[
+["Archimedes","about 287–212 BC",7,"Greek who explained the lever and why things float"],
+["Ibn al-Haytham","about 965–1040",10,"Showed by experiment that we see by light entering the eye"],
+["Nicolaus Copernicus","1473–1543",3,"Put the Sun, not the Earth, at the center of the planets"],
+["Galileo Galilei","1564–1642",1,"Studied falling bodies and turned the telescope on the sky"],
+["Johannes Kepler","1571–1630",3,"Found that planets move in ellipses"],
+["Blaise Pascal","1623–1662",7,"Showed how pressure spreads through a fluid"],
+["Robert Hooke","1635–1703",4,"Found that a spring’s pull grows with its stretch"],
+["Isaac Newton","1643–1727",2,"Gave the three laws of motion and universal gravitation"]]],
+["1700s and 1800s",[
+["Daniel Bernoulli","1700–1782",7,"Linked a fluid’s speed to its pressure"],
+["Benjamin Franklin","1706–1790",11,"Showed that lightning is electricity"],
+["Alessandro Volta","1745–1827",11,"Built the first electric battery"],
+["Thomas Young","1773–1829",10,"Used two slits to show that light acts as a wave"],
+["Hans Christian Ørsted","1777–1851",12,"Saw a compass needle move near an electric current"],
+["Georg Ohm","1789–1854",11,"Tied together voltage, current and resistance"],
+["Michael Faraday","1791–1867",12,"Self-taught bookbinder’s apprentice who discovered induction"],
+["James Joule","1818–1889",4,"Showed that heat and work are both energy"],
+["Lord Kelvin","1824–1907",8,"Set the temperature scale that starts at absolute zero"],
+["James Clerk Maxwell","1831–1879",12,"United electricity, magnetism and light in one set of equations"],
+["Ludwig Boltzmann","1844–1906",8,"Explained entropy by counting the ways atoms can be arranged"],
+["Nikola Tesla","1856–1943",12,"Inventor who developed the alternating-current motor"]]],
+["The quantum and relativity years",[
+["J.J. Thomson","1856–1940",17,"Discovered the electron"],
+["Max Planck","1858–1947",15,"Found that energy comes in packets, starting quantum theory"],
+["Marie Curie","1867–1934",16,"Pioneer of radioactivity, with Nobel Prizes in two sciences"],
+["Ernest Rutherford","1871–1937",16,"Discovered the atomic nucleus"],
+["Lise Meitner","1878–1968",16,"Helped explain nuclear fission, but was left out of the Nobel Prize"],
+["Albert Einstein","1879–1955",14,"Gave us special and general relativity"],
+["Niels Bohr","1885–1962",15,"Pictured electrons in set energy levels around the nucleus"],
+["Erwin Schrödinger","1887–1961",15,"Wrote the quantum wave equation, and imagined a cat in a box"],
+["Edwin Hubble","1889–1953",18,"Showed that distant galaxies are moving away"],
+["Georges Lemaître","1894–1966",18,"Belgian priest who proposed that the universe began small and hot"],
+["Enrico Fermi","1901–1954",16,"Built the first nuclear reactor, in Chicago in 1942"],
+["Werner Heisenberg","1901–1976",15,"Gave the uncertainty principle"],
+["Paul Dirac","1902–1984",17,"Wrote an equation that predicted antimatter"]]],
+["Modern times",[
+["John Wheeler","1911–2008",14,"American who made the term “black hole” popular"],
+["Chien-Shiung Wu","1912–1997",17,"Showed that the weak force can tell left from right"],
+["Richard Feynman","1918–1988",17,"Drew simple diagrams of how particles interact"],
+["Vera Rubin","1928–2016",19,"Measured spinning galaxies and found strong evidence for dark matter"],
+["Peter Higgs","1929–2024",17,"Predicted the particle tied to the origin of mass"],
+["Stephen Hawking","1942–2018",18,"Showed that black holes should give off radiation"]]]];
+const T=E.flatMap(e=>e[1]);
+// Theories: name, who and when, idea, evidence, status, chapter
+const R=[["Earth-centered universe","Ptolemy, about AD 150","The Sun, Moon, planets and stars all circle a still Earth.","It predicted planet positions fairly well for 1,400 years. Then Galileo saw moons circling Jupiter and Venus showing phases like our Moon’s.","old",3],
+["Sun-centered planets","Copernicus, 1543; Kepler, 1609","The Earth and the other planets go around the Sun, in ellipses.","Venus’s phases, the slight yearly shift of nearby stars, and every space probe we’ve sent. The Sun itself is moving through the galaxy.","ok",3],
+["Newtonian mechanics","Isaac Newton, 1687","Three laws of motion and one law of gravity explain motion on Earth and in the sky.","It put men on the Moon. It breaks down near light speed, near huge masses and inside atoms.","part",2],
+["Caloric theory of heat","Antoine Lavoisier, 1780s","Heat is an invisible fluid that flows from hot things to cold ones.","Count Rumford saw that boring cannons gave off heat without end, so heat couldn’t be a stored fluid. Joule finished the case.","old",8],
+["Thermodynamics","Carnot, Joule, Clausius, Kelvin, 1800s","Energy is conserved, and entropy never drops in a closed system.","No engine has ever beaten it. The U.S. patent office asks for a working model of any perpetual-motion machine.","ok",8],
+["Kinetic and atomic theory","Maxwell and Boltzmann, 1860s–70s","Matter is made of moving atoms, and heat is their motion.","Einstein’s 1905 paper on jittering pollen-sized grains, checked by Jean Perrin, convinced the doubters.","ok",8],
+["Wave theory of light","Christiaan Huygens, 1678; Thomas Young, about 1801","Light is a wave, not a stream of particles.","Two slits give bright and dark bands. It’s right as far as it goes, but light also arrives as photons.","part",10],
+["Electromagnetism","James Clerk Maxwell, 1865","Electricity, magnetism and light are one thing, described by fields.","Heinrich Hertz made radio waves in the late 1880s, just as predicted. Radio, radar and phones all rest on it.","ok",12],
+["The luminous ether","Many, 1800s","Light needs a material to wave in, so an invisible ether fills all space.","Michelson and Morley found no trace of it in 1887. Einstein showed it wasn’t needed.","old",13],
+["Special relativity","Albert Einstein, 1905","The speed of light is the same for all, so time and length depend on motion.","Flying atomic clocks, muons, and every particle accelerator.","ok",13],
+["General relativity","Albert Einstein, 1915","Gravity is the curving of spacetime by mass and energy.","Mercury’s orbit, bent starlight, GPS clocks, gravitational waves and black hole images.","ok",14],
+["Quantum mechanics","Planck, Bohr, Heisenberg, Schrödinger and others, 1900–1927","At small scales, energy comes in packets and nature gives odds, not certainties.","It explains the atom, chemistry, lasers and computer chips. Some of its predictions match to about one part in a trillion.","ok",15],
+["Standard Model","Many, finished in the 1970s","All known matter is quarks and leptons, acted on by force-carrying particles.","It predicted several particles before they were seen, ending with the Higgs in 2012. It leaves out gravity and dark matter.","part",17],
+["Big Bang","Georges Lemaître, 1927–1931","The universe has expanded from a very hot, dense early state.","Receding galaxies, the microwave glow, and the amounts of hydrogen and helium. It doesn’t say what, if anything, came before.","ok",18],
+["Cosmic inflation","Alan Guth, 1980","In its first tiny fraction of a second, space expanded enormously fast.","It would explain why the universe looks so even in every direction. Direct proof is still being sought.","open",18],
+["Dark matter","Fritz Zwicky, 1933; Vera Rubin, 1970s","Most of the matter in the universe is unseen and felt only by its gravity.","Galaxy spins and bent light point to it strongly. No one has yet caught a particle of it, and a few physicists would change the law of gravity instead.","open",19],
+["String theory","Several, from about 1970","Every particle is a tiny vibrating string, in more dimensions than we see.","The math might unite gravity with the other forces. So far no experiment has been able to test it.","open",19],
+["The multiverse","Several, 1900s on","Our universe may be one of many.","Some theories suggest it, but critics ask whether it can ever be tested, and if not, whether it’s science.","open",19]];
+const STAT={ok:'Strongly tested',part:'Works within limits',old:'Replaced',open:'Not yet proven'};
+// Who said it: saying, person, source, chapter
+const Q=[["Give me a place to stand, and I will move the Earth.","Archimedes","As reported by Pappus of Alexandria.",6],["The book of nature is written in the language of mathematics.","Galileo Galilei","Shortened from The Assayer, 1623.",0],["I used to measure the heavens; now I measure the shadows of the earth.","Johannes Kepler","He wrote it for his own tombstone.",3],["If I have seen further, it is by standing on the shoulders of giants.","Isaac Newton","From a letter to Robert Hooke in the 1670s.",2],["Nothing is too wonderful to be true, if it be consistent with the laws of nature.","Michael Faraday","From his laboratory diary, 1849.",12],["When you can measure what you are speaking about, and express it in numbers, you know something about it.","Lord Kelvin","From a lecture in 1883.",0],["Nothing in life is to be feared, it is only to be understood.","Marie Curie","Widely credited to her.",16],["It was as if you fired a 15-inch shell at tissue paper and it came back and hit you.","Ernest Rutherford","On the experiment that revealed the nucleus.",16],["God does not play dice.","Albert Einstein","The short form of a line in a 1926 letter to Max Born.",15],["Where is everybody?","Enrico Fermi","Asked over lunch in 1950, about life on other worlds.",18],["I think I can safely say that nobody understands quantum mechanics.","Richard Feynman","From a lecture in 1964.",15],["Spacetime tells matter how to move; matter tells spacetime how to curve.","John Wheeler","His summary of general relativity.",14]];
+// Side by side: question, [who, answer, chapter]
+const V=[["What is gravity?",[["Aristotle","Heavy things seek their natural place, at the center.",3],["Newton","A pull between all masses, weaker with distance.",3],["Einstein","The curving of spacetime by mass and energy.",14],["Quantum gravity","Perhaps carried by a particle, the graviton. No one has seen one.",19]]],
+["What is light?",[["Newton","A stream of tiny particles.",10],["Huygens and Young","A wave.",10],["Maxwell","A wave of electric and magnetic fields.",12],["Einstein","It also comes in packets, now called photons.",15],["Physics today","Both. What you see depends on how you test it.",15]]],
+["What is matter made of?",[["Aristotle","Earth, water, air and fire.",0],["Democritus","Tiny bits that can’t be cut: atoms.",16],["Thomson","Atoms with electrons set in a positive “pudding.”",17],["Rutherford","A tiny, heavy nucleus with electrons outside.",16],["Bohr","Electrons only in certain energy levels.",15],["Standard Model","Quarks and leptons.",17]]],
+["Is time the same for everyone?",[["Newton","Yes. It flows evenly everywhere, no matter what.",2],["Special relativity","No. It depends on how you’re moving.",13],["General relativity","No. It also depends on gravity.",14],["Thermodynamics","It has a direction, toward greater entropy.",8]]],
+["What is at the center?",[["Ptolemy","The Earth.",3],["Copernicus","The Sun.",3],["Hubble’s era","Neither. The Sun is one star in one of many galaxies.",18],["Physics today","The universe has no center that we know of. Space expands everywhere.",18]]]];
+// Easy to mix up
+const X=[["Mass","How much matter you have. The same everywhere.","Weight","Gravity’s pull on you. Changes from world to world.","On the Moon your weight drops. Your mass doesn’t."],["Speed","How fast.","Velocity","How fast and which way.","Velocity is a vector. V goes with V."],["Heat","Energy moving from hot to cold.","Temperature","How fast atoms jiggle, on average.","A bathtub of warm water holds more thermal energy than a boiling cup."],["Work","Energy used to move something.","Power","How fast you use it.","Walk or run upstairs: same work, more power."],["Voltage","The push.","Current","The flow.","Volts push, amps flow."],["Reflection","Light bounces.","Refraction","Light bends.","A mirror reflects. A lens refracts."],["Fission","Splits heavy nuclei.","Fusion","Joins light nuclei.","Power plants split. The Sun joins."],["Series","One path. One break stops everything.","Parallel","Several paths. The others keep working.","Your house is wired in parallel."],["Centripetal","The real inward force.","Centrifugal","The outward push you seem to feel.","Let go, and you fly off straight, not outward."],["Special relativity","Steady motion and the speed of light, 1905.","General relativity","Gravity and curved spacetime, 1915.","Special came first. General covers more."],["Motor","Electricity in, motion out.","Generator","Motion in, electricity out.","The same machine, run opposite ways."],["Law","Says what happens.","Theory","Explains why it happens.","A theory doesn’t grow up to be a law. They do different jobs."]];
+// Labs
+const W=[['Earth',9.81],['Moon',1.62],['Mars',3.71],['Jupiter',24.79],['Mercury',3.7],['Venus',8.87]];
+const fx=(n,d=1)=>n.toLocaleString('en-US',{maximumFractionDigits:d});
+const wsel=['w','World',W.map(w=>w[0]),0];
+const tx=(x,y,s,a)=>`<text x="${x}" y="${y}"${a?` text-anchor="${a}"`:''}>${s}</text>`;
+const LABS=[
+{n:'Drop a ball',d:'Pick a height and a world. Air is left out.',c:1,i:[['h','Height',1,100,1,20,'m'],wsel],
+ out(v){const g=W[v.w][1],t=Math.sqrt(2*v.h/g);return[['Time to land',fx(t,2)+' s'],['Speed at the ground',fx(g*t*2.23694,0)+' mph'],['Gravity',g+' m/s²']]},
+ draw(v,s){const g=W[v.w][1],T=Math.sqrt(2*v.h/g),t=s===null?T:Math.min(s%(T+1.2),T),y=30+150*(t/T)**2;let m='';for(let k=1;k<=6;k++){const u=k/6*T;if(u<=t+.001)m+=`<circle cx="200" cy="${30+150*(u/T)**2}" r="9" fill="#12306b" opacity=".22"/>`}return `<path d="M0 190H400V220H0z" fill="#12306b"/><path d="M90 30h40M90 190h40M110 30v160" stroke="#10213f" stroke-width="2"/>${tx(80,116,v.h+' m','end')}${m}<circle cx="200" cy="${y}" r="11" fill="#c8281c"/>${tx(250,60,'Time '+t.toFixed(2)+' s')}${tx(250,84,'Speed '+fx(g*t,1)+' m/s')}`}},
+{n:'Fire a cannonball',d:'Find the angle that sends it farthest. Air is left out.',c:3,i:[['v','Launch speed',10,60,1,40,'m/s'],['a','Angle',5,85,1,45,'°']],
+ out(v){const g=9.81,r=v.a*Math.PI/180;return[['Distance',fx(v.v**2*Math.sin(2*r)/g,0)+' m'],['Highest point',fx((v.v*Math.sin(r))**2/2/g,1)+' m'],['Time in the air',fx(2*v.v*Math.sin(r)/g,1)+' s']]},
+ draw(v,s){const g=9.81,r=v.a*Math.PI/180,T=2*v.v*Math.sin(r)/g,k=.93,p=t=>[20+k*v.v*Math.cos(r)*t,190-k*(v.v*Math.sin(r)*t-g*t*t/2)],q=s===null?T:Math.min(s*2%(T+1.5),T);let d='';for(let j=0;j<=40;j++)d+=(j?'L':'M')+p(T*j/40).map(n=>n.toFixed(1)).join(' ');const b=p(q);return `<path d="M0 190H400V220H0z" fill="#3f9a5c"/><path d="${d}" fill="none" stroke="#12306b" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/><path d="M8 196L${20+26*Math.cos(r)} ${190-26*Math.sin(r)}" stroke="#10213f" stroke-width="12" stroke-linecap="round"/><circle cx="${b[0]}" cy="${b[1]}" r="8" fill="#c8281c"/>`}},
+{n:'Swing a pendulum',d:'Does the length change the swing? Does the world? This holds for small swings.',c:1,i:[['l','Length',.2,4,.1,1,'m'],wsel],
+ out(v){const t=2*Math.PI*Math.sqrt(v.l/W[v.w][1]);return[['One full swing',fx(t,2)+' s'],['Swings per minute',fx(60/t,0)]]},
+ draw(v,s){const w=Math.sqrt(W[v.w][1]/v.l),a=.3*Math.cos(w*(s||0)),L=40+v.l*36,x=200+L*Math.sin(a),y=14+L*Math.cos(a);return `<path d="M130 6h140v9H130z" fill="#10213f"/><path d="M200 14V${14+L}" stroke="#12306b" stroke-dasharray="3 6"/><path d="M200 14L${x} ${y}" stroke="#10213f" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="14" fill="#c8281c"/>`}},
+{n:'Make a wave',d:'Change the frequency, the wavelength and the height. The red dot only bobs up and down.',c:9,i:[['f','Frequency',.2,2,.1,.5,'Hz'],['w','Wavelength',1,8,.5,4,'m'],['a','Height',10,70,5,45,'cm']],
+ out(v){return[['Wave speed',fx(v.f*v.w,2)+' m/s'],['Time for one wave',fx(1/v.f,2)+' s']]},
+ draw(v,s){const y=x=>110-v.a*Math.sin(2*Math.PI*(x/50/v.w-v.f*(s||0)));let d='M0 '+y(0).toFixed(1);for(let x=4;x<=400;x+=4)d+=`L${x} ${y(x).toFixed(1)}`;return `<path d="${d}V220H0z" fill="#1f5fc4"/><path d="M0 110H400" stroke="#fff" stroke-opacity=".6" stroke-dasharray="4 6"/><circle cx="200" cy="${y(200)}" r="10" fill="#c8281c" stroke="#fff" stroke-width="2"/>`}},
+{n:'Light a bulb',d:'More volts push harder. More ohms hold it back. The bulb is treated as a plain resistor.',c:11,i:[['v','Voltage',1,24,1,12,'V'],['r','Resistance',2,24,1,6,'Ω']],
+ out(v){return[['Current',fx(v.v/v.r,2)+' A'],['Power',fx(v.v**2/v.r,1)+' W']]},
+ draw(v,s){const I=v.v/v.r,P=v.v*I,per=2*(280+130),n=16;let d='';for(let k=0;k<n;k++){let u=((k/n*per+(s||0)*I*22)%per+per)%per,x,y;if(u<280){x=60+u;y=45}else if(u<410){x=340;y=45+u-280}else if(u<690){x=340-(u-410);y=175}else{x=60;y=175-(u-690)}d+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#c8281c"/>`}const o=Math.min(1,.08+P/50);return `<rect x="60" y="45" width="280" height="130" fill="none" stroke="#10213f" stroke-width="5"/>${d}<circle cx="340" cy="110" r="${30+o*24}" fill="#fff" opacity="${o*.75}"/><circle cx="340" cy="110" r="24" fill="#fff" stroke="#10213f" stroke-width="3"/><path d="M328 116l6-12 6 12 6-12 6 12" fill="none" stroke="#c8281c" stroke-width="3"/><rect x="40" y="76" width="40" height="68" rx="5" fill="#12306b"/><rect x="51" y="68" width="18" height="8" fill="#12306b"/>${tx(96,117,v.v+' V battery')}${tx(306,117,v.r+' Ω','end')}`}},
+{n:'Your weight on other worlds',d:'Your mass stays the same. Only the pull changes. Jupiter is at its cloud tops.',c:2,i:[['p','Weight on Earth',50,400,5,180,'lb']],
+ out(v){return[['Your mass',fx(v.p*.453592,1)+' kg'],['On the Moon',fx(v.p*1.62/9.81,0)+' lb'],['On Jupiter',fx(v.p*24.79/9.81,0)+' lb']]},
+ draw(v){return W.map(([n,g],k)=>{const y=12+k*34,w=g/24.79*190;return tx(84,y+20,n,'end')+`<rect x="94" y="${y}" width="${w}" height="27" rx="3" fill="${k?'#12306b':'#c8281c'}"/>`+tx(94+w+8,y+20,fx(v.p*g/9.81,0)+' lb')}).join('')}},
+{n:'Travel near light speed',d:'You fly for 10 years by your own clock. How much time passes on Earth?',c:13,i:[['s','Speed, % of light',0,99.9,.1,87,'%']],
+ out(v){const y=1/Math.sqrt(1-(v.s/100)**2);return[['Your clock','10 years'],['Earth’s clock',fx(10*y,1)+' years'],['Ship looks shorter by',fx((1-1/y)*100,0)+'%']]},
+ draw(v,s){const y=1/Math.sqrt(1-(v.s/100)**2),w=90/y,x=s===null?200:(s*(20+v.s*2))%(400+100)-50,e=Math.min(290,10*y/60*290);return `<path d="M0 0H400V110H0z" fill="#12306b"/>${[30,95,150,230,300,365].map((a,i)=>`<circle cx="${a}" cy="${18+i*37%82}" r="1.8" fill="#fff"/>`).join('')}<path d="M${x-w/2} 40h${w*.6}q${w*.3} 4 ${w*.4} 16q${-w*.1} 12 ${-w*.4} 16h${-w*.6}z" fill="#fff"/><path d="M${x-w/2} 46l${-w*.18} 10l${w*.18} 10z" fill="#c8281c"/>${tx(76,143,'You','end')}<rect x="86" y="124" width="${290/6}" height="27" rx="3" fill="#12306b"/>${tx(76,188,'Earth','end')}<rect x="86" y="169" width="${e}" height="27" rx="3" fill="#c8281c"/>${10*y>60?`<text x="${86+282}" y="188" text-anchor="end" style="fill:#fff">off the chart ›</text>`:''}`}}
+];
+const G=[['all','All 20'],['move','Motion and force'],['ener','Energy, waves, electricity'],['mod','Modern physics'],['unread','Not read yet']];
+const TABS=[['sum','Summary'],['words','Key words'],['how','Examples'],['form','Formulas'],['help','Study helps'],['quiz','Quiz']];
+const ST=[['labs','Labs'],['form','Formula sheet'],['cards','Flash cards'],['side','Side by side'],['mixup','Easy to mix up'],['mem','Memory aids'],['notes','My notes']];
+const VIEWS=['learn','people','theories','study','quiz'];
+const N=B.length,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const mix=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+// saved progress; miss holds question ids "chapter-question"
+const KEY='physics-v1';let P={read:[],best:{},rec:{},miss:[],notes:{}};
+try{P={...P,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const has=i=>P.read.includes(i);
+let S={v:'learn',f:'all',q:'',cur:null,tab:'sum',cq:null,tf:'all',st:'labs',lab:0,lv:{},deck:'all',cards:null,total:0,flip:false,side:0,test:null};
+const deal=(c,k)=>{const q=B[c].q[k];return{q:q[0],a:q[1],o:mix(q.slice(1)),c,id:c+'-'+k}};
+// Newton's cannon: real orbits, launched level from radius r0; u = speed squared, where 1 is a circular orbit
+const r0=127,R0=95;
+function shot(n){
+  const u=n>=N?1:.85*n/(N-1);let x=0,y=-r0,vx=Math.sqrt(u/r0),vy=0,p=[[x,y]],dt=2,ang=0,last=-Math.PI/2;
+  for(let k=0;k<9000;k++){const r=Math.hypot(x,y),a=1/r**3;vx-=x*a*dt;vy-=y*a*dt;x+=vx*dt;y+=vy*dt;if(k%6===0)p.push([x,y]);const t=Math.atan2(y,x);let d=t-last;if(d<-Math.PI)d+=2*Math.PI;ang+=d;last=t;if(ang>=2*Math.PI||Math.hypot(x,y)<=R0){p.push([x,y]);break}}
+  return p.map(([a,b])=>[180+a,152+b]);
+}
+const line=p=>'M'+p.map(q=>q.map(n=>n.toFixed(1)).join(' ')).join('L');
+let pts=[],flyId=0;
+function fly(){
+  cancelAnimationFrame(flyId);const n=P.read.length,b=$('ball'),put=q=>{b.setAttribute('cx',q[0]);b.setAttribute('cy',q[1])};
+  if(!n){put([197,24]);return}
+  if(calm.matches){put(pts.at(n===N?Math.floor(pts.length/8):-1));return}
+  const t0=performance.now(),dur=n===N?6000:700+n*110;
+  const go=t=>{const k=Math.max(0,(t-t0)/dur);put(pts[Math.min(pts.length-1,Math.floor((n===N?k%1:Math.min(1,k))*(pts.length-1)))]);if(n===N||k<1)flyId=requestAnimationFrame(go)};
+  flyId=requestAnimationFrame(go);
+}
+function top(){
+  const n=P.read.length;
+  $('pcount').textContent=n===N?'All 20 chapters read. You’re in orbit!':`${n} of ${N} chapters read`;
+  $('old').innerHTML=[5,10,15,19].filter(k=>k!==n).map(k=>`<path d="${line(shot(k))}"/>`).join('');
+  pts=n?shot(n):[];$('path').setAttribute('d',n?line(pts):'');fly();
+}
+const hay=b=>JSON.stringify([b.t,b.s,b.sum,b.big,b.words,b.how,b.f]).toLowerCase();
+const tabs=(a,key,cur)=>a.map(([k,l])=>`<button class="tab" data-${key}="${k}" aria-pressed="${k===cur}">${l}</button>`).join('');
+function learn(){
+  $('tools').innerHTML=tabs(G,'f',S.f);
+  const w=S.q.trim().toLowerCase();
+  $('list').innerHTML=B.map((b,i)=>[b,i]).filter(([b,i])=>(S.f==='all'||(S.f==='unread'?!has(i):b.g===S.f))&&(!w||hay(b).includes(w))).map(([b,i])=>`<button class="item${has(i)?' rd':''}" data-i="${i}"><span class="num">${i+1}</span><span><strong>${esc(b.t)}</strong><span class="meta">${esc(b.s)}</span>${has(i)?'<span class="chk">✓ Read</span>':''}${P.best[i]!=null?`<span class="chk">Quiz best: ${P.best[i]}/5</span>`:''}</span></button>`).join('')||'<p class="meta">No chapters match. Try another word or filter.</p>';
+}
+function people(){
+  $('people').innerHTML='<p class="meta" style="margin:0 0 18px">In order of time. Tap a name to open the chapter.</p>'+E.map(([e,l])=>`<h2 class="era">${e}</h2>${l.map(t=>`<button class="tp" data-i="${t[2]}"><time>${t[1]}</time><span><strong>${esc(t[0])}</strong>${esc(t[3])}.</span></button>`).join('')}`).join('');
+}
+function theories(){
+  $('ttools').innerHTML=tabs([['all','All '+R.length],...Object.entries(STAT)],'y',S.tf);
+  $('theories').innerHTML=R.filter(r=>S.tf==='all'||r[4]===S.tf).map(r=>`<article class="th"><h2>${esc(r[0])}</h2><span class="stat ${r[4]}">${STAT[r[4]]}</span><span class="meta" style="display:inline">${esc(r[1])}</span><p><b>The idea:</b> ${esc(r[2])}</p><p><b>How it held up:</b> ${esc(r[3])}</p><button class="link" data-i="${r[5]}">Read chapter ${r[5]+1}: ${esc(B[r[5]].t)}</button></article>`).join('');
+}
+const pairs=a=>`<div class="who">${a.map(([w,x])=>`<div><b>${esc(w)}</b>${esc(x)}</div>`).join('')}</div>`;
+const forms=a=>a.map(f=>`<div class="fx"><b>${esc(f[0])}</b>${esc(f[1])}<i>Example: ${esc(f[2])}</i></div>`).join('');
+const vals=()=>{const L=LABS[S.lab];return S.lv[S.lab]??=Object.fromEntries(L.i.map(a=>[a[0],a[0]==='w'&&Array.isArray(a[2])?0:a[5]]))};
+let labId=0;
+function runLab(){
+  cancelAnimationFrame(labId);const L=LABS[S.lab],t0=performance.now();
+  const out=()=>{$('res').innerHTML=L.out(vals()).map(r=>`<div>${r[0]}<b>${r[1]}</b></div>`).join('')};out();
+  const step=t=>{const s=$('lab');if(!s||S.v!=='study')return;s.innerHTML=L.draw(vals(),calm.matches?null:Math.max(0,(t-t0)/1000));if(!calm.matches)labId=requestAnimationFrame(step)};
+  step(t0);
+}
+const SV={
+  labs(){const L=LABS[S.lab],v=vals();return `<label class="pick" for="lsel">Lab<select id="lsel">${LABS.map((l,i)=>`<option value="${i}">${esc(l.n)}</option>`).join('')}</select></label><p>${esc(L.d)}</p><svg id="lab" viewBox="0 0 400 220" role="img" aria-label="${esc(L.n)}"></svg>${L.i.map(a=>Array.isArray(a[2])?`<label class="pick" for="in-${a[0]}">${a[1]}<select id="in-${a[0]}" data-n="${a[0]}">${a[2].map((o,k)=>`<option value="${k}"${k==v[a[0]]?' selected':''}>${o}</option>`).join('')}</select></label>`:`<label class="pick" for="in-${a[0]}">${a[1]}<output id="o-${a[0]}">${v[a[0]]} ${a[6]}</output><input type="range" id="in-${a[0]}" data-n="${a[0]}" min="${a[2]}" max="${a[3]}" step="${a[4]}" value="${v[a[0]]}"></label>`).join('')}<div class="res" id="res"></div><button class="link" data-i="${L.c}">Read chapter ${L.c+1}: ${esc(B[L.c].t)}</button>`},
+  form(){return `<h2 tabindex="-1">Formula sheet</h2>${B.map((b,i)=>`<h3 style="font-size:20px;color:var(--hot);margin:20px 0 4px">${i+1}. ${esc(b.t)}</h3>${forms(b.f)}`).join('')}`},
+  cards(){
+    if(!S.cards){S.cards=mix(S.deck==='people'?T.map(t=>[t[0],t[3]+'.',t[2]]):S.deck==='form'?B.flatMap((b,i)=>b.f.map(f=>[f[0],f[1],i])):B.flatMap((b,i)=>S.deck==='all'||+S.deck===i?b.words.map(w=>[...w,i]):[]));S.total=S.cards.length;S.flip=false}
+    const c=S.cards[0];
+    return `<h2 tabindex="-1">Flash cards</h2><label class="pick" for="deck">Deck<select id="deck"><option value="all">All key words</option><option value="people">Physicists</option><option value="form">Formulas</option>${B.map((b,i)=>`<option value="${i}">${i+1}. ${esc(b.t)}</option>`).join('')}</select></label>`+(c?`<div class="qn">${S.cards.length} of ${S.total} cards left</div><button class="flash" data-go="flip" aria-live="polite">${S.flip?`<em>${esc(c[1])}</em><small>${esc(c[0])} · Chapter ${c[2]+1}</small>`:`<strong>${esc(c[0])}</strong><small>Tap to see the answer</small>`}</button><div class="row"><button class="btn" data-go="again">Show me again</button><button class="btn main" data-go="got">I know it</button></div>`
+    :`<div class="score"><b>Done!</b><p>You know all ${S.total} cards in this deck.</p><button class="btn main" data-go="redeal">Shuffle and start over</button></div>`);
+  },
+  side(){return `<h2 tabindex="-1">Side by side</h2><p>One question, and how the answer has changed.</p><label class="pick" for="ssel">Question<select id="ssel">${V.map((v,i)=>`<option value="${i}">${esc(v[0])}</option>`).join('')}</select></label><div class="who">${V[S.side][1].map(([n,a,c])=>`<button data-i="${c}"><b>${esc(n)}</b>${esc(a)}</button>`).join('')}</div>`},
+  mixup(){return `<h2 tabindex="-1">Easy to mix up</h2>${X.map(x=>`<div class="vs"><div><b>${esc(x[0])}</b>${esc(x[1])}</div><div><b>${esc(x[2])}</b>${esc(x[3])}</div><p>${esc(x[4])}</p></div>`).join('')}`},
+  mem(){return `<h2 tabindex="-1">Memory aids</h2><div class="who">${B.map((b,i)=>`<button data-i="${i}"><b>${i+1}. ${esc(b.t)}</b>${esc(b.mem)}</button>`).join('')}</div>`},
+  notes(){const k=Object.keys(P.notes).filter(i=>B[i]&&P.notes[i].trim());return `<h2 tabindex="-1">My notes</h2><p>Write notes in any chapter under Study helps. They’re kept on this device only.</p><div class="who">${k.map(i=>`<button data-i="${i}" data-tab="help"><b>${+i+1}. ${esc(B[i].t)}</b><span style="white-space:pre-wrap">${esc(P.notes[i])}</span></button>`).join('')||'<div>No notes yet.</div>'}</div>`}
+};
+function study(){
+  $('stools').innerHTML=tabs(ST,'s',S.st);
+  $('study').innerHTML=SV[S.st]();
+  if($('deck'))$('deck').value=S.deck;if($('ssel'))$('ssel').value=S.side;
+  if($('lsel')){$('lsel').value=S.lab;runLab()}
+}
+// one question, for chapter quizzes and the Quizzes page
+function ask(z){
+  const q=z.qs[z.n],a=z.ans,t=z.qs.length;
+  return `<div class="qn">Question ${z.n+1} of ${t} · ${z.ok} right so far</div><p class="qq">${esc(q.q)}</p><div class="qz">${q.o.map((o,k)=>`<button class="opt${a===null?'':o===q.a?' ok':k===a?' no':''}" data-k="${k}"${a===null?'':' disabled'}>${esc(o)}</button>`).join('')}</div>
+  <div class="fb" aria-live="polite">${a===null?'':(q.o[a]===q.a?'✓ Correct!':'✗ The answer is: '+esc(q.a)+(q.x?'.':''))+(q.x?' '+esc(q.x):'')}</div>${a===null?'':`<div class="row"><button class="btn main" data-go="next">${z.n+1===t?'See my score':'Next question ›'}</button></div>`}`;
+}
+const missed=z=>z.bad.length?`<ul class="miss">${z.bad.map(q=>`<li>${esc(q.q)}<b>${esc(q.a)}</b>${S.cur===null?`<button class="link" data-i="${q.c}">Read chapter ${q.c+1}: ${esc(B[q.c].t)}</button>`:''}</li>`).join('')}</ul>`:'';
+const names=right=>{const at=T.findIndex(t=>t[0]===right),near=T.map((t,i)=>[t[0],Math.abs(i-at)]).filter(n=>n[1]).sort((a,b)=>a[1]-b[1]).slice(0,8).map(x=>x[0]);return mix([right,...mix(near).slice(0,3)])};
+// number problems: each returns question, answer, wrong answers, unit, working, chapter
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+const SUMS=[
+()=>{const s=pk([40,50,60,70]),t=pk([2,3,4,5]);return[`You drive ${s} mph for ${t} hours. How far do you go?`,s*t,[s+t,s*t+s,s*t/2],'miles',`${s} × ${t} = ${s*t}.`,1]},
+()=>{const m=pk([4,5,8,12]),a=pk([2,3,6]);return[`What net force accelerates ${m} kg at ${a} m/s²?`,m*a,[m+a,m*a*2,m*a*10],'N',`F = ma: ${m} × ${a} = ${m*a}.`,2]},
+()=>{const m=pk([3,7,12,25]);return[`Using g = 10 m/s², what does a ${m} kg object weigh on Earth?`,m*10,[m,m+10,m*5],'N',`W = mg: ${m} × 10 = ${m*10}.`,2]},
+()=>{const m=pk([2,4,6,10]),v=pk([3,4,5]);return[`What is the kinetic energy of a ${m} kg object moving at ${v} m/s?`,m*v*v/2,[m*v,m*v*v,m*v*v*2],'J',`KE = ½mv²: ½ × ${m} × ${v*v} = ${m*v*v/2}.`,4]},
+()=>{const m=pk([3,6,8]),v=pk([5,7,12]);return[`What is the momentum of a ${m} kg object moving at ${v} m/s?`,m*v,[m+v,m*v*2,m*v*v],'kg·m/s',`p = mv: ${m} × ${v} = ${m*v}.`,5]},
+()=>{const r=pk([3,4,6]),i=pk([2,5,8]);return[`How much current does ${r*i} volts push through ${r} ohms?`,i,[r*r*i,r*i-r+1,i+r],'A',`I = V ÷ R: ${r*i} ÷ ${r} = ${i}.`,11]},
+()=>{const i=pk([2,5,10]);return[`A 120-volt appliance draws ${i} amps. How much power does it use?`,120*i,[120/i,120+i,60*i],'W',`P = VI: 120 × ${i} = ${120*i}.`,11]},
+()=>{const f=pk([50,100,170]),w=pk([2,3,4]);return[`A wave has a frequency of ${f} Hz and a wavelength of ${w} m. How fast does it travel?`,f*w,[f/w%1?f-w:f/w,f+w,f*w*2],'m/s',`v = fλ: ${f} × ${w} = ${f*w}.`,9]},
+()=>{const F=pk([20,50,80]),d=pk([3,5,6]);return[`You push a box ${d} m with a force of ${F} N. How much work do you do?`,F*d,[F+d,F*d/2,F*d*10],'J',`W = Fd: ${F} × ${d} = ${F*d}.`,4]},
+()=>{const t=pk([2,3,4,5]);return[`Using g = 10 m/s² and no air, how fast is a dropped rock going after ${t} seconds?`,t*10,[t*5,10+t,t*t*5+5],'m/s',`v = gt: 10 × ${t} = ${t*10}.`,1]},
+()=>{const F=pk([20,30,50]),d=pk([.4,.5,.2]);return[`You push with ${F} N on the end of a ${d} m wrench, at a right angle. What is the torque?`,Math.round(F*d),[Math.round(F/d),Math.round(F*d)+F,Math.round(F*d*2)],'N·m',`${F} × ${d} = ${Math.round(F*d)}.`,6]},
+()=>{const n=pk([2,3,4]),s=160;return[`A radioactive sample starts at ${s} grams. How much is left after ${n} half-lives?`,s/2**n,[s/n%1?s-n*10:s/n,s/2**(n-1),s/2**(n+1)],'grams',`Halve it ${n} times.`,16]}];
+const sum1=f=>{const[q,a,w,u,x,c]=f(),o=[a];for(const n of w)if(!o.includes(n))o.push(n);let k=3;while(o.length<4){if(!o.includes(a*k))o.push(a*k);k++}const s=n=>fx(n,2)+' '+u;return{q,a:s(a),o:mix(o.map(s)),x,c}};
+const fresh=qs=>({qs,n:0,ok:0,bad:[],ans:null,done:false});
+const KIND={
+  mixed:['20-question test','From all 20 chapters, different each time.',()=>mix(B.flatMap((b,c)=>b.q.map((_,k)=>[c,k]))).slice(0,20).map(p=>deal(...p))],
+  work:['Work it out','Ten problems with new numbers every time. Each answer shows the working.',()=>mix(SUMS).slice(0,10).map(sum1)],
+  match:['Name the physicist','Ten descriptions. Pick the person.',()=>mix(T).slice(0,10).map(t=>({q:t[3]+'.',a:t[0],o:names(t[0]),c:t[2]}))],
+  theory:['Name the theory','Ten ideas. Pick the theory.',()=>mix(R).slice(0,10).map(r=>({q:r[2],a:r[0],o:mix([r[0],...mix(R.filter(x=>x!==r&&!(/Newton|Sun-c|Dark/.test(x[0])&&/General/.test(r[0]))).map(x=>x[0])).slice(0,3)]),c:r[5],x:r[1]+'.'}))],
+  said:['Who said it?','Ten famous lines. Pick the physicist.',()=>mix(Q).slice(0,10).map(q=>({q:'“'+q[0]+'”',a:q[1],o:names(q[1]),c:q[3],x:q[2]}))],
+  miss:['Questions you’ve missed','Get one right and it leaves this list.',()=>mix(P.miss).slice(0,20).map(m=>deal(...m.split('-').map(Number)))]
+};
+function quiz(){
+  const z=S.test;let h;
+  if(!z)h=`<h2 tabindex="-1">Quizzes</h2><p>When you finish, you’ll see what you missed and which chapter covers it.</p><div class="qz">${Object.entries(KIND).map(([k,[t,d]])=>{const n=P.miss.length,off=k==='miss'&&!n;return `<button class="item" data-z="${k}"${off?' disabled style="opacity:.75;cursor:default"':''}><span><strong>${t}</strong><span class="meta">${off?'None right now. Missed chapter questions will collect here.':d}</span>${k==='miss'?(n?`<span class="chk">${n} to review</span>`:''):P.rec[k]!=null?`<span class="chk">Your best: ${P.rec[k]} of ${k==='mixed'?20:10}</span>`:''}</span></button>`}).join('')}</div><p style="margin-top:16px">Each chapter also has its own five-question quiz.</p>`;
+  else if(z.done){const r=z.ok/z.qs.length;h=`<div class="score"><h2 tabindex="-1">${r>=.9?'Outstanding!':r>=.7?'Well done!':'Keep at it'}</h2><b>${z.ok} of ${z.qs.length}</b><p>${z.bad.length?'Here are the ones you missed.':'You didn’t miss a single one.'}</p><div class="row"><button class="btn" data-go="menu">All quizzes</button>${z.kind==='miss'&&!P.miss.length?'':`<button class="btn main" data-z="${z.kind}">Go again</button>`}</div>${missed(z)}</div>`}
+  else h=ask(z)+'<button class="link" data-go="menu">Quit this quiz</button>';
+  $('quiz').innerHTML=h;
+}
+function body(){
+  const b=B[S.cur];
+  if(S.tab==='words')return `<div class="sec">${pairs(b.words)}</div>`;
+  if(S.tab==='how')return `<div class="sec"><h3>${esc(b.h)}</h3>${pairs(b.how)}${b.lab!=null?`<div class="row"><button class="btn main" data-lab="${b.lab}">Try the lab: ${esc(LABS[b.lab].n)}</button></div>`:''}</div>`;
+  if(S.tab==='form')return `<div class="sec">${forms(b.f)}</div>`;
+  if(S.tab==='help')return `<div class="sec"><h3>Remember it</h3><p>${esc(b.mem)}</p><h3>Think it over</h3><p>${esc(b.think)}</p><h3><label for="note">My notes</label></h3><textarea id="note" placeholder="Write your thoughts here">${esc(P.notes[S.cur]||'')}</textarea><span class="meta">Saved on this device as you type.</span></div>`;
+  if(S.tab==='quiz'){
+    if(!S.cq)S.cq=fresh(mix(b.q.map((_,k)=>k)).map(k=>deal(S.cur,k)));
+    const z=S.cq;
+    return z.done?`<div class="sec score"><b>${z.ok} of 5</b><p style="margin-inline:auto">${z.ok===5?'Perfect score!':z.ok===4?'Great job!':'Read the chapter again and try once more.'}</p><button class="btn main" data-go="retry">Try again</button>${missed(z)}</div>`:`<div class="sec">${ask(z)}</div>`;
+  }
+  return `<div class="sec"><p>${esc(b.sum)}</p><h3>Big ideas</h3><div class="chips">${b.big.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div><div class="take">${esc(b.take)}</div>`;
+}
+function sheet(focus){
+  const i=S.cur,on=i!==null;$('sheet').classList.toggle('on',on);document.body.classList.toggle('lock',on);
+  if(!on){$('paper').innerHTML='';return}
+  $('paper').innerHTML=`<div class="cover"><button class="x" data-go="close" aria-label="Close">×</button><div>Chapter ${i+1} of ${N}</div><h2 id="stitle" tabindex="-1">${esc(B[i].t)}</h2><div>${esc(B[i].s)}</div></div>
+  <div class="stabs">${tabs(TABS,'t',S.tab)}</div><div id="tbody">${body()}</div>
+  <div class="acts"><button class="btn main" data-go="mark">${has(i)?'✓ Read · undo':'Mark as read'}</button><button class="btn" data-go="prev">‹ Previous</button><button class="btn" data-go="fwd">Next ›</button></div>`;
+  if(focus){$('paper').scrollTop=0;$('stitle').focus()}
+}
+let from=null;
+const hash=h=>{try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}};
+function open(i,tab){if(S.cur===null)from=document.activeElement;S.cur=(i+N)%N;S.tab=tab||'sum';S.cq=null;sheet(true);hash('#chapter-'+(S.cur+1))}
+function close(){S.cur=null;S.cq=null;sheet();hash(S.v==='learn'?'':'#'+S.v);if(S.v==='study'&&S.st==='notes')study();if(S.v==='quiz'&&!S.test)quiz();if(from&&from.isConnected)from.focus({preventScroll:true})}
+const DRAW={learn,people,theories,study,quiz};
+function view(){
+  for(const v of VIEWS)$('v-'+v).hidden=v!==S.v;
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===S.v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  DRAW[S.v]();
+}
+const jump=v=>{S.v=v;hash(v==='learn'?'':'#'+v);view();scrollTo(0,document.querySelector('.top').offsetHeight)};
+function paint(){const el=S.cur!==null?$('tbody'):$('quiz');if(S.cur!==null)el.innerHTML=body();else quiz();(el.querySelector('[data-go=next]')||el.querySelector('.opt')||el.querySelector('.btn'))?.focus({preventScroll:true})}
+const live=()=>S.cur!==null?S.cq:S.test;
+function answer(k){
+  const z=live();if(!z||z.ans!==null)return;
+  z.ans=k;const q=z.qs[z.n],ok=q.o[k]===q.a;
+  if(ok)z.ok++;else z.bad.push(q);
+  if(q.id){P.miss=P.miss.filter(m=>m!==q.id);if(!ok)P.miss.push(q.id);save()}
+  paint();
+}
+const GO={
+  close,prev:()=>open(S.cur-1),fwd:()=>open(S.cur+1),
+  mark(){const i=S.cur;P.read=has(i)?P.read.filter(x=>x!==i):[...P.read,i];save();top();if(S.v==='learn')learn();document.querySelector('[data-go=mark]').textContent=has(i)?'✓ Read · undo':'Mark as read'},
+  next(){
+    const z=live();
+    if(z.n+1<z.qs.length){z.n++;z.ans=null}
+    else{z.done=true;const o=S.cur!==null?P.best:P.rec,k=S.cur!==null?S.cur:z.kind;if(k!=='miss'){o[k]=Math.max(o[k]||0,z.ok);save()}if(S.cur!==null&&S.v==='learn')learn()}
+    paint();
+  },
+  retry(){S.cq=null;paint()},
+  menu(){S.test=null;quiz()},
+  flip(){S.flip=!S.flip;study();document.querySelector('.flash').focus({preventScroll:true})},
+  again(){S.cards.push(S.cards.shift());S.flip=false;study();document.querySelector('.flash').focus({preventScroll:true})},
+  got(){S.cards.shift();S.flip=false;study();$('study').querySelector('.flash,.btn').focus({preventScroll:true})},
+  redeal(){S.cards=null;study()}
+};
+document.addEventListener('click',e=>{
+  if(e.target.id==='sheet')return close();
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.go)GO[d.go]();
+  else if(d.k)answer(+d.k);
+  else if(d.i)open(+d.i,d.tab);
+  else if(d.lab){S.lab=+d.lab;S.st='labs';from=null;close();jump('study')}
+  else if(d.z){S.test={...fresh(KIND[d.z][2]()),kind:d.z};paint()}
+  else if(d.t){S.tab=d.t;S.cq=null;document.querySelectorAll('.stabs .tab').forEach(x=>x.setAttribute('aria-pressed',x===b));$('tbody').innerHTML=body()}
+  else if(d.f){S.f=d.f;learn()}
+  else if(d.y){S.tf=d.y;theories()}
+  else if(d.s){S.st=d.s;study()}
+  else if(d.v)jump(d.v);
+});
+document.addEventListener('keydown',e=>{
+  if(S.cur===null)return;const typing=e.target.id==='note';
+  if(e.key==='Escape')close();
+  else if(e.key==='ArrowRight'&&!typing)GO.fwd();
+  else if(e.key==='ArrowLeft'&&!typing)GO.prev();
+  else if(e.key==='Tab'){const f=[...$('paper').querySelectorAll('button:not(:disabled),textarea')],a=document.activeElement;if(e.shiftKey?a===f[0]||a.id==='stitle':a===f.at(-1)){e.preventDefault();(e.shiftKey?f.at(-1):f[0]).focus()}}
+});
+document.addEventListener('input',e=>{
+  const n=e.target.dataset.n;
+  if(e.target.id==='q'){S.q=e.target.value;learn()}
+  else if(e.target.id==='note'){P.notes[S.cur]=e.target.value;save()}
+  else if(n){vals()[n]=+e.target.value;const o=$('o-'+n);if(o)o.textContent=e.target.value+' '+LABS[S.lab].i.find(a=>a[0]===n)[6];runLab()}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='deck'){S.deck=e.target.value;S.cards=null;study()}
+  else if(e.target.id==='ssel'){S.side=+e.target.value;study()}
+  else if(e.target.id==='lsel'){S.lab=+e.target.value;study()}
+});
+function route(){const h=location.hash.slice(1),m=h.match(/^chapter-(\d+)$/);if(m&&m[1]>=1&&m[1]<=N){if(S.cur!==m[1]-1)open(m[1]-1)}else if(VIEWS.includes(h)){S.v=h;view()}}
+addEventListener('hashchange',route);
+function start(d){if(d&&d.v)S={...S,...d};$('q').value=S.q;top();view();if(S.cur!==null)sheet();else route()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
