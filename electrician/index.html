@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrician Exam Prep</title>
+<meta name="claude:search" content="A study app for the journeyman and master electrician license exams, based on the 2026 National Electrical Code and the Texas PSI exam outline. It has 12 lessons shown as breakers in a panel that switch on as you finish them, a question bank, endless calculation problems with worked steps, timed practice exams, a code finder, formulas and flash drills. Safety orange look. Also called an electrician test prep or NEC practice exam app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--ink:light-dark(#1b1f23,#eef1f3);--soft:light-dark(#525b63,#b1bac1);--card:light-dark(#fff,#20252a);--line:light-dark(#ccd2d7,#434b53);--org:#ff7a1a;--steel:#2b3137;--blue:#0a4fc4;--hot:light-dark(#0a4fc4,#8fbaff);--good:#19704a;--bad:#c02618;--head:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--pad:max(5vw,16px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1.1;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}h2:focus{outline:0}
+.btn{min-height:46px;padding:8px 18px;border-radius:6px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}.btn:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--org);color:#1b1f23;padding:20px var(--pad) 16px}
+.in{max-width:1000px;margin:auto}
+header .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(36px,9vw,52px);line-height:1}
+header p{margin:6px 0 0}
+.lvl{display:flex;background:var(--steel);border-radius:8px;padding:4px;flex:0 1 330px}
+.lvl button{flex:1;min-height:44px;border:0;border-radius:5px;background:none;color:#fff;font-weight:600;padding:0 14px}
+.lvl button[aria-pressed=true]{background:#fff;color:#1b1f23}
+nav{background:var(--steel);color:#fff;position:sticky;top:0;z-index:3}
+nav .in{display:flex}
+nav button{flex:1 1 auto;min-height:54px;border:0;border-bottom:4px solid transparent;background:none;font-weight:600;padding:0 3px}
+nav button[aria-current=page]{border-color:var(--org);color:#ffb37f}
+nav button:focus-visible{outline-offset:-4px;outline-color:#fff}
+.band{background:var(--org);padding:4px var(--pad) 28px;color:#1b1f23}
+.panel{max-width:780px;margin:auto;background:#aeb6bc;border:1px solid #7e878e;border-radius:10px;padding:14px;box-shadow:inset 0 2px 0 #d8dde0,0 5px 0 #b94f06}
+.main{display:flex;align-items:center;justify-content:center;gap:14px;background:#22272c;color:#fff;border-radius:6px;padding:10px 14px;margin-bottom:10px;font-weight:600;text-align:left}
+.main b{flex:none;font:700 30px/1 var(--head);color:#ffb37f;white-space:nowrap}
+.brk{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}
+.brk button{display:flex;gap:9px;align-items:center;min-height:62px;background:#e9ecee;color:#1b1f23;border:1px solid #89929a;border-radius:4px;padding:6px 8px;text-align:left;font:600 18px/1.12 var(--head)}
+.brk button:nth-child(even){flex-direction:row-reverse}
+.brk button span{flex:1}
+.brk i{flex:none;width:50px;height:32px;border-radius:4px;background:#15181b;position:relative;box-shadow:inset 0 0 0 2px #3b4249}
+.brk i::after{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:17px;border-radius:2px;background:#7d868e;transition:.25s}
+.brk .on i{background:#8c3500}.brk .on i::after{left:28px;background:#ff9a4d}
+.brk button:nth-child(even) i::after{left:28px}.brk button.on:nth-child(even) i::after{left:5px}
+@media(max-width:599px){.brk button{font-size:17px;gap:7px;padding:6px}.brk i{width:36px;height:28px}.brk i::after{width:12px}.brk .on i::after,.brk button:nth-child(even) i::after{left:19px}}
+@media(min-width:600px){.brk button{font-size:21px}}
+main{padding:22px var(--pad) 34px;max-width:1000px;margin:auto;min-height:50vh}
+.lead{max-width:66ch;margin:0 0 16px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab{min-height:44px;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:16px;text-align:left}
+.tab[aria-pressed=true]{background:var(--steel);color:#fff;border-color:var(--steel)}
+.box{max-width:760px;margin:0 auto 20px}
+.box h2,.sec{font-size:clamp(30px,6vw,38px);margin-bottom:8px}
+.box h3,.sub{font-size:25px;margin:26px 0 6px}
+.box ul,.box ol{padding-left:20px;margin:8px 0}.box li{margin-bottom:8px}
+.box p{margin:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.row .btn{flex:1 1 140px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;border-top:1px solid var(--line);padding:10px 0;align-items:baseline}
+.kv b{font:700 22px/1.15 var(--head);text-align:right;color:var(--hot);max-width:52vw}
+.kv small,.ref{font-size:15px;color:var(--soft)}
+.ex{background:light-dark(#fff0e4,#3a2616);border-radius:8px;padding:14px 16px;margin-top:20px}.ex h3{margin-top:0}.ex ol{margin-bottom:0}
+.qn{display:flex;justify-content:space-between;gap:12px;font-size:16px;color:var(--soft);font-weight:600}
+.qq{font-weight:600;font-size:20px;line-height:1.35;margin:10px 0 14px!important}
+.opts{display:grid;gap:8px}
+.opt{min-height:52px;text-align:left;padding:10px 16px;border-radius:6px;border:1px solid var(--line);background:var(--card)}
+.opt[aria-pressed=true]{outline:3px solid var(--hot);outline-offset:-2px;font-weight:600}
+.opt:disabled{cursor:default}.opt.ok{background:var(--good);border-color:var(--good);color:#fff}.opt.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{border-top:1px solid var(--line);margin-top:16px;padding-top:10px}.fb>b{font:700 24px var(--head)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:16px;display:flex;flex-direction:column}
+.card h3{font-size:25px}.card p{margin:4px 0 14px}.card .row{margin-top:auto}.card .btn{padding:8px 10px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:7px 0}.bar i{grid-column:1/-1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar u{display:block;height:100%;background:var(--good)}.bar u.lo{background:var(--bad)}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:16px}
+.nums button{height:44px;border:1px solid var(--line);border-radius:5px;background:var(--card);font-weight:600;padding:0;font-size:15px}
+.nums .a{background:light-dark(#d9e6ff,#263f6b)}.nums .f{background:var(--org);color:#1b1f23}.nums .c{outline:3px solid var(--hot)}
+.big{font:700 68px/1 var(--head)}
+.miss{border-top:1px solid var(--line);padding:12px 0}.miss p{margin:4px 0}
+input[type=search]{width:100%;min-height:48px;font-size:16px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);margin-bottom:8px}
+.fx{border-top:1px solid var(--line);padding:11px 0}.fx b{display:block;font:700 24px/1.2 var(--head)}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:7px 8px 7px 0;border-top:1px solid var(--line);vertical-align:top}
+.warn{font-weight:600;border:2px solid var(--org);border-radius:8px;padding:10px 14px}
+footer{text-align:center;font-size:14px;color:var(--soft);padding:12px var(--pad) 32px}footer p{max-width:70ch;margin:0 auto 8px}
+a{color:var(--hot)}
+</style>
+<header><div class="in"><div><h1>Electrician Exam Prep</h1><p>Built on the 2026 NEC and the Texas PSI exam outline</p></div>
+<div class="lvl" role="group" aria-label="Which exam"><button data-l="1">Journeyman</button><button data-l="2">Master</button></div></div></header>
+<nav aria-label="Main"><div class="in"><button data-v="learn">Lessons</button><button data-v="quiz">Practice</button><button data-v="math">Math</button><button data-v="exam">Exams</button><button data-v="look">Look up</button></div></nav>
+<div class="band" id="band"><div class="panel"><div class="main"><b id="pc">0 of 12</b><span>Finish a lesson to switch its breaker on</span></div><div class="brk" id="brk"></div></div></div>
+<main id="app"></main>
+<footer><p>Study aid only. It paraphrases the code and is not a substitute for the NEC, your local amendments or a licensed electrician. Not affiliated with NFPA, PSI or TDLR. NEC and National Electrical Code are trademarks of NFPA.</p>© 2026 Dwayne Harris · Created by Dwayne Harris</footer>
+
+<script>
+/* ---------- content: exam areas, lessons ---------- */
+const AREAS=['Theory, definitions and plans','Services and grounding','Feeders','Branch circuits and conductors','Wiring methods and materials','Equipment and devices','Motors and generators','Controls and disconnects','Special occupancies','Renewable energy'];
+/* scored items per area, PSI Texas bulletin updated 12/1/2026 */
+const EXAMS={
+ jn:{l:1,t:'Journeyman: NEC knowledge',m:130,n:[3,6,3,10,10,10,5,1,6,2],real:'59 questions, 3 of them unscored'},
+ jc:{l:1,t:'Journeyman: Calculations',m:110,n:[2,4,3,4,2,2,2,1,3,1],calc:1,real:'26 questions, 2 of them unscored'},
+ mn:{l:2,t:'Master: NEC knowledge',m:150,n:[7,11,4,11,7,8,7,3,8,4],real:'75 questions, 5 of them unscored'},
+ mc:{l:2,t:'Master: Calculations',m:170,n:[2,8,3,4,2,2,6,1,1,1],calc:1,real:'33 questions, 3 of them unscored'}};
+const CH=[
+{t:'How to beat the test',a:-1,s:'The exam is open book, but the clock is short. The winner is the person who can find the answer fast.',
+ p:['There are two separate parts: NEC knowledge and calculations. You need 70% on each one.','The test follows the 2026 NEC. Bring a soft-bound code book. Loose-leaf, spiral and ring-bound copies and the NEC Handbook are not allowed.','Learn how the book is laid out. Chapters 1 to 4 apply to everything. Chapters 5 to 7 add to or change those rules for special places, equipment and conditions. Chapter 9 holds the tables.','Go through three times. First, answer everything you know cold. Second, look up the ones where you know the article. Third, take on the slow ones. Never leave a blank.','Start in the index with the noun, not the verb. For “How far apart must EMT be supported?” look under electrical metallic tubing.','Read the last sentence of a question first. Watch for words like minimum, maximum, not, dwelling, continuous and copper or aluminum.'],
+ n:[['Journeyman NEC knowledge','130 min','About 2 minutes a question'],['Journeyman calculations','110 min','About 4 minutes a question'],['Master NEC knowledge','150 min','2 minutes a question'],['Master calculations','170 min','About 5 minutes a question'],['Passing score','70%','On each part']],
+ trap:'Rules, fees and allowed books change, and other states run their own tests. Read the current candidate bulletin before you schedule.'},
+{t:'Theory and Ohm’s law',a:0,s:'A few formulas carry most of the theory questions. Know them well enough to rearrange them without thinking.',
+ p:['Voltage pushes, current flows, resistance opposes. E = I × R, and P = E × I.','In a series circuit the current is the same everywhere and the resistances add. In a parallel circuit the voltage is the same across each branch, and the total resistance is always less than the smallest branch.','Three-phase current uses 1.732, the square root of 3. Leave it out on single-phase work.','Power factor is true power (watts) divided by apparent power (volt-amperes). Low power factor means more current for the same work.','Voltage drop depends on length, current and wire size. The code’s informational notes suggest no more than 3% on a branch circuit and 5% total for feeder plus branch.','Definitions in Article 100 decide many questions. A continuous load runs 3 hours or more. “In sight from” means visible and not more than 50 ft away.'],
+ n:[['Continuous load','3 hours','Article 100'],['In sight from','50 ft','Article 100'],['Copper K for voltage drop','12.9','Common exam value'],['Suggested branch voltage drop','3%','Informational note, 210.19'],['Suggested total voltage drop','5%','Informational notes']],
+ e:['A 240 V, single-phase heater is rated 9,600 W. What current does it draw?',['Use I = P ÷ E.','9,600 ÷ 240 = 40 A.','For three-phase you would also divide by 1.732.']],
+ trap:'Voltage changes power by the square. A 240 V heater connected to 120 V makes one quarter of its rated heat, not half.'},
+{t:'Load calculations',a:1,s:'This is the heart of the calculations test. In the 2026 code it all moved from Article 220 to Article 120.',
+ p:['For a dwelling service or feeder, general lighting is now 2 VA per square foot (120.41). It was 3 VA. To count the minimum number of branch circuits you still use 3 VA (120.13).','Add 1,500 VA for each small-appliance circuit, two minimum, and 1,500 VA for the laundry circuit (120.52).','Add those together before applying the demand factors: the first 3,000 VA at 100%, the next 117,000 VA at 35% and the rest at 25% (Table 120.45).','Four or more fastened-in-place appliances get a 75% demand factor (120.53). Ranges, dryers, space heating and air conditioning are not part of that group.','One household range rated over 8¾ kW up to 12 kW counts as 8 kW, Column C (Table 120.55). A dryer is 5,000 VA or the nameplate, whichever is larger (120.54).','Heating and cooling do not run together, so use only the larger (120.60).','Optional method for a dwelling with service of 100 A or more: the first 8 kVA at 100% and the rest at 40%, then add heating or cooling (120.82).'],
+ n:[['Dwelling lighting, service or feeder','2 VA/ft²','120.41'],['Dwelling lighting, counting circuits','3 VA/ft²','120.13'],['Small-appliance or laundry circuit','1,500 VA','120.52'],['Optional method, first block','8 kVA','120.82(B)'],['Receptacle, non-dwelling','180 VA','Per yoke, Article 120'],['One range, up to 12 kW','8 kW','Table 120.55'],['Household dryer, minimum','5,000 VA','120.54']],
+ e:['Find the net general lighting load for a 2,400 ft² house, for the service.',['Lighting: 2,400 × 2 = 4,800 VA.','Small appliance: 2 × 1,500 = 3,000 VA. Laundry: 1,500 VA.','Total: 9,300 VA.','First 3,000 at 100% = 3,000. Remaining 6,300 × 35% = 2,205.','Net load: 5,205 VA.']],
+ trap:'Older study guides and older coworkers use 3 VA and a 10 kVA first block. On the 2026 code those give a wrong answer.'},
+{t:'Services',a:1,s:'Know where the service disconnect goes, how many you may have, and how high the drop must be.',
+ p:['A one- or two-family dwelling needs its service disconnect outdoors, on the building or in sight of it and within 50 ft (230.70). That is new for 2026 and replaced the separate emergency disconnect rule.','A service may have up to six disconnects, each in its own enclosure or compartment as the code describes (230.71).','A one-family dwelling service disconnect must be at least 100 A (230.79).','Service equipment must have an interrupting rating high enough for the available fault current (110.9).','Dwelling services need surge protection (230.67).','For 120/240 V dwelling services and main feeders from 100 to 400 A, the conductors can be sized at 83% of the service rating (310.12).'],
+ n:[['Drop over finished grade, up to 150 V to ground','10 ft','230.24(B)'],['Over residential driveways, up to 300 V to ground','12 ft','230.24(B)'],['Over public streets and truck traffic','18 ft','230.24(B)'],['Open conductors from windows','3 ft','230.9'],['Most service disconnects','6','230.71'],['One-family minimum','100 A','230.79(C)'],['Ground-fault protection, 480Y/277 V','1,000 A','230.95']],
+ e:['What size copper service conductors at 75°C for a 200 A, 120/240 V dwelling service, using 310.12?',['200 × 83% = 166 A needed.','Table 310.16, 75°C copper: 2/0 AWG is good for 175 A.','Use 2/0 copper. In aluminum it would be 4/0, at 180 A.']],
+ trap:'The 83% rule needs conductors carrying the whole dwelling load. It does not apply to a feeder serving only part of the house.'},
+{t:'Grounding and bonding',a:1,s:'Two tables, two jobs. Mixing them up is one of the most common misses on either test.',
+ p:['Table 250.66 sizes the grounding electrode conductor. Enter with the size of the service conductors.','Table 250.122 sizes the equipment grounding conductor. Enter with the rating of the overcurrent device.','Use every electrode present at the building, bonded together: metal water pipe, building steel, concrete-encased electrode, ground ring, rods (250.50).','A single rod must be 25 ohms or less, or you add another electrode (250.53). Rods go at least 6 ft apart.','The neutral is bonded to ground at the service and nowhere downstream. At a subpanel, keep neutrals and equipment grounds separate (250.142).','Grounding connects to earth. Bonding connects metal parts together so a fault has a low-impedance path that trips the breaker. The earth is not that path (250.4).'],
+ n:[['Copper to a rod only, largest required','6 AWG','250.66(A)'],['Copper to concrete-encased electrode only','4 AWG','250.66(B)'],['Water pipe in contact with earth','10 ft','250.52(A)(1)'],['Rebar electrode length','20 ft','250.52(A)(3)'],['Rod in contact with soil','8 ft','250.53'],['Main bonding jumper past the table','12½%','250.28(D)']],
+ e:['A feeder is protected by a 200 A breaker. What size copper equipment ground?',['This is an equipment ground, so use Table 250.122.','Enter at 200 A.','The answer is 6 AWG copper.']],
+ trap:'If you upsize ungrounded conductors for voltage drop, the equipment ground usually has to grow in the same proportion (250.122(B)).'},
+{t:'Feeders and overcurrent',a:2,s:'A feeder runs from the service to the last branch-circuit overcurrent device. Size it from the load, then protect it.',
+ p:['Conductor and breaker: 100% of the noncontinuous load plus 125% of the continuous load (215.2 and 215.3).','If the ampacity does not match a standard breaker, you may go to the next size up, as long as it is 800 A or less (240.4(B)). Over 800 A the conductor must be good for the breaker rating.','Small wire has its own limits: 14 AWG at 15 A, 12 AWG at 20 A, 10 AWG at 30 A, copper (240.4(D)).','Tap rules let a conductor be smaller than its breaker for a short run. Ten-foot tap: at least one tenth of the feeder device. Twenty-five-foot tap: at least one third (240.21(B)).','Breakers must be reachable: the center of the handle no higher than 6 ft 7 in. (240.24).','The feeder neutral carries the maximum unbalanced load (120.61). For ranges and dryers the neutral can be 70% of the demand.'],
+ n:[['Continuous load factor','125%','215.2, 215.3'],['Next size up allowed to','800 A','240.4(B)'],['10 ft tap','1/10','240.21(B)(1)'],['25 ft tap','1/3','240.21(B)(2)'],['Highest breaker handle','6 ft 7 in.','240.24(A)'],['Arc energy reduction','1,200 A','240.87']],
+ e:['A feeder carries 80 A continuous and 40 A noncontinuous. What is the minimum breaker?',['80 × 125% = 100 A.','100 + 40 = 140 A.','Next standard size is 150 A.']],
+ trap:'Breakers are not allowed in dwelling bathrooms or near easily ignitible material such as clothes closets (240.24).'},
+{t:'Branch circuits and conductors',a:3,s:'The largest group of questions on the knowledge test. Articles 210 and 310 are worth marking up in your mind.',
+ p:['Dwellings need at least two 20 A small-appliance circuits, one 20 A laundry circuit and one 20 A bathroom circuit (210.11(C)).','No point along a wall may be more than 6 ft from a receptacle, and any wall 2 ft or wider needs one (210.52(A)). On countertops the distance is 24 in. (210.52(C)).','GFCI protection covers dwelling kitchens, bathrooms, garages, outdoors, basements, laundry areas and more (210.8(A)). AFCI covers most living areas (210.12).','Start with the ampacity table, 310.16. Correct for hot surroundings, then adjust for more than three current-carrying conductors in the raceway.','You may start correcting from the 90°C column with 90°C wire, but the final answer cannot be more than the terminals allow (110.14(C)).','Conductors can be paralleled only in 1/0 AWG and larger, with every set the same length, material and size (310.10(G)).'],
+ n:[['4 to 6 conductors','80%','Table 310.15(C)(1)'],['7 to 9 conductors','70%','Table 310.15(C)(1)'],['10 to 20 conductors','50%','Table 310.15(C)(1)'],['Smallest parallel conductor','1/0 AWG','310.10(G)'],['Bathroom receptacle from basin','3 ft','210.52(D)'],['Outdoor outlet GFCI, dwelling','60 A','210.8(F), was 50 A'],['Hallway needing a receptacle','10 ft','210.52(H)']],
+ e:['Eight current-carrying 10 AWG copper THHN conductors share a conduit at 100°F. What is the adjusted ampacity?',['90°C column: 40 A.','Correction for 100°F (38°C): 0.91.','Adjustment for 7 to 9 conductors: 0.70.','40 × 0.91 × 0.70 = 25.5 A.']],
+ trap:'Do not count equipment grounds for the adjustment. A neutral that carries only the unbalanced current is not counted either.'},
+{t:'Wiring methods and boxes',a:4,s:'Each wiring method has its own article with the same section numbers. Learn the pattern once and use it for all of them.',
+ p:['In the raceway and cable articles, section .10 is uses permitted, .12 is uses not permitted, .24 and .26 are bends, and .30 is securing and supporting.','Keep bored holes at least 1¼ in. from the edge of the stud, or add a 1/16 in. steel plate (300.4).','No more than 360 degrees of bends between pull points.','Conduit fill: one conductor 53%, two 31%, more than two 40% (Chapter 9, Table 1). A nipple of 24 in. or less may be filled to 60%.','Box fill (314.16): each wire counts one, all clamps together count one, each device yoke counts two, and up to four equipment grounds count one. Each ground over four adds a quarter.','Pull boxes for 4 AWG and larger: straight pull is 8 times the largest raceway. Angle or U pull is 6 times the largest plus the others in the same row (314.28).'],
+ n:[['EMT and rigid support','10 ft','Plus within 3 ft of a box'],['NM cable support','4½ ft','Plus within 12 in., 334.30'],['MC cable support','6 ft','Plus within 12 in., 330.30'],['Burial: direct-buried cable','24 in.','Table 300.5'],['Burial: PVC conduit','18 in.','Table 300.5'],['Burial: rigid metal conduit','6 in.','Table 300.5'],['Free conductor at a box','6 in.','300.14'],['12 AWG in a box','2.25 in³','314.16(B)']],
+ e:['A box holds six 12 AWG insulated wires, two 12 AWG grounds, one switch and internal clamps. What is the minimum volume?',['Wires: 6. Clamps: 1. Switch: 2. Grounds: 1.','Total: 10 allowances.','10 × 2.25 = 22.5 in³.']],
+ trap:'Pigtails that start and end inside the box do not count. A wire that passes through without a splice counts once.'},
+{t:'Equipment and devices',a:5,s:'Panels, receptacles, lights, appliances, heaters and transformers. This is mostly about finding the right article quickly.',
+ p:['Working space in front of equipment is 30 in. wide or the width of the equipment, 6½ ft high, and at least 3 ft deep (110.26). Depth grows with voltage and with what is across from it.','Every circuit in a panel must be clearly identified for its specific use (408.4).','On a four-wire delta system the high leg is phase B and is marked orange (110.15 and 408.3).','Wall switches such as single-pole and three-way moved from Article 404 to Article 406 in 2026.','Storage water heaters of 120 gallons or less are treated as continuous loads: 125% (422.13). Fixed electric space heating also uses 125% (424.4).','Transformers up to 1,000 V with primary protection only: 125% of primary current. With secondary protection at 125%, the primary can go to 250% (Table 450.3(B)).'],
+ n:[['Working depth, up to 150 V to ground','3 ft','Table 110.26(A)(1)'],['Depth, 277 V, live parts facing','4 ft','Condition 3'],['Two entrances needed','1,200 A','And over 6 ft wide, 110.26(C)'],['Dishwasher cord','3 to 6½ ft','422.16'],['Boxes supporting a fan, most','70 lb','314.27(C)'],['Closet: enclosed incandescent or LED, surface','12 in.','410.16']],
+ e:['A 4,500 W, 240 V, 50-gallon water heater. What is the minimum branch-circuit rating?',['4,500 ÷ 240 = 18.75 A.','18.75 × 125% = 23.4 A.','Use a 25 A or 30 A circuit. 10 AWG copper covers both.']],
+ trap:'The working space is not storage space, and the dedicated space above the panel must be clear of foreign piping up to 6 ft or the structural ceiling.'},
+{t:'Motors, generators and controls',a:6,s:'Motors break the normal rules. The breaker protects against short circuits, and a separate overload protects against running too hard.',
+ p:['Use the full-load current from the code tables, not the nameplate, for conductors, breakers and disconnects (430.6). Use the nameplate only for overloads.','Conductors for one motor: 125% of table current (430.22). For a feeder with several motors: 125% of the largest plus 100% of the rest (430.24).','Short-circuit device for typical motors: inverse-time breaker 250%, dual-element fuse 175%, nontime-delay fuse 300% (Table 430.52(C)(1)). If it is not a standard size, go up one.','The motor feeder device: the largest branch device plus the other motors’ currents. Do not round up (430.62).','Overloads: 125% of nameplate for service factor 1.15 or more, or a rise of 40°C or less. Otherwise 115% (430.32).','A disconnect must be in sight of the controller, and generally in sight of the motor (430.102). Its ampere rating must be at least 115% of full-load current (430.110).','Air conditioners use the nameplate and Article 440. The disconnect must be in sight and readily accessible (440.14).'],
+ n:[['Motor conductors','125%','430.22'],['Inverse-time breaker','250%','Table 430.52(C)(1)'],['Dual-element fuse','175%','Table 430.52(C)(1)'],['Overload, SF 1.15','125%','430.32'],['Disconnect rating','115%','430.110'],['Generator conductors','115%','445.13']],
+ e:['A 25 hp, 460 V, three-phase motor. Size the conductor and breaker, 75°C copper.',['Table 430.250: 34 A.','Conductor: 34 × 125% = 42.5 A, so 8 AWG (50 A).','Breaker: 34 × 250% = 85 A. Next standard size is 90 A.']],
+ trap:'An 8 AWG wire on a 90 A breaker looks wrong, and it is right. The overload protects the wire from overload.'},
+{t:'Special occupancies',a:8,s:'Chapters 5, 6 and 7. Few people memorize these. Know which article to open.',
+ p:['Hazardous locations: Class I is gas or vapor, Class II is dust, Class III is fibers. Division 1 means present in normal use, Division 2 means only when something goes wrong.','Conduit seals in Class I, Division 1 go within 18 in. of the enclosure (501.15).','Health care: patient care areas need two grounding paths, a metal raceway or cable plus an insulated copper ground (517.13).','Pools: at least one receptacle between 6 and 20 ft from the water (680.22). Metal parts are bonded with 8 AWG solid copper (680.26).','Emergency systems must pick up within 10 seconds (700.12). Legally required standby gets 60 seconds (701.12). Optional standby has no such limit.','Electric vehicle chargers are continuous loads: 125% (625.41).','Temporary wiring for holiday lighting is limited to 90 days (590.3). Receptacles used by construction workers need GFCI protection (590.6).'],
+ n:[['Place of assembly','100 people','Article 518'],['General care patient bed','8 receptacles','517.18'],['Critical care patient bed','14 receptacles','517.19'],['Operating room','36 receptacles','517.19'],['Marina ground-fault protection','100 mA','555.35'],['Emergency power on','10 seconds','700.12'],['Sign circuit rating','20 A','600.5']],
+ e:['A Level 2 charger is rated 48 A. What size breaker?',['EV charging is a continuous load.','48 × 125% = 60 A.','Use a 60 A breaker.']],
+ trap:'Chapters 5 to 7 can change Chapters 1 to 4. If a question names a special place, check there last before you answer.'},
+{t:'Solar, storage and renewables',a:9,s:'A small slice of the test, but the same few ideas come up again and again.',
+ p:['Solar output gets 125% for sun brighter than standard conditions and another 125% for continuous use. Together that is 156% of short-circuit current (690.8).','Cold weather raises panel voltage. Correct the open-circuit voltage for the lowest expected temperature (690.7).','Rapid shutdown on buildings: conductors outside the array drop to 30 V or less within 30 seconds. Inside the array boundary, one option is 80 V or less (690.12).','Connecting to a panel: the busbar can carry the main breaker plus 125% of the inverter current, up to 120% of the busbar rating, when the solar breaker is at the opposite end (705.12).','That solar breaker needs a warning label telling people not to move it.','Article 690 is solar, 705 is interconnection, 706 is energy storage, 710 is stand-alone systems and 702 is optional standby.'],
+ n:[['Solar current multiplier','1.56','690.8'],['Busbar limit','120%','705.12'],['Rapid shutdown outside array','30 V in 30 s','690.12'],['Inside array option','80 V in 30 s','690.12']],
+ e:['A 200 A busbar has a 200 A main. What is the largest solar allowance at the opposite end?',['200 × 120% = 240 A.','240 − 200 = 40 A.','125% of the inverter current cannot be more than 40 A, so the inverter can put out up to 32 A.']],
+ trap:'The 120% rule uses the busbar rating, not the main breaker size. A 225 A bus with a 200 A main leaves room for 70 A.'}];
+
+/* ---------- question bank: area|level|question|answer|wrong|wrong|wrong|why|ref ---------- */
+const BANK=`0|1|A load expected to run at maximum current for how long or more is a continuous load?|3 hours|1 hour|2 hours|8 hours|The Article 100 definition sets the mark at 3 hours or more. Continuous loads are then figured at 125%.|Article 100
+0|1|“In sight from” means visible and not more than how far away?|50 ft|25 ft|75 ft|100 ft|Both parts have to be true: you can see it, and it is within 50 ft.|Article 100
+0|1|Three resistors are wired in parallel. The total resistance is always|less than the smallest resistor|the sum of all three|the average of the three|equal to the largest resistor|Every added parallel path gives current another way through, so resistance drops below the smallest branch.|Theory
+0|1|What stays the same through every part of a series circuit?|Current|Voltage|Resistance|Power|There is only one path, so the same current flows through every part.|Theory
+0|1|A conductor that has insulation whose color is white or gray along its entire length is normally the|grounded conductor|equipment grounding conductor|high leg|switch leg|White or gray marks the grounded conductor, often called the neutral.|200.6
+0|1|A 240 V heater is connected to 120 V. It produces about what share of its rated power?|One quarter|One half|Three quarters|The full amount|Power changes with the square of voltage. Half the voltage gives one quarter of the power.|Theory
+0|1|What does the word “shall” mean in the code?|The rule is mandatory|The rule is recommended|The rule is optional|The rule applies only to new work|“Shall” marks a mandatory rule. “Shall be permitted” marks something allowed but not required.|90.5
+0|1|The ability of an overcurrent device to safely open a given fault current is its|interrupting rating|continuous rating|instantaneous trip setting|short-time ampacity|Equipment that opens fault current needs an interrupting rating at least equal to the current available at its line terminals.|110.9
+0|1|Informational notes in the code are|explanatory only and not enforceable|mandatory requirements|exceptions to the rule above them|enforceable only for services|They explain or point to other standards. The voltage drop suggestions are a good example.|90.5
+0|2|Power factor is the ratio of|true power to apparent power|apparent power to true power|voltage to current|resistance to reactance|Watts divided by volt-amperes. A value of 1.0 means the two are equal.|Theory
+0|2|Who has final say on interpreting the code and approving equipment on a job?|The authority having jurisdiction|The electrical engineer|The utility company|The manufacturer|The AHJ, usually the electrical inspector’s office, makes interpretations and grants special permission.|90.4
+0|2|On a one-line diagram, two interlocking coils or loops normally stand for a|transformer|motor|fused switch|generator|Two windings side by side show primary and secondary.|Theory
+0|2|Which article holds load calculations in the 2026 NEC?|Article 120|Article 215|Article 220|Article 130|Load calculations moved out of Article 220 into the new Article 120. Article 130 covers energy management.|Article 120
+0|2|When computing a load, a fraction of an ampere smaller than what may be dropped?|0.5|0.1|0.25|0.9|Results may be rounded to the nearest whole ampere, dropping fractions less than 0.5.|120.5
+1|1|Where must the service disconnect for a new one-family dwelling be located under the 2026 NEC?|Outdoors, on the dwelling or in sight within 50 ft|Inside, nearest the point of entry|In the basement or garage only|Anywhere, if it is marked|The 2026 code put the service disconnect outdoors for one- and two-family dwellings. The separate emergency disconnect rule was deleted.|230.70(A)
+1|1|The minimum service disconnect rating for a one-family dwelling is|100 A|60 A|125 A|200 A|A one-family dwelling needs at least 100 A, 3-wire.|230.79(C)
+1|1|What is the largest number of disconnects allowed for one service?|6|2|4|10|The long-standing limit is six, with rules for separate enclosures or compartments.|230.71
+1|1|Which table sizes the grounding electrode conductor?|Table 250.66|Table 250.122|Table 310.16|Table 250.3|Enter Table 250.66 with the size of the largest ungrounded service conductor.|250.66
+1|1|A grounding electrode conductor that runs only to a ground rod never needs to be larger than|6 AWG copper|8 AWG copper|4 AWG copper|2 AWG copper|A rod can carry only so much into the earth, so a bigger wire does not help.|250.66(A)
+1|1|A single rod electrode measures 40 ohms to earth. What is required?|One additional electrode|A longer electrode conductor|Salt treatment until it reads 25 ohms|Nothing|If one rod is over 25 ohms, add another electrode. You do not have to retest after that.|250.53(A)(2)
+1|1|Two ground rods must be at least how far apart?|6 ft|3 ft|8 ft|10 ft|Closer than 6 ft, their effect overlaps too much.|250.53
+1|1|A concrete-encased electrode of rebar must be at least how long?|20 ft|10 ft|8 ft|25 ft|It takes 20 ft of bare or conductive-coated rebar at least 1/2 in. in diameter, or 20 ft of bare copper 4 AWG or larger.|250.52(A)(3)
+1|1|An underground metal water pipe counts as an electrode when it is in contact with the earth for at least|10 ft|5 ft|8 ft|20 ft|It needs 10 ft or more, and it must be backed up by another electrode.|250.52(A)(1)
+1|1|Where the voltage is not over 150 V to ground, the lowest a service drop may be above finished grade reached only by people on foot is|10 ft|8 ft|12 ft|15 ft|The 10 ft clearance is for 150 V to ground or less over areas used only by pedestrians.|230.24(B)
+1|1|Minimum clearance for service drops over a public street used by trucks is|18 ft|12 ft|15 ft|22 ft|Public streets, alleys and other truck areas need 18 ft.|230.24(B)
+1|1|Open service conductors must be kept at least how far from windows that open?|3 ft|1 ft|5 ft|10 ft|The 3 ft space applies to the sides and bottom of windows designed to open, doors, porches and similar places. Conductors above the window are allowed closer.|230.9
+1|1|At the service, the grounded conductor and the equipment grounding conductors are connected by the|main bonding jumper|grounding electrode|supply-side bonding jumper|equipotential plane|The main bonding jumper is what gives fault current its way back to the source.|250.28
+1|1|In a panel downstream from the service, the neutral bar must be|isolated from the enclosure|bonded with a green screw|bonded with a strap|connected to a ground rod|Bonding again downstream puts normal neutral current on metal parts.|250.142(B)
+1|1|Which electrodes at a new building must be bonded together?|All that are present|Only the two best|The rod and water pipe only|Only the one closest to the service|All electrodes present at the building are bonded to make one grounding electrode system.|250.50
+1|2|Ground-fault protection of equipment is required on solidly grounded 480Y/277 V service disconnects rated at least|1,000 A|800 A|1,200 A|2,000 A|The rule covers solidly grounded wye services over 150 V to ground and up to 1,000 V phase to phase.|230.95
+1|2|Service conductors are considered outside a building when they are under at least how much concrete?|2 in.|1 in.|4 in.|6 in.|Two inches of concrete beneath the building, or encasement in 2 in. of concrete or brick, counts as outside.|230.6
+1|2|Service conductors larger than Table 250.66 covers. The main bonding jumper must be at least what share of the phase conductor area?|12½%|8%|25%|50%|Above the table, use 12½% of the largest set of ungrounded conductors.|250.28(D)
+1|2|The point where overhead service conductors attach to a building must be at least how high above finished grade?|10 ft|8 ft|12 ft|15 ft|The attachment is never lower than 10 ft, and it must also give the clearances in 230.24.|230.26
+1|2|Which connection is not allowed for an equipment ground?|A sheet-metal screw|A listed pressure connector|Exothermic welding|A machine screw with two threads engaged|Sheet-metal screws do not hold well enough. The others are on the approved list.|250.8
+1|2|A transformer is a separately derived system. Its system bonding jumper is connected|at one point, at the source or the first disconnect|at both the source and every panel|only at the building service|only to a ground rod|One connection keeps neutral current off the metal parts.|250.30(A)
+1|2|An 8 AWG copper grounding electrode conductor must be|protected in raceway or cable armor|run bare on the surface|at least 10 ft long|connected with solder|An 8 AWG conductor is too easily damaged, so it always needs protection.|250.64(B)
+1|2|A detached garage is fed by a new feeder. How is the neutral treated at the garage panel?|Kept separate from the equipment ground|Bonded to the enclosure|Left out of the feeder|Bonded only if there is a ground rod|The feeder includes an equipment grounding conductor. The neutral is isolated at the second building.|250.32(B)
+1|2|What must be available near the service so phone, cable and other systems can bond to the same ground?|An intersystem bonding termination|A second main bonding jumper|A dedicated ground rod for each|A ground-fault relay|It is a listed terminal device with room for at least three conductors.|250.94
+2|1|A feeder conductor before adjustment must be good for 100% of the noncontinuous load plus what share of the continuous load?|125%|100%|115%|150%|The same 125% is used for the overcurrent device.|215.2
+2|1|Conductor ampacity falls between standard breaker sizes. The next larger size is allowed if it is not over|800 A|400 A|600 A|1,000 A|Above 800 A the conductor ampacity must be at least the breaker rating.|240.4(B)
+2|1|The highest a breaker handle may be, measured to its center in the up position, is|6 ft 7 in.|6 ft|6 ft 6 in.|7 ft|The handle must be reachable without a ladder.|240.24(A)
+2|1|Where are overcurrent devices not allowed in a dwelling?|Bathrooms|Garages|Hallways|Basements|The code bars them from bathrooms and from the area of easily ignitible material such as clothes closets.|240.24
+2|1|A 10 ft feeder tap must have an ampacity of at least what share of the feeder device rating?|One tenth|One third|One half|One quarter|It must also carry the load served and meet the device or equipment rating at its end.|240.21(B)(1)
+2|1|The maximum unbalanced load on the neutral of a feeder supplying household ranges may be figured at|70%|50%|80%|100%|The neutral for ranges and dryers is 70% of the load on the ungrounded conductors.|120.61
+2|2|A 25 ft feeder tap must have an ampacity of at least what share of the feeder device?|One third|One tenth|One half|One quarter|It must also end in a single device that limits the load to the tap ampacity, and be protected from damage.|240.21(B)(2)
+2|2|A way to reduce arc energy is required where the breaker’s highest continuous setting is at least|1,200 A|800 A|1,000 A|2,000 A|Methods include zone interlocking, differential relaying and maintenance switching.|240.87
+2|2|A feeder supplies heating of 12 kVA and cooling of 9 kVA that will not run together. What goes in the load?|12 kVA only|9 kVA only|21 kVA|10.5 kVA|Noncoincident loads: count only the largest that can run at one time.|120.60
+2|2|The unbalanced-load reduction for a feeder neutral does not apply to the part of the load that is|nonlinear, on a 4-wire wye system|resistance heating|over 200 A of ranges|single-phase lighting on 120/240 V|Harmonic currents add up on the neutral of a wye system, so no reduction is allowed there.|120.61
+3|1|How many 20 A small-appliance branch circuits does a dwelling need at the least?|2|1|3|4|Two or more, serving the kitchen, pantry, dining room and similar areas.|210.11(C)(1)
+3|1|Along a wall in a living room, no point may be farther than what distance from a receptacle?|6 ft|4 ft|10 ft|12 ft|Six feet each way means outlets can be up to 12 ft apart along an unbroken wall.|210.52(A)
+3|1|A wall space needs a receptacle when it is at least how wide?|2 ft|1 ft|3 ft|4 ft|Any wall 2 ft or wider counts.|210.52(A)(2)
+3|1|Along a kitchen countertop, no point may be more than what distance from a receptacle?|24 in.|12 in.|36 in.|48 in.|That puts countertop outlets no more than 4 ft apart.|210.52(C)
+3|1|A bathroom receptacle must be within what distance of the basin’s outside edge?|3 ft|2 ft|4 ft|6 ft|At least one receptacle within 3 ft of each basin.|210.52(D)
+3|1|A dwelling hallway needs a receptacle when it is at least how long?|10 ft|6 ft|8 ft|12 ft|Length is measured along the centerline without passing through a doorway.|210.52(H)
+3|1|The largest standard overcurrent device for 12 AWG copper in general use is|20 A|15 A|25 A|30 A|Although the table shows more, the small-conductor rule caps 14, 12 and 10 AWG copper at 15, 20 and 30 A.|240.4(D)
+3|1|In a multiwire branch circuit, the ungrounded conductors must be|disconnected at the same time|the same color|in separate raceways|protected by one-pole breakers only|A handle tie or multi-pole breaker keeps someone from working on a live half of the circuit.|210.4(B)
+3|1|A Class A GFCI is designed to trip when the current to ground is about|4 to 6 mA|1 to 2 mA|20 to 30 mA|100 mA|Class A protects people. Higher settings protect equipment.|Article 100
+3|1|The smallest conductor that may generally be run in parallel is|1/0 AWG|2 AWG|1 AWG|4/0 AWG|The sets must also match in length, material, size, insulation and termination.|310.10(G)
+3|1|Nine current-carrying conductors in one conduit are adjusted to what share of ampacity?|70%|80%|60%|50%|Seven to nine conductors: 70%.|Table 310.15(C)(1)
+3|1|An outdoor receptacle at the front of a one-family dwelling must be no higher than how far above grade?|6½ ft|4 ft|5½ ft|8 ft|One is needed at the front and one at the back, reachable from grade.|210.52(E)
+3|1|For equipment rated 100 A or less with no other marking, use ampacity from which column?|60°C|75°C|90°C|Any column|Use 60°C unless the equipment is listed and marked for higher temperature.|110.14(C)
+3|1|Which receptacles in a dwelling kitchen need GFCI protection?|All 125 V to 250 V receptacles covered by 210.8(A)|Only those within 6 ft of the sink|Only those serving countertops|None on a dedicated circuit|The old countertop-only rule is gone. The kitchen as a whole is on the list.|210.8(A)
+3|1|A single receptacle on an individual branch circuit must have a rating of at least|the rating of the circuit|80% of the circuit|50% of the circuit|15 A in every case|A single receptacle on its own 20 A circuit must be a 20 A receptacle. Two or more may be 15 A.|210.21(B)(1)
+3|1|The dwelling bathroom receptacle circuit must be rated at least|20 A|15 A|25 A|30 A|At least one 120 V, 20 A circuit is needed for bathroom receptacles.|210.11(C)(3)
+3|2|Under the 2026 NEC, which unit load is used to find the minimum number of general lighting branch circuits in a dwelling?|3 VA per ft²|2 VA per ft²|1 VA per ft²|3.5 VA per ft²|Section 120.13 keeps 3 VA for counting circuits. The new 2 VA is for services and feeders.|120.13
+3|2|Outdoor outlets at dwellings need GFCI protection up to what rating under the 2026 NEC?|60 A|30 A|50 A|100 A|The limit went up from 50 A. It covers single-phase circuits of 150 V or less to ground, with exceptions.|210.8(F)
+3|2|A receptacle for servicing HVAC equipment must be within what distance of the equipment?|25 ft|10 ft|50 ft|75 ft|It must be on the same level and not connected to the load side of the equipment’s branch-circuit disconnect in most cases.|210.63
+3|2|Interior stairs need wall switches at each floor level when the stairway has at least how many risers?|6|3|4|10|Six or more risers between floor levels means control from each level.|210.70(A)
+3|2|A 120 V, 20 A general circuit also supplies lighting. Equipment fastened in place, other than luminaires, may use no more than what share of the circuit?|50%|40%|75%|80%|This leaves room for lights and cord-connected loads on the same circuit.|210.23
+3|2|A neutral is counted as current-carrying when it|serves mostly nonlinear loads on a 3-phase, 4-wire wye system|carries only the unbalanced current of a 120/240 V circuit|is smaller than the ungrounded conductors|is bare|Harmonic currents do not cancel in a wye neutral, so it makes heat like any other conductor.|310.15(E)
+3|2|Which conductors are never counted when adjusting for the number of current-carrying conductors?|Equipment grounding conductors|Switch legs|Travelers in use|Ungrounded conductors of a multiwire circuit|Grounds carry current only during a fault.|310.15(F)
+4|1|Bored holes in a wood stud must be at least how far from the nearest edge, or be protected by a plate?|1¼ in.|¾ in.|1 in.|1½ in.|If you cannot keep 1¼ in., add a steel plate at least 1/16 in. thick or a listed equal.|300.4(A)
+4|1|The most bend, in total, between pull points in a conduit run is|360°|180°|270°|450°|That is the same as four quarter bends.|Raceway articles, .26
+4|1|Three or more conductors may fill what share of a conduit’s area?|40%|31%|53%|60%|One conductor 53%, two 31%, more than two 40%.|Chapter 9, Table 1
+4|1|A conduit nipple 24 in. or shorter may be filled to|60%|40%|53%|75%|Heat has little time to build in a short nipple. The adjustment factors are not needed either.|Chapter 9, Note 4
+4|1|EMT must be securely fastened at least every 10 ft and within what distance of each box?|3 ft|1 ft|5 ft|6 ft|Three feet from each outlet box, junction box, cabinet or fitting where the run ends.|358.30
+4|1|NM cable must be supported at least every|4½ ft|3 ft|6 ft|10 ft|It must also be secured within 12 in. of the box.|334.30
+4|1|A direct-buried cable, in a location not covered by a special row, needs at least how much cover?|24 in.|6 in.|12 in.|18 in.|Rigid metal conduit gets 6 in. and PVC gets 18 in.|Table 300.5
+4|1|The minimum cover for PVC conduit under a lawn is|18 in.|6 in.|12 in.|24 in.|PVC listed for direct burial goes 18 in. deep in ordinary locations.|Table 300.5
+4|1|A residential 120 V, 20 A branch circuit with GFCI protection may be buried at a depth of|12 in.|6 in.|18 in.|24 in.|This row is only for residential branch circuits at 120 V or less, 20 A or less, with GFCI protection.|Table 300.5
+4|1|How much free conductor must be left at each box for splices or devices?|6 in.|3 in.|4 in.|8 in.|It is measured from where the conductor leaves the raceway or sheath. For small openings it must also reach 3 in. outside.|300.14
+4|1|How many allowances does one duplex receptacle on its yoke take in box fill?|2|1|3|None|Each yoke counts double, based on the largest wire connected to it.|314.16(B)
+4|1|Junction boxes must be installed so that wiring in them can be|reached without removing part of the building|seen at all times|reached from a standing position|reached only from outdoors|A box above a lift-out ceiling tile is accessible. One buried behind drywall is not.|314.29
+4|1|All conductors of the same circuit must generally be|in the same raceway, cable or trench|in separate raceways|the same color|the same length|Keeping them together cancels the magnetic fields and keeps the fault path low in impedance.|300.3(B)
+4|1|The inside of a conduit run above ground in a wet place is considered|a wet location|a damp location|a dry location|dry if it is sealed|Conductors inside must be a type suited for wet locations, such as THWN.|300.9
+4|2|For a straight pull with 4 AWG or larger conductors, the box length must be at least how many times the largest raceway?|8|4|6|10|Straight pull is 8 times. Angle and U pulls are 6 times the largest plus the others in the row.|314.28(A)
+4|2|PVC conduit needs an expansion fitting when the change in length is expected to be at least|¼ in.|1/8 in.|½ in.|1 in.|PVC moves a lot more than steel as temperature changes.|352.44
+4|2|Conductors in a metal wireway may fill no more than what share of its cross section?|20%|30%|40%|75%|At splices and taps the fill may go up to 75%.|376.22
+4|2|In a metal wireway, ampacity adjustment starts when current-carrying conductors at any cross section are more than|30|3|9|20|Wireways have more air space, so the count is higher than in conduit.|376.22
+4|2|Which use of ordinary NM cable is not allowed?|Embedded in poured concrete|Fished in dry masonry block voids|In dry framed walls|In a one-family dwelling|NM is for dry locations and cannot be embedded in concrete or used as service cable.|334.12
+4|2|In a noncombustible wall, the front edge of a box may be set back no more than|¼ in.|1/8 in.|½ in.|Not at all|In walls of combustible material the box must be flush or stick out.|314.20
+5|1|The minimum depth of working space for 120/208 V equipment is|3 ft|2½ ft|3½ ft|4 ft|Up to 150 V to ground, all three conditions call for 3 ft.|Table 110.26(A)(1)
+5|1|The minimum width of working space in front of a panel is the width of the equipment or|30 in., whichever is greater|24 in., whichever is greater|36 in., whichever is greater|30 in., whichever is less|The panel does not have to be centered in the space, but doors must open at least 90 degrees.|110.26(A)(2)
+5|1|The minimum height of working space for a new panel is the height of the equipment or|6½ ft|6 ft|7 ft|8 ft|Use whichever is greater.|110.26(A)(3)
+5|1|On a 4-wire delta system, the phase with the higher voltage to ground is marked|orange|red|purple|yellow|The high leg is orange, or marked by other effective means wherever the neutral is also present.|110.15
+5|1|In a 3-phase panel, the high leg must be which phase?|B|A|C|Any phase|Facing the front, phases run A, B, C from front to back, top to bottom or left to right. B has the higher voltage.|408.3(E)
+5|1|A panel directory must describe each circuit|clearly enough to tell it from all others|only if it feeds a motor|by circuit number only|only in commercial buildings|“Lights” or “Joe’s office” will not do. Spares must be shown too.|408.4
+5|1|The conductors and overcurrent device for a 50-gallon storage water heater are sized at what share of its rating?|125%|100%|115%|150%|Fixed storage heaters of 120 gallons or less are treated as continuous loads.|422.13
+5|1|A dishwasher cord must be between|3 and 6½ ft|1½ and 3 ft|2 and 4 ft|6 and 10 ft|The shorter 18 to 36 in. range is for a waste disposer.|422.16(B)
+5|1|A ceiling box listed for fan support can hold a fan of at most what weight without other support?|70 lb|35 lb|50 lb|100 lb|Boxes for fans over 35 lb must be marked with the weight they can hold.|314.27(C)
+5|1|A luminaire heavier than what must be supported apart from the box unless the box is listed for more?|50 lb|25 lb|35 lb|75 lb|Fifty pounds is the standard limit for a ceiling box supporting a luminaire.|314.27(A)
+5|1|A new receptacle in a dwelling living room, 125 V and 15 or 20 A, must be|tamper-resistant|weather-resistant|isolated ground|hospital grade|Tamper-resistant shutters are required across most dwelling areas.|406.12
+5|1|The dedicated space above an indoor panel runs from the floor to a height of how far above the equipment, or the structural ceiling?|6 ft|3 ft|4 ft|8 ft|Whichever is lower. Pipes, ducts and other foreign systems stay out of it.|110.26(E)
+5|1|A 15 A receptacle outdoors in a wet location needs a cover that is weatherproof|whether or not a plug is inserted|only when no plug is inserted|only below 6 ft|only if it is on a GFCI|This is the “in-use” or extra-duty cover.|406.9(B)
+5|1|A hanging light may not be placed in the zone above a bathtub that reaches how far out and up?|3 ft out and 8 ft up|2 ft out and 6 ft up|5 ft out and 5 ft up|6 ft out and 12 ft up|The zone is measured 3 ft from the rim and 8 ft up from the top of the rim.|410.10(D)
+5|2|Two entrances to the working space are needed for equipment rated 1,200 A or more and over how wide?|6 ft|4 ft|8 ft|10 ft|One entrance may be enough if there is a clear way out or the working space is doubled.|110.26(C)
+5|2|Exposed live parts at 277 V to ground on both sides of the working space. The minimum depth is|4 ft|3 ft|3½ ft|5 ft|That is Condition 3 for 151 to 600 V.|Table 110.26(A)(1)
+5|2|A transformer with a 480 V primary and only primary protection. The device is limited to about what share of primary current of 9 A or more?|125%|115%|167%|250%|If 125% is not a standard size, the next size up is allowed.|Table 450.3(B)
+5|2|Under the 2026 NEC, the rules for ordinary single-pole and 3-way wall switches are in|Article 406|Article 404|Article 408|Article 410|Wiring-device switches moved to Article 406. Article 404 keeps other kinds of switches.|Article 406
+5|2|Dry-type transformers indoors must be in a transformer room of fire-resistant construction when rated over|112½ kVA|75 kVA|45 kVA|225 kVA|There are exceptions based on insulation class and enclosure.|450.21(B)
+6|1|To size motor branch-circuit conductors, use the full-load current from|the code tables|the motor nameplate|an ammeter reading|the overload heater chart|Nameplate current is used only for the overloads.|430.6(A)
+6|1|Conductors for a single continuous-duty motor are at least what share of full-load current?|125%|100%|115%|150%|That is 125% of the table value.|430.22
+6|1|Separate overload protection for a motor with a service factor of 1.15 is set at no more than what share of nameplate current?|125%|115%|140%|250%|Other motors get 115% unless the temperature rise is 40°C or less.|430.32(A)
+6|1|What is the usual maximum setting for an inverse-time breaker on a typical squirrel-cage motor?|250%|125%|175%|300%|Dual-element fuses are 175% and nontime-delay fuses are 300%.|Table 430.52(C)(1)
+6|1|A motor’s short-circuit device works out to 85 A. Which standard breaker is normally allowed?|90 A|80 A|100 A|70 A|When the calculated value is not a standard size, the next size up is allowed.|430.52(C)(1)
+6|1|What protects a motor against running overloaded for a long time?|The overload device|The branch-circuit breaker|The disconnect switch|The equipment ground|The breaker is sized so the motor can start. The overload watches the running current.|430.32
+6|1|Conductors from a generator to its first overcurrent device must be at least what share of the nameplate current?|115%|100%|125%|150%|One exception allows 100% if the design keeps the generator from overloading.|445.13
+6|1|A feeder supplies three motors. Its conductors are sized at the sum of all currents plus what share of the largest?|25%|10%|50%|100%|Same as saying 125% of the largest plus 100% of the others.|430.24
+6|2|When sizing a motor feeder’s short-circuit device, if the answer is not a standard size you|use the next smaller size|use the next larger size|use 125% of the answer|use the largest motor’s breaker|Unlike the branch-circuit rule, there is no allowance to round up here.|430.62
+6|2|The code letter on a motor nameplate tells you|locked-rotor kVA per horsepower|insulation class|efficiency|temperature rise|It is used to estimate starting current.|430.7(B)
+6|2|If a motor with a 1.15 service factor will not start with 125% overloads, they may be raised to|140%|130%|150%|175%|Motors with less service factor may go to 130%.|430.32(C)
+6|2|Air-conditioning compressor breakers start at 175% of the marked current and may be raised for starting to a maximum of|225%|200%|250%|300%|Never go over the maximum shown on the unit’s nameplate.|440.22(A)
+6|2|Conductors to a single hermetic compressor are sized at 125% of the rated-load current or|the branch-circuit selection current, whichever is greater|the locked-rotor current|the nameplate horsepower|the breaker rating, whichever is less|Nameplates often give a minimum circuit ampacity with this already worked out.|440.32
+6|2|Reversing a three-phase motor is done by|swapping any two line leads|swapping all three line leads|reversing the neutral|changing the overloads|Swapping two leads reverses phase rotation. Swapping all three in order changes nothing.|Theory
+7|1|The disconnect for an air-conditioning condenser must be|in sight from the unit and readily accessible|within 75 ft of the unit|inside the building|on the service panel only|It may be on or in the unit but not on a panel that has to be removed for service.|440.14
+7|1|A motor disconnect must have an ampere rating of at least what share of full-load current?|115%|100%|125%|150%|It is based on the table current. The switch must normally also be horsepower rated.|430.110
+7|1|Each motor controller needs a disconnecting means located|in sight from the controller|in the main panel|within 100 ft of the controller|in a locked room|There must also normally be one in sight of the motor. A lockable one can sometimes serve.|430.102
+7|1|A disconnect that must be lockable open needs a locking provision that|stays in place with or without the lock|is removed after service|uses a portable clip|is kept by the supervisor|Portable snap-on lockouts generally do not meet this rule.|110.25
+7|2|Breakers used as switches for 120 V or 277 V fluorescent lighting must be marked|SWD or HID|HACR|AFCI|LIM|SWD breakers are tested for regular switching. HID is also accepted.|240.83(D)
+7|2|A holding contact in a three-wire start-stop station is connected in parallel with the|start button|stop button|overload contact|motor leads|It keeps the coil energized after you let go of start. Losing power drops the motor out until it is started again.|Theory
+7|2|Turning off a motor controller by itself is not a disconnect because|it may not open all ungrounded conductors or isolate the motor|it is always too small|it has no color code|it is not grounded|The disconnect must open all ungrounded supply conductors and clearly show whether it is open or closed.|430.103
+8|1|Class II hazardous locations contain|combustible dust|flammable gas|ignitible fibers|corrosive liquid|Class I is gas or vapor, Class II is dust and Class III is fibers.|500.5
+8|1|A place where flammable gas is present under normal operation is|Class I, Division 1|Class I, Division 2|Class II, Division 1|Class III, Division 2|Division 1 means it can be there in normal use. Division 2 means only through accident or breakdown.|500.5
+8|1|In Class I, Division 1, a required conduit seal must be no farther from the enclosure than|18 in.|6 in.|12 in.|24 in.|The seal keeps an explosion inside the enclosure from traveling down the conduit.|501.15
+8|1|A swimming pool needs at least one 125 V receptacle located between|6 and 20 ft from the water|5 and 10 ft from the water|3 and 6 ft from the water|10 and 25 ft from the water|None may be closer than 6 ft, and they need GFCI protection.|680.22(A)
+8|1|Equipotential bonding at a pool uses copper conductors that are at least|8 AWG solid|10 AWG solid|6 AWG stranded|12 AWG stranded|It ties together metal parts so there is no voltage difference for a swimmer to touch.|680.26(B)
+8|1|Temporary wiring for holiday lighting may stay up for at most|90 days|30 days|60 days|120 days|Construction wiring may stay for the length of the job.|590.3(B)
+8|1|Receptacles used by workers on temporary construction power, 125 V and 15, 20 or 30 A, need|GFCI protection|AFCI protection|isolated grounds|surge protection|An assured grounding program is allowed only in limited cases.|590.6
+8|1|The rules for places of assembly apply where the space is meant for at least how many people?|100|50|75|300|Article 518 covers churches, dining halls, gyms and similar places.|518.1
+8|1|A patient bed in a critical care space needs at least how many receptacles?|14|6|8|36|General care takes 8, critical care 14 and an operating room 36.|517.19
+8|2|Emergency power must be available within|10 seconds|5 seconds|30 seconds|60 seconds|Legally required standby gets 60 seconds.|700.12
+8|2|Branch circuits in a patient care space need|a metal raceway or cable plus an insulated copper ground|only a metal raceway|only a bare copper ground|an isolated ground rod|Two independent ground paths, in case one fails.|517.13
+8|2|Electric vehicle supply equipment is figured as a continuous load, so its circuit must be at least|125% of its rating|100% of its rating|115% of its rating|150% of its rating|A 32 A charger needs a 40 A circuit.|625.41
+8|2|A commercial building open to foot traffic needs a sign outlet at each entrance, on a circuit of at least|20 A|15 A|25 A|30 A|The circuit may not supply other loads.|600.5
+8|2|Ground-fault protection for feeders and branch circuits on docks and piers is set at no more than|100 mA|6 mA|30 mA|1,200 mA|It reduces the risk of electric shock drowning.|555.35
+8|2|Mobile home service equipment must be rated at least|100 A|60 A|150 A|200 A|There must also be a way to connect outdoor equipment.|550.32
+9|1|Solar source-circuit conductors are sized at what multiple of short-circuit current, before adjustment?|1.56|1.15|1.25|1.75|That is 1.25 for strong sun and 1.25 for continuous use.|690.8
+9|1|With rapid shutdown, conductors outside the array must drop to 30 V or less within|30 seconds|10 seconds|60 seconds|5 minutes|This protects firefighters on the roof.|690.12
+9|1|Solar modules are colder than normal. Their open-circuit voltage|goes up|goes down|stays the same|drops to zero|That is why the lowest expected temperature sets the maximum system voltage.|690.7
+9|1|Which article covers connecting solar in parallel with the utility?|Article 705|Article 690|Article 702|Article 710|Article 690 covers the solar system itself. Article 705 covers the interconnection.|Article 705
+9|2|Under the 120% busbar rule, where does the solar breaker go?|At the opposite end from the main|Next to the main|Anywhere in the panel|In the center of the bus|With sources at opposite ends, no part of the bus carries more than its rating.|705.12(B)
+9|2|A grid-tied inverter without storage loses utility power. It must|stop feeding the utility lines|keep feeding the house alone|switch to 30 V output|raise its voltage|This is called anti-islanding. It protects line workers.|705.40
+9|2|Which article covers energy storage systems?|Article 706|Article 480|Article 690|Article 712|Article 480 covers stationary batteries on their own.|Article 706`.split('\n').map(l=>{const f=l.split('|');return{a:+f[0],l:+f[1],q:f[2],c:f[3],w:f.slice(4,7),why:f[7],ref:f[8]}});
+
+/* ---------- code finder ---------- */
+const FIND=`Definitions|Article 100
+Working space and clearances|110.26
+Terminal temperature limits|110.14(C)
+Load calculations|Article 120
+Dwelling lighting load, 2 VA per ft²|120.41
+Lighting demand factors|Table 120.45
+Range demand loads|Table 120.55
+Dryer demand loads|Table 120.54
+Commercial kitchen demand|Table 120.56
+Optional dwelling calculation|120.82
+Energy management systems|Article 130
+Neutral conductor identification|200.6
+Multiwire branch circuits|210.4
+GFCI protection for people|210.8
+Required branch circuits in dwellings|210.11
+AFCI protection|210.12
+Dwelling receptacle locations|210.52
+Required lighting outlets|210.70
+Feeders|Article 215
+Outside branch circuits and feeders|Article 225
+Services|Article 230
+Service drop clearances|230.24
+Service disconnect location|230.70
+Overcurrent protection|Article 240
+Standard breaker and fuse sizes|240.6
+Tap conductors|240.21
+Grounding electrodes|250.52
+Grounding electrode conductor size|Table 250.66
+Equipment grounding conductor size|Table 250.122
+Types of equipment grounds|250.118
+Separately derived systems|250.30
+Burial depths|Table 300.5
+Protection of wiring in studs|300.4
+Conductor ampacity|Table 310.16
+Temperature correction|Table 310.15(B)(1)
+More than three conductors in a raceway|Table 310.15(C)(1)
+Dwelling service conductor sizes, 83%|310.12
+Box fill|314.16
+Pull and junction box sizing|314.28
+MC cable|Article 330
+NM cable|Article 334
+Service-entrance cable|Article 338
+Underground feeder cable, UF|Article 340
+Rigid metal conduit|Article 344
+Flexible metal conduit|Article 348
+Liquidtight flexible metal conduit|Article 350
+PVC conduit|Article 352
+Electrical metallic tubing, EMT|Article 358
+Metal wireways|Article 376
+Cable trays|Article 392
+Flexible cords|Article 400
+Receptacles and wall switches|Article 406
+Switchboards and panelboards|Article 408
+Luminaires|Article 410
+Appliances|Article 422
+Fixed electric space heating|Article 424
+Motors|Article 430
+Three-phase motor currents|Table 430.250
+Single-phase motor currents|Table 430.248
+Motor short-circuit protection|430.52
+Motor overloads|430.32
+Air conditioning and refrigeration|Article 440
+Generators|Article 445
+Transformers|Article 450
+Hazardous locations, general|Article 500
+Class I locations|Article 501
+Commercial garages|Article 511
+Motor fuel dispensing|Article 514
+Health care facilities|Article 517
+Assembly occupancies|Article 518
+Carnivals and fairs|Article 525
+Agricultural buildings|Article 547
+Mobile homes|Article 550
+RV parks|Article 551
+Marinas and docks|Article 555
+Temporary wiring|Article 590
+Electric signs|Article 600
+Elevators|Article 620
+Electric vehicle charging|Article 625
+Electric welders|Article 630
+Pools, spas and fountains|Article 680
+Solar photovoltaic systems|Article 690
+Fire pumps|Article 695
+Emergency systems|Article 700
+Legally required standby|Article 701
+Optional standby|Article 702
+Interconnected power sources|Article 705
+Energy storage|Article 706
+Conduit fill percentages|Chapter 9, Table 1
+Conduit dimensions|Chapter 9, Table 4
+Insulated conductor areas|Chapter 9, Table 5
+Conductor properties, circular mils|Chapter 9, Table 8
+Conduit fill for same-size wires|Annex C
+Worked load examples|Annex D`.split('\n').map(l=>l.split('|'));
+const FORM=[['E = I × R','Ohm’s law. Volts = amps × ohms.'],['P = E × I','Single-phase power at unity power factor.'],['I = VA ÷ (E × 1.732)','Three-phase current.'],['1 ÷ R = 1/R1 + 1/R2 + …','Parallel resistance. For two: (R1 × R2) ÷ (R1 + R2).'],['PF = W ÷ VA','Power factor.'],['VD = 2 × K × I × L ÷ CM','Single-phase voltage drop. K is 12.9 copper, 21.2 aluminum. L is one-way feet.'],['VD = 1.732 × K × I × L ÷ CM','Three-phase voltage drop.'],['CM = 2 × K × I × L ÷ VD','Wire size for a given single-phase drop.'],['I = kVA × 1,000 ÷ E','Transformer current. Divide by 1.732 as well for three-phase.'],['Fault A = full-load A ÷ %Z','Most fault current at a transformer’s secondary, with %Z as a decimal.'],['I = HP × 746 ÷ (E × Eff × PF)','Single-phase motor current. The code tables come first on the test.'],['VA ÷ E','Service amps, single-phase, using line-to-line voltage.']];
+const NEWS=[['Load calculations','Article 220','Article 120'],['Dwelling lighting, service and feeder','3 VA/ft²','2 VA/ft² (120.41)'],['Dwelling lighting, counting circuits','3 VA/ft²','3 VA/ft² (120.13)'],['Optional dwelling method, 100% block','First 10 kVA','First 8 kVA (120.82)'],['One- and two-family service disconnect','Inside or outside, plus an outdoor emergency disconnect','Outdoors (230.70)'],['Outdoor outlet GFCI at dwellings','Up to 50 A','Up to 60 A (210.8(F))'],['Ordinary wall switches','Article 404','Article 406'],['Energy management','Article 750','Article 130'],['Arc-flash marking, non-dwelling service and feeder equipment','1,000 A and up','All ratings (110.16)'],['Damaged wire from fire, water or heat','Not spelled out','Must be replaced (300.4(C))']];
+
+/* ---------- calculation problem makers ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)],mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const f=(x,d=0)=>(+(+x).toFixed(d)).toLocaleString('en-US',{maximumFractionDigits:d});
+const W=['14 AWG','12 AWG','10 AWG','8 AWG','6 AWG','4 AWG','3 AWG','2 AWG','1 AWG','1/0 AWG','2/0 AWG','3/0 AWG','4/0 AWG','250 kcmil','300 kcmil','350 kcmil','400 kcmil','500 kcmil','600 kcmil'];
+const A75=[20,25,35,50,65,85,100,115,130,150,175,200,230,255,285,310,335,380,420],A90=[25,30,40,55,75,95,115,130,145,170,195,225,260,290,320,350,380,430,475];
+const CM=[4110,6530,10380,16510,26240,41740,52620,66360,83690,105600,133100,167800,211600];
+const STD=[15,20,25,30,35,40,45,50,60,70,80,90,100,110,125,150,175,200,225,250,300,350,400,450,500,600,700,800,1000,1200,1600,2000];
+const HP=[5,7.5,10,15,20,25,30,40,50,60,75,100],F460=[7.6,11,14,21,27,34,40,52,65,77,96,124],F230=[15.2,22,28,42,54,68,80,104,130,154,192,248];
+const up=x=>STD.find(s=>s>=x-1e-9),down=x=>[...STD].reverse().find(s=>s<=x+1e-9),wi=a=>A75.findIndex(x=>x>=a-1e-9);
+/* numeric answer: v right value, w wrong values, u unit, d decimals */
+const num=(v,w,u,d=0)=>{const c=f(v,d)+u,o=[];for(const x of[...w,v*1.25,v*.8,v*1.5,v*.6]){const s=f(x,d)+u;if(x>0&&s!==c&&!o.includes(s)&&o.length<3)o.push(s)}return{c,w:o}};
+/* answer from an ordered list: neighbours plus likely mistakes */
+const near=(L,i,u='',bad=[])=>{const o=[];for(const j of[...bad,i+1,i-1,i+2,i-2,i+3,i-3])if(j>=0&&j<L.length&&j!==i&&!o.includes(j)&&o.length<3)o.push(j);return{c:L[i]+u,w:o.map(j=>L[j]+u)}};
+const std=(v,...b)=>near(STD.map(x=>f(x)),STD.indexOf(v),' A',b.map(x=>STD.indexOf(x)));
+const P=(q,r,s,ref)=>({q,...r,s,ref});
+const motor=()=>{const i=R(1,11),h=pick([1,0]);return{i,hp:HP[i],v:h?460:230,a:(h?F460:F230)[i]}};
+const GEN=[
+['Ohm’s law and power',0,1,()=>{const t=R(0,2);if(!t){const r=R(4,24),e=pick([120,240,208]);return P(`What current flows when ${e} V is applied to a ${r} ohm resistance?`,num(e/r,[r/e*100,e*r/100,e/r*1.732],' A',1),['I = E ÷ R',`${e} ÷ ${r} = ${f(e/r,1)} A`],'Theory')}
+ if(t<2){const e=pick([120,208,240]),p=R(10,90)*100;return P(`A single-phase ${e} V load is rated ${f(p)} W. What current does it draw at unity power factor?`,num(p/e,[p/e/1.732,p/e*1.25,p/(e/2)],' A',1),['I = P ÷ E',`${f(p)} ÷ ${e} = ${f(p/e,1)} A`],'Theory')}
+ const r=R(3,12),i=R(5,20);return P(`${i} A flows through a ${r} ohm resistance. How much power is used?`,num(i*i*r,[i*r,i*r*r,i*i*r/2],' W'),['P = I² × R',`${i} × ${i} × ${r} = ${f(i*i*r)} W`],'Theory')}],
+['Parallel resistance',0,1,()=>{const a=R(2,12)*2,b=R(3,15)*2,v=a*b/(a+b);return P(`Two resistors of ${a} ohms and ${b} ohms are in parallel. What is the total resistance?`,num(v,[a+b,(a+b)/2,v/2],' ohms',2),['R = (R1 × R2) ÷ (R1 + R2)',`(${a} × ${b}) ÷ (${a} + ${b}) = ${f(v,2)} ohms`,'Check: it is less than the smaller resistor.'],'Theory')}],
+['Three-phase current',0,1,()=>{const e=pick([208,240,480]),k=pick([15,30,36,45,60,75]),v=k*1000/e/1.732;return P(`A balanced three-phase load is ${k} kVA at ${e} V. What is the line current?`,num(v,[k*1000/e,k*1000/e/3,v*1.25],' A',1),['I = VA ÷ (E × 1.732)',`${f(k*1000)} ÷ (${e} × 1.732) = ${f(v,1)} A`],'Theory')}],
+['Power factor',0,2,()=>{const kva=R(4,20)*5,p=pick([.7,.75,.8,.85,.9]),kw=kva*p;return P(`A load uses ${f(kw,2)} kW and the meter shows ${kva} kVA. What is the power factor?`,num(p*100,[p*90,p*108,100/p/1.4],'%'),['PF = kW ÷ kVA',`${f(kw,2)} ÷ ${kva} = ${f(p,2)}, or ${f(p*100)}%`],'Theory')}],
+['Dwelling lighting demand',1,1,()=>{const s=R(12,42)*100,L=s*2,t=L+4500,v=3000+(t-3000)*.35,o=3000+(s*3+4500-3000)*.35;return P(`Find the net general lighting, small-appliance and laundry load for the service to a ${f(s)} ft² one-family dwelling. Use the standard method and the minimum number of circuits.`,num(v,[o,t,3000+(L+3000-3000)*.35],' VA'),[`Lighting: ${f(s)} × 2 VA = ${f(L)} VA (120.41)`,'Two small-appliance circuits: 3,000 VA. Laundry: 1,500 VA (120.52)',`Total: ${f(t)} VA`,`First 3,000 at 100%. Remaining ${f(t-3000)} × 35% = ${f((t-3000)*.35)} VA`,`Net: ${f(v)} VA`],'120.41, 120.52, Table 120.45')}],
+['Household range demand',1,1,()=>{const k=pick([10,11,12,13,14,15,16,18]),x=Math.max(0,k-12),v=8*(1+.05*x);return P(`What is the service demand load for one ${k} kW household range?`,num(v,[k,k*.8,x?8:12],' kW',1),x?['Column C for one range not over 12 kW: 8 kW',`${k} − 12 = ${x} kW over. Add 5% for each: ${x*5}%`,`8 × ${f(1+.05*x,2)} = ${f(v,1)} kW`]:['One range over 8¾ kW and not over 12 kW','Table 120.55, Column C: 8 kW'],'Table 120.55')}],
+['Grounding electrode conductor',1,1,()=>{const T=[[7,'8 AWG'],[9,'6 AWG'],[11,'4 AWG'],[15,'2 AWG'],[18,'1/0 AWG']],i=R(5,18),g=T.findIndex(t=>i<=t[0]);return P(`The largest ungrounded service conductor is ${W[i]} copper. What is the minimum copper grounding electrode conductor to a metal water pipe?`,near([...T.map(t=>t[1]),'2/0 AWG','3/0 AWG'],g),['Use Table 250.66 and enter with the service conductor size.',`${W[i]} copper falls in the row that gives ${T[g][1]} copper.`],'Table 250.66')}],
+['Dwelling service conductors, 83%',1,1,()=>{const s=pick([100,125,150,200,225]),n=s*.83,i=wi(n);return P(`A ${s} A, 120/240 V dwelling service carries the whole house load. Using the 83% rule, what is the minimum copper conductor at 75°C? No adjustment is needed.`,near(W,i,'',[wi(s)]),[`${s} × 83% = ${f(n,1)} A needed`,`Table 310.16, 75°C copper: ${W[i]} is rated ${A75[i]} A`],'310.12')}],
+['Optional dwelling service',1,2,()=>{const s=R(18,40)*100,ap=R(10,24)*1000,ac=R(4,9)*1000,o=s*2+4500+ap,d=8000+(o-8000)*.4,t=d+ac,v=t/240,old=(10000+(s*3+4500+ap-10000)*.4+ac)/240;return P(`Use the optional method. A ${f(s)} ft² house has two small-appliance circuits, a laundry circuit, ${f(ap)} VA of appliances (range, dryer, water heater and so on) and ${f(ac)} VA of air conditioning. Heat is gas. What is the service load at 240 V?`,num(v,[old,(o+ac)/240,d/240],' A'),[`Lighting: ${f(s)} × 2 = ${f(s*2)} VA`,`Add 4,500 VA of circuits and ${f(ap)} VA of appliances: ${f(o)} VA`,`First 8,000 at 100%, remaining ${f(o-8000)} × 40% = ${f((o-8000)*.4)} VA. Subtotal ${f(d)} VA`,`Add air conditioning at 100%: ${f(t)} VA`,`${f(t)} ÷ 240 = ${f(v)} A`],'120.82')}],
+['Standard dwelling service',1,2,()=>{const s=R(16,36)*100,n=4,ap=R(5,9)*1000,dr=pick([4500,5000,5500,6000]),D=Math.max(5000,dr),h=R(8,15)*1000,ac=R(4,7)*1000,g=3000+(s*2+1500)*.35,t=g+ap*.75+D+8000+h,v=t/240;return P(`Use the standard method. A ${f(s)} ft² house has four fastened-in-place appliances totaling ${f(ap)} VA, a ${f(dr)} W dryer, a 12 kW range, ${f(h)} W of electric heat and ${f(ac)} VA of cooling. What is the service load at 240 V?`,num(v,[(t+ac)/240,(t+ap*.25)/240,(t+4000)/240],' A'),[`Lighting and circuits after demand: ${f(g)} VA`,`Four appliances: ${f(ap)} × 75% = ${f(ap*.75)} VA`,`Dryer: ${f(D)} VA (5,000 minimum). Range: 8,000 VA`,`Heat is larger than cooling: ${f(h)} VA. Leave cooling out.`,`Total ${f(t)} VA ÷ 240 = ${f(v)} A`],'Article 120, Part III')}],
+['Available fault current',1,2,()=>{const k=pick([45,75,112.5,150,225,300,500]),z=pick([2,2.5,4,5]),e=pick([208,480]),a=k*1000/e/1.732,v=a/(z/100);return P(`A three-phase, ${k} kVA transformer has a ${e} V secondary and ${z}% impedance. About how much fault current is available at its secondary terminals?`,num(v,[v*1.732,a*z,v/1.732],' A'),[`Full-load current: ${f(k*1000)} ÷ (${e} × 1.732) = ${f(a,1)} A`,`Divide by impedance: ${f(a,1)} ÷ ${z/100} = ${f(v)} A`,'The interrupting rating of the equipment must be at least this much.'],'110.9 and theory')}],
+['Bonding jumper, 12½%',1,2,()=>{const n=pick([3,4,5]),k=pick([500,600]),t=n*k,v=t*.125,N=[['2/0 AWG',133.1],['3/0 AWG',167.8],['4/0 AWG',211.6],['250 kcmil',250],['300 kcmil',300],['350 kcmil',350],['400 kcmil',400],['500 kcmil',500]],i=N.findIndex(x=>x[1]>=v);return P(`A service has ${n} parallel ${k} kcmil copper conductors per phase. What is the minimum copper main bonding jumper?`,near(N.map(x=>x[0]),i),[`Total per phase: ${n} × ${k} = ${f(t)} kcmil`,'That is over 1,100 kcmil, so use 12½%.',`${f(t)} × 0.125 = ${f(v,1)} kcmil. Use ${N[i][0]} (${f(N[i][1],1)} kcmil).`],'250.28(D)')}],
+['Continuous feeder load',2,1,()=>{let c,n,t;do{c=R(6,30)*5;n=R(4,24)*5;t=c*1.25+n}while(t>400||up(t)===up(c+n));const v=up(t);return P(`A feeder supplies ${c} A of continuous load and ${n} A of noncontinuous load. What is the smallest standard breaker?`,std(v,up(c+n),up((c+n)*1.25)),[`Continuous: ${c} × 125% = ${f(c*1.25,1)} A`,`Add noncontinuous: ${f(c*1.25,1)} + ${n} = ${f(t,1)} A`,`Next standard size: ${v} A`],'215.3, 240.6')}],
+['Equipment grounding conductor',2,1,()=>{const T=[[20,'12 AWG'],[60,'10 AWG'],[100,'8 AWG'],[200,'6 AWG'],[300,'4 AWG'],[400,'3 AWG'],[500,'2 AWG'],[600,'1 AWG'],[800,'1/0 AWG'],[1000,'2/0 AWG'],[1200,'3/0 AWG']],b=pick([40,60,80,100,125,150,200,225,250,300,400,500,600,800]),i=T.findIndex(t=>b<=t[0]);return P(`A feeder is protected by a ${b} A breaker. What is the minimum copper equipment grounding conductor?`,near(T.map(t=>t[1]),i),['Use Table 250.122 and enter with the breaker rating.',`${b} A falls in the row for ${f(T[i][0])} A: ${T[i][1]} copper.`],'Table 250.122')}],
+['Feeder taps',2,1,()=>{const b=pick([225,300,400,600,800]),t=pick([10,25]),v=b/(t===10?10:3);return P(`A ${t} ft tap is made from a feeder with a ${b} A breaker. By the tap rule fraction alone, what is the minimum tap ampacity?`,num(v,[b/(t===10?3:10),b/2,b],' A'),[t===10?'10 ft tap: at least one tenth of the feeder device.':'25 ft tap: at least one third of the feeder device.',`${b} ÷ ${t===10?10:3} = ${f(v)} A`,'It must also carry the load and match the device where it ends.'],'240.21(B)')}],
+['Unbalanced neutral',2,1,()=>{const a=R(8,30)*5,b=R(4,20)*5,c=a===b?a+15:a,v=Math.abs(c-b);return P(`On a 120/240 V, single-phase feeder, one leg carries ${c} A and the other ${b} A of 120 V load. How much current is on the neutral?`,num(v,[c+b,(c+b)/2,Math.max(c,b)],' A'),['On a single-phase, 3-wire system the neutral carries the difference.',`${Math.max(c,b)} − ${Math.min(c,b)} = ${v} A`],'Theory, 120.61')}],
+['Dryer demand, multifamily',2,2,()=>{const T={5:.85,6:.75,7:.65,8:.6,9:.55,10:.5},n=R(5,10),t=n*5000,v=t*T[n];return P(`An apartment building feeder supplies ${n} household dryers rated 4,800 W each. What is the demand load?`,num(v,[n*4800*T[n],t,t*.7],' VA'),['Each dryer counts as at least 5,000 VA.',`${n} × 5,000 = ${f(t)} VA`,`Table 120.54 for ${n} dryers: ${f(T[n]*100)}%`,`${f(t)} × ${T[n]} = ${f(v)} VA`],'120.54')}],
+['Ampacity correction',3,1,()=>{const i=R(1,12),n=pick([[4,.8],[5,.8],[6,.8],[7,.7],[8,.7],[9,.7],[12,.5]]),t=pick([['95°F',.96],['104°F',.91],['113°F',.87],['122°F',.82]]),v=A90[i]*n[1]*t[1];return P(`${n[0]} current-carrying ${W[i]} copper THHN conductors are in one conduit where it is ${t[0]}. What is the ampacity after correction and adjustment?`,num(v,[A90[i]*n[1],A75[i]*n[1]*t[1],A90[i]*t[1]],' A',1),[`90°C column: ${A90[i]} A`,`Temperature correction at ${t[0]}: ${t[1]}`,`Adjustment for ${n[0]} conductors: ${n[1]}`,`${A90[i]} × ${t[1]} × ${n[1]} = ${f(v,1)} A`,'The terminal rating may limit it further.'],'310.15, Table 310.16')}],
+['Voltage drop',3,1,()=>{const i=R(1,7),I=[0,12,20,32,45,60,75,85][i],L=R(8,20)*10,e=pick([120,240]),v=2*12.9*I*L/CM[i];return P(`A single-phase ${e} V circuit carries ${I} A over ${W[i]} copper, ${L} ft one way. What is the voltage drop? Use K = 12.9.`,num(v,[v/2,v*.866,v*2],' V',1),['VD = 2 × K × I × L ÷ CM',`2 × 12.9 × ${I} × ${L} ÷ ${f(CM[i])}`,`= ${f(v,1)} V, or ${f(v/e*100,1)}% of ${e} V`],'Chapter 9, Table 8')}],
+['Conductor for a load',3,1,()=>{const c=R(8,40)*4,n=c*1.25,i=wi(n);return P(`A continuous load draws ${c} A. All terminals are rated 75°C and no adjustment is needed. What is the minimum copper conductor?`,near(W,i,'',[wi(c)]),[`${c} × 125% = ${f(n,1)} A`,`Table 310.16, 75°C copper: ${W[i]} is rated ${A75[i]} A`],'210.19, Table 310.16')}],
+['General lighting circuits',3,1,()=>{let s,a,v;do{s=R(12,40)*100;a=s*3/120;v=Math.ceil(a/15)}while(Math.ceil(s*2/120/15)===v);return P(`What is the minimum number of 15 A, 120 V general lighting circuits for a ${f(s)} ft² dwelling?`,num(v,[Math.ceil(s*2/120/15),v+1,v+2],''),['For counting circuits, use 3 VA per ft² (120.13), not 2.',`${f(s)} × 3 = ${f(s*3)} VA`,`${f(s*3)} ÷ 120 = ${f(a,1)} A`,`${f(a,1)} ÷ 15 = ${f(a/15,2)}. Round up to ${v}.`],'120.13, 210.11(A)')}],
+['Longest run for 3% drop',3,2,()=>{const i=R(1,7),I=[0,16,24,40,48,70,80,90][i],e=240,d=7.2,v=d*CM[i]/(2*12.9*I);return P(`A 240 V, single-phase, ${I} A load uses ${W[i]} copper. What is the longest one-way run that keeps the drop to 3%? Use K = 12.9.`,num(v,[v*2,v/2,v*1.155],' ft'),['Allowed drop: 240 × 3% = 7.2 V','L = VD × CM ÷ (2 × K × I)',`7.2 × ${f(CM[i])} ÷ (2 × 12.9 × ${I}) = ${f(v)} ft`],'Informational note, 210.19')}],
+['Box fill',4,1,()=>{const z=pick([['14 AWG',2],['12 AWG',2.25],['10 AWG',2.5]]),n=R(3,9),d=R(1,2),g=R(2,6),c=R(0,1),ga=g>4?1+(g-4)*.25:1,t=n+d*2+c+ga,v=t*z[1];return P(`A box holds ${n} insulated ${z[0]} conductors, ${g} equipment grounds of the same size, ${d} device yoke${d>1?'s':''} and ${c?'internal clamps':'no internal clamps'}. What is the minimum volume?`,num(v,[(t-d)*z[1],(n+d*2+c+g)*z[1]===v?v+z[1]:(n+d*2+c+g)*z[1],(t+z[1])*z[1]],' in³',2),[`Conductors: ${n}. Devices: ${d} × 2 = ${d*2}. Clamps: ${c}.`,g>4?`Grounds: first four count 1, plus ${g-4} × ¼ = ${ga}`:'Grounds: up to four count 1',`Total ${t} × ${z[1]} in³ = ${f(v,2)} in³`],'314.16(B)')}],
+['Conduit fill',4,1,()=>{const T=[.0097,.0133,.0211,.0366,.0507,.0824,.0973,.1158,.1562,.1855,.2223,.2679,.3237],E=[['½ in.',.122],['¾ in.',.213],['1 in.',.346],['1¼ in.',.598],['1½ in.',.814],['2 in.',1.342],['2½ in.',2.343],['3 in.',3.538]];let i,n,t;do{i=R(1,12);n=R(3,9);t=n*T[i]}while(t>3.5||t<.06);const j=E.findIndex(x=>x[1]>=t);return P(`What is the smallest EMT for ${n} THHN conductors of ${W[i]}?`,near(E.map(x=>x[0]),j),[`Area of one ${W[i]} THHN: ${T[i]} in² (Chapter 9, Table 5)`,`${n} × ${T[i]} = ${f(t,4)} in²`,`EMT at 40% fill (Table 4): ${E[j][0]} allows ${E[j][1]} in²`],'Chapter 9, Tables 1, 4 and 5')}],
+['Pull box size',4,2,()=>{const S=[[2,'2 in.'],[2.5,'2½ in.'],[3,'3 in.'],[3.5,'3½ in.'],[4,'4 in.']],b=R(1,4),a=R(0,b);if(R(0,1))return P(`A straight pull of 4/0 AWG conductors enters and leaves a box in ${S[b][1]} conduit. What is the minimum box length?`,num(S[b][0]*8,[S[b][0]*6,S[b][0]*4,S[b][0]*10],' in.',1),['Straight pull: 8 × largest raceway',`8 × ${S[b][0]} = ${f(S[b][0]*8,1)} in.`],'314.28(A)(1)');const v=S[b][0]*6+S[a][0];return P(`An angle pull box has one ${S[b][1]} and one ${S[a][1]} conduit in the same row on one wall. What is the minimum distance to the opposite wall?`,num(v,[(S[b][0]+S[a][0])*6,S[b][0]*8,S[b][0]*6],' in.',1),['Angle pull: 6 × largest raceway, plus the others in the same row',`6 × ${S[b][0]} + ${S[a][0]} = ${f(v,1)} in.`],'314.28(A)(2)')}],
+['Water heater circuit',5,1,()=>{const p=pick([3000,3500,3800,4000,4500,5500,6000]),a=p/240,v=a*1.25;return P(`A ${f(p)} W, 240 V, 50-gallon storage water heater. What is the minimum branch-circuit ampacity?`,num(v,[a,a*1.15,p/120*1.25],' A',1),[`${f(p)} ÷ 240 = ${f(a,2)} A`,'Treat it as continuous: multiply by 125%.',`= ${f(v,1)} A`],'422.13')}],
+['Receptacle load, non-dwelling',5,1,()=>{const n=R(65,220),t=n*180,v=10000+(t-10000)*.5;return P(`An office has ${n} general-use duplex receptacles. What is the feeder load after the demand factor?`,num(v,[t,t*.5,10000+(t-10000)*.35],' VA'),[`${n} × 180 VA = ${f(t)} VA`,`First 10,000 at 100%, remaining ${f(t-10000)} × 50% = ${f((t-10000)/2)} VA`,`Total: ${f(v)} VA`],'Article 120, Part III')}],
+['Transformer primary protection',5,2,()=>{const k=pick([30,45,75,112.5,150,225]),a=k*1000/480/1.732,v=up(a*1.25);return P(`A ${k} kVA, 480 V, three-phase transformer has primary protection only. What is the largest standard breaker allowed?`,std(v,up(a),up(k*1000/480*1.25)),[`Primary current: ${f(k*1000)} ÷ (480 × 1.732) = ${f(a,1)} A`,`× 125% = ${f(a*1.25,1)} A`,`The next standard size up is allowed: ${v} A`],'Table 450.3(B)')}],
+['Commercial kitchen demand',5,2,()=>{const n=R(3,8),k=R(4,12),F=n===3?.9:n===4?.8:n===5?.7:.65,v=Math.max(n*k*F,2*k);return P(`A restaurant has ${n} pieces of electric cooking equipment at ${k} kW each. What is the feeder demand load?`,num(v,[n*k,n*k*(F-.1),n*k*.5],' kW',1),[`Connected: ${n} × ${k} = ${n*k} kW`,`Table 120.56 for ${n} units: ${f(F*100)}%`,`${n*k} × ${F} = ${f(n*k*F,1)} kW`,`Check: not less than the two largest, ${2*k} kW.`],'120.56')}],
+['Motor conductors',6,1,()=>{const m=motor(),n=m.a*1.25,i=wi(n);return P(`What is the minimum 75°C copper conductor for a ${m.hp} hp, ${m.v} V, three-phase, continuous-duty motor?`,near(W,i,'',[wi(m.a)]),[`Table 430.250: ${m.a} A`,`${m.a} × 125% = ${f(n,1)} A`,`Table 310.16, 75°C: ${W[i]} is rated ${A75[i]} A`],'430.22, Table 430.250')}],
+['Motor breaker or fuse',6,1,()=>{const m=motor(),b=R(0,1),k=b?2.5:1.75,v=up(m.a*k);return P(`What is the largest standard ${b?'inverse-time breaker':'dual-element time-delay fuse'} normally allowed for a ${m.hp} hp, ${m.v} V, three-phase squirrel-cage motor?`,std(v,down(m.a*1.25)||15,up(m.a*(b?1.75:2.5))),[`Table 430.250: ${m.a} A`,`${m.a} × ${k*100}% = ${f(m.a*k,1)} A`,`Next standard size up: ${v} A`],'430.52(C)(1)')}],
+['Motor feeder conductors',6,2,()=>{const s=mix([1,2,3,4,5,6,7,8]).slice(0,3).sort((a,b)=>b-a),A=s.map(i=>F460[i]),v=A[0]*1.25+A[1]+A[2];return P(`A 460 V feeder supplies three-phase motors of ${s.map(i=>HP[i]).join(', ')} hp. What is the minimum feeder ampacity?`,num(v,[(A[0]+A[1]+A[2])*1.25,A[0]+A[1]+A[2],A[0]+A[1]*1.25+A[2]*1.25],' A',1),[`Table 430.250: ${A.join(', ')} A`,`Largest: ${A[0]} × 125% = ${f(A[0]*1.25,1)} A`,`Add the others: ${f(v,1)} A`],'430.24')}],
+['Motor feeder breaker',6,2,()=>{const s=mix([3,4,5,6,7,8]).slice(0,3).sort((a,b)=>b-a),A=s.map(i=>F460[i]),b=up(A[0]*2.5),t=b+A[1]+A[2],v=down(t);return P(`A 460 V feeder supplies motors of ${s.map(i=>HP[i]).join(', ')} hp, each on an inverse-time breaker at the 250% rule. What is the largest standard feeder breaker?`,std(v,STD.find(x=>x>v)),[`Table 430.250: ${A.join(', ')} A`,`Largest branch breaker: ${A[0]} × 250% = ${f(A[0]*2.5,1)}, so ${b} A`,`${b} + ${A[1]} + ${A[2]} = ${f(t,1)} A`,`Do not round up: ${v} A`],'430.62')}],
+['Motor overloads',6,1,()=>{const a=R(12,140)/2,s=R(0,1),k=s?1.25:1.15,v=a*k;return P(`A motor nameplate reads ${f(a,1)} A with a service factor of ${s?'1.15':'1.0 and a 50°C rise'}. What is the maximum starting-point setting for its separate overloads?`,num(v,[a*(s?1.15:1.25),a,a*1.4],' A',1),['Overloads use the nameplate, not the tables.',`${s?'Service factor 1.15 or more: 125%':'All other motors: 115%'}`,`${f(a,1)} × ${k} = ${f(v,1)} A`],'430.32(A)')}],
+['Generator conductors',6,2,()=>{const k=pick([20,30,50,60,100,150]),e=pick([208,480]),a=k*1000/e/1.732,v=a*1.15;return P(`A three-phase generator is rated ${k} kVA at ${e} V. What is the minimum ampacity of the conductors to the first overcurrent device?`,num(v,[a,a*1.25,v*1.732],' A',1),[`${f(k*1000)} ÷ (${e} × 1.732) = ${f(a,1)} A`,`× 115% = ${f(v,1)} A`],'445.13')}],
+['Disconnect rating',7,1,()=>{const m=motor(),v=m.a*1.15;return P(`What is the minimum ampere rating of the disconnect for a ${m.hp} hp, ${m.v} V, three-phase motor?`,num(v,[m.a,m.a*1.25,m.a*1.5],' A',1),[`Table 430.250: ${m.a} A`,`${m.a} × 115% = ${f(v,1)} A`],'430.110(A)')}],
+['EV charger circuit',8,1,()=>{const a=pick([16,24,32,40,48,64,80]),v=up(a*1.25);return P(`An electric vehicle charger is rated ${a} A. What is the minimum standard breaker?`,std(v,up(a)),['EV charging is a continuous load.',`${a} × 125% = ${f(a*1.25,1)} A`,`Standard size: ${v} A`],'625.41')}],
+['Welder conductors',8,1,()=>{const T=[[80,.89],[70,.84],[60,.78],[50,.71],[40,.63],[30,.55]],t=pick(T),a=R(6,20)*5,v=a*t[1];return P(`A nonmotor-generator arc welder has a rated primary current of ${a} A and a ${t[0]}% duty cycle. What is the minimum supply conductor ampacity?`,num(v,[a*t[0]/100,a,a*1.25],' A',1),[`Table 630.11(A) multiplier for ${t[0]}%: ${t[1]}`,`${a} × ${t[1]} = ${f(v,1)} A`,'The multiplier is close to the square root of the duty cycle.'],'630.11(A)')}],
+['Continuous sign load',8,1,()=>{const p=R(10,19)*100,a=p/120,v=a*1.25;return P(`An electric sign draws ${f(p)} VA at 120 V and stays on all evening. What is the minimum branch-circuit rating before picking a standard size?`,num(v,[a,a*1.15,a*1.5],' A',1),[`${f(p)} ÷ 120 = ${f(a,1)} A`,'On for 3 hours or more, so it is continuous: 125%.',`= ${f(v,1)} A. A required sign outlet circuit is 20 A at the least.`],'600.5, 210.20')}],
+['Solar circuit current',9,1,()=>{const i=R(80,140)/10,v=i*1.5625;return P(`A solar module has a short-circuit current of ${f(i,1)} A. What is the minimum source-circuit conductor ampacity, before correction?`,num(v,[i*1.25,i,i*2],' A',1),['125% for strong sun, then 125% for continuous use.',`${f(i,1)} × 1.25 × 1.25 = ${f(v,1)} A`],'690.8')}],
+['Solar busbar rule, 120%',9,2,()=>{const[b,m]=pick([[200,200],[200,175],[200,150],[225,200],[125,100],[400,400],[225,225]]),v=b*1.2-m;return P(`A panel has a ${b} A busbar and a ${m} A main. Solar connects at the opposite end. What is the most that 125% of the inverter output current can be?`,num(v,[b*1.2-m+20,b*.2===v?v/2:b*.2,m*.2===v?v*1.5:m*.2],' A'),[`${b} × 120% = ${f(b*1.2)} A`,`${f(b*1.2)} − ${m} = ${f(v)} A`],'705.12(B)')}],
+['Cold-weather solar voltage',9,1,()=>{const n=R(8,14),o=R(370,490)/10,k=pick([1.1,1.12,1.14,1.16]),v=n*o*k;return P(`${n} modules are in series. Each has an open-circuit voltage of ${o} V. The correction factor for the lowest expected temperature is ${k}. What is the maximum system voltage?`,num(v,[n*o,n*o/k,n*o*1.25],' V'),[`${n} × ${o} = ${f(n*o,1)} V`,`× ${k} = ${f(v)} V`],'690.7')}]
+].map(([n,a,l,g],i)=>({n,a,l,g,i}));
+const make=g=>{const p=g.g();return{a:g.a,q:p.q,c:p.c,o:mix([p.c,...p.w]),s:p.s,ref:p.ref,g:g.i}};
+const ask=b=>({a:b.a,q:b.q,c:b.c,o:mix([b.c,...b.w]),why:b.why,ref:b.ref});
+</script>
+<script>
+{
+/* ---------- state ---------- */
+const KEY='electrician-exam-v1',S=Object.assign({l:1,read:[],st:{},miss:[],hist:[],exam:null},(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}})());
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),app=$('#app'),on=(s,fn)=>app.querySelectorAll(s).forEach(b=>b.onclick=()=>fn(b));
+let view='learn',tick=0,look='find';
+const top0=()=>{const y=document.querySelector('header').offsetHeight;if(scrollY>y)scrollTo(0,y)};
+const focusH=()=>{const h=app.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
+const score=(a,ok)=>{const s=S.st[a]||(S.st[a]=[0,0]);s[1]++;if(ok)s[0]++};
+const steps=q=>q.s?`<ol>${q.s.map(x=>`<li>${x}</li>`).join('')}</ol>`:`<p>${q.why}</p>`;
+const bank=a=>BANK.filter(b=>b.l<=S.l&&(a==null||b.a===a)),gens=a=>GEN.filter(g=>g.l<=S.l&&(a==null||g.a===a));
+
+/* ---------- lessons ---------- */
+function drawPanel(){$('#pc').textContent=S.read.length+' of 12';$('#brk').innerHTML=CH.map((c,i)=>`<button data-c="${i}" class="${S.read.includes(i)?'on':''}"><i aria-hidden="true"></i><span>${i+1}. ${c.t}</span></button>`).join('');document.querySelectorAll('#brk button').forEach(b=>{const i=+b.dataset.c;b.setAttribute('aria-label',`Lesson ${i+1}: ${CH[i].t}${S.read.includes(i)?', finished':''}`);b.onclick=()=>lesson(i)})}
+function learn(){$('#band').hidden=false;drawPanel();
+ app.innerHTML=`<div class="box"><h2>Where to start</h2><ol><li>Pick Journeyman or Master at the top. Master adds harder questions to everything.</li><li>Work through the lessons with your code book open, and look up each section number as you go.</li><li>Do a little Math every day. The steps are shown after each problem.</li><li>When Practice feels easy, take a timed exam. Aim for 80% here so 70% on test day feels safe.</li></ol><p class="warn">This app is for passing the test. Do not work on live equipment, and leave real installs to licensed people or their supervision.</p>
+ <p>Texas publishes the official rules and the candidate bulletin at <a href="https://www.tdlr.texas.gov/electricians/elecexam.htm">tdlr.texas.gov</a>. Testing in another state? Check which code year it uses, since some are still on the 2023 or 2020 NEC.</p></div>`}
+function lesson(i){const c=CH[i];$('#band').hidden=true;
+ app.innerHTML=`<article class="box"><button class="btn" id="back">Back to the panel</button><h2 style="margin-top:18px">${i+1}. ${c.t}</h2><p><b>${c.s}</b></p><ul>${c.p.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Numbers to know</h3>${c.n.map(n=>`<div class="kv"><span>${n[0]}<br><small>${n[2]}</small></span><b>${n[1]}</b></div>`).join('')}
+ ${c.e?`<div class="ex"><h3>Worked example</h3><p>${c.e[0]}</p><ol>${c.e[1].map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}<h3>Watch out</h3><p>${c.trap}</p>
+ <div class="row"><button class="btn main" id="done">${S.read.includes(i)?'Finished. Switch it off':'Finish and switch it on'}</button>${c.a>=0?'<button class="btn" id="qz">Quiz this topic</button>':''}${i<11?'<button class="btn" id="nx">Next lesson</button>':''}</div></article>`;
+ $('#back').onclick=()=>go('learn');$('#done').onclick=()=>{const h=S.read.includes(i);S.read=h?S.read.filter(x=>x!==i):[...S.read,i];save();h?lesson(i):go('learn')};
+ if($('#qz'))$('#qz').onclick=()=>{setNav('quiz');run(mix(bank(c.a)).slice(0,10).map(ask),AREAS[c.a],()=>go('quiz'))};if($('#nx'))$('#nx').onclick=()=>lesson(i+1);top0();focusH()}
+
+/* ---------- practice with instant answers ---------- */
+function answer(q,box,after){const ok0=box.querySelectorAll('.opt');ok0.forEach(b=>b.onclick=()=>{const p=q.o[+b.dataset.o],ok=p===q.c;ok0.forEach(x=>{x.disabled=true;if(q.o[+x.dataset.o]===q.c)x.classList.add('ok')});if(!ok)b.classList.add('no');
+ score(q.a,ok);if(!q.s){S.miss=S.miss.filter(m=>m!==q.q);if(!ok)S.miss.push(q.q)}save();
+ box.querySelector('.fb').innerHTML=`<b>${ok?'Correct':'The answer is '+q.c}</b>${steps(q)}<p class="ref">${q.ref}</p>`;box.querySelector('.fb').hidden=false;after(ok)})}
+const qhtml=q=>`<p class="qq">${q.q}</p><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join('')}</div><div class="fb" aria-live="polite" hidden></div>`;
+function run(list,name,back){let i=0,r=0;const show=()=>{if(i>=list.length){app.innerHTML=`<div class="box"><h2>${name}</h2><p class="big">${r} of ${list.length}</p><p>${r/list.length>=.8?'Strong work. Try a timed exam or a harder topic.':r/list.length>=.7?'That would pass, but only just. Go around again.':'Read the lesson once more with your code book open, then try again.'}</p><div class="row"><button class="btn main" id="bk">Done</button></div></div>`;$('#bk').onclick=back;top0();focusH();return}
+ const q=list[i];app.innerHTML=`<div class="box"><div class="qn"><span>${AREAS[q.a]}</span><span>${i+1} of ${list.length}</span></div>${qhtml(q)}<div class="row"><button class="btn" id="qt">Stop</button><button class="btn main" id="nx" disabled>Next</button></div></div>`;
+ $('#qt').onclick=back;$('#nx').onclick=()=>{i++;show()};answer(q,app,ok=>{if(ok)r++;$('#nx').disabled=false;$('#nx').focus({preventScroll:true})});top0()};show()}
+function quiz(){const m=S.miss.map(x=>BANK.find(b=>b.q===x)).filter(Boolean);
+ app.innerHTML=`<div class="box"><h2>Practice questions</h2><p>${bank().length} questions at the ${S.l>1?'master':'journeyman'} level. You see the answer, the reason and the code section after each one.</p><div class="row"><button class="btn main" id="all">20 mixed questions</button><button class="btn" id="ms" ${m.length?'':'disabled'}>Ones I missed (${m.length})</button></div>
+ <h3>By topic</h3>${AREAS.map((n,a)=>{const s=S.st[a],p=s?Math.round(s[0]/s[1]*100):0;return`<div class="kv"><button class="tab" data-a="${a}">${n}</button><span><b>${s?p+'%':bank(a).length}</b><br><small>${s?s[0]+' of '+s[1]+' right':'questions'}</small></span></div>`}).join('')}<p class="ref">Percentages count both practice and math answers on this device.</p></div>`;
+ $('#all').onclick=()=>run(mix(bank()).slice(0,20).map(ask),'Mixed practice',()=>go('quiz'));$('#ms').onclick=()=>run(mix(m).slice(0,20).map(ask),'Ones I missed',()=>go('quiz'));
+ on('[data-a]',b=>run(mix(bank(+b.dataset.a)).map(ask),AREAS[+b.dataset.a],()=>go('quiz')))}
+
+/* ---------- math ---------- */
+function math(){app.innerHTML=`<div class="box"><h2>Math trainer</h2><p>Pick a problem type. The numbers change every time, and the full work is shown after you answer. Have a calculator and your code book ready.</p><div class="row"><button class="btn main" id="mx">Mix them all</button></div>${AREAS.map((n,a)=>gens(a).length?`<h3>${n}</h3><div class="tools">${gens(a).map(g=>`<button class="tab" data-g="${g.i}">${g.n}</button>`).join('')}</div>`:'').join('')}</div>`;
+ $('#mx').onclick=()=>drill(null);on('[data-g]',b=>drill(GEN[+b.dataset.g]))}
+function drill(g){let n=0,r=0;const show=()=>{const G=g||pick(gens()),q=make(G);app.innerHTML=`<div class="box"><div class="qn"><span>${G.n}</span><span id="sc">${r} of ${n} right</span></div>${qhtml(q)}<div class="row"><button class="btn" id="qt">All problem types</button><button class="btn main" id="nx" disabled>New problem</button></div></div>`;
+ $('#qt').onclick=()=>go('math');$('#nx').onclick=show;answer(q,app,ok=>{n++;if(ok)r++;$('#sc').textContent=`${r} of ${n} right`;$('#nx').disabled=false;$('#nx').focus({preventScroll:true})});top0()};show()}
+
+/* ---------- timed exams ---------- */
+function build(k,short){const E=EXAMS[k],items=[];E.n.forEach((n,a)=>{const c=short?Math.max(1,Math.round(n/3)):n;if(E.calc){const G=GEN.filter(g=>g.a===a&&g.l<=E.l);let p=[];const seen=new Set();for(let j=0;j<c;j++){if(!p.length)p=mix(G);const g=p.pop();let q,t=0;do q=make(g);while(seen.has(q.q)&&t++<20);seen.add(q.q);items.push(q)}}else items.push(...mix(BANK.filter(b=>b.a===a&&b.l<=E.l)).slice(0,c).map(ask))});
+ const full=E.n.reduce((x,y)=>x+y);return{k,short,items:mix(items),ans:{},flag:{},i:0,left:Math.round(E.m*60*items.length/full)}}
+const clock=s=>`${Math.floor(s/3600)?Math.floor(s/3600)+':':''}${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+function exams(){const x=S.exam;app.innerHTML=`<h2 class="sec">Timed practice exams</h2><p class="lead">These copy the topic mix and the clock of the Texas exams, using the count of scored questions in the PSI bulletin updated December 1, 2026. You need 70% to pass each part.</p>
+ ${x?`<div class="ex" style="margin:0 0 18px"><h3>Exam in progress</h3><p>${EXAMS[x.k].t}, ${Object.keys(x.ans).length} of ${x.items.length} answered, ${clock(x.left)} left. The clock stops while you are away.</p><div class="row"><button class="btn main" id="rs">Resume</button><button class="btn" id="dr">Throw it away</button></div></div>`:''}
+ <div class="grid">${Object.entries(EXAMS).filter(([,e])=>e.l===S.l).map(([k,e])=>{const n=e.n.reduce((a,b)=>a+b),s=e.n.reduce((a,b)=>a+Math.max(1,Math.round(b/3)),0);return`<div class="card"><h3>${e.t}</h3><p>${n} questions in ${e.m} minutes. The real one has ${e.real}.</p><div class="row"><button class="btn main" data-x="${k}">Full exam</button><button class="btn" data-x="${k}" data-s="1">Short, ${s} questions</button></div></div>`}).join('')}</div>
+ ${S.hist.length?`<h3 class="sub">Your scores</h3>${S.hist.slice(-12).reverse().map(h=>`<div class="kv"><span>${EXAMS[h.k].t}${h.short?', short':''}<br><small>${h.d}</small></span><b>${h.p}% ${h.p>=70?'pass':'not yet'}</b></div>`).join('')}`:''}`;
+ on('[data-x]',b=>{S.exam=build(b.dataset.x,!!b.dataset.s);save();sit()});if(x){$('#rs').onclick=sit;$('#dr').onclick=()=>{S.exam=null;save();exams()}}}
+function sit(){const x=S.exam;clearInterval(tick);let ask2=false;
+ const show=()=>{const q=x.items[x.i],n=x.items.length,left=n-Object.keys(x.ans).length;app.innerHTML=`<div class="box"><div class="qn"><span>Question ${x.i+1} of ${n}</span><span id="ck" role="timer">${clock(x.left)}</span></div><p class="qq">${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-o="${j}" aria-pressed="${x.ans[x.i]===j}">${o}</button>`).join('')}</div>
+ <div class="row"><button class="btn" id="pv" ${x.i?'':'disabled'}>Previous</button><button class="btn" id="fl">${x.flag[x.i]?'Remove flag':'Flag it'}</button><button class="btn main" id="nx" ${x.i<n-1?'':'disabled'}>Next</button></div>
+ <div class="nums">${x.items.map((_,j)=>`<button data-j="${j}" class="${x.flag[j]?'f':j in x.ans?'a':''} ${j===x.i?'c':''}" aria-label="Question ${j+1}${j in x.ans?', answered':''}${x.flag[j]?', flagged':''}">${j+1}</button>`).join('')}</div>
+ <div class="row"><button class="btn" id="pz">Pause and leave</button><button class="btn main" id="fn">${ask2?(left?`Yes, grade it with ${left} blank`:'Yes, grade it'):'Finish and grade'}</button></div></div>`;
+ on('[data-o]',b=>{x.ans[x.i]=+b.dataset.o;ask2=false;save();show()});on('[data-j]',b=>{x.i=+b.dataset.j;show();top0()});$('#pv').onclick=()=>{x.i--;show();top0()};$('#nx').onclick=()=>{x.i++;show();top0()};$('#fl').onclick=()=>{x.flag[x.i]=!x.flag[x.i];save();show()};$('#pz').onclick=()=>go('exam');$('#fn').onclick=()=>{if(ask2)grade();else{ask2=true;show();$('#fn').focus()}}};
+ tick=setInterval(()=>{x.left--;const c=$('#ck');if(c)c.textContent=clock(Math.max(0,x.left));if(x.left%5===0)save();if(x.left<=0)grade()},1000);show();top0()}
+function grade(){clearInterval(tick);const x=S.exam;S.exam=null;const by={},bad=[];let r=0;x.items.forEach((q,i)=>{const ok=q.o[x.ans[i]]===q.c,b=by[q.a]||(by[q.a]=[0,0]);b[1]++;score(q.a,ok);if(ok){b[0]++;r++}else bad.push([q,q.o[x.ans[i]]]);if(!q.s){S.miss=S.miss.filter(m=>m!==q.q);if(!ok)S.miss.push(q.q)}});
+ const n=x.items.length,p=Math.floor(r/n*100);S.hist.push({k:x.k,short:x.short,p,d:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})});save();
+ app.innerHTML=`<div class="box"><h2>${p>=70?'You passed this one':'Not a pass yet'}</h2><p class="big">${p}%</p><p>${r} of ${n} right. ${EXAMS[x.k].t}${x.short?', short version':''}.</p><h3>By topic</h3>${Object.entries(by).map(([a,b])=>`<div class="bar"><span>${AREAS[a]}</span><b>${b[0]} of ${b[1]}</b><i><u class="${b[0]/b[1]<.7?'lo':''}" style="width:${b[0]/b[1]*100}%"></u></i></div>`).join('')}
+ ${bad.length?`<h3>What you missed</h3>${bad.map(([q,m])=>`<div class="miss"><p><b>${q.q}</b></p><p>${m?'You said '+m+'.':'Left blank.'} Answer: <b>${q.c}</b></p>${steps(q)}<p class="ref">${q.ref}</p></div>`).join('')}`:''}<div class="row"><button class="btn main" id="bk">Back to exams</button></div></div>`;$('#bk').onclick=()=>go('exam');top0();focusH()}
+
+/* ---------- look up ---------- */
+const LT={find:'Code finder',drill:'Find-it drill',form:'Formulas',tab:'Wire and motor tables',news:'New in 2026'};
+function lookup(){app.innerHTML=`<div class="box"><div class="tools">${Object.entries(LT).map(([k,t])=>`<button class="tab" data-t="${k}" aria-pressed="${k===look}">${t}</button>`).join('')}</div><h2>${LT[look]}</h2><div id="lk"></div></div>`;on('[data-t]',b=>{look=b.dataset.t;lookup()});const k=$('#lk');
+ if(look==='find'){k.innerHTML='<input type="search" id="fq" placeholder="Search a topic, such as box fill" aria-label="Search the code finder"><div id="fr"></div>';const d=()=>{const w=$('#fq').value.toLowerCase().trim().split(/\s+/),r=FIND.filter(x=>w.every(y=>x.join(' ').toLowerCase().includes(y)));$('#fr').innerHTML=r.length?r.map(x=>`<div class="kv"><span>${x[0]}</span><b>${x[1]}</b></div>`).join(''):'<p>Nothing matches. Try one simpler word.</p>'};$('#fq').oninput=d;d()}
+ if(look==='form')k.innerHTML=FORM.map(x=>`<div class="fx"><b>${x[0]}</b>${x[1]}</div>`).join('');
+ if(look==='tab')k.innerHTML=`<p>The values this app uses, for study. Check them against your own code book.</p><h3>Copper ampacity</h3><table><thead><tr><th>Size</th><th>75°C</th><th>90°C</th><th>Circular mils</th></tr></thead><tbody>${W.map((w,i)=>`<tr><td>${w}</td><td>${A75[i]} A</td><td>${A90[i]} A</td><td>${f(CM[i]||parseInt(w)*1000)}</td></tr>`).join('')}</tbody></table><h3>Three-phase motor current</h3><table><thead><tr><th>Horsepower</th><th>230 V</th><th>460 V</th></tr></thead><tbody>${HP.map((h,i)=>`<tr><td>${h}</td><td>${F230[i]} A</td><td>${F460[i]} A</td></tr>`).join('')}</tbody></table><h3>Standard breaker sizes in these problems</h3><p>${STD.map(x=>f(x)).join(', ')} A</p>`;
+ if(look==='news')k.innerHTML=`<p>The changes most likely to trip up someone who learned on an older book.</p><table><thead><tr><th>Topic</th><th>2023 NEC</th><th>2026 NEC</th></tr></thead><tbody>${NEWS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</tbody></table>`;
+ if(look==='drill'){let n=0,r=0;const d=()=>{const x=pick(FIND),o=mix([x[1],...mix(FIND.filter(y=>y[1]!==x[1])).slice(0,3).map(y=>y[1])]);k.innerHTML=`<div class="qn"><span>Where in the code would you look?</span><span>${r} of ${n}</span></div><p class="qq">${x[0]}</p><div class="opts">${o.map((v,i)=>`<button class="opt" data-o="${i}">${v}</button>`).join('')}</div><div class="row"><button class="btn main" id="dn" disabled>Next</button></div>`;k.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=o[+b.dataset.o]===x[1];n++;if(ok)r++;else b.classList.add('no');k.querySelectorAll('.opt').forEach(z=>{z.disabled=true;if(o[+z.dataset.o]===x[1])z.classList.add('ok')});$('#dn').disabled=false;$('#dn').focus({preventScroll:true})});$('#dn').onclick=d};d()}}
+
+/* ---------- navigation ---------- */
+const V={learn,quiz,math,exam:exams,look:lookup};
+function setNav(v){clearInterval(tick);if(S.exam)save();view=v;$('#band').hidden=v!=='learn';document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+function go(v){setNav(v);V[v]();top0()}
+const lv=()=>document.querySelectorAll('.lvl button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===S.l));
+document.querySelectorAll('.lvl button').forEach(b=>b.onclick=()=>{S.l=+b.dataset.l;save();lv();go(view)});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+addEventListener('pagehide',save);lv();go('learn');
+}
+</script>
+</body>
+</html>
