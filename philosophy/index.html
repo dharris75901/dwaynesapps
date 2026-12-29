@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philosophy in a Nutshell</title>
+<meta name="claude:search" content="A learning app on philosophy in 20 short chapters, from the first Greek thinkers through Socrates, Plato, Aristotle, Aquinas, Descartes, Kant and the existentialists to knowledge, reality, mind and God. Each chapter has a summary, key words, examples, a memory aid, notes and a quiz. It also has a timeline of thinkers, flash cards, side-by-side answers, a who-said-it quiz, a 20-question test and review of missed questions. Yellow and plum look, with a figure who climbs out of Plato's cave as you read.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c101e);--ink:light-dark(#2a152c,#f3eaf2);--soft:light-dark(#6a5569,#c3aec1);
+--card:light-dark(#fff,#2a1a2c);--line:light-dark(#d9cdd8,#523c53);--sun:#ffcf3f;--cave:#3a1a3c;--red:#c2371d;--hot:light-dark(#b5321a,#ff9f88);--good:#23694a;
+--head:Marcellus,"Palatino Linotype",Georgia,serif;--pad:max(5vw,16px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:var(--head);font-weight:400;margin:0;text-wrap:balance}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}h2:focus{outline:0}
+.btn{min-height:46px;padding:0 18px;border-radius:24px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.main{background:var(--red);color:#fff;border-color:var(--red)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--sun);color:#2a152c}
+.txt{max-width:1000px;margin:auto;padding:24px var(--pad) 4px}
+.top h1{font-size:clamp(36px,8.4vw,52px);line-height:1.04}
+.top p{margin:8px 0 0;max-width:52ch}
+.scene{display:block;width:100%;max-width:1000px;margin:auto}
+#man{transition:transform .8s ease}
+.cnt{background:var(--cave);color:#fff;font-weight:600;padding:10px var(--pad)}
+.cnt span{display:block;max-width:1000px;margin:auto}
+nav{background:var(--cave);color:#fff;position:sticky;top:0;z-index:3;border-top:1px solid #ffffff30}
+nav div{max-width:1000px;margin:auto;display:flex;padding:0 4px}
+nav button{flex:1 1 auto;min-height:54px;border:0;border-bottom:4px solid transparent;background:none;font-weight:600;padding:0 4px}
+nav button[aria-current=page]{border-color:var(--sun);color:var(--sun)}
+nav button:focus-visible{outline-offset:-4px;outline-color:#fff}
+</style>
+<header class="top">
+<div class="txt"><h1>Philosophy in a Nutshell</h1>
+<p>The big questions and the people who asked them, in 20 short chapters. Each one you finish is a step up out of Plato’s cave.</p></div>
+<svg class="scene" viewBox="0 0 720 262" role="img" aria-label="A person climbing stone steps out of a dark cave toward the sun">
+<defs><linearGradient id="lg"><stop offset="0" stop-color="#5b2b50"/><stop offset=".5" stop-color="#a5525a"/><stop offset=".86" stop-color="#ffcf3f"/></linearGradient></defs>
+<path d="M0 20H610V262H0z" fill="url(#lg)"/>
+<path d="M0 8L40 22 90 10 150 26 215 12 280 24 350 10 420 22 490 8 560 18 612 6 596 34 560 30 524 58 470 52 410 82 340 74 270 98 200 86 140 104 70 92 0 108z" fill="#3a1a3c"/>
+<circle cx="688" cy="38" r="22" fill="#fff"/>
+<g fill="#3a1a3c" opacity=".75"><path d="M18 178c0-18 4-26 10-30l-3-9h16l-3 9c6 4 10 12 10 30z"/><path d="M66 178v-22c-6-2-7-9-3-14l10-9 4 6 24 2c8 1 11 6 11 13v24h-6v-18H74v18z"/></g>
+<path d="M58 238c-13-9-9-23-1-31 0 7 4 8 5 4 2-9 0-16 6-23 2 13 15 20 13 35-1 8-6 13-10 15z" fill="#ffcf3f"/><path d="M42 238h54v7H42z" fill="#3a1a3c"/>
+<path d="M0 244H150V262H0z" fill="#3a1a3c"/><g id="steps"></g><path d="M630 92H720V262H630z" fill="#7a3f5c"/>
+<g id="man"><path d="M-9 0L-4-23-6-40c0-7 12-7 13 0L6-23 12 0H6L1-20-3 0z" fill="#fff"/><path d="M4-38L17-30" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="1" cy="-52" r="7.5" fill="#fff"/></g>
+</svg>
+<div class="cnt"><span id="pcount">0 of 20 chapters read</span></div>
+</header>
+<nav aria-label="Main"><div><button data-v="learn">Chapters</button><button data-v="people">Thinkers</button><button data-v="study">Study</button><button data-v="quiz">Quizzes</button></div></nav>
+<style>
+main{padding:22px var(--pad) 36px;max-width:1000px;margin:0 auto;min-height:60vh}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{min-height:44px;padding:0 15px;border-radius:24px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:16px}
+.tab[aria-pressed=true]{background:var(--sun);color:#2a152c;border-color:var(--sun)}
+.find,.pick select,#note{width:100%;min-height:46px;font-size:16px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);margin-bottom:16px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.item{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.num{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#7a3f5c;font:20px var(--head)}
+.rd .num{background:var(--sun);color:#2a152c}
+.item strong{display:block;font:400 21px/1.2 var(--head)}
+.meta{font-size:16px;color:var(--soft);display:block}
+.chk{color:var(--hot);font-weight:600;font-size:15px;display:block}
+.more{margin-top:34px;max-width:620px}.more h2{font-size:26px;margin-bottom:6px}.more ol{margin:0;padding-left:20px}.more li{margin-bottom:6px}
+.era{font-size:27px;margin:26px 0 4px}.era:first-child{margin-top:0}
+.tp{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:13px 0}
+.tp time{font-weight:600;font-size:15px;color:var(--hot);padding-top:4px}.tp strong{display:block;font:400 22px/1.25 var(--head)}
+@media(max-width:480px){.tp{grid-template-columns:84px minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,4vw,30px);max-width:760px;margin:0 auto 20px}
+.box h2{font-size:clamp(28px,5vw,36px);line-height:1.1;margin-bottom:8px}.box p{margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.row .btn{flex:1 1 140px}
+.pick{display:block;font-weight:600}.pick select{display:block;margin-top:4px;padding:0 10px}
+.flash{width:100%;min-height:230px;border-radius:12px;border:0;background:var(--cave);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}
+.flash strong{font:400 clamp(30px,7vw,42px)/1.15 var(--head)}.flash em{font-style:normal;font-size:21px;line-height:1.4}.flash small{font-size:15px;color:var(--sun)}
+.who>div,.who>button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 0}.who b{display:block;font:400 21px/1.35 var(--head)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);padding:14px 0}.vs>div+div{border-left:1px solid var(--line);padding-left:14px}.vs>div:first-child{padding-right:14px}.vs b{display:block;font:400 21px/1.25 var(--head);margin-bottom:4px;overflow-wrap:break-word}.vs p{grid-column:1/-1;margin:10px 0 0;padding:0!important;border:0!important;color:var(--hot);font-weight:600}
+.qn{font-size:16px;color:var(--soft)}
+.qq{font:400 25px/1.25 var(--head);margin:6px 0 12px!important}
+.qz{display:grid;gap:8px}
+.opt{min-height:50px;text-align:left;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.opt:disabled{cursor:default}.opt.ok{background:var(--good);border-color:var(--good);color:#fff}.opt.no{background:var(--red);border-color:var(--red);color:#fff}
+.fb{min-height:28px;font-weight:600;margin-top:10px}
+.score{text-align:center}.score>b{display:block;font:400 56px/1.1 var(--head);color:var(--hot);margin:8px 0}
+.miss{text-align:left;list-style:none;padding:0;margin:14px 0 0}.miss li{padding:12px 0;border-top:1px solid var(--line)}.miss b{display:block}
+.link{border:0;background:none;padding:8px 0;min-height:44px;color:var(--hot);font-weight:600;text-decoration:underline;text-align:left}
+footer{text-align:center;font-size:14px;color:var(--soft);padding:10px 16px 30px}
+</style>
+<main>
+<section id="v-learn">
+  <div class="tools" role="group" aria-label="Filter chapters" id="tools"></div>
+  <input type="search" class="find" id="q" placeholder="Search a word or name, such as Plato" aria-label="Search chapters">
+  <div class="list" id="list"></div>
+  <div class="more"><h2>Add to your home screen</h2><ol><li><b>iPhone:</b> open the app’s link in Safari, tap Share, then Add to Home Screen.</li><li><b>Android:</b> open the link in Chrome, tap the three dots, then Add to Home screen.</li></ol></div>
+</section>
+<section id="v-people" hidden><div id="people"></div></section>
+<section id="v-study" hidden><div class="tools" role="group" aria-label="Study helps" id="stools"></div><div class="box" id="study"></div></section>
+<section id="v-quiz" hidden><div class="box" id="quiz"></div></section>
+</main>
+<style>
+.sheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.paper{background:var(--card);width:min(720px,100%);max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:14px 14px 0 0;padding-bottom:24px;animation:up .25s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.cover{padding:22px;color:#2a152c;background:var(--sun);position:relative}
+.cover h2{font-size:clamp(30px,7vw,40px);line-height:1.08;padding-right:48px;margin:4px 0 6px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cave);color:#fff;font-size:24px}
+.stabs{display:flex;gap:6px;overflow-x:auto;padding:12px 16px;position:sticky;top:0;background:var(--card);z-index:2;border-bottom:1px solid var(--line)}
+.stabs .tab{flex:none}
+.sec{padding:16px 22px 0}.sec h3{margin:0 0 6px;font-size:23px;color:var(--hot)}.sec p{margin:0 0 12px;max-width:65ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid var(--line);border-radius:16px;padding:3px 12px;font-size:16px}
+.take{margin:16px 22px 0;padding:14px 18px;background:var(--cave);color:#fff;border-radius:10px;font:400 22px/1.3 var(--head)}
+#note{min-height:120px;padding:12px 14px;margin:4px 0 6px;resize:vertical;display:block}
+.acts{display:flex;flex-wrap:wrap;gap:8px;padding:20px 22px 0}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="paper" id="paper"></div></div>
+<footer>© 2026 Dwayne Harris · Created by Dwayne Harris</footer>
+<script>
+{
+// Chapter: t title, s subtitle, g group, sum, big ideas, take, mem memory aid, words, h heading, how, think, q [question, right, wrong x3]
+const B=[
+{t:"What Is Philosophy?",s:"The love of wisdom",g:"start",sum:"Philosophy is the careful search for answers to the deepest questions: What is real? What can we know? How should we live? The word comes from Greek and means “love of wisdom.” Science tests its answers by experiment. Philosophy tests them by reasoning, asking what our words mean, what we are assuming, and whether our reasons hold up.",
+big:["Asking why","Giving reasons","Checking assumptions","Four main branches"],take:"Everybody has a philosophy. The question is whether you’ve looked at yours.",mem:"MELE names the branches: Metaphysics (what’s real), Epistemology (what we know), Logic (how to reason), Ethics (how to live).",
+words:[["Philosophy","From the Greek for “love of wisdom.” The reasoned study of life’s basic questions."],["Metaphysics","The study of what is real and what kinds of things exist."],["Epistemology","The study of knowledge: what it is and how we get it."],["Logic","The study of good and bad reasoning."],["Ethics","The study of right and wrong and how to live."],["Aesthetics","The study of beauty and art."]],
+h:"One day, four branches",how:[["Metaphysics","“Do I really have a choice, or was this bound to happen?”"],["Epistemology","“How do you know that story is true?”"],["Logic","“That doesn’t follow from what you just said.”"],["Ethics","“I could get away with it, but should I?”"]],
+think:"What is one thing you believe strongly but have never had to defend? What reasons would you give?",
+q:[["What does the word “philosophy” mean?","Love of wisdom","Study of the stars","Knowledge of God","Skill in debate"],["Which branch studies knowledge?","Epistemology","Metaphysics","Aesthetics","Ethics"],["Which branch asks what is real?","Metaphysics","Logic","Ethics","Epistemology"],["How does philosophy mainly test its answers?","By careful reasoning","By lab experiments","By counting votes","By old customs"],["“What makes a painting beautiful?” belongs to which branch?","Aesthetics","Epistemology","Logic","Metaphysics"]]},
+{t:"How to Argue Well",s:"Logic and good reasoning",g:"start",sum:"In philosophy an argument isn’t a quarrel. It’s a set of reasons, called premises, that support a conclusion. A deductive argument claims its conclusion must follow. An inductive one claims it probably follows. A deductive argument is valid when the conclusion follows from the premises, and sound when it’s valid and the premises are true as well.",
+big:["Premise and conclusion","Deduction","Induction","Valid and sound"],take:"Good form plus true facts makes a sound argument. You need both.",mem:"Valid is the pipes: do they connect? Sound is the pipes plus clean water: connected, and true all the way through.",
+words:[["Premise","A reason offered in support of a conclusion."],["Conclusion","The claim an argument is trying to prove."],["Deductive argument","One that claims its conclusion must follow from the premises."],["Inductive argument","One that claims its conclusion is likely, based on evidence."],["Valid","The conclusion follows: if the premises were true, it would have to be true."],["Sound","Valid, and with premises that really are true."],["Fallacy","A common mistake in reasoning."]],
+h:"See the difference",how:[["Sound","All men are mortal. Socrates is a man. So Socrates is mortal."],["Valid but not sound","All fish can fly. A bass is a fish. So a bass can fly. The logic works, but the first premise is false."],["Not valid","All dogs are animals. My cat is an animal. So my cat is a dog."],["Inductive","The sun has come up every day so far, so it will come up tomorrow. That’s very likely, though not proven by logic alone."],["Occam’s razor","A rule of thumb: don’t add more explanations than you need. It’s named for William of Ockham, a 14th-century friar."]],
+think:"Take an opinion you heard this week. What are its premises? Which one would you check first?",
+q:[["What is a premise?","A reason that supports a claim","The claim that is being proved","A mistake in reasoning","A strong opinion"],["What makes a deductive argument valid?","The conclusion follows from the premises","The premises have all been proven true","Most people accept the conclusion","It is short and clear"],["A sound argument is valid and also has what?","True premises","Two conclusions","Many supporters","No premises"],["“Every swan I’ve seen is white, so all swans are white.” What kind of reasoning is this?","Inductive","Deductive","Circular","Sound"],["What does Occam’s razor advise?","Don’t add needless explanations","Always trust what your senses say","Cut out all emotion","Doubt everything you hear"]]},
+{t:"The First Philosophers",s:"What is everything made of?",g:"great",sum:"In the 500s BC, Greek thinkers began explaining the world by reason instead of by stories about the gods. Thales said everything comes from water. Others argued over whether the world is always changing or never really changes. They were often wrong about the answer, but the way they asked and debated opened the road to both science and philosophy.",
+big:["Reason over myth","What is it made of?","Change and permanence","Atoms"],take:"Their answers didn’t last. Their questions did.",mem:"Heraclitus: everything flows like a river. Parmenides: permanent. The two P-words go together.",
+words:[["Presocratics","The Greek philosophers who came before or around the time of Socrates."],["Arche","Greek for the first source or basic stuff of everything."],["Logos","Greek for word, reason or account. Heraclitus used it for the order behind all change."],["Atomism","The view that everything is made of tiny pieces that can’t be cut."],["Paradox","A line of reasoning that seems right but leads somewhere impossible."]],
+h:"Who said what",how:[["Thales","Water is the source of all things. He is often called the first philosopher."],["Pythagoras","Number and harmony are the key to the world."],["Heraclitus","Everything is changing. You can’t step into the same river twice."],["Parmenides","Real change is impossible. What is, is."],["Zeno of Elea","His paradoxes backed Parmenides. If fast Achilles must always reach where the tortoise just was, how does he ever pass it?"],["Democritus","Everything is atoms moving in empty space."]],
+think:"Are you the same person you were at ten? What changed, and what didn’t?",
+q:[["What did Thales say everything comes from?","Water","Fire","Number","Air"],["Who said you can’t step into the same river twice?","Heraclitus","Parmenides","Democritus","Pythagoras"],["What did Parmenides believe about change?","It isn’t real","It never stops","It comes from the gods","It is caused by fire"],["Who taught that everything is made of atoms?","Democritus","Thales","Zeno of Elea","Heraclitus"],["What was new about these thinkers?","They explained nature by reason","They wrote the first Greek plays","They built the first temples","They rejected all argument"]]},
+{t:"Socrates",s:"The man who asked questions",g:"great",sum:"Socrates (about 470–399 BC) wrote nothing. He walked around Athens asking people what justice, courage or goodness really are, and showed them they didn’t know as much as they thought. He said caring for the soul mattered more than money or fame. Athens tried him for impiety and corrupting the young. He refused to stop, refused to escape, and drank the hemlock.",
+big:["Asking questions","Knowing you don’t know","Care of the soul","Trial and death"],take:"The first step toward wisdom is seeing how much you don’t know.",mem:"SPA gives the order: Socrates taught Plato, and Plato taught Aristotle.",
+words:[["Socratic method","Reaching the truth by asking a chain of careful questions."],["Socratic ignorance","Being wise enough to know that you don’t know."],["Elenchus","The Greek name for his cross-examining, which exposes contradictions."],["Sophists","Paid teachers of the day, known for teaching how to win arguments."],["Apology","Plato’s account of Socrates’ defense at his trial. The word meant a defense speech."]],
+h:"His life in moments",how:[["The oracle","The oracle at Delphi said no one was wiser. Socrates decided it was because he alone knew he wasn’t wise."],["The gadfly","He compared himself to a fly stinging a lazy horse, keeping Athens awake."],["The trial","A jury of about 500 found him guilty in 399 BC."],["The prison","In the Crito, friends offer to help him escape. He says he must not answer a wrong with a wrong."],["How we know him","Mostly through his student Plato, with other pictures from Xenophon and the comic poet Aristophanes."]],
+think:"Pick a word you use often, such as “fair” or “success.” Can you define it so that no example breaks your definition?",
+q:[["What books did Socrates write?","None","The Republic","The Apology","The Crito"],["What is the Socratic method?","Teaching by asking questions","Giving long lectures","Proving things by experiment","Memorizing the poets"],["Why did Socrates think he was wise?","He knew that he didn’t know","He had read every book","The gods spoke only to him","He never lost a debate"],["What was he charged with?","Impiety and corrupting the young","Theft from the city’s treasury","Spying for the Spartan army","Refusing to pay his taxes"],["Whose writings tell us most about Socrates?","Plato’s","Aristotle’s","Homer’s","Epicurus’s"]]},
+{t:"Plato",s:"The cave and the Forms",g:"great",sum:"Plato (about 428–348 BC) believed the world we see is a shadow of a higher, unchanging one. Any circle you draw is a bit off, yet you understand a perfect circle. He called such perfect patterns the Forms, with the Good at the top. In the Republic he asks what justice is, and compares a well-ordered soul to a well-ordered city.",
+big:["The Forms","The cave","Three-part soul","Philosopher-kings"],take:"What you can see may not be the most real thing there is.",mem:"In Raphael’s painting The School of Athens, Plato points up to the higher world. Aristotle holds his hand out level, toward this one.",
+words:[["Forms","Plato’s perfect, unchanging patterns, such as Beauty itself."],["Allegory of the cave","Plato’s story of prisoners who take shadows for reality."],["The Good","The highest Form, which he compares to the sun."],["Dialogue","A work written as a conversation. Plato wrote most of his this way."],["The Academy","The school Plato founded in Athens."],["Philosopher-king","Plato’s ideal ruler, who governs by wisdom and not by ambition."]],
+h:"The cave, step by step",how:[["Chained","Prisoners face a wall. All they have ever seen are shadows cast by a fire behind them."],["Freed","One is turned around. The light hurts, and he’d rather go back to the shadows."],["Out","He is led up to the daylight and slowly learns to see real things, and last of all the sun."],["Back","He returns to tell the others. They think he’s ruined his eyes, and would kill anyone who tried to free them."],["The soul","Plato gives it three parts: reason, spirit and appetite. Justice is each doing its own job, with reason leading."]],
+think:"What “shadows on the wall” might people today be taking for the real thing?",
+q:[["In the cave, what do the prisoners take for reality?","Shadows on the wall","Voices from outside","Paintings of animals","Dreams in their sleep"],["What are Plato’s Forms?","Perfect, unchanging patterns","Shapes carved in temple stone","Rules for good writing","Kinds of government"],["What does the sun stand for in Plato’s story?","The Good","The king","Fire","Pleasure"],["Which are Plato’s three parts of the soul?","Reason, spirit, appetite","Faith, hope, love","Memory, will, body","Mind, heart, strength"],["Who should rule, according to the Republic?","Philosophers","Generals","Merchants","Priests"]]},
+{t:"Aristotle",s:"Look closely at the world",g:"great",sum:"Aristotle (384–322 BC) studied with Plato for about twenty years, then went his own way. He thought the form of a thing is found in the thing itself, not in another world. He wrote on nearly everything: logic, animals, politics, poetry, friendship and the soul. He explained things by their purpose, and said ours is to live well, using reason and good character.",
+big:["Form in things","Four causes","Purpose","Happiness and virtue"],take:"To understand a thing, ask what it’s for.",mem:"The four causes of a table: what it’s made of (wood), what it is (the design), who made it (the carpenter), what it’s for (eating supper).",
+words:[["Substance","A particular thing that exists on its own, such as this horse."],["Four causes","Material, formal, efficient and final: four ways to answer “why.”"],["Telos","Greek for a goal, end or purpose."],["Syllogism","An argument with two premises and a conclusion."],["Eudaimonia","Flourishing, or living well. Aristotle’s name for the highest human good."],["Unmoved mover","The first source of all motion, which nothing else moves."]],
+h:"Ideas to know",how:[["Potential and actual","An acorn is potentially an oak. Change is something becoming what it had the power to be."],["The golden mean","A virtue sits between two vices. Courage lies between cowardice and recklessness."],["Habit","We become just by doing just acts, the way a builder learns by building."],["Teacher of a king","He tutored the young Alexander the Great, then founded his own school, the Lyceum."]],
+think:"What would Aristotle say your days are aimed at? Would you agree?",
+q:[["Where did Aristotle say the form of a thing is found?","In the thing itself","In a higher world","Only in our minds","In its name"],["What does telos mean?","Purpose or end","Matter or stuff","Beginning","Number"],["The carpenter who builds a table is which cause?","Efficient","Material","Formal","Final"],["Who was Aristotle’s teacher?","Plato","Socrates","Epicurus","Thales"],["Which famous person did Aristotle tutor?","Alexander the Great","Julius Caesar","Marcus Aurelius","Pericles"]]},
+{t:"How to Live Well",s:"Stoics, Epicureans and Skeptics",g:"great",sum:"After Alexander’s empire broke up, philosophers turned to a practical question: how can a person find peace in an unsteady world? Stoics said to control your own judgments and accept the rest. Epicureans said to seek simple, lasting pleasures and be free of fear. Skeptics said peace comes from giving up the claim to be certain.",
+big:["What you control","Simple pleasure","Peace of mind","Withholding judgment"],take:"You can’t always choose what happens. You can choose what you make of it.",mem:"Stoic = Strength within. Epicurean = Enjoy simple things. Skeptic = Suspend judgment.",
+words:[["Stoicism","The view that virtue is enough for a good life, and that we should accept what we can’t control."],["Epicureanism","The view that the good life is modest pleasure, friendship and freedom from fear."],["Skepticism","The view that we can’t be certain, or should hold back from judging."],["Ataraxia","Greek for a calm, untroubled mind."],["Cynics","Thinkers such as Diogenes who scorned wealth and lived with almost nothing."]],
+h:"People and ideas",how:[["Epictetus","Born a slave, he became a great Stoic teacher. Some things are up to us, he said, and some aren’t."],["Marcus Aurelius","A Roman emperor whose private Stoic notebook is now called the Meditations."],["Seneca","A Roman Stoic who wrote letters on anger, time and death."],["Epicurus","Often misread as a glutton. He praised plain bread, water and good friends."],["Paul in Athens","Acts 17:18 says Epicurean and Stoic philosophers debated with him."]],
+think:"Think of something bothering you. Which part of it is up to you, and which part isn’t?",
+q:[["What did the Stoics say to focus on?","What is in your control","What brings the most pleasure","What other people think","What the future holds"],["What did Epicurus actually praise?","Simple pleasures and friends","Rich food and strong wine","Power and public office","Pain and hard labor"],["Which Stoic was a Roman emperor?","Marcus Aurelius","Epictetus","Seneca","Diogenes"],["What does ataraxia mean?","Calm of mind","Love of country","Fear of death","Strength of body"],["Where does the Bible mention Epicureans and Stoics?","Acts 17","Romans 8","Genesis 11","Matthew 5"]]},
+{t:"Faith and Reason",s:"Augustine to Aquinas",g:"great",sum:"For about a thousand years, much of Western philosophy was done by believers asking how faith and reason fit together. Augustine drew on Plato and looked inward. Anselm described “faith seeking understanding.” Muslim and Jewish thinkers kept Aristotle’s work alive and built on it. Thomas Aquinas then joined Aristotle to Christian teaching, saying truth can’t contradict truth.",
+big:["Faith seeking understanding","Evil as a lack of good","Five Ways","Universals"],take:"For these thinkers, reason and faith were two roads to one truth.",mem:"The two A’s: Augustine leans on Plato, Aquinas on Aristotle.",
+words:[["Scholasticism","The careful question-and-answer method of the medieval schools."],["Privation","A lack of something that should be there. Augustine said evil is a privation of good."],["Revelation","Truth made known by God and not found by reason alone."],["Natural theology","What can be known about God by reason and nature."],["Universals","General things such as “redness.” Medieval thinkers debated whether they are real."],["Nominalism","The view that universals are only names we give things."]],
+h:"People and ideas",how:[["Augustine (354–430)","His Confessions tells how his restless heart found God. He also puzzled over time: he knew what it was until someone asked him."],["Boethius","Wrote The Consolation of Philosophy in prison, awaiting execution."],["Avicenna and Averroes","Muslim philosophers whose work on Aristotle shaped Europe."],["Maimonides","A Jewish thinker who wrote The Guide for the Perplexed."],["Thomas Aquinas (1225–1274)","His Summa Theologiae raises a question, gives the best objections, then answers them."]],
+think:"Are there truths reason can’t reach by itself? How would you know?",
+q:[["What did Augustine say evil is?","A lack of good","A second god","Only an illusion","Matter itself"],["Whose work did Aquinas join to Christian teaching?","Aristotle’s","Epicurus’s","Heraclitus’s","Democritus’s"],["Who described “faith seeking understanding”?","Anselm","Averroes","Boethius","William of Ockham"],["Who wrote The Guide for the Perplexed?","Maimonides","Avicenna","Augustine","Aquinas"],["What does a nominalist say about universals?","They are only names","They exist in heaven","They cause all things","They are made of atoms"]]},
+{t:"Descartes and the Rationalists",s:"I think, therefore I am",g:"great",sum:"René Descartes (1596–1650) wanted a foundation nothing could shake, so he tried to doubt everything: his senses, his body, even math. He found one thing he couldn’t doubt. If he was doubting, he was thinking, and if he was thinking, he existed. He and later rationalists such as Spinoza and Leibniz trusted reason, more than the senses, to lead to knowledge.",
+big:["Method of doubt","The cogito","Mind and body","Innate ideas"],take:"You can doubt almost anything, but not that you’re the one doubting.",mem:"Rationalists rely on Reason: the R’s match. For the big three in order, “Dig Some Logic”: Descartes, Spinoza, Leibniz.",
+words:[["Rationalism","The view that reason is the chief source of knowledge."],["Cogito","Short for “cogito, ergo sum”: I think, therefore I am."],["Method of doubt","Setting aside anything that could be false, to see what’s left."],["Dualism","The view that mind and body are two different kinds of thing."],["Innate ideas","Ideas we are born with, not learned from experience."],["Pantheism","The view that God and the universe are one. Spinoza is often read this way."]],
+h:"People and ideas",how:[["The dream","Descartes asked how he could be sure he wasn’t dreaming that very moment."],["The evil deceiver","Suppose a powerful being is fooling him about everything. Even so, he must exist to be fooled."],["Baruch Spinoza","He said there is only one substance, which he called God or Nature."],["Gottfried Leibniz","He helped invent calculus, and argued that God made the best of all possible worlds."],["Blaise Pascal","A mathematician who thought the rationalists asked too much of reason. The heart, he said, has its reasons too."]],
+think:"How do you know you aren’t dreaming right now? Is your answer proof, or just good evidence?",
+q:[["What could Descartes not doubt?","That he existed","That he had a body","That others existed","That math was true"],["What do rationalists trust most?","Reason","The senses","Tradition","Feelings"],["What does dualism say?","Mind and body are different","There are two gods","Truth has two sides","Everything is made of matter"],["Who said this is the best of all possible worlds?","Leibniz","Spinoza","Pascal","Descartes"],["What is an innate idea?","One we are born with","One we get from books","One that can’t be true","One we see in dreams"]]},
+{t:"The Empiricists",s:"Locke, Berkeley and Hume",g:"great",sum:"Empiricists answered that knowledge comes from experience. John Locke said the mind starts like blank paper. George Berkeley went further and said things exist only as they are perceived, with God always perceiving them. David Hume followed the idea to a hard place: we never actually see one thing cause another, only one thing following another. We expect the rest out of habit.",
+big:["Blank slate","To be is to be perceived","Cause and effect","Problem of induction"],take:"Ask of any idea: what experience did it come from?",mem:"Empiricists go by Experience. The E’s match. For the big three in order, “Let’s Be Humble”: Locke, Berkeley, Hume.",
+words:[["Empiricism","The view that knowledge comes from sense experience."],["Tabula rasa","Latin for “blank slate,” the mind before experience."],["Primary qualities","Features in the object itself, such as size, shape and motion."],["Secondary qualities","Features that depend on us, such as color, taste and smell."],["Idealism","The view that reality is made of minds and ideas."],["Problem of induction","Hume’s question: what justifies expecting the future to be like the past?"]],
+h:"Try it yourself",how:[["Locke’s water","Put one hand in ice water and one in hot, then both in lukewarm. It feels warm to one and cool to the other. So is warmth in the water?"],["Berkeley’s tree","If a tree is in the courtyard with nobody there, does it exist? Yes, he said, because God perceives it."],["Hume’s billiard balls","You see one ball hit another and the second move. You never see the “must.”"],["Hume on the self","Looking inward he found a bundle of perceptions, and no separate self holding them."]],
+think:"Why do you trust that a chair will hold you? Is it anything more than that it always has?",
+q:[["What did Locke compare the newborn mind to?","Blank paper","A burning fire","A locked chest","A clear mirror"],["Who said “to be is to be perceived”?","Berkeley","Locke","Hume","Descartes"],["What did Hume say we never actually observe?","The link that makes a cause work","One event that follows another one","Things that are at rest","Our own perceptions"],["Which is a secondary quality, according to Locke?","Color","Shape","Size","Motion"],["Where do empiricists say knowledge comes from?","Experience","Pure reason","Innate ideas","Authority"]]},
+{t:"Immanuel Kant",s:"The mind shapes what we see",g:"great",sum:"Kant (1724–1804) said Hume woke him from his “dogmatic slumber.” He tried to settle the quarrel between reason and experience. Knowledge needs both, he argued: the senses supply the material, and the mind arranges it using space, time and cause. So we know the world as it appears to us, but not as it is in itself.",
+big:["Reason plus experience","Copernican turn","Appearances","Limits of reason"],take:"We don’t just take in the world. Our minds help build the picture.",mem:"Think of tinted glasses you can’t take off. You’ll see everything tinted, and you’ll know it in advance.",
+words:[["A priori","Known without needing experience, such as 7 + 5 = 12."],["A posteriori","Known only through experience, such as “it’s raining.”"],["Phenomena","Things as they appear to us."],["Noumena","Things as they are in themselves, beyond our knowing."],["Analytic","True by meaning alone, such as “bachelors are unmarried.”"],["Synthetic","Adds something new that isn’t in the meaning of the words."]],
+h:"Ideas to know",how:[["The Copernican turn","Copernicus moved the earth from the center. Kant said objects must fit our ways of knowing, not only the reverse."],["The big question","How can we know things that are both new and certain? He asked how synthetic a priori knowledge is possible."],["Limits","Reason alone can’t prove or disprove God, freedom or immortality. He said he had to limit knowledge to make room for faith."],["Duty","His supreme moral rule, the categorical imperative, says to act only on a rule you could want everyone to follow."],["The clock","He kept such regular walks that, the story goes, neighbors could set their clocks by him."]],
+think:"What might a bat or a dog know about this room that you never will?",
+q:[["Which thinker did Kant say woke him from his slumber?","Hume","Plato","Spinoza","Locke"],["What did Kant say knowledge needs?","Both the senses and the mind","The senses and nothing else","Reason and nothing else","Faith and nothing else"],["What does a priori mean?","Known without experience","Known from the senses","Known only to experts","Known after the fact"],["What are noumena?","Things as they are in themselves","Things as they appear to us","Things that exist only in memory","Things we imagine"],["What does the categorical imperative ask?","Could everyone follow my rule?","Will this make me happy?","What do my friends expect?","Is this against the law?"]]},
+{t:"Freedom and Government",s:"Why should anyone rule?",g:"quest",sum:"Why obey a government at all? Hobbes said that without one, life would be a war of all against all, so we trade freedom for safety. Locke said government exists to protect rights we already have, and loses its claim if it doesn’t. Rousseau said a free people obeys laws it gives itself. Marx said the real story is one class ruling another.",
+big:["State of nature","Social contract","Natural rights","Liberty and equality"],take:"How you picture people without government shapes the government you’ll want.",mem:"Hobbes: Harsh, so a strong ruler. Locke: Liberty, so a limited one. Rousseau: Rule by the people’s will.",
+words:[["State of nature","What life would be like with no government."],["Social contract","The idea that government rests on an agreement among people."],["Natural rights","Rights people have by nature, not as a gift from rulers."],["General will","Rousseau’s term for what the people want for the common good."],["Harm principle","Mill’s rule that power may be used against someone only to prevent harm to others."],["Class struggle","Marx’s view that history is driven by conflict between classes."]],
+h:"Thinkers and books",how:[["Thomas Hobbes, Leviathan (1651)","People give power to a strong ruler for the sake of peace."],["John Locke, Two Treatises (1689)","Life, liberty and property. His ideas echo in the Declaration of Independence."],["Jean-Jacques Rousseau, The Social Contract (1762)","People are born free, but society puts them in chains."],["John Stuart Mill, On Liberty (1859)","Let even a wrong opinion be heard, because it may hold part of the truth."],["Marx and Engels, The Communist Manifesto (1848)","Called on workers to overturn private ownership of industry. Critics point to the loss of freedom and life under governments that claimed his name. Defenders say those governments betrayed him."],["Rawls and Nozick, 1970s","Rawls: fair rules are those we’d pick not knowing our own place. Nozick: fairly earned holdings shouldn’t be taken to even things out."]],
+think:"What would your town be like after a month with no law at all? Does your answer sound more like Hobbes or Locke?",
+q:[["What did Hobbes think life would be without government?","A war of all against all","Peaceful and free","Fair but poor","Much the same as now"],["What did Locke say government is for?","Protecting natural rights","Making people equal in wealth","Serving the king’s glory","Teaching the true religion"],["Who wrote The Social Contract?","Rousseau","Hobbes","Mill","Marx"],["What does Mill’s harm principle allow?","Force only to prevent harm to others","Force to make people live better lives","Force whenever most agree","No use of force ever"],["What did Marx say drives history?","Struggle between classes","The deeds of great men","The will of God","Chance and accident"]]},
+{t:"Right and Wrong",s:"Three ways to decide",g:"quest",sum:"Philosophers have given three main accounts of what makes an act right. Results: Bentham and Mill said it’s what brings the most happiness for everyone. Duty: Kant said it’s following a rule you could want everyone to follow. Character: Aristotle said it’s what a good person would do. Others ground right and wrong in God’s nature and commands.",
+big:["Results","Duty","Character","Divine command"],take:"Ask three things: what will happen, what do I owe, and who am I becoming?",mem:"Three R’s: Results (Mill), Rules (Kant), the Right sort of person (Aristotle).",
+words:[["Utilitarianism","The right act brings the most well-being for everyone affected."],["Deontology","Ethics based on duties and rules, not results."],["Virtue ethics","Ethics that starts with good character."],["Divine command theory","The view that right and wrong come from God’s commands."],["Moral relativism","The view that right and wrong depend on the person or culture."],["Is–ought gap","Hume’s point that facts alone don’t tell you what ought to be."]],
+h:"One case, three answers",how:[["The case","You find a wallet with $200 and a name in it. Nobody saw you."],["Results","The owner loses more than you’d gain, and a town where wallets come back is better for all."],["Duty","It isn’t yours. You couldn’t want “finders keep” to be the rule when it’s your wallet."],["Character","An honest person wouldn’t need to think long about it."],["When they split","A runaway trolley will kill five unless you turn it toward one. Results say turn it. Duty and character are less sure."]],
+think:"When you’ve faced a hard choice, which did you lean on most: results, duty or character?",
+q:[["What does utilitarianism look at?","The results for everyone","The rules of the group","A person’s character","The law of the land"],["Who is most tied to duty ethics?","Kant","Mill","Aristotle","Epicurus"],["What does virtue ethics start with?","Good character","Good results","Strict laws","Social contracts"],["What is the is–ought gap?","Facts alone don’t say what we should do","People often fail to do what they should","Laws are always behind the times","We can’t know any facts"],["What does a moral relativist believe?","Right depends on person or culture","Right is the same for everyone","Right is what God commands","Right is whatever helps most"]]},
+{t:"Existence and Meaning",s:"Kierkegaard to Camus",g:"quest",sum:"Existentialists asked what it means to be a single person who must choose, suffer and die. Kierkegaard, a Christian, said truth has to be lived, and that faith takes a leap. Nietzsche said Europe had lost its belief in God and hadn’t faced what that meant. Sartre said we first exist and then make ourselves. Camus said life is absurd, and to live it with courage anyway.",
+big:["Choice","Anxiety","Authenticity","The absurd"],take:"Not choosing is also a choice.",mem:"Kierkegaard: leap. Nietzsche: overcome. Sartre: choose. Camus: keep pushing the rock.",
+words:[["Existentialism","Philosophy centered on the individual’s freedom, choice and search for meaning."],["Leap of faith","A phrase tied to Kierkegaard: commitment that goes beyond what reason can prove."],["Existence precedes essence","Sartre’s claim that we exist first and make what we are by choosing."],["Bad faith","Sartre’s term for lying to yourself about being free."],["Nihilism","The belief that nothing has meaning or value."],["The absurd","Camus’s word for the clash between our need for meaning and a silent world."]],
+h:"People and ideas",how:[["Søren Kierkegaard (1813–1855)","Wrote on Abraham and Isaac in Fear and Trembling."],["Friedrich Nietzsche (1844–1900)","“God is dead” was less a cheer than a warning that shared values were losing their footing. He wanted strong people to create new ones."],["Jean-Paul Sartre (1905–1980)","An atheist who said we are “condemned to be free.”"],["Simone de Beauvoir (1908–1986)","Wrote The Second Sex, applying these ideas to the lives of women."],["Albert Camus (1913–1960)","Used Sisyphus, forever rolling a rock uphill, as a picture of human life."],["Viktor Frankl (1905–1997)","A psychiatrist who survived the Nazi camps and wrote that people can bear much if they have a reason to live."]],
+think:"Is meaning something you find, something you make, or something you’re given?",
+q:[["Which existentialist was a committed Christian?","Kierkegaard","Sartre","Camus","Nietzsche"],["What did Sartre mean by “existence precedes essence”?","We make ourselves by our choices","God designs us for a purpose","Our nature is fixed at birth","The body comes before the mind"],["What figure did Camus use to picture human life?","Sisyphus","Hercules","Achilles","Socrates"],["What is nihilism?","The belief that nothing has meaning","The belief that all is one","The belief that pleasure is best","The belief that we are free"],["What is “bad faith,” for Sartre?","Lying to yourself about your freedom","Belonging to a religion you don’t believe","Breaking a promise to a friend","Losing your trust in others"]]},
+{t:"Truth, Use and Language",s:"Pragmatists and analysts",g:"quest",sum:"In America, Charles Peirce, William James and John Dewey asked of any idea: what practical difference does it make? They were called pragmatists. In England and Austria, Bertrand Russell, Ludwig Wittgenstein and others turned to logic and language. Many old puzzles, they thought, come from words being used carelessly. This style, called analytic philosophy, still leads in English-speaking universities.",
+big:["What works","Theories of truth","Logic","Language games"],take:"Before you argue about the answer, make sure you agree on the words.",mem:"Three C’s of truth: Correspondence (it matches), Coherence (it fits), Cash value (it works).",
+words:[["Pragmatism","The view that ideas should be judged by their practical results."],["Correspondence theory","Truth is matching the facts."],["Coherence theory","Truth is fitting together with everything else we accept."],["Analytic philosophy","A style built on logic, clear language and small careful steps."],["Language game","Wittgenstein’s idea that words get meaning from how they are used in an activity."],["Falsifiable","Able to be proved wrong by some test. Karl Popper’s mark of a scientific claim."]],
+h:"People and ideas",how:[["William James’s squirrel","A man circles a tree while a squirrel keeps to the far side. Does he go around the squirrel? It depends what you mean by “around.”"],["Bertrand Russell’s teapot","If I say a tiny teapot orbits the sun, it’s my job to show it, not yours to disprove it."],["Early Wittgenstein","Language pictures facts. What can’t be said clearly should be passed over in silence."],["Late Wittgenstein","He changed his mind: for most words, the meaning is the use."],["Karl Popper","A theory that nothing could ever count against isn’t science."]],
+think:"Think of an argument you’ve had that was really about what a word meant.",
+q:[["What does a pragmatist ask about an idea?","What difference does it make?","Which thinker said it first?","Is it in the Bible?","Can it be drawn?"],["Which theory says truth is matching the facts?","Correspondence","Coherence","Pragmatic","Relativist"],["What did the later Wittgenstein say gives most words meaning?","How they are used","How they are spelled","What God intended","Pictures in the mind"],["What did Popper say a scientific claim must be?","Open to being proved wrong","Accepted by most experts","Proven beyond all doubt","Simple enough for a child"],["Which three are American pragmatists?","Peirce, James, Dewey","Russell, Moore, Popper","Locke, Berkeley, Hume","Sartre, Camus, Beauvoir"]]},
+{t:"Wisdom of the East",s:"India and China",g:"quest",sum:"While the Greeks debated, thinkers in Asia took up the same great questions. In India, Hindu sages asked how the soul relates to ultimate reality, and the Buddha taught a path out of suffering. In China, Confucius taught that good families and good character make a good society, while Laozi taught living simply, in step with the Way.",
+big:["Self and reality","Ending suffering","Right relationships","The Way"],take:"Much of Eastern thought asks not only “What is true?” but “How do I become the kind of person who can see it?”",mem:"Confucius = Conduct. Dao = Don’t force it. Buddha = Break from craving.",
+words:[["Brahman","In Hindu thought, the ultimate reality behind everything."],["Atman","The true self. One Hindu school, Advaita Vedanta, says it is one with Brahman."],["Four Noble Truths","The Buddha’s teaching on suffering, its cause, its end and the path."],["Anatta","The Buddhist teaching that there is no permanent self."],["Dao","The Way: the natural order that everything follows. Also spelled Tao."],["Wu wei","Acting without forcing, like water finding its course."],["Ren","Confucius’s word for humaneness."]],
+h:"People and ideas",how:[["The Upanishads","Ancient Indian texts that explore the self and ultimate reality."],["The Buddha","Taught that craving causes suffering, and that the Eightfold Path leads out of it."],["Confucius (551–479 BC)","What you don’t want done to you, don’t do to others."],["Laozi","The traditional author of the Dao De Jing. Little is known about him for sure."],["Zhuangzi","Dreamed he was a butterfly, then wondered if he was a butterfly dreaming he was a man."],["Compare","Hume’s “bundle” self is close to the Buddhist view. The Christian view of a lasting soul is quite different from both."]],
+think:"When has pushing harder made something worse? What would “not forcing it” have looked like?",
+q:[["What did the Buddha say causes suffering?","Craving","Bad luck","Angry gods","Poor government"],["What is wu wei?","Acting without forcing","Strict obedience","Honoring the dead","Fasting in silence"],["What did Confucius stress most?","Good character and relationships","Escaping from the everyday world","Proving that God exists","The atoms of nature"],["Which text is Laozi traditionally said to have written?","The Dao De Jing","The Analects","The Upanishads","The Bhagavad Gita"],["What does the Buddhist teaching of anatta deny?","A permanent self","The need for kindness","That people suffer","That things change"]]},
+{t:"What Can We Know?",s:"Knowledge and doubt",g:"quest",sum:"What’s the difference between knowing something and just believing it? A long tradition says knowledge is justified true belief: you believe it, it’s true, and you have good reason. In 1963 Edmund Gettier showed that even all three may not be enough. Skeptics press further: could we be wrong about nearly everything? Others reply that ordinary trust is reasonable until there’s cause to doubt.",
+big:["Justified true belief","Gettier cases","Skepticism","Foundations"],take:"A lucky guess isn’t knowledge, even when it’s right.",mem:"JTB: Justified, True, Belief. Then Gettier Gets in the way.",
+words:[["Belief","Taking something to be true."],["Justification","Good reason for holding a belief."],["Justified true belief","The traditional account of what knowledge is."],["Gettier case","A justified true belief that’s right by luck, so it doesn’t seem to be knowledge."],["Foundationalism","The view that knowledge rests on basic beliefs that need no further proof."],["Fallibilism","The view that we can know things even though we might be wrong."]],
+h:"Test cases",how:[["The stopped clock","You look at a clock that says 2:00, and it is 2:00. But the clock stopped yesterday at 2:00. Did you know the time?"],["Brain in a vat","If a computer fed your brain false experiences, how could you tell?"],["Moore’s hands","G.E. Moore held up his hands and said, “Here is one hand, and here is another.” He was surer of that than of any skeptic’s argument."],["Thomas Reid","This Scottish minister said common sense is where all reasoning has to start."],["Where we get it","Perception, memory, reason, and testimony. Most of what you know, you were told."]],
+think:"How much of what you know did you check yourself? How do you decide whom to believe?",
+q:[["What is the traditional account of knowledge?","Justified true belief","Any strong opinion","Whatever experts say","A belief you can’t doubt"],["What did Gettier’s cases show?","Justified true belief may not be enough","Nobody ever knows anything","Knowledge comes only from the senses","All beliefs are equally good"],["A stopped clock happens to show the right time. What’s missing?","A reason that isn’t just luck","A real belief about what time it is","The truth of the belief","The wish to know"],["How did G.E. Moore answer the skeptic?","He held up his hands","He appealed to Scripture","He gave up on knowledge","He used mathematics"],["What does a fallibilist say?","We can know and still possibly be wrong","We can know only what is fully certain","We can never know anything","We can know only our own minds"]]},
+{t:"What Is Real?",s:"Things, time and free will",g:"quest",sum:"Metaphysics asks about reality itself. Is everything made of matter, or are there minds, souls or numbers as well? What makes a thing the same thing over time? Do we act freely, or is every choice fixed by what came before? And the oldest puzzle of all: why is there something rather than nothing?",
+big:["Matter and mind","Identity over time","Free will","Why anything at all?"],take:"Science tells us how things work. Metaphysics asks what sort of things there are to work.",mem:"Three on free will: Hard determinist (no freedom), Libertarian (real freedom), Compatibilist (both, together).",
+words:[["Materialism","The view that everything is physical."],["Determinism","The view that every event is fixed by earlier causes."],["Libertarian free will","The view that we make real choices that aren’t fixed beforehand. It has nothing to do with the political party."],["Compatibilism","The view that free will and determinism can both be true."],["Identity","Being one and the same thing."],["Contingent","Something that exists but might not have."],["Necessary","Something that couldn’t have failed to exist or be true."]],
+h:"Puzzles",how:[["The Ship of Theseus","Over the years every plank is replaced. Is it the same ship? And if someone rebuilds one from the old planks, which is the real one?"],["The locked room","Locke imagined a man who happily stays in a room, not knowing it’s locked. Does he stay freely?"],["Your truck","New engine, new bed, new cab. When did it stop being the truck you bought?"],["Something from nothing","Leibniz asked why there is something rather than nothing. Some answer God, some say the universe simply is, and some say the question can’t be answered."]],
+think:"If every part of a thing can be changed, what makes it the same thing? What makes you the same you?",
+q:[["What does the Ship of Theseus ask about?","What makes a thing the same","Whether we have free will","How ships are designed","Whether gods exist"],["What does materialism say?","Everything is physical","Only minds are real","Money matters most","Matter is an illusion"],["What does a compatibilist believe?","Freedom and determinism fit together","Freedom is nothing but an illusion","Nothing has any cause","Choices are purely random"],["What does “contingent” mean?","It might not have existed","It must exist","It is made of matter","It is known by reason"],["Who asked why there is something rather than nothing?","Leibniz","Epicurus","Camus","Confucius"]]},
+{t:"Mind and Self",s:"What am I?",g:"quest",sum:"You have a brain that can be weighed, and thoughts that can’t. How do they fit? Dualists say mind and body are different kinds of thing. Physicalists say the mind is the brain at work. Others say a mind is defined by what it does. The hardest part is explaining why there’s something it feels like to be you, and whether a machine could ever have that.",
+big:["Mind–body problem","Consciousness","Personal identity","Thinking machines"],take:"Nothing is closer to you than your own mind, and nothing is harder to explain.",mem:"Dualism = two. Physicalism = one, physical. Functionalism = never mind what it’s made of, ask what it does.",
+words:[["Mind–body problem","The question of how thoughts and the physical body are related."],["Physicalism","The view that the mind is entirely physical."],["Functionalism","The view that a mental state is defined by what it does."],["Qualia","How experiences feel from inside, such as the taste of coffee."],["Hard problem","David Chalmers’s name for explaining why there is experience at all."],["Turing test","If a machine’s conversation can’t be told from a person’s, should we call it thinking?"]],
+h:"Thought experiments",how:[["Mary’s room","Mary knows every fact about color but has lived in black and white. When she first sees red, does she learn something new?"],["The Chinese room","John Searle imagined following rules to answer notes in Chinese without understanding a word. Is a computer any different?"],["What is it like to be a bat?","Thomas Nagel said we could know all about bat sonar and still not know that."],["Locke on identity","He said you’re the same person as far back as your memory and consciousness reach."],["The soul","Plato and Descartes saw the soul as separate from the body. Aquinas saw body and soul as one whole person."]],
+think:"If you lost all your memories, would you still be you? What would the people who love you say?",
+q:[["What are qualia?","How experiences feel from inside","Parts of the brain that store words","Rules a computer follows","Kinds of memory loss"],["What does the Chinese room try to show?","Following rules isn’t understanding","Chinese is hard to learn","Computers are smarter than we are","The mind is made of matter"],["What did Locke tie personal identity to?","Memory and consciousness","The body’s size and shape","A person’s name","Opinions of others"],["What does physicalism say about the mind?","It is entirely physical","It is separate from the body","It doesn’t do anything","It is part of God’s mind"],["Who asked what it’s like to be a bat?","Thomas Nagel","John Searle","Alan Turing","René Descartes"]]},
+{t:"Does God Exist?",s:"The great arguments on both sides",g:"quest",sum:"Few questions have drawn more careful thought. Believers have argued from the existence of the world, its order, our sense of right and wrong, and the very idea of God. Doubters have answered each one, and pressed the problem of evil: why would a good and powerful God allow such suffering? Some on both sides say reason alone can’t settle it.",
+big:["Cosmological","Design","Moral","Problem of evil"],take:"Know the best case on each side. That’s fair to others, and it makes your own convictions stronger.",mem:"COMeD for the arguments: Cosmological, Ontological, Moral, Design.",
+words:[["Cosmological argument","The world must have a first cause or a necessary being behind it."],["Ontological argument","Anselm’s argument that the greatest conceivable being must exist in reality."],["Teleological argument","The argument from design or order in nature."],["Moral argument","Real right and wrong point to a moral lawgiver."],["Theodicy","An answer to why God allows evil."],["Theism, atheism, agnosticism","God exists; God doesn’t exist; we don’t or can’t know."]],
+h:"Argument and answer",how:[["First cause","Aquinas: everything moved is moved by another, so there must be a first mover. Reply: why couldn’t the universe itself be the starting point?"],["Design","William Paley: find a watch and you know there was a watchmaker. Reply: Hume doubted the comparison, and Darwin offered natural selection. Many now point to the fine-tuning of physics instead."],["The perfect being","Anselm’s argument. The monk Gaunilo replied that you could “prove” a perfect island the same way."],["The moral law","C.S. Lewis: we all appeal to a standard we didn’t invent. Reply: some explain it by evolution and culture."],["The problem of evil","An old challenge, reported by Hume: is God unwilling or unable to stop it? Alvin Plantinga answered that a world with real freedom may have to allow evil."],["Pascal’s wager","If you can’t be sure, consider what you stand to gain or lose. Critics ask whether you can choose to believe."]],
+think:"Which argument on each side seems strongest to you? Could you explain the one you disagree with so that its defender would say, “Yes, that’s it”?",
+q:[["Which argument starts from the order in nature?","Teleological","Ontological","Moral","Cosmological"],["Who gave the ontological argument?","Anselm","Aquinas","Paley","Pascal"],["What is a theodicy?","An answer to why God allows evil","A proof that God doesn’t exist","A government run by priests","A list of God’s names"],["Paley compared nature to what?","A watch","A river","A cave","A book"],["What did Gaunilo use to challenge Anselm?","A perfect island","A silent teapot","A runaway trolley","A sinking ship"]]}
+];
+// Thinkers: name, dates, chapter index, known for (never names the person), remember
+const E=[["Ancient world",[
+["Thales","about 624–546 BC",2,"Said everything comes from water, and is often called the first philosopher"],
+["Laozi","traditionally 500s BC",15,"Traditional author of the Dao De Jing, on living in step with the Way"],
+["Confucius","551–479 BC",15,"Taught that good character and right relationships make a good society"],
+["The Buddha","about 400s BC",15,"Taught the Four Noble Truths and a path out of suffering"],
+["Heraclitus","about 500 BC",2,"Said everything is changing, like a river"],
+["Parmenides","early 400s BC",2,"Argued that change is impossible"],
+["Democritus","about 460–370 BC",2,"Taught that everything is atoms moving in empty space"],
+["Socrates","about 470–399 BC",3,"Taught by asking questions, wrote nothing, and drank the hemlock"],
+["Plato","about 428–348 BC",4,"Taught the theory of Forms and told the story of the cave"],
+["Aristotle","384–322 BC",5,"Explained things by four causes and founded the Lyceum"],
+["Epicurus","341–270 BC",6,"Taught that simple pleasure and friendship bring peace"],
+["Epictetus","about 50–135",6,"Born a slave, he became a Stoic teacher of what is and isn’t up to us"],
+["Marcus Aurelius","121–180",6,"Roman emperor who wrote the Meditations"]]],
+["Middle Ages",[
+["Augustine","354–430",7,"Wrote the Confessions and called evil a lack of good"],
+["Avicenna","about 980–1037",7,"Persian Muslim doctor and philosopher who built on Aristotle"],
+["Anselm","1033–1109",19,"Gave the ontological argument for God"],
+["Maimonides","about 1138–1204",7,"Jewish thinker who wrote The Guide for the Perplexed"],
+["Thomas Aquinas","1225–1274",7,"Joined Aristotle to Christian teaching and gave the Five Ways"]]],
+["Age of reason",[
+["Thomas Hobbes","1588–1679",11,"Wrote Leviathan and argued for a strong ruler to keep the peace"],
+["René Descartes","1596–1650",8,"Doubted everything until he reached “I think, therefore I am”"],
+["Blaise Pascal","1623–1662",8,"Mathematician known for a wager about believing in God"],
+["Baruch Spinoza","1632–1677",8,"Said there is one substance, God or Nature"],
+["John Locke","1632–1704",9,"Compared the mind to blank paper and defended natural rights"],
+["Gottfried Leibniz","1646–1716",8,"Argued that this is the best of all possible worlds"],
+["George Berkeley","1685–1753",9,"Irish bishop who said to be is to be perceived"],
+["David Hume","1711–1776",9,"Scottish skeptic who questioned cause and effect"],
+["Jean-Jacques Rousseau","1712–1778",11,"Wrote The Social Contract and spoke of the general will"],
+["Immanuel Kant","1724–1804",10,"Wrote the Critique of Pure Reason and the categorical imperative"]]],
+["The 1800s and after",[
+["John Stuart Mill","1806–1873",12,"Defended utilitarianism, and liberty under the harm principle"],
+["Søren Kierkegaard","1813–1855",13,"Danish Christian often called the father of existentialism"],
+["Karl Marx","1818–1883",11,"Said history is driven by class struggle"],
+["William James","1842–1910",14,"American pragmatist who asked what practical difference an idea makes"],
+["Friedrich Nietzsche","1844–1900",13,"Declared that God is dead and called for new values"],
+["Bertrand Russell","1872–1970",14,"English logician who imagined a teapot orbiting the sun"],
+["Ludwig Wittgenstein","1889–1951",14,"Said the meaning of a word is mostly its use"],
+["Karl Popper","1902–1994",14,"Said a scientific claim must be one that could be proved wrong"],
+["Jean-Paul Sartre","1905–1980",13,"Said existence precedes essence"],
+["Simone de Beauvoir","1908–1986",13,"Wrote The Second Sex"],
+["Albert Camus","1913–1960",13,"Wrote of the absurd, using the picture of Sisyphus"]]]];
+const T=E.flatMap(e=>e[1]);
+// Who said it: saying, thinker, where, chapter
+const Q=[["The unexamined life is not worth living.","Socrates","Plato’s Apology",3],["All men by nature desire to know.","Aristotle","the opening of the Metaphysics",5],["You cannot step twice into the same river.","Heraclitus","as reported by Plato",2],["Men are disturbed not by things, but by their opinions about things.","Epictetus","the Handbook",6],["Our heart is restless until it rests in Thee.","Augustine","the Confessions",7],["Faith seeking understanding.","Anselm","the Proslogion",7],["I think, therefore I am.","René Descartes","the Discourse on the Method",8],["The heart has its reasons, which reason does not know.","Blaise Pascal","the Pensées",8],["The life of man, solitary, poor, nasty, brutish, and short.","Thomas Hobbes","Leviathan, on life without government",11],["To be is to be perceived.","George Berkeley","his Principles of Human Knowledge",9],["No man’s knowledge here can go beyond his experience.","John Locke","the Essay Concerning Human Understanding",9],["Reason is, and ought only to be, the slave of the passions.","David Hume","A Treatise of Human Nature",9],["Man is born free, and everywhere he is in chains.","Jean-Jacques Rousseau","The Social Contract",11],["The starry heavens above me and the moral law within me.","Immanuel Kant","the Critique of Practical Reason",10],["Better to be Socrates dissatisfied than a fool satisfied.","John Stuart Mill","Utilitarianism",12],["The history of all hitherto existing society is the history of class struggles.","Karl Marx","The Communist Manifesto, written with Engels",11],["God is dead.","Friedrich Nietzsche","The Gay Science",13],["Existence precedes essence.","Jean-Paul Sartre","Existentialism Is a Humanism",13],["One must imagine Sisyphus happy.","Albert Camus","The Myth of Sisyphus",13],["A journey of a thousand miles begins with a single step.","Laozi","the Dao De Jing, chapter 64",15]];
+// Side by side: question, [thinker, answer, chapter]
+const V=[["Where does knowledge come from?",[["Plato","Reason. The senses show only shadows of the real thing.",4],["Descartes","Reason. Start from what can’t be doubted and build up.",8],["Locke","Experience. The mind starts as blank paper.",9],["Hume","Experience, and a lot of it is only habit.",9],["Kant","Both. The senses give the material and the mind gives it shape.",10]]],
+["What is a good life?",[["Aristotle","Flourishing: using reason and good character over a whole life.",5],["Epictetus","Virtue, and peace about what isn’t up to you.",6],["Epicurus","Simple pleasures, good friends and no fear.",6],["Augustine","Loving God first, and everything else in its right order.",7],["Mill","The greatest happiness for everyone, with higher pleasures counting more.",12],["Camus","Facing an absurd world with courage and no false hope.",13]]],
+["Is there a lasting self?",[["Plato","Yes. The soul is immortal and rules the body.",18],["Descartes","Yes. I am a thinking thing, distinct from my body.",8],["Locke","You’re the same person as far as your consciousness reaches.",18],["Hume","No. Look inside and you find only a bundle of perceptions.",9],["The Buddha","No. Clinging to a permanent self is part of our suffering.",15]]],
+["Why have a government?",[["Plato","So that the wise can order the city justly.",4],["Hobbes","To escape a war of all against all.",11],["Locke","To protect life, liberty and property.",11],["Rousseau","So that people can live under laws they give themselves.",11],["Marx","It mostly serves the ruling class.",11]]],
+["What makes an act right?",[["Aristotle","It’s what a person of good character would do.",12],["Aquinas","It fits the nature God gave us, known by reason.",7],["Kant","It follows a rule you could want everyone to follow.",10],["Mill","It brings the most happiness to all concerned.",12],["Confucius","It shows humaneness and honors our relationships.",15]]],
+["Can reason lead us to God?",[["Anselm","Yes. The very idea of God shows that He exists.",19],["Aquinas","Yes, to some truths about Him. Others need revelation.",7],["Pascal","Reason can’t settle it. The heart and the wager matter.",19],["Hume","No. The usual arguments claim more than they prove.",19],["Kant","No, but the moral life gives us reason to believe.",10],["Kierkegaard","No. Faith is a passionate commitment, not a proof.",13]]]];
+// Easy to mix up: a, a meaning, b, b meaning, tip
+const X=[["Rationalism","Knowledge comes chiefly from reason.","Empiricism","Knowledge comes from experience.","R for Reason, E for Experience."],["Valid","The conclusion follows from the premises.","Sound","Valid, and the premises are true.","Every sound argument is valid. Not every valid one is sound."],["Deduction","The conclusion must be true if the premises are.","Induction","The conclusion is likely, based on evidence.","Deduction proves. Induction points."],["A priori","Known without experience.","A posteriori","Known through experience.","Prior to looking, and after (post) looking."],["Stoic","Accept what you can’t control.","Epicurean","Seek calm through simple pleasures.","Both want peace. They take different roads."],["Metaphysics","What is real?","Epistemology","How do we know?","Being, then knowing."],["Zeno of Elea","Paradoxes about motion, 400s BC.","Zeno of Citium","Founded Stoicism, about 300 BC.","Elea is earlier. Citium started the Stoics."],["Nihilism","Nothing has meaning.","Existentialism","You must face the question of meaning and choose.","Existentialists mostly wrote against giving up."],["Atheist","Believes there is no God.","Agnostic","Doesn’t know, or thinks it can’t be known.","A-gnostic is Greek for “not knowing.”"],["Determinism","Every event is fixed by earlier causes.","Fatalism","What will happen will happen, whatever you do.","In determinism your choices still matter. They’re links in the chain."]];
+const G=[['all','All 20'],['start','Getting started'],['great','Great thinkers'],['quest','Big questions'],['unread','Not read yet']];
+const TABS=[['sum','Summary'],['words','Key words'],['how','Examples'],['help','Study helps'],['quiz','Quiz']];
+const ST=[['cards','Flash cards'],['side','Side by side'],['mixup','Easy to mix up'],['mem','Memory aids'],['notes','My notes']];
+const VIEWS=['learn','people','study','quiz'];
+const N=B.length,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const mix=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+// saved progress; miss holds question ids "chapter-question"
+const KEY='philosophy-v1';let P={read:[],best:{},rec:{},miss:[],notes:{}};
+try{P={...P,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const has=i=>P.read.includes(i);
+let S={v:'learn',f:'all',q:'',cur:null,tab:'sum',cq:null,st:'cards',deck:'all',cards:null,total:0,flip:false,side:0,test:null};
+const deal=(c,k)=>{const q=B[c].q[k];return{q:q[0],a:q[1],o:mix(q.slice(1)),c,id:c+'-'+k}};
+const X0=150,DX=24,Y0=244,DY=7.6;
+function top(){
+  const n=P.read.length;
+  $('pcount').textContent=n===N?'All 20 chapters read. You’re out of the cave!':`${n} of ${N} chapters read`;
+  let h='';for(let i=0;i<N;i++){const y=Y0-(i+1)*DY,x=X0+i*DX;h+=`<path d="M${x} ${y}h${DX+.5}V262h-${DX+.5}z" fill="#7a3f5c"/><path d="M${x} ${y}h${DX-1.5}v5h-${DX-1.5}z" fill="${i<n?'#fff':'#3a1a3c'}"/>`}
+  $('steps').innerHTML=h;
+  $('man').style.transform=n?`translate(${n===N?652:X0+(n-.5)*DX}px,${Y0-n*DY}px)`:`translate(${X0-22}px,${Y0}px)`;
+}
+const hay=b=>JSON.stringify([b.t,b.s,b.sum,b.big,b.words,b.how]).toLowerCase();
+function learn(){
+  $('tools').innerHTML=G.map(([k,l])=>`<button class="tab" data-f="${k}" aria-pressed="${k===S.f}">${l}</button>`).join('');
+  const w=S.q.trim().toLowerCase();
+  $('list').innerHTML=B.map((b,i)=>[b,i]).filter(([b,i])=>(S.f==='all'||(S.f==='unread'?!has(i):b.g===S.f))&&(!w||hay(b).includes(w))).map(([b,i])=>`<button class="item${has(i)?' rd':''}" data-i="${i}"><span class="num">${i+1}</span><span><strong>${esc(b.t)}</strong><span class="meta">${esc(b.s)}</span>${has(i)?'<span class="chk">✓ Read</span>':''}${P.best[i]!=null?`<span class="chk">Quiz best: ${P.best[i]}/5</span>`:''}</span></button>`).join('')||'<p class="meta">No chapters match. Try another word or filter.</p>';
+}
+function people(){
+  $('people').innerHTML='<p class="meta" style="margin:0 0 18px">In order of time. Tap a name to open the chapter.</p>'+E.map(([e,l])=>`<h2 class="era">${e}</h2>${l.map(t=>`<button class="tp" data-i="${t[2]}"><time>${t[1]}</time><span><strong>${esc(t[0])}</strong>${esc(t[3])}.</span></button>`).join('')}`).join('');
+}
+const pairs=a=>`<div class="who">${a.map(([w,x])=>`<div><b>${esc(w)}</b>${esc(x)}</div>`).join('')}</div>`;
+const SV={
+  cards(){
+    if(!S.cards){S.cards=mix(S.deck==='people'?T.map(t=>[t[0],t[3]+'.',t[2]]):B.flatMap((b,i)=>S.deck==='all'||+S.deck===i?b.words.map(w=>[...w,i]):[]));S.total=S.cards.length;S.flip=false}
+    const c=S.cards[0];
+    return `<h2 tabindex="-1">Flash cards</h2><label class="pick" for="deck">Deck<select id="deck"><option value="all">All key words</option><option value="people">Thinkers</option>${B.map((b,i)=>`<option value="${i}">${i+1}. ${esc(b.t)}</option>`).join('')}</select></label>`+(c?`<div class="qn">${S.cards.length} of ${S.total} cards left</div><button class="flash" data-go="flip" aria-live="polite">${S.flip?`<em>${esc(c[1])}</em><small>${esc(c[0])} · Chapter ${c[2]+1}</small>`:`<strong>${esc(c[0])}</strong><small>Tap to see the answer</small>`}</button><div class="row"><button class="btn" data-go="again">Show me again</button><button class="btn main" data-go="got">I know it</button></div>`
+    :`<div class="score"><b>Done!</b><p>You know all ${S.total} cards in this deck.</p><button class="btn main" data-go="redeal">Shuffle and start over</button></div>`);
+  },
+  side(){return `<h2 tabindex="-1">Side by side</h2><p>One question, and how different thinkers answered it.</p><label class="pick" for="ssel">Question<select id="ssel">${V.map((v,i)=>`<option value="${i}">${esc(v[0])}</option>`).join('')}</select></label><div class="who">${V[S.side][1].map(([n,a,c])=>`<button data-i="${c}"><b>${esc(n)}</b>${esc(a)}</button>`).join('')}</div>`},
+  mixup(){return `<h2 tabindex="-1">Easy to mix up</h2>${X.map(x=>`<div class="vs"><div><b>${esc(x[0])}</b>${esc(x[1])}</div><div><b>${esc(x[2])}</b>${esc(x[3])}</div><p>${esc(x[4])}</p></div>`).join('')}`},
+  mem(){return `<h2 tabindex="-1">Memory aids</h2><div class="who">${B.map((b,i)=>`<button data-i="${i}"><b>${i+1}. ${esc(b.t)}</b>${esc(b.mem)}</button>`).join('')}</div>`},
+  notes(){const k=Object.keys(P.notes).filter(i=>B[i]&&P.notes[i].trim());return `<h2 tabindex="-1">My notes</h2><p>Write notes in any chapter under Study helps. They’re kept on this device only.</p><div class="who">${k.map(i=>`<button data-i="${i}" data-tab="help"><b>${+i+1}. ${esc(B[i].t)}</b><span style="white-space:pre-wrap">${esc(P.notes[i])}</span></button>`).join('')||'<div>No notes yet.</div>'}</div>`}
+};
+function study(){
+  $('stools').innerHTML=ST.map(([k,l])=>`<button class="tab" data-s="${k}" aria-pressed="${k===S.st}">${l}</button>`).join('');
+  $('study').innerHTML=SV[S.st]();
+  if($('deck'))$('deck').value=S.deck;if($('ssel'))$('ssel').value=S.side;
+}
+// one question, for chapter quizzes and the Quizzes page
+function ask(z){
+  const q=z.qs[z.n],a=z.ans,t=z.qs.length;
+  return `<div class="qn">Question ${z.n+1} of ${t} · ${z.ok} right so far</div><p class="qq">${esc(q.q)}</p><div class="qz">${q.o.map((o,k)=>`<button class="opt${a===null?'':o===q.a?' ok':k===a?' no':''}" data-k="${k}"${a===null?'':' disabled'}>${esc(o)}</button>`).join('')}</div>
+  <div class="fb" aria-live="polite">${a===null?'':(q.o[a]===q.a?'✓ Correct!':'✗ The answer is: '+esc(q.a))+(q.x?(q.o[a]===q.a?' ':'. ')+'From '+esc(q.x)+'.':'')}</div>${a===null?'':`<div class="row"><button class="btn main" data-go="next">${z.n+1===t?'See my score':'Next question ›'}</button></div>`}`;
+}
+const missed=z=>z.bad.length?`<ul class="miss">${z.bad.map(q=>`<li>${esc(q.q)}<b>${esc(q.a)}</b>${S.cur===null?`<button class="link" data-i="${q.c}">Read chapter ${q.c+1}: ${esc(B[q.c].t)}</button>`:''}</li>`).join('')}</ul>`:'';
+// wrong choices come from the thinkers nearest in time
+const names=right=>{const at=T.findIndex(t=>t[0]===right),near=T.map((t,i)=>[t[0],Math.abs(i-at)]).filter(([n,d])=>d&&!(right==='Anselm'&&n==='Augustine')).sort((a,b)=>a[1]-b[1]).slice(0,8).map(x=>x[0]);return mix([right,...mix(near).slice(0,3)])};
+const fresh=qs=>({qs,n:0,ok:0,bad:[],ans:null,done:false});
+const KIND={
+  mixed:['20-question test','From all 20 chapters, different each time.',()=>mix(B.flatMap((b,c)=>b.q.map((_,k)=>[c,k]))).slice(0,20).map(p=>deal(...p))],
+  said:['Who said it?','Ten famous lines. Pick the thinker.',()=>mix(Q).slice(0,10).map(q=>({q:'“'+q[0]+'”',a:q[1],o:names(q[1]),c:q[3],x:q[2]}))],
+  match:['Name the thinker','Ten descriptions. Pick the person.',()=>mix(T).slice(0,10).map(t=>({q:t[3]+'.',a:t[0],o:names(t[0]),c:t[2]}))],
+  miss:['Questions you’ve missed','Get one right and it leaves this list.',()=>mix(P.miss).slice(0,20).map(m=>deal(...m.split('-').map(Number)))]
+};
+function quiz(){
+  const z=S.test;let h;
+  if(!z)h=`<h2 tabindex="-1">Quizzes</h2><p>When you finish, you’ll see what you missed and which chapter covers it.</p><div class="qz">${Object.entries(KIND).map(([k,[t,d]])=>{const n=P.miss.length,off=k==='miss'&&!n;return `<button class="item" data-z="${k}"${off?' disabled style="opacity:.75;cursor:default"':''}><span><strong>${t}</strong><span class="meta">${off?'None right now. Missed questions will collect here.':d}</span>${k==='miss'?(n?`<span class="chk">${n} to review</span>`:''):P.rec[k]!=null?`<span class="chk">Your best: ${P.rec[k]} of ${k==='mixed'?20:10}</span>`:''}</span></button>`}).join('')}</div><p style="margin-top:16px">Each chapter also has its own five-question quiz.</p>`;
+  else if(z.done){const r=z.ok/z.qs.length;h=`<div class="score"><h2 tabindex="-1">${r>=.9?'Outstanding!':r>=.7?'Well done!':'Keep at it'}</h2><b>${z.ok} of ${z.qs.length}</b><p>${z.bad.length?'Here are the ones you missed.':'You didn’t miss a single one.'}</p><div class="row"><button class="btn" data-go="menu">All quizzes</button>${z.kind==='miss'&&!P.miss.length?'':`<button class="btn main" data-z="${z.kind}">Go again</button>`}</div>${missed(z)}</div>`}
+  else h=ask(z)+'<button class="link" data-go="menu">Quit this quiz</button>';
+  $('quiz').innerHTML=h;
+}
+function body(){
+  const b=B[S.cur];
+  if(S.tab==='words')return `<div class="sec">${pairs(b.words)}</div>`;
+  if(S.tab==='how')return `<div class="sec"><h3>${esc(b.h)}</h3>${pairs(b.how)}</div>`;
+  if(S.tab==='help')return `<div class="sec"><h3>Remember it</h3><p>${esc(b.mem)}</p><h3>Think it over</h3><p>${esc(b.think)}</p><h3><label for="note">My notes</label></h3><textarea id="note" placeholder="Write your thoughts here">${esc(P.notes[S.cur]||'')}</textarea><span class="meta">Saved on this device as you type.</span></div>`;
+  if(S.tab==='quiz'){
+    if(!S.cq)S.cq=fresh(mix(b.q.map((_,k)=>k)).map(k=>deal(S.cur,k)));
+    const z=S.cq;
+    return z.done?`<div class="sec score"><b>${z.ok} of 5</b><p style="margin-inline:auto">${z.ok===5?'Perfect score!':z.ok===4?'Great job!':'Read the chapter again and try once more.'}</p><button class="btn main" data-go="retry">Try again</button>${missed(z)}</div>`:`<div class="sec">${ask(z)}</div>`;
+  }
+  return `<div class="sec"><p>${esc(b.sum)}</p><h3>Big ideas</h3><div class="chips">${b.big.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div><div class="take">${esc(b.take)}</div>`;
+}
+function sheet(focus){
+  const i=S.cur,on=i!==null;$('sheet').classList.toggle('on',on);document.body.classList.toggle('lock',on);
+  if(!on){$('paper').innerHTML='';return}
+  $('paper').innerHTML=`<div class="cover"><button class="x" data-go="close" aria-label="Close">×</button><div>Chapter ${i+1} of ${N}</div><h2 id="stitle" tabindex="-1">${esc(B[i].t)}</h2><div>${esc(B[i].s)}</div></div>
+  <div class="stabs">${TABS.map(([k,l])=>`<button class="tab" data-t="${k}" aria-pressed="${k===S.tab}">${l}</button>`).join('')}</div><div id="tbody">${body()}</div>
+  <div class="acts"><button class="btn main" data-go="mark">${has(i)?'✓ Read · undo':'Mark as read'}</button><button class="btn" data-go="prev">‹ Previous</button><button class="btn" data-go="fwd">Next ›</button></div>`;
+  if(focus){$('paper').scrollTop=0;$('stitle').focus()}
+}
+let from=null;
+const hash=h=>{try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}};
+function open(i,tab){if(S.cur===null)from=document.activeElement;S.cur=(i+N)%N;S.tab=tab||'sum';S.cq=null;sheet(true);hash('#chapter-'+(S.cur+1))}
+function close(){S.cur=null;S.cq=null;sheet();hash(S.v==='learn'?'':'#'+S.v);if(S.v==='study'&&S.st==='notes')study();if(S.v==='quiz'&&!S.test)quiz();if(from&&from.isConnected)from.focus({preventScroll:true})}
+const DRAW={learn,people,study,quiz};
+function view(){
+  for(const v of VIEWS)$('v-'+v).hidden=v!==S.v;
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===S.v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  DRAW[S.v]();
+}
+function paint(){const el=S.cur!==null?$('tbody'):$('quiz');if(S.cur!==null)el.innerHTML=body();else quiz();(el.querySelector('[data-go=next]')||el.querySelector('.opt')||el.querySelector('.btn'))?.focus({preventScroll:true})}
+const live=()=>S.cur!==null?S.cq:S.test;
+function answer(k){
+  const z=live();if(!z||z.ans!==null)return;
+  z.ans=k;const q=z.qs[z.n],ok=q.o[k]===q.a;
+  if(ok)z.ok++;else z.bad.push(q);
+  if(q.id){P.miss=P.miss.filter(m=>m!==q.id);if(!ok)P.miss.push(q.id);save()}
+  paint();
+}
+const GO={
+  close,prev:()=>open(S.cur-1),fwd:()=>open(S.cur+1),
+  mark(){const i=S.cur;P.read=has(i)?P.read.filter(x=>x!==i):[...P.read,i];save();top();if(S.v==='learn')learn();document.querySelector('[data-go=mark]').textContent=has(i)?'✓ Read · undo':'Mark as read'},
+  next(){
+    const z=live();
+    if(z.n+1<z.qs.length){z.n++;z.ans=null}
+    else{z.done=true;const o=S.cur!==null?P.best:P.rec,k=S.cur!==null?S.cur:z.kind;if(k!=='miss'){o[k]=Math.max(o[k]||0,z.ok);save()}if(S.cur!==null&&S.v==='learn')learn()}
+    paint();
+  },
+  retry(){S.cq=null;paint()},
+  menu(){S.test=null;quiz()},
+  flip(){S.flip=!S.flip;study();document.querySelector('.flash').focus({preventScroll:true})},
+  again(){S.cards.push(S.cards.shift());S.flip=false;study();document.querySelector('.flash').focus({preventScroll:true})},
+  got(){S.cards.shift();S.flip=false;study();$('study').querySelector('.flash,.btn').focus({preventScroll:true})},
+  redeal(){S.cards=null;study()}
+};
+document.addEventListener('click',e=>{
+  if(e.target.id==='sheet')return close();
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.go)GO[d.go]();
+  else if(d.k)answer(+d.k);
+  else if(d.i)open(+d.i,d.tab);
+  else if(d.z){S.test={...fresh(KIND[d.z][2]()),kind:d.z};paint()}
+  else if(d.t){S.tab=d.t;S.cq=null;document.querySelectorAll('.stabs .tab').forEach(x=>x.setAttribute('aria-pressed',x===b));$('tbody').innerHTML=body()}
+  else if(d.f){S.f=d.f;learn()}
+  else if(d.s){S.st=d.s;study()}
+  else if(d.v){S.v=d.v;hash(S.v==='learn'?'':'#'+S.v);view();scrollTo(0,document.querySelector('.top').offsetHeight)}
+});
+document.addEventListener('keydown',e=>{
+  if(S.cur===null)return;const typing=e.target.id==='note';
+  if(e.key==='Escape')close();
+  else if(e.key==='ArrowRight'&&!typing)GO.fwd();
+  else if(e.key==='ArrowLeft'&&!typing)GO.prev();
+  else if(e.key==='Tab'){const f=[...$('paper').querySelectorAll('button:not(:disabled),textarea')],a=document.activeElement;if(e.shiftKey?a===f[0]||a.id==='stitle':a===f.at(-1)){e.preventDefault();(e.shiftKey?f.at(-1):f[0]).focus()}}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){S.q=e.target.value;learn()}
+  else if(e.target.id==='note'){P.notes[S.cur]=e.target.value;save()}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='deck'){S.deck=e.target.value;S.cards=null;study()}
+  else if(e.target.id==='ssel'){S.side=+e.target.value;study()}
+});
+function route(){const h=location.hash.slice(1),m=h.match(/^chapter-(\d+)$/);if(m&&m[1]>=1&&m[1]<=N){if(S.cur!==m[1]-1)open(m[1]-1)}else if(VIEWS.includes(h)){S.v=h;view()}}
+addEventListener('hashchange',route);
+function start(d){if(d&&d.v)S={...S,...d};$('q').value=S.q;top();view();if(S.cur!==null)sheet();else route()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
