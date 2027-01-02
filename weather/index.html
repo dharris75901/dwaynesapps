@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weather right now</title>
+<meta name="claude:search" content="A one-page weather app. Enter a city or ZIP code, or tap a starred favorite, to see the current temperature, feels like, high and low, wind speed, gusts and direction, cloud cover, and the chance of rain hour by hour. The background is a sky that changes with the conditions. Also called a weather dashboard or local forecast.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--top:#0f55a0;--low:#2a74ba;--panel:#0b3f79;--ink:#fff;--soft:#dcebfa;--sun:#ffd23f;--rain:#7fe0ff}
+:root[data-sky=night]{--top:#070d26;--low:#1d2c5e;--panel:#0a1233;--soft:#cdd6f5}
+:root[data-sky=cloud]{--top:#3d5266;--low:#5a7187;--panel:#2b3c4d;--soft:#e6edf3}
+:root[data-sky=rain]{--top:#22323f;--low:#3f5868;--panel:#182630;--soft:#d9e6ed}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--panel);color:var(--ink);font:400 16px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+h2{font-size:17px;font-weight:500}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:22px;padding:0 18px;background:#ffffff2b;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.in{max-width:1000px;margin:auto;padding-inline:18px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#sky{position:relative;overflow:hidden;background:linear-gradient(var(--top),var(--low));padding-block:14px 26px}
+#art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sky .in{position:relative}
+@media(max-width:600px){#art{top:auto;bottom:0;height:300px}}
+form{display:flex;flex-wrap:wrap;gap:8px}
+#q{flex:1 1 170px;height:44px;border:0;border-radius:22px;padding:0 18px;background:#fff;color:#10243a;font-size:16px}
+#q::placeholder{color:#566b80}
+#go{background:var(--sun);color:#1b2430;font-weight:500}
+#picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#msg{margin-top:12px;max-width:60ch}
+#head{display:grid;margin-top:24px}
+#favs{display:flex;gap:8px;margin:10px -18px 0;padding:3px 18px;overflow-x:auto;scrollbar-width:none}
+#favs button{flex:none;white-space:nowrap}
+#favs button[aria-current=true]{background:#fff;color:#10243a;font-weight:500}
+#name{display:flex;align-items:center;gap:4px}
+#star{flex:none;display:grid;place-items:center;width:44px;padding:0;background:none}
+#star path{fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+#star[aria-pressed=true] path{fill:var(--sun);stroke:var(--sun)}
+#place{font-size:26px;font-weight:500;line-height:1.15}
+#date{font-size:19px;font-weight:500;margin-bottom:4px}
+#when{color:var(--soft);font-size:15px}
+#temp{font-size:clamp(104px,30vw,168px);font-weight:300;line-height:1;letter-spacing:-.04em;margin:6px 0 2px -4px}
+#phrase{font-size:21px}
+#trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px;max-width:460px}
+#trio b,.big{display:block;font-size:34px;font-weight:500;line-height:1.1}
+#trio span,.soft{color:var(--soft);font-size:15px}
+#alert{margin-top:16px;padding:10px 14px;border-radius:12px;background:var(--sun);color:#1b2430}
+#alert a{color:inherit}
+</style>
+<header id="sky">
+<svg id="art" aria-hidden="true"></svg>
+<div class="in">
+<form id="f"><input id="q" aria-label="City or ZIP code" placeholder="City or ZIP code" autocomplete="off" enterkeyhint="search"><button id="go">Search</button><button type="button" id="mine">My location</button></form>
+<nav id="favs" aria-label="Favorites" hidden></nav>
+<div id="picks"></div>
+<p id="msg" role="status">Enter a city or ZIP code to see the weather there.</p>
+<div id="head" hidden>
+<p id="date"></p><div id="name"><h1 id="place"></h1><button id="star" aria-pressed="false"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></button></div><p id="when"></p>
+<div id="temp"></div><p id="phrase"></p>
+<div id="trio"><div><span>Feels like</span><b id="feels"></b></div><div><span>High today</span><b id="hi"></b></div><div><span>Low tonight</span><b id="lo"></b></div></div>
+<p id="alert" hidden></p>
+</div>
+</div>
+</header>
+<style>
+#body{padding-block:24px 18px}
+#two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#two>section{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;align-content:flex-start}
+#two h2{flex:1 0 100%}
+#two svg{width:min(100%,150px);height:auto}
+#rain{margin-top:26px}
+#rsay{font-size:22px;font-weight:500;line-height:1.25;margin-top:4px}
+#fc{margin-top:28px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:10px;padding:4px;border-radius:26px;background:#0000003d}
+#per{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg button{padding:0 4px;background:none}
+.seg button[aria-pressed=true]{background:#ffffff33;font-weight:600}
+#cat button[aria-pressed=true]{background:var(--sun);color:#1b2430}
+#cap{margin:14px 0 6px}
+.r{display:grid;grid-template-columns:62px minmax(0,1fr) 112px;gap:12px;align-items:center;min-height:42px;border-top:1px solid #ffffff1f}
+.r.on{font-weight:600}
+.r>:last-child{text-align:right;line-height:1.2}
+.r small{display:block;color:var(--soft);font-size:13px;font-weight:400}
+.t{position:relative;height:14px;border-radius:7px;background:#ffffff1c}
+.t i{position:absolute;inset-block:0;border-radius:7px;background:var(--c);left:var(--a);width:var(--w);min-width:3px}
+.t u{position:absolute;inset-block:-4px;width:3px;border-radius:2px;background:#fff;left:calc(var(--g) - 3px)}
+.gap{margin-top:22px}
+#save{margin-top:22px}
+#save:disabled{background:none;padding-left:0;color:var(--soft);cursor:default}
+footer{color:var(--soft);font-size:13px;padding-block:22px 24px}
+</style>
+<main id="body" class="in" hidden>
+<div id="two">
+<section><h2>Wind</h2><svg id="rose" viewBox="0 0 150 150" role="img"></svg><div><span class="big" id="wind"></span><p class="soft" id="wdir"></p><p id="gust"></p></div></section>
+<section><h2>Cloud cover</h2><svg id="cov" viewBox="0 0 150 150" role="img"></svg><div><span class="big" id="cloud"></span><p class="soft" id="cword"></p></div></section>
+</div>
+<section id="rain"><h2 id="rh">Rain</h2><p id="rsay"></p></section>
+<section id="fc"><h2>Look ahead</h2>
+<div class="seg" id="cat" role="group" aria-label="What to show"><button data-v="temp">Temp</button><button data-v="rain">Rain</button><button data-v="wind">Wind</button></div>
+<div class="seg" id="per" role="group" aria-label="Time scale"><button data-v="hourly">Hourly</button><button data-v="daily">Daily</button></div>
+<p id="cap" class="soft" role="status"></p><div id="rows"></div></section>
+<button id="save">Save as home</button>
+</main>
+<footer class="in"><p id="src"></p><p>© 2026 Dwayne Harris · Created by Dwayne Harris</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),inClaude=!!window.claude?.use,DIR='N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW'.split(' ');
+const WORDS={N:'north',E:'east',S:'south',W:'west'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const num=s=>{const m=String(s??'').match(/-?\d+(\.\d+)?/);return m?+m[0]:null};
+const deg=v=>v==null?'–':Math.round(v)+'°';
+const store={get(k){try{return JSON.parse(localStorage.getItem('wx-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('wx-'+k,JSON.stringify(v))}catch{}}};
+const hr=h=>(h%12||12)+(h<12?' AM':' PM');
+let cur=null,mcp=null,busy=0,last=0;
+
+/* Weather sources. Inside Claude: the AccuWeather connector. On a normal website: Open-Meteo. */
+async function acc(tool,queryParams){
+  mcp??=await claude.use('mcp');
+  if(!mcp)throw{code:'server_not_connected'};
+  const r=await mcp.callTool('AccuWeather\u00ae',tool,{queryParams});
+  const want={search:'results',current:'currentConditions',daily:'dailyForecast',hourly:'hourlyForecast'}[tool.split('-')[1]];
+  for(let p of[r.payload,r.structuredContent,...(r.content||[]).map(b=>b.text)]){
+    if(typeof p==='string')try{p=JSON.parse(p)}catch{continue}
+    if(p?.[want])return p}
+  throw{code:'unexpected_answer'}}
+const accu={
+  name:'Weather from AccuWeather. Feels like is its RealFeel number.',
+  async find(q){return((await acc('widgets-search-claude',{query:q})).results||[]).map(r=>({name:r.name,key:r.locationKey}))},
+  async load(p){
+    const a={locationKey:p.key,unit:'imperial',lang:'en'};
+    const[c,d,h]=await Promise.all(['current','daily','hourly'].map(t=>acc('widgets-'+t+'-claude',a)));
+    const n=c.currentConditions,x=n.extended||{},t=d.dailyForecast||[],m=/^([NESW]{1,3})\b/.exec(x.wind||'');
+    const snow=o=>num(o?.snowProbability??o?.extended?.snowProbability)>num(o?.rainProbability??o?.extended?.rainProbability);
+    return{temp:n.temperatureValue,feels:n.realFeelValue,phrase:n.phrase,day:n.isDayTime,time:c.location.localTime,date:c.location.localIsoDate.slice(0,10),
+      hi:t[0]?.day?.temperature,lo:t[0]?.night?.temperature,wind:x.windValue??num(x.wind),dir:m?DIR.indexOf(m[1])*22.5:null,gust:num(x.gusts),cloud:num(x.cloudCover),
+      alerts:(c.alerts||[]).length,
+      hours:(h.hourlyForecast||[]).slice(0,12).map(o=>({at:o.date,pct:o.precipValue||0,snow:snow(o),t:o.temperatureValue,f:o.realFeelValue,amt:o.extended?.rainValue||0,w:o.extended?.windValue??num(o.extended?.wind),g:o.extended?.gustsValue??num(o.extended?.gusts),d:o.extended?.windDirection})),
+      days:t.map(o=>({at:o.date.slice(0,10),pct:Math.max(o.day?.precipValue||0,o.night?.precipValue||0),snow:snow(o.day),hi:o.day?.temperature,lo:o.night?.temperature,amt:(o.day?.extended?.rainValue||0)+(o.night?.extended?.rainValue||0),
+        w:num(o.day?.extended?.wind),g:num(o.day?.extended?.gusts),d:/^[NESW]{1,3}\b/.exec(o.day?.extended?.wind||'')?.[0]}))}}
+};
+const comp=v=>v==null?'':DIR[Math.round(v/22.5)%16];
+const ST={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
+const wmo=c=>c===0?'Clear':c===1?'Mostly clear':c===2?'Partly cloudy':c===3?'Cloudy':c<50?'Fog':c<60?'Drizzle':c<70?'Rain':c<80?'Snow':c<83?'Rain showers':c<90?'Snow showers':'Thunderstorms';
+const json=async u=>{const r=await fetch(u);if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
+const open={
+  name:'Weather from Open-Meteo.com',
+  async find(q){
+    let[city,st]=q.split(',').map(s=>s.trim());
+    const m=!st&&/^(.+)\s([a-z]{2})$/i.exec(city);if(m&&ST[m[2].toUpperCase()]){city=m[1];st=m[2]}
+    let r=(await json('https://geocoding-api.open-meteo.com/v1/search?count=30&language=en&format=json&name='+encodeURIComponent(city))).results||[];
+    if(/^\d{5}$/.test(city)){const us=r.filter(x=>x.country_code==='US');if(us.length)r=us}
+    if(st){const w=(ST[st.toUpperCase()]||st).toLowerCase();const k=r.filter(x=>[x.admin1,x.country,x.country_code].some(v=>v?.toLowerCase()===w));if(k.length)r=k}
+    return r.slice(0,8).map(x=>({name:[x.name,x.admin1,x.country_code==='US'?'':x.country].filter(Boolean).join(', '),lat:x.latitude,lon:x.longitude}))},
+  async load(p){
+    const j=await json(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,apparent_temperature,is_day,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,snowfall,wind_speed_10m,wind_gusts_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto&forecast_days=10`);
+    const c=j.current,h=j.hourly,d=j.daily,today=c.time.slice(0,10),i=Math.max(0,h.time.indexOf(c.time.slice(0,13)+':00')),s=h.time.indexOf(today+'T19:00');
+    const H=+c.time.slice(11,13);
+    return{temp:c.temperature_2m,feels:c.apparent_temperature,phrase:wmo(c.weather_code),day:!!c.is_day,time:(H%12||12)+c.time.slice(13,16)+(H<12?' AM':' PM'),date:today,
+      hi:d.temperature_2m_max[0],lo:Math.min(...h.temperature_2m.slice(s,s+13)),wind:c.wind_speed_10m,dir:c.wind_direction_10m,gust:c.wind_gusts_10m,cloud:c.cloud_cover,alerts:0,
+      hours:h.time.slice(i,i+24).map((t,k)=>(k+=i,{at:t,pct:h.precipitation_probability[k]||0,snow:h.snowfall[k]>0,t:h.temperature_2m[k],f:h.apparent_temperature[k],amt:h.precipitation[k],w:h.wind_speed_10m[k],g:h.wind_gusts_10m[k],d:comp(h.wind_direction_10m[k])})),
+      days:d.time.map((t,k)=>({at:t,pct:d.precipitation_probability_max[k]||0,snow:d.snowfall_sum[k]>0,hi:d.temperature_2m_max[k],lo:d.temperature_2m_min[k],amt:d.precipitation_sum[k],w:d.wind_speed_10m_max[k],g:d.wind_gusts_10m_max[k],d:comp(d.wind_direction_10m_dominant[k])}))}}
+};
+const src=inClaude?accu:open;
+
+function rainText(w){
+  const i=w.hours.findIndex(h=>h.pct>=30),dayName=(a,o)=>new Date(a+'T12:00').toLocaleDateString('en-US',{weekday:o||'long'});
+  if(i>=0){
+    let j=i;while(w.hours[j+1]?.pct>=30)j++;
+    const run=w.hours.slice(i,j+1),pk=run.reduce((a,b)=>b.pct>a.pct?b:a),k=run.some(h=>h.snow)?'Snow':'Rain',H=h=>+h.at.slice(11,13);
+    const from=i===0?'now':hr(H(run[0]))+(run[0].at.slice(0,10)!==w.date?' tomorrow':'');
+    const till=j===w.hours.length-1?' and beyond '+hr(H(run.at(-1))):' until about '+hr((H(run.at(-1))+1)%24);
+    return`${k} ${pk.pct>=60?'likely':'possible'} from ${from}${till}. Highest chance ${pk.pct}% around ${hr(H(pk))}.`}
+  const top=Math.max(0,...w.hours.map(h=>h.pct)),d=w.days.find(x=>x.at>=w.date&&x.pct>=30);
+  return(top<10?'No rain expected':`Rain unlikely (${top}% at most)`)+` in the next ${w.hours.length} hours. `+(d?`Next good chance: ${d.at===w.date?'later today':dayName(d.at)}, ${d.pct}%.`:`Nothing at 30% or more in the next ${w.days.length} days.`)}
+
+function show(w){
+  const wet=/rain|shower|drizzle|storm|snow|sleet|ice|flurr/i.test(w.phrase);
+  document.documentElement.dataset.sky=wet?'rain':!w.day?'night':w.cloud>=70?'cloud':'day';
+  $('date').textContent=new Date(w.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('place').textContent=cur.name;$('when').textContent='As of '+w.time+' there';
+  $('temp').textContent=deg(w.temp);$('phrase').textContent=w.phrase;$('feels').textContent=deg(w.feels);$('hi').textContent=deg(w.hi);$('lo').textContent=deg(w.lo);
+  $('alert').hidden=!w.alerts;$('alert').innerHTML='A weather alert is active here. See <a href="https://www.weather.gov">weather.gov</a> for details.';
+  const calm=w.dir==null||w.wind<1,D=calm?'':DIR[Math.round(w.dir/22.5)%16];
+  $('wind').textContent=calm?'Calm':Math.round(w.wind)+' mph';
+  const lw=D.length===3?WORDS[D[0]]+'-'+WORDS[D[1]]+WORDS[D[2]]:[...D].map(c=>WORDS[c]).join('');
+  $('wdir').textContent=calm?'':`From the ${lw} (${D})`;
+  $('gust').textContent=w.gust==null?'':'Gusts to '+Math.round(w.gust)+' mph';
+  $('rose').setAttribute('aria-label',calm?'Calm':'Wind from the '+lw);
+  $('rose').innerHTML='<circle cx="75" cy="75" r="56" fill="#ffffff14" stroke="#ffffff66" stroke-width="2"/>'+DIR.map((_,i)=>`<path d="M75 19v${i%4?5:10}" stroke="#fff" stroke-width="${i%4?1:2.5}" transform="rotate(${i*22.5} 75 75)"/>`).join('')+[['N',75,13],['E',142,80],['S',75,147],['W',8,80]].map(a=>`<text x="${a[1]}" y="${a[2]}" text-anchor="middle" fill="#fff" font-size="15" font-weight="500">${a[0]}</text>`).join('')+(calm?'<circle cx="75" cy="75" r="6" fill="#ffd23f"/>':`<g transform="rotate(${+w.dir+180} 75 75)"><path d="M75 34l15 24H79v56h-8V58H60z" fill="#ffd23f"/></g>`);
+  const c=w.cloud??0,y=131-112*c/100;
+  $('cloud').textContent=w.cloud==null?'–':Math.round(c)+'%';
+  $('cword').textContent=c<=10?'Clear sky':c<=30?'Mostly clear':c<=60?'Partly cloudy':c<=85?'Mostly cloudy':'Overcast';
+  $('cov').setAttribute('aria-label',Math.round(c)+'% of the sky covered');
+  $('cov').innerHTML=`<defs><clipPath id="cc"><circle cx="75" cy="75" r="56"/></clipPath></defs><g clip-path="url(#cc)"><rect width="150" height="150" fill="${w.day?'#3f9ae8':'#1b2a66'}"/><circle cx="96" cy="52" r="17" fill="${w.day?'#ffd23f':'#f3f0dc'}"/>${c?`<path d="M0 150V${y}q18-16 37 0t38 0 38 0 37 0V150z" fill="#eef3f7"/>`:''}</g><circle cx="75" cy="75" r="56" fill="none" stroke="#ffffff66" stroke-width="2"/>`;
+  $('rsay').textContent=rainText(w);
+  $('rh').textContent=w.hours.some(h=>h.snow&&h.pct>=30)?'Rain or snow':'Rain';
+  draw(w);
+  $('src').textContent=src.name;
+  const cl=(x,y,s,o)=>`<path transform="translate(${x} ${y}) scale(${s})" opacity="${o}" fill="#fff" d="M20 60a20 20 0 0 1 4-39 30 30 0 0 1 56-6 24 24 0 0 1 38 14 16 16 0 0 1-2 31z"/>`;
+  const spots=[[250,150,1.1,.3],[150,225,.9,.2],[290,255,.8,.25],[60,110,1.2,.16],[200,75,1,.2]];
+  $('art').setAttribute('viewBox','0 0 400 440');$('art').setAttribute('preserveAspectRatio','xMaxYMid slice');
+  $('art').innerHTML=(w.day?(c<85&&!wet?'<circle cx="318" cy="185" r="74" fill="#ffd23f" opacity=".22"/><circle cx="318" cy="185" r="52" fill="#ffd23f"/>':''):Array.from({length:34},(_,i)=>`<circle cx="${i*97%400}" cy="${i*61%400}" r="${i%5?1:1.8}" fill="#fff" opacity=".7"/>`).join('')+(c<85&&!wet?'<path d="M340 140a50 50 0 1 0 22 72 42 42 0 0 1-22-72z" fill="#f6f0d2"/>':''))+spots.slice(0,Math.round(c/20)).map(s=>cl(...s)).join('')+(wet?Array.from({length:40},(_,i)=>`<path d="M${i*73%400} ${i*47%430}l-5 16" stroke="#bfe9ff" stroke-width="1.6" opacity=".35"/>`).join(''):'');
+  $('head').hidden=$('body').hidden=false;homeBtn();drawFavs()}
+
+/* Look ahead: category (temp, rain, wind) by time scale (hourly, daily). */
+let view=Object.assign({cat:'temp',per:'hourly'},store.get('view')),wx=null;
+if(view.per!=='daily')view.per='hourly';
+function draw(w){
+  if(w)wx=w;if(!wx)return;
+  for(const g of['cat','per'])for(const b of $(g).children)b.setAttribute('aria-pressed',b.dataset.v===view[g]);
+  const{cat,per}=view;let list;
+  if(per==='daily')list=wx.days.filter(d=>d.at>=wx.date).slice(0,10).map(d=>({...d,l:d.at===wx.date?'Today':new Date(d.at+'T12:00').toLocaleDateString('en-US',{weekday:'short',day:'numeric'}).replace(/^(\d+) (\w+)$/,'$2 $1'),on:d.at===wx.date}));
+  else list=wx.hours.map(h=>({...h,l:hr(+h.at.slice(11,13))}));
+  const hrs=per==='hourly',R=Math.round,inch=v=>v.toFixed(v<1?2:1)+' in';
+  $('cap').textContent=cat==='temp'?(hrs?'Temperature, with feels like below it.':'Low and high each day.'):cat==='rain'?'Chance of rain, with the expected amount.':(hrs?'Wind speed':'Top wind each day').replace('Top wind',inClaude?'Daytime wind':'Top wind')+'. White mark: gusts.';
+  const ok=v=>typeof v==='number'&&isFinite(v),T=list.flatMap(x=>hrs?[x.t]:[x.lo,x.hi]).filter(ok),lo=Math.min(...T)-3,hi=Math.max(...T)+1,at=v=>(v-lo)/(hi-lo)*100;
+  const top=Math.max(20,...list.flatMap(x=>[x.w,x.g]).filter(ok));
+  $('rows').innerHTML=list.map(x=>{
+    let a=0,b=0,g=null,c='var(--sun)',v='–';
+    if(cat==='temp'){
+      if(hrs){if(ok(x.t)){b=at(x.t);v=deg(x.t)+(ok(x.f)?`<small>Feels ${deg(x.f)}</small>`:'')}}
+      else if(ok(x.lo)&&ok(x.hi)){a=at(Math.min(x.lo,x.hi));b=at(Math.max(x.lo,x.hi))-a;v=`${deg(x.lo)} to ${deg(x.hi)}`}
+      else if(ok(x.lo)){a=at(x.lo);v='Low '+deg(x.lo)}
+    }else if(cat==='rain'){
+      c='var(--rain)';
+      {b=+x.pct;v=R(x.pct)+'%'+(x.snow?'<small>Snow possible</small>':x.amt>0?`<small>${inch(+x.amt)}</small>`:'')}
+    }else if(ok(x.w)){b=x.w/top*100;g=ok(x.g)?x.g/top*100:null;v=R(x.w)+' mph'+`<small>${x.d?esc(x.d)+', ':''}${ok(x.g)?'gusts '+R(x.g):''}</small>`}
+    return`<div class="r${x.on?' on':''}"><span>${esc(x.l)}</span><div class="t"><i style="--c:${c};--a:${a}%;--w:${b}%"></i>${g==null?'':`<u style="--g:${g}%"></u>`}</div><div>${v}</div></div>`}).join('')}
+for(const g of['cat','per'])$(g).addEventListener('click',e=>{const b=e.target.closest('button');if(b){view[g]=b.dataset.v;store.set('view',view);draw()}});
+
+const why=e=>{
+  const c=String(e?.code||'');
+  if(/not_connected|not_in_manifest|auth|approval|consent|granted|policy/i.test(c))return'This page gets its weather from AccuWeather. Connect AccuWeather in Claude and allow this page to use it, then search again. (Code: '+c+')';
+  return'The weather could not be loaded just now. Check your connection and try again.'+(c?' (Code: '+c+')':'')};
+async function load(p){
+  const id=++busy;$('picks').innerHTML='';
+  if(p.name!==cur?.name){$('head').hidden=$('body').hidden=true}
+  say('Getting the weather for '+p.name+'…');
+  try{const w=await src.load(p);if(id!==busy)return;cur=p;last=Date.now();show(w);say('');store.set('last',p)}
+  catch(e){if(id!==busy)return;console.error(e);if(cur){$('head').hidden=$('body').hidden=false}say(why(e))}}
+const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();const q=$('q').value.trim();if(!q)return $('q').focus();
+  const id=++busy;$('q').blur();$('picks').innerHTML='';say('Looking for '+q+'…');
+  try{const r=await src.find(q);if(id!==busy)return;
+    if(!r.length)return say('No place found for "'+q+'". Try a city and state, or a ZIP code.');
+    if(r.length===1){$('q').value='';return load(r[0])}
+    say('Which one?');
+    $('picks').innerHTML=r.map((p,i)=>`<button type="button" data-i="${i}">${esc(p.name)}</button>`).join('');
+    $('picks').onclick=ev=>{const b=ev.target.closest('button');if(b){$('q').value='';load(r[b.dataset.i])}}
+  }catch(x){if(id===busy){console.error(x);say(why(x))}}});
+/* On a website: the device's own GPS, read fresh each time. Inside Claude pages can't read it, so the button is hidden there. */
+function locate(fallback){
+  const miss=t=>{if(fallback)load(fallback).then(()=>say(t+' Showing the last place instead.'));else say(t)};
+  if(!navigator.geolocation)return miss('This browser cannot share your location. Enter a city or ZIP code.');
+  const id=++busy;$('picks').innerHTML='';say('Finding where you are…');
+  navigator.geolocation.getCurrentPosition(async g=>{
+    if(id!==busy)return;
+    const lat=+g.coords.latitude.toFixed(3),lon=+g.coords.longitude.toFixed(3);let name='Where you are';
+    try{const r=await json(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);name=[r.city||r.locality,r.principalSubdivision].filter(Boolean).join(', ')||name}catch{}
+    if(id===busy)load({name,lat,lon,gps:1})
+  },e=>{if(id===busy)miss(e.code===1?'Location is turned off for this page. Allow it in your browser settings, or enter a city or ZIP code.':'Your location could not be found.')},{enableHighAccuracy:true,timeout:15000,maximumAge:30000})}
+/* Home: the place the page opens to. Inside Claude it is kept with the person's account, privately, so it follows them
+   to any browser. On a website it is kept in that browser. The browser copy is only a head start inside Claude. */
+let home=store.get('home');
+const same=(a,b)=>!!a&&!!b&&(a.key?a.key===b.key:a.lat===b.lat&&a.lon===b.lon);
+const acct=inClaude?(async()=>{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]),id=db&&user&&await user.id();return id?n=>db.doc('data/users/'+id+'/'+n):null})().catch(e=>{console.error(e);return null}):null;
+const homeDoc=acct?.then(f=>f&&f('home'));
+
+/* Favorites: kept the same way as home. The star adds or removes the place on screen; the row at the top opens one. */
+const clean=l=>(Array.isArray(l)?l:[]).filter(f=>f?.name&&(inClaude?f.key:f.lat!=null));
+let favs=clean(store.get('favs')),favsRead=false,favJob=Promise.resolve();
+const isFav=(f,p)=>same(f,p)||!inClaude&&!!p&&f.name===p.name;
+function drawFavs(){
+  $('favs').hidden=!favs.length;
+  $('favs').innerHTML=favs.map((f,i)=>`<button type="button" data-i="${i}" aria-current="${isFav(f,cur)}">${esc(f.name)}</button>`).join('');
+  const on=favs.some(f=>isFav(f,cur));$('star').setAttribute('aria-pressed',on);$('star').setAttribute('aria-label',on?'Remove from favorites':'Add to favorites')}
+const setFavs=l=>{favs=l;store.set('favs',l);drawFavs()};
+$('favs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(favs[b.dataset.i])});
+$('star').addEventListener('click',()=>{
+  const{gps,...p}=cur,add=!favs.some(f=>isFav(f,p)),edit=l=>{const k=l.filter(f=>!isFav(f,p));return add?[...k,p]:k};
+  say('');setFavs(edit(favs));
+  const fail=()=>{setFavs(add?favs.filter(f=>!isFav(f,p)):[...favs,p]);say('Your favorites could not be saved. Try the star again.')};
+  if(!inClaude){if(clean(store.get('favs')).some(f=>isFav(f,p))!==add)fail();return}
+  favJob=favJob.then(async()=>{
+    const doc=(await acct)?.('favorites');if(!doc)throw Error('no account store');
+    const sn=await doc.get(),old=sn.metadata?.fromCache;if(old&&!favsRead)throw Error('favorites not read yet');
+    await doc.set({list:edit(old?favs:clean(sn.data()?.list)).map(f=>({name:f.name,key:f.key}))})}).catch(e=>{console.error(e);fail()})});
+drawFavs();
+acct?.then(async f=>{if(!f)return;let job,sn;do{job=favJob;await job;sn=await f('favorites').get()}while(job!==favJob);
+  if(sn.metadata?.fromCache)return;favsRead=true;setFavs(clean(sn.exists?sn.data()?.list:[]))}).catch(console.error);
+
+function homeBtn(){const on=same(home,cur);$('save').disabled=on;$('save').textContent=on?'This is your home. The app opens here.':'Save as home'}
+$('save').addEventListener('click',async()=>{
+  const{gps,...h}=cur;let ok=false;
+  $('save').disabled=true;$('save').textContent='Saving…';
+  store.set('home',h);
+  if(inClaude)try{const doc=await homeDoc;if(doc){await doc.set({name:h.name,key:h.key});ok=true}}catch(e){console.error(e)}
+  else ok=same(store.get('home'),h);
+  if(ok)home=h;
+  homeBtn();
+  if(!ok&&same(h,cur)){$('save').disabled=false;$('save').textContent='Home could not be saved. Tap to try again'}});
+async function openClaude(p){
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  if(p?.key)load(p);else if(home?.key)load(home);else say('Opening your home…');
+  const mark=busy;
+  const read=(async()=>{const doc=await homeDoc;if(!doc)return{};const s=await doc.get();return{doc,s}})().catch(e=>{console.error(e);return{}});
+  const got=await Promise.race([read,wait(10000).then(()=>null)]);
+  const use=({doc,s}={})=>{
+    if(!s)return;
+    if(s.exists){const h=s.data();if(h?.key&&h?.name){const moved=!same(h,home);home={name:h.name,key:h.key};store.set('home',home);if(cur)homeBtn();if(moved&&!p&&busy===mark)load(home)}}
+    else if(home?.key&&!s.metadata?.fromCache)doc.set({name:home.name,key:home.key}).catch(console.error)};
+  if(got)use(got);else read.then(use);
+  if(busy===mark&&!cur&&!home){const l=store.get('last');if(l?.key)load(l);else say('Enter a city or ZIP code to see the weather there.')}}
+$('mine').hidden=inClaude;
+$('mine').addEventListener('click',()=>locate());
+const fresh=()=>{if(cur&&!document.hidden&&Date.now()-last>6e5&&!$('picks').innerHTML)cur.gps?locate(cur):load(cur)};
+setInterval(fresh,6e4);document.addEventListener('visibilitychange',fresh);
+const start=d=>{if(d?.q)$('q').value=d.q;if(inClaude)return openClaude(d?.cur);const p=d?.cur||home||store.get('last');if(d?.cur||home)load(p);else locate(p?.lat!=null?p:null)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,cur}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
